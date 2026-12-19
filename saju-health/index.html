@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>오행 웰니스 · 사주 영양 루틴</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-soft: #F2EFE9;
+    --text: #22201C;
+    --muted: #6A645B;
+    --border: #E5E0D7;
+    --accent: #1F5B4A;
+    --accent-soft: #E8F1ED;
+    --accent-ink: #FFFFFF;
+    --wood: #2E7D5B;
+    --fire: #C9523E;
+    --earth: #B68A35;
+    --metal: #6B7785;
+    --water: #2F6690;
+    --warn-bg: #F7F1E3;
+    --warn-ink: #6D521B;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(34, 32, 28, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151715;
+      --surface: #1F221F;
+      --surface-soft: #272B27;
+      --text: #F0EDE6;
+      --muted: #A9A296;
+      --border: #333833;
+      --accent: #52A88B;
+      --accent-soft: #1E322B;
+      --accent-ink: #0F1412;
+      --warn-bg: #2A251B;
+      --warn-ink: #E5C889;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+  header {
+    padding: 6px 2px 16px;
+  }
+  h1 {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .lead {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-soft);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 440px) {
+    .field-grid { grid-template-columns: 1fr; }
+  }
+  label.flabel {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  input[type="date"], input[type="number"], select {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 0 12px;
+    outline: none;
+  }
+  input[type="date"]:focus, input[type="number"]:focus, select:focus {
+    border-color: var(--accent);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .cond-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .cond-group {
+    margin-bottom: 10px;
+  }
+  .cond-group:last-child { margin-bottom: 0; }
+  .cta {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cta:active { opacity: 0.9; transform: scale(0.99); }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .pillar {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .pillar .pname {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .pillar .phan {
+    font-family: "Hahmlet", serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .pillar .pkr {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 42px 1fr 42px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .summary-box {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 12px 13px;
+    font-size: 13.5px;
+    margin-top: 12px;
+  }
+  .summary-box strong { color: var(--accent); }
+  .supp-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 620px) {
+    .supp-list.cols-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .supp-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    background: var(--bg);
+  }
+  .supp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .supp-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .supp-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .supp-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn-link.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .calc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .calc-out {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--surface-soft);
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .notice {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  .check-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    min-height: 48px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .check-tile input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    margin: 0;
+  }
+  .check-tile.done {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .month-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 620px) {
+    .month-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .month-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    background: var(--bg);
+  }
+  .month-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .month-num {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .month-el {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .month-body {
+    font-size: 12.8px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .month-link {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>오행 웰니스 · 사주 영양 루틴</h1>
+    <p class="lead">재미로 보는 오행 성향 × 생활습관 체크 · 생년월일은 기기 안에서만 계산해요(서버 무저장)</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="diag" role="tab" aria-selected="true">오행 진단</button>
+    <button class="tab-btn" data-tab="today" role="tab" aria-selected="false">오늘의 운세</button>
+    <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027 월별</button>
+  </nav>
+
+  <!-- TAB 1: 오행 진단 -->
+  <section id="panel-diag" class="panel active">
+    <div class="card">
+      <h2>생년월일 &amp; 오늘 컨디션</h2>
+      <p class="sub">입력값은 브라우저에서만 계산되며 외부로 전송되지 않습니다. (양력 기준 간이 만세력)</p>
+      <div class="field-grid">
+        <div>
+          <label class="flabel" for="birthDate">생년월일 (양력)</label>
+          <input type="date" id="birthDate" value="1990-05-15">
+        </div>
+        <div>
+          <label class="flabel" for="birthHour">태어난 시각</label>
+          <select id="birthHour">
+            <option value="unknown">모름 (삼주로 계산)</option>
+            <option value="0">자시 (23:30~01:29)</option>
+            <option value="1">축시 (01:30~03:29)</option>
+            <option value="2">인시 (03:30~05:29)</option>
+            <option value="3">묘시 (05:30~07:29)</option>
+            <option value="4">진시 (07:30~09:29)</option>
+            <option value="5">사시 (09:30~11:29)</option>
+            <option value="6">오시 (11:30~13:29)</option>
+            <option value="7">미시 (13:30~15:29)</option>
+            <option value="8">신시 (15:30~17:29)</option>
+            <option value="9">유시 (17:30~19:29)</option>
+            <option value="10">술시 (19:30~21:29)</option>
+            <option value="11">해시 (21:30~23:29)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <label class="flabel">성별</label>
+        <div class="chips" id="genderChips">
+          <button type="button" class="chip active" data-val="male">남성</button>
+          <button type="button" class="chip" data-val="female">여성</button>
+        </div>
+      </div>
+
+      <div class="cond-row">
+        <div class="cond-group">
+          <label class="flabel">최근 수면 컨디션</label>
+          <div class="chips" id="sleepChips">
+            <button type="button" class="chip active" data-val="ok">무난해요</button>
+            <button type="button" class="chip" data-val="tired">자주 깨요·부족</button>
+          </div>
+        </div>
+        <div class="cond-group">
+          <label class="flabel">식후·소화 컨디션</label>
+          <div class="chips" id="digestChips">
+            <button type="button" class="chip active" data-val="ok">편안해요</button>
+            <button type="button" class="chip" data-val="heavy">더부룩·불규칙</button>
+          </div>
+        </div>
+        <div class="cond-group">
+          <label class="flabel">오후 피로감</label>
+          <div class="chips" id="fatigueChips">
+            <button type="button" class="chip active" data-val="ok">괜찮아요</button>
+            <button type="button" class="chip" data-val="low">쉽게 지쳐요</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="cta" id="runBtn">오행 분포 &amp; 영양 조합 보기</button>
+    </div>
+
+    <div id="resultArea">
+      <div class="card">
+        <h2>내 오행 분포 (간이 사주)</h2>
+        <div class="pillars" id="pillarsBox"></div>
+        <div id="barsBox"></div>
+        <div class="summary-box" id="summaryBox"></div>
+        <p class="sub" style="margin:10px 0 0; font-size:11.5px;">※ 절기 경계일(입춘 등)·출생지 진태양시·음력 변환은 간이 계산이라 정통 만세력과 일부 다를 수 있어요.</p>
+      </div>
+
+      <div class="card">
+        <h2>추천 생활습관 &amp; 일반 영양 성분 3종</h2>
+        <p class="sub">부족 오행 성향과 방금 체크한 컨디션을 함께 반영한 참고 조합입니다.</p>
+        <div class="supp-list" id="suppBox"></div>
+      </div>
+
+      <div class="card">
+        <h3>1일치 단가 바로 비교</h3>
+        <p class="sub">판매가·총 정/캡슐 수·하루 섭취량을 넣어 1일치 가격을 바로 확인해 보세요.</p>
+        <div class="calc-row">
+          <div>
+            <label class="flabel" for="calcPrice">판매가(원)</label>
+            <input type="number" id="calcPrice" value="24900" min="0">
+          </div>
+          <div>
+            <label class="flabel" for="calcQty">총 개수(정)</label>
+            <input type="number" id="calcQty" value="60" min="1">
+          </div>
+          <div>
+            <label class="flabel" for="calcPerDay">1일 섭취(정)</label>
+            <input type="number" id="calcPerDay" value="1" min="1">
+          </div>
+        </div>
+        <div class="calc-out" id="calcOut">1일치 약 415원 (60일분)</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>안내</strong> 사주·오행 해석은 재미와 생활습관 참고용이며 의학적 진단·처방이 아닙니다. 질환이 있거나 복용 중인 약·임신·수유 중이라면 섭취 전 의사·약사와 상담하세요. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </div>
+  </section>
+
+  <!-- TAB 2: 오늘의 운세 -->
+  <section id="panel-today" class="panel">
+    <div class="card">
+      <h2 id="todayTitle">오늘의 컨디션 운세</h2>
+      <p class="sub" id="todayMeta"></p>
+      <div class="summary-box" id="todayFortune"></div>
+    </div>
+
+    <div class="card">
+      <h2>오늘의 영양 포인트 &amp; 작은 루틴</h2>
+      <div class="supp-list" id="todaySuppBox"></div>
+      <label class="check-tile" id="todayCheckTile">
+        <input type="checkbox" id="todayDone">
+        <span id="todayRoutineText">오늘의 작은 루틴 완료 체크</span>
+      </label>
+    </div>
+
+    <div class="notice">
+      매일 날짜별 일진과 내 일간(태어난 날의 천간)의 오행 관계로 바뀌는 참고용 운세예요. 내일도 가볍게 들러 확인해 보세요!
+    </div>
+  </section>
+
+  <!-- TAB 3: 2027 신년·월별 -->
+  <section id="panel-year" class="panel">
+    <div class="card">
+      <h2>2027 정미년(丁未年) 흐름 한눈에</h2>
+      <p class="sub">불(丁)과 흙(未)의 기운이 강한 해 · 내 오행과의 균형 팁</p>
+      <div class="summary-box" id="yearSummary"></div>
+    </div>
+
+    <div class="card">
+      <h2>월별 계절 포인트 &amp; 영양 루틴 (1~12월)</h2>
+      <p class="sub">계절 변화와 오행 흐름에 맞춘 참고 가이드입니다. 쿠팡 검색 링크는 파트너스 링크로 교체 예정이에요.</p>
+      <div class="month-grid" id="monthGrid"></div>
+    </div>
+
+    <div class="notice">
+      월별 가이드는 일반 계절성·생활습관 참고용이며 효능을 단정하지 않습니다. 성분 중복·권장 섭취량을 꼭 확인하세요.
+    </div>
+  </section>
+
+  <div class="card">
+    <h2>다른 영양제 현재가 검색</h2>
+    <p class="sub">쿠팡에서 직접 검색해 가격과 후기를 확인해 보세요.</p>
+    <div style="margin-top:8px;">
+      <iframe src="https://coupa.ng/cr2WVy" width="100%" height="36" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+    </div>
+  </div>
+
+  <footer>
+    오행 웰니스 MVP 초안 · 입력 정보 서버 미저장<br>
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </footer>
+</div>
+
+<script>
+(function() {
+  const STEMS = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+  const STEMS_KR = ["갑","을","병","정","무","기","경","신","임","계"];
+  const STEM_EL = ["목","목","화","화","토","토","금","금","수","수"];
+  const BRANCHES = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  const BRANCHES_KR = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+  const BRANCH_EL = ["수","토","목","목","토","화","화","토","금","금","토","수"];
+
+  const EL_META = {
+    "목": { color: "var(--wood)", label: "목(木)", trait: "추진력·성장·아침 리듬", care: "눈·스트레칭·규칙적인 기상" },
+    "화": { color: "var(--fire)", label: "화(火)", trait: "열정·순환·활동성", care: "수면 리듬·저녁 과열 진정" },
+    "토": { color: "var(--earth)", label: "토(土)", trait: "중심·안정·소화 습관", care: "규칙적인 식사·가벼운 산책" },
+    "금": { color: "var(--metal)", label: "금(金)", trait: "정리·호흡·피부 컨디션", care: "실내 습도·수분 보충·호흡 정리" },
+    "수": { color: "var(--water)", label: "수(水)", trait: "휴식·수분·회복력", care: "미지근한 물·충분한 휴식" }
+  };
+
+  const SUPP_BY_EL = {
+    "목": [
+      { name: "루테인·지아잔틴", tag: "목 · 눈 루틴", desc: "화면 보는 시간이 긴 날 눈 피로 관리용 일반 성분이에요.", q: "루테인 지아잔틴" },
+      { name: "밀크씨슬(실리마린)", tag: "목 · 활력 관리", desc: "바쁜 일정·야근이 잦을 때 일상 컨디션 보조로 많이 찾아요.", q: "밀크씨슬 실리마린" }
+    ],
+    "화": [
+      { name: "마그네슘", tag: "화 · 저녁 이완", desc: "밤에 긴장이 풀리지 않을 때 저녁 식후 루틴으로 자주 선택해요.", q: "마그네슘 영양제" },
+      { name: "테아닌", tag: "화 · 릴랙스", desc: "카페인에 예민하거나 쉬기 어려운 날 참고해 볼 수 있어요.", q: "L테아닌" }
+    ],
+    "토": [
+      { name: "유산균(프로바이오틱스)", tag: "토 · 장 습관", desc: "식사 시간이 불규칙할 때 꾸준히 챙기기 좋은 기본 조합이에요.", q: "프로바이오틱스 유산균" },
+      { name: "소화효소", tag: "토 · 식후 가벼움", desc: "밀가루·과식 뒤 더부룩함이 신경 쓰일 때 많이 비교해요.", q: "소화효소" }
+    ],
+    "금": [
+      { name: "비타민 C", tag: "금 · 환절기 기본", desc: "건조한 계절·컨디션 흔들릴 때 가볍게 챙기는 기본 영양소예요.", q: "비타민C" },
+      { name: "오메가3", tag: "금 · 건조·순환", desc: "건조한 실내 생활이 많은 날 식사와 함께 챙기는 편이에요.", q: "알티지 오메가3" }
+    ],
+    "수": [
+      { name: "비타민 D", tag: "수 · 기본 채움", desc: "실내 생활이 길고 햇빛 보기 어려운 날 체크하는 대표 성분이에요.", q: "비타민D" },
+      { name: "전해질·미네랄 워터", tag: "수 · 수분 루틴", desc: "물 섭취량이 적은 날 미지근한 물과 함께 습관 만들기 좋아요.", q: "전해질 분말" }
+    ]
+  };
+
+  const COND_SUPP = {
+    sleep: { name: "마그네슘 + 테아닌", tag: "컨디션 · 수면", desc: "수면이 얕거나 자주 깬다고 체크해 함께 제안했어요.", q: "마그네슘 테아닌" },
+    digest: { name: "유산균 · 소화효소", tag: "컨디션 · 소화", desc: "식후 더부룩함이 있다고 체크해 참고용으로 추가했어요.", q: "유산균 소화효소" },
+    fatigue: { name: "비타민 B군", tag: "컨디션 · 피로", desc: "오후에 쉽게 지친다고 체크해 아침 루틴용으로 더했어요.", q: "활성형 비타민B" }
+  };
+
+  const MONTH_PLAN = [
+    { m: 1, el: "수·추위", title: "비타민 D · 미지근한 물", body: "일조량이 적고 실내가 건조한 달. 아침 햇빛 10분과 수분 습관 챙기기.", q: "비타민D" },
+    { m: 2, el: "목·초봄", title: "밀크씨슬 · 가벼운 스트레칭", body: "겨울 끝·봄 시작 전환기. 밤샘 줄이고 기상 직후 스트레칭부터.", q: "밀크씨슬" },
+    { m: 3, el: "목·환절기", title: "비타민 C · 루테인", body: "미세먼지·일교차 큰 시기. 외출 후 세안과 기본 항산화 루틴.", q: "비타민C" },
+    { m: 4, el: "목→토", title: "유산균 · 제철 채소", body: "나른한 봄철, 식사 순서(채소→단백질)와 장 습관 정비.", q: "프로바이오틱스" },
+    { m: 5, el: "화·초여름", title: "비타민 B군 · 산책", body: "야외 활동이 늘어나는 달. 오전 에너지 리듬과 규칙적 식사.", q: "비타민B군" },
+    { m: 6, el: "화·습도", title: "전해질 · 소화효소", body: "초여름 더위와 찬 음식 증가. 수분 보충과 식후 가벼운 걷기.", q: "전해질 분말" },
+    { m: 7, el: "화·한여름", title: "마그네슘 · 전해질", body: "열대야로 수면이 흔들리기 쉬운 달. 저녁 찬 카페인 줄이기.", q: "마그네슘" },
+    { m: 8, el: "토·늦여름", title: "소화효소 · 유산균", body: "에어컨·냉음료로 지친 속 달래기. 하루 한 번 따뜻한 국물·차.", q: "소화효소" },
+    { m: 9, el: "금·초가을", title: "오메가3 · 비타민 C", body: "일교차와 건조함이 시작되는 달. 실내 습도 40~50% 유지.", q: "알티지 오메가3" },
+    { m: 10, el: "금·가을", title: "루테인 · 오메가3", body: "야간 운전·화면 피로가 잦아지는 시기. 눈 휴식 20-20-20 규칙.", q: "루테인 지아잔틴" },
+    { m: 11, el: "수·초겨울", title: "비타민 D · 비타민 C", body: "기온 급락 전 기본 컨디션 정비. 수면 시간 일정하게 맞추기.", q: "비타민D 비타민C" },
+    { m: 12, el: "수·한겨울", title: "마그네슘 · 종합비타민", body: "연말 모임·피로 누적기. 무리한 일정 뒤 회복 루틴 챙기기.", q: "종합비타민" }
+  ];
+
+  // 정확 모듈로
+  function mod(n, m) { return ((n % m) + m) % m; }
+
+  // 날짜 기반 일주 계산 (1900-01-31 = 甲辰일, index 40)
+  function getDayPillar(y, m, d) {
+    const base = Date.UTC(1900, 0, 31);
+    const target = Date.UTC(y, m - 1, d);
+    const diffDays = Math.round((target - base) / 86400000);
+    const idx = mod(40 + diffDays, 60);
+    return { stem: idx % 10, branch: idx % 12 };
+  }
+
+  // 간이 연주 (2월 4일 입춘 근사 경계)
+  function getYearPillar(y, m, d) {
+    const adjY = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+    const idx = mod(adjY - 1984, 60); // 1984 甲子
+    return { stem: idx % 10, branch: idx % 12 };
+  }
+
+  // 간이 월주 (절기 평균 시작일 근사)
+  function getMonthPillar(yearStem, m, d) {
+    const starts = [
+      [1, 6, 11], // 소한 -> 丑(1)
+      [2, 4, 2],  // 입춘 -> 寅(2)
+      [3, 6, 3],  // 경칩 -> 卯(3)
+      [4, 5, 4],  // 청명 -> 辰(4)
+      [5, 6, 5],  // 입하 -> 巳(5)
+      [6, 6, 6],  // 망종 -> 午(6)
+      [7, 7, 7],  // 소서 -> 未(7)
+      [8, 8, 8],  // 입추 -> 申(8)
+      [9, 8, 9],  // 백로 -> 酉(9)
+      [10, 8, 10],// 한로 -> 戌(10)
+      [11, 7, 11],// 입동 -> 亥(11)
+      [12, 7, 0]  // 대설 -> 子(0)
+    ];
+    let branch = 0; // 전년도 12월 대설 이후 기본 子
+    for (let i = 0; i < starts.length; i++) {
+      const [sm, sd, br] = starts[i];
+      if (m > sm || (m === sm && d >= sd)) branch = br;
+    }
+    if (m === 1 && d < 6) branch = 0;
+    // 인월(2) 기준 천간 계산: 갑기년 丙寅(2), 을경 戊寅(4), 병신 庚寅(6), 정임 壬寅(8), 무계 甲寅(0)
+    const monthOffset = mod(branch - 2, 12);
+    const tigerStem = ((yearStem % 5) * 2 + 2) % 10;
+    const stem = mod(tigerStem + monthOffset, 10);
+    return { stem, branch };
+  }
+
+  // 시주
+  function getHourPillar(dayStem, hourBranch) {
+    const ziStem = ((dayStem % 5) * 2) % 10;
+    return { stem: mod(ziStem + hourBranch, 10), branch: hourBranch };
+  }
+
+  function coupangSearch(q) {
+    return "https://www.coupang.com/np/search?q=" + encodeURIComponent(q);
+  }
+
+  function loadState(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v !== null ? v : fallback;
+    } catch (e) { return fallback; }
+  }
+  function saveState(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  // 초기값 복원
+  const birthInput = document.getElementById("birthDate");
+  const hourSelect = document.getElementById("birthHour");
+  birthInput.value = loadState("saju_birth", "1990-05-15");
+  hourSelect.value = loadState("saju_hour", "unknown");
+
+  const state = {
+    gender: loadState("saju_gender", "male"),
+    sleep: loadState("saju_cond_sleep", "ok"),
+    digest: loadState("saju_cond_digest", "ok"),
+    fatigue: loadState("saju_cond_fatigue", "ok")
+  };
+
+  function bindChips(containerId, stateKey, storageKey) {
+    const wrap = document.getElementById(containerId);
+    const btns = wrap.querySelectorAll(".chip");
+    btns.forEach(b => {
+      b.classList.toggle("active", b.dataset.val === state[stateKey]);
+      b.addEventListener("click", () => {
+        state[stateKey] = b.dataset.val;
+        btns.forEach(x => x.classList.toggle("active", x === b));
+        saveState(storageKey, state[stateKey]);
+        renderAll();
+      });
+    });
+  }
+  bindChips("genderChips", "gender", "saju_gender");
+  bindChips("sleepChips", "sleep", "saju_cond_sleep");
+  bindChips("digestChips", "digest", "saju_cond_digest");
+  bindChips("fatigueChips", "fatigue", "saju_cond_fatigue");
+
+  birthInput.addEventListener("change", () => { saveState("saju_birth", birthInput.value); renderAll(); });
+  hourSelect.addEventListener("change", () => { saveState("saju_hour", hourSelect.value); renderAll(); });
+
+  // 탭 전환
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(x => {
+        const on = x === btn;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + target);
+      });
+    });
+  });
+
+  document.getElementById("runBtn").addEventListener("click", () => {
+    renderAll();
+    document.getElementById("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // 1일치 계산기
+  const cPrice = document.getElementById("calcPrice");
+  const cQty = document.getElementById("calcQty");
+  const cPer = document.getElementById("calcPerDay");
+  const cOut = document.getElementById("calcOut");
+  function updateCalc() {
+    const p = Math.max(0, Number(cPrice.value) || 0);
+    const q = Math.max(1, Number(cQty.value) || 1);
+    const d = Math.max(1, Number(cPer.value) || 1);
+    const days = q / d;
+    const perDay = p / days;
+    cOut.textContent = "1일치 약 " + Math.round(perDay).toLocaleString("ko-KR") + "원 (" + Math.round(days) + "일분)";
+  }
+  [cPrice, cQty, cPer].forEach(el => el.addEventListener("input", updateCalc));
+  updateCalc();
+
+  function suppCardHtml(item) {
+    return (
+      '<div class="supp-item">' +
+        '<div class="supp-top">' +
+          '<span class="supp-name">' + item.name + '</span>' +
+          '<span class="supp-tag">' + item.tag + '</span>' +
+        '</div>' +
+        '<p class="supp-desc">' + item.desc + '</p>' +
+        '<a class="btn-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener">쿠팡에서 보기 ↗</a>' +
+      '</div>'
+    );
+  }
+
+  function renderAll() {
+    const parts = (birthInput.value || "1990-05-15").split("-").map(Number);
+    const y = parts[0] || 1990, m = parts[1] || 5, d = parts[2] || 15;
+    const yp = getYearPillar(y, m, d);
+    const mp = getMonthPillar(yp.stem, m, d);
+    const dp = getDayPillar(y, m, d);
+    const hpVal = hourSelect.value;
+    const hp = hpVal !== "unknown" ? getHourPillar(dp.stem, Number(hpVal)) : null;
+
+    const list = [
+      { label: "시주", p: hp },
+      { label: "일주", p: dp },
+      { label: "월주", p: mp },
+      { label: "연주", p: yp }
+    ];
+    document.getElementById("pillarsBox").innerHTML = list.map(x => {
+      if (!x.p) return '<div class="pillar"><div class="pname">' + x.label + '</div><div class="phan">-</div><div class="pkr">미입력</div></div>';
+      return '<div class="pillar"><div class="pname">' + x.label + '</div><div class="phan">' + STEMS[x.p.stem] + BRANCHES[x.p.branch] + '</div><div class="pkr">' + STEMS_KR[x.p.stem] + BRANCHES_KR[x.p.branch] + '</div></div>';
+    }).join("");
+
+    // 오행 카운트
+    const counts = { "목": 0, "화": 0, "토": 0, "금": 0, "수": 0 };
+    [yp, mp, dp, hp].forEach(p => {
+      if (!p) return;
+      counts[STEM_EL[p.stem]]++;
+      counts[BRANCH_EL[p.branch]]++;
+    });
+    const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+    const order = ["목", "화", "토", "금", "수"];
+    document.getElementById("barsBox").innerHTML = order.map(k => {
+      const pct = Math.round((counts[k] / total) * 100);
+      return (
+        '<div class="bar-row">' +
+          '<strong>' + EL_META[k].label + '</strong>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + EL_META[k].color + '"></div></div>' +
+          '<span style="text-align:right;color:var(--muted);">' + counts[k] + '개</span>' +
+        '</div>'
+      );
+    }).join("");
+
+    // 부족·과다 오행
+    const sorted = order.slice().sort((a, b) => counts[a] - counts[b]);
+    const weakEl = sorted[0];
+    const strongEl = sorted[sorted.length - 1];
+    const dayEl = STEM_EL[dp.stem];
+
+    document.getElementById("summaryBox").innerHTML =
+      '태어난 날의 기운(일간)은 <strong>' + STEMS_KR[dp.stem] + '(' + EL_META[dayEl].label + ')</strong>이며, ' +
+      '비중이 적은 오행은 <strong>' + EL_META[weakEl].label + '</strong>, 강한 오행은 <strong>' + EL_META[strongEl].label + '</strong>입니다.<br>' +
+      '<span style="color:var(--muted);font-size:12.5px;">참고 포인트: ' + EL_META[weakEl].care + '</span>';
+
+    // 추천 성분 3종 (부족 오행 2개 + 컨디션 우선 1개)
+    const recs = [];
+    if (state.sleep === "tired") recs.push(COND_SUPP.sleep);
+    if (state.digest === "heavy" && recs.length < 1) recs.push(COND_SUPP.digest);
+    if (state.fatigue === "low" && recs.length < 1) recs.push(COND_SUPP.fatigue);
+    (SUPP_BY_EL[weakEl] || []).forEach(s => { if (recs.length < 3) recs.push(s); });
+    if (recs.length < 3) recs.push(SUPP_BY_EL[strongEl][0]);
+    document.getElementById("suppBox").innerHTML = recs.map(suppCardHtml).join("");
+
+    // TAB 2: 오늘의 운세
+    const now = new Date();
+    const ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
+    const todayP = getDayPillar(ty, tm, td);
+    const todayEl = STEM_EL[todayP.stem];
+    const dateKey = ty + "-" + String(tm).padStart(2, "0") + "-" + String(td).padStart(2, "0");
+
+    const relTips = {
+      "목": "새로운 계획을 정리하고 가볍게 시작하기 좋은 날이에요. 아침 기상 후 스트레칭 3분이 잘 맞아요.",
+      "화": "속도가 올라가고 할 일이 몰리기 쉬운 날이에요. 오후 늦게 카페인을 줄여 저녁 리듬을 지켜 보세요.",
+      "토": "중심을 잡고 밀린 일을 차분히 정돈하기 좋은 날이에요. 식사 시간만 일정하게 지켜도 컨디션이 편안해요.",
+      "금": "정리정돈과 우선순위 압축에 유리한 날이에요. 실내 환기와 따뜻한 물 한 잔으로 시작해 보세요.",
+      "수": "무리한 확장보다 회복과 점검이 빛나는 날이에요. 평소보다 30분 일찍 눕는 루틴을 추천해요."
+    };
+    document.getElementById("todayTitle").textContent = "오늘의 운세 (" + tm + "월 " + td + "일)";
+    document.getElementById("todayMeta").textContent = "오늘의 일진: " + STEMS_KR[todayP.stem] + BRANCHES_KR[todayP.branch] + "일 (" + EL_META[todayEl].label + ") · 내 일간: " + STEMS_KR[dp.stem] + "(" + EL_META[dayEl].label + ")";
+    document.getElementById("todayFortune").innerHTML = '<strong>오늘의 흐름 · ' + EL_META[todayEl].label + '</strong><br>' + relTips[todayEl];
+
+    const tSupp = SUPP_BY_EL[todayEl][0];
+    document.getElementById("todaySuppBox").innerHTML = suppCardHtml(tSupp);
+    document.getElementById("todayRoutineText").textContent = "오늘의 루틴 완료: " + EL_META[todayEl].care;
+
+    const doneKey = "saju_today_done_" + dateKey;
+    const chk = document.getElementById("todayDone");
+    const tile = document.getElementById("todayCheckTile");
+    chk.checked = loadState(doneKey, "0") === "1";
+    tile.classList.toggle("done", chk.checked);
+    chk.onchange = () => {
+      saveState(doneKey, chk.checked ? "1" : "0");
+      tile.classList.toggle("done", chk.checked);
+    };
+
+    // TAB 3: 2027 정미년 요약 & 월별 로드맵
+    let yearMsg = "";
+    if (weakEl === "화" || weakEl === "토") {
+      yearMsg = "2027년 정미년(火·土)은 내게 부족했던 <strong>" + EL_META[weakEl].label + " 기운</strong>을 자연스럽게 채워 주는 해예요. 활동량이 늘기 쉬우니 과열·불규칙한 식사만 잘 챙겨도 컨디션 균형이 좋아요.";
+    } else if (weakEl === "수" || weakEl === "금") {
+      yearMsg = "2027년 정미년(火·土)은 열기와 활동성이 강해 <strong>" + EL_META[weakEl].label + " 기운</strong>(수분·휴식·정리)이 마르기 쉬운 해예요. 계절마다 물·수면·실내 습도 루틴을 먼저 챙기는 게 핵심입니다.";
+    } else {
+      yearMsg = "2027년 정미년(火·土)은 추진력을 쓰기 좋은 해예요. 상반기 속도를 너무 올리지 말고 <strong>" + EL_META[weakEl].label + " 기운</strong> 보완 루틴을 함께 두면 흐름이 안정적이에요.";
+    }
+    document.getElementById("yearSummary").innerHTML = yearMsg;
+
+    document.getElementById("monthGrid").innerHTML = MONTH_PLAN.map(item => (
+      '<div class="month-item">' +
+        '<div class="month-head">' +
+          '<span class="month-num">' + item.m + '월 · ' + item.title + '</span>' +
+          '<span class="month-el">' + item.el + '</span>' +
+        '</div>' +
+        '<p class="month-body">' + item.body + '</p>' +
+        '<a class="month-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener">쿠팡 검색 보기 ↗</a>' +
+      '</div>'
+    )).join("");
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
