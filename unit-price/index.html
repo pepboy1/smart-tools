@@ -704,14 +704,14 @@
       baseUnit: 100,
       baseLabel: "100ml",
       defaults: [
-        { name: "탐사수 무라벨 2L×12", price: 6590, qty: 2000, count: 12 },
-        { name: "삼다수 2L×12", price: 12200, qty: 2000, count: 12 }
+        { name: "탐사 샘물 2L×12", price: 5990, qty: 2000, count: 12 },
+        { name: "제주삼다수 무라벨 2L×12", price: 11600, qty: 2000, count: 12 }
       ],
       quick: [
-        { name: "탐사수 무라벨 2L×12", spec: "총 24L · 예시가", price: 6590, qty: 2000, count: 12 },
-        { name: "아이시스 8.0 2L×12", spec: "총 24L · 예시가", price: 9800, qty: 2000, count: 12 },
-        { name: "백산수 2L×12", spec: "총 24L · 예시가", price: 10900, qty: 2000, count: 12 },
-        { name: "삼다수 500ml×40", spec: "총 20L · 예시가", price: 17900, qty: 500, count: 40 }
+        { name: "탐사 샘물 2L×12", spec: "총 24L · 12/19 참고가", price: 5990, qty: 2000, count: 12, link: "https://link.coupang.com/a/jBXw7kbtsG" },
+        { name: "아이시스 무라벨 2L×24", spec: "총 48L · 12/19 참고가", price: 14000, qty: 2000, count: 24, link: "https://link.coupang.com/a/jBXB6A0t8S" },
+        { name: "백산수 무라벨 2L×12", spec: "총 24L · 12/19 참고가", price: 10760, qty: 2000, count: 12, link: "https://link.coupang.com/a/jBXD8XUypE" },
+        { name: "제주삼다수 무라벨 2L×12", spec: "총 24L · 12/19 참고가", price: 11600, qty: 2000, count: 12, link: "https://link.coupang.com/a/jBXGZ1c5Ke" }
       ]
     },
     {
@@ -1245,10 +1245,9 @@
         showToast(`${q.name} → 후보 ${slot === 0 ? "A" : "B"}에 채웠어요`);
       });
 
-      // 상품별 쿠팡 검색 링크. 나중에 상품별 쿠팡 파트너스 링크(link.coupang.com/re/AFF…)가 준비되면
-      // 이 href를 검색 URL 대신 그 상품의 제휴 링크로 바꾸기만 하면 됩니다.
+      // 개별 쿠팡 파트너스 링크(q.link)가 있으면 제휴 링크로 바로 연결, 없으면 쿠팡 검색 링크
       const link = document.createElement("a");
-      link.href = "https://www.coupang.com/np/search?q=" + encodeURIComponent(q.name.replace(/×/g, " "));
+      link.href = q.link || ("https://www.coupang.com/np/search?q=" + encodeURIComponent(q.name.replace(/×/g, " ")));
       link.target = "_blank";
       link.rel = "noopener";
       link.className = "quick-link";
