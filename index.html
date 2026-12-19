@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>스마트 도구 — 단가 계산기 · 영양제 단가 계산기 · 가격 레이더</title>
+<meta name="description" content="설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 생활 계산 도구. 단가 계산기, 영양제 단가 계산기, 가격 레이더 세 가지를 한곳에서.">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스마트 도구 — 가격을 따져보는 세 가지 도구">
+<meta property="og:description" content="단가 계산기 · 영양제 단가 계산기 · 가격 레이더. 설치 없이 브라우저에서 바로 쓰는 무료 생활 계산 도구입니다.">
+<meta property="og:url" content="https://pepboy1.github.io/smart-tools/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E8A4E'/%3E%3Cpath d='M16 20l8 24 8-24 8 24 8-24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --line: rgba(17, 18, 20, 0.07);
+    --line-hover: rgba(14, 138, 78, 0.40);
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --green: #0E8A4E;
+    --amber: #A35F00;
+    --amber-bg: rgba(163, 95, 0, 0.10);
+    --card-shadow: 0 1px 2px rgba(17, 18, 20, 0.03), 0 10px 24px -20px rgba(17, 18, 20, 0.18);
+    --card-shadow-hover: 0 2px 4px rgba(17, 18, 20, 0.04), 0 18px 34px -22px rgba(17, 18, 20, 0.28);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hover: rgba(56, 201, 126, 0.50);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --green: #38C97E;
+      --amber: #F5B84B;
+      --amber-bg: rgba(245, 184, 75, 0.14);
+      --card-shadow: none;
+      --card-shadow-hover: none;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: calc(30px + env(safe-area-inset-top)) 20px calc(44px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .brand-mark {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--green);
+    flex: 0 0 auto;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 8px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 8.6vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.18;
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+  }
+
+  .tools {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 20px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+
+  .tool-card:hover {
+    border-color: var(--line-hover);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .tool-card:active {
+    transform: scale(0.994);
+  }
+
+  .tool-card:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+
+  .tool-num {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--green);
+  }
+
+  .tool-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  .tool-desc {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .tag-note {
+    background: var(--amber-bg);
+    color: var(--amber);
+  }
+
+  .tool-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -0.01em;
+  }
+
+  .tool-go .arrow {
+    display: inline-block;
+    transition: transform 150ms ease-out;
+  }
+
+  .tool-card:hover .tool-go .arrow {
+    transform: translateX(3px);
+  }
+
+  footer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--faint);
+    letter-spacing: -0.005em;
+  }
+
+  footer p {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tool-card,
+    .tool-go .arrow {
+      transition: none;
+    }
+    .tool-card:hover {
+      transform: none;
+    }
+    .tool-card:hover .tool-go .arrow {
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="brand"><span class="brand-mark" aria-hidden="true"></span>스마트 도구</p>
+      <h1>가격을 따져보는<br>세 가지 도구</h1>
+      <p class="lead">설치도, 회원가입도 없이 브라우저에서 바로 쓰는 무료 생활 계산 도구입니다.</p>
+    </header>
+
+    <main class="tools">
+      <a class="tool-card" href="./unit-price/">
+        <p class="tool-num">01</p>
+        <h2 class="tool-title">단가 계산기</h2>
+        <p class="tool-desc">생수·물티슈·화장지부터 세탁세제·샴푸·커피·라면·건전지까지. 용량과 개수를 넣으면 1매·100ml·1개당 진짜 최저가를 계산합니다.</p>
+        <div class="tags" aria-label="지원 품목">
+          <span class="tag">생수</span>
+          <span class="tag">물티슈</span>
+          <span class="tag">화장지</span>
+          <span class="tag">세탁세제</span>
+          <span class="tag">샴푸</span>
+          <span class="tag">커피</span>
+          <span class="tag">라면</span>
+          <span class="tag">건전지</span>
+        </div>
+        <span class="tool-go">계산하러 가기 <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="tool-card" href="./supplement-price/">
+        <p class="tool-num">02</p>
+        <h2 class="tool-title">영양제 단가 계산기</h2>
+        <p class="tool-desc">오메가3·마그네슘·비타민D·유산균. 하루 섭취량과 핵심 성분 함량까지 환산해 1일치 가격으로 비교합니다.</p>
+        <div class="tags" aria-label="지원 성분">
+          <span class="tag">오메가3</span>
+          <span class="tag">마그네슘</span>
+          <span class="tag">비타민D</span>
+          <span class="tag">유산균</span>
+        </div>
+        <span class="tool-go">비교하러 가기 <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="tool-card" href="./price-radar/">
+        <p class="tool-num">03</p>
+        <h2 class="tool-title">가격 레이더</h2>
+        <p class="tool-desc">30일 가격 추이를 한눈에 보고, 목표가에 닿은 순간을 표시해 주는 가격 추적 화면. 지금은 샘플 데이터로 동작합니다.</p>
+        <div class="tags" aria-label="기능">
+          <span class="tag">30일 가격 추이</span>
+          <span class="tag">목표가 알림</span>
+          <span class="tag tag-note">샘플 데이터</span>
+        </div>
+        <span class="tool-go">열어보기 <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </main>
+
+    <footer>
+      <p>모든 계산은 기기(브라우저) 안에서만 이루어지며, 입력한 값은 서버로 전송되지 않습니다.</p>
+      <p>계산 결과는 참고용입니다. 실제 판매가·단가는 배송비, 쿠폰, 옵션에 따라 달라질 수 있습니다.</p>
+    </footer>
+  </div>
+</body>
+</html>

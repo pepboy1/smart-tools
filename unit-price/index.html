@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>단가 계산기</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --fill-hover: #E9EBEF;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #0E8A4E;
+    --green-bg: rgba(14, 138, 78, 0.11);
+    --red: #D9383A;
+    --red-bg: rgba(217, 56, 58, 0.09);
+    --amber: #B26B00;
+    --radius-card: 20px;
+    --radius-inner: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --fill-hover: rgba(255, 255, 255, 0.12);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #38C97E;
+      --green-bg: rgba(56, 201, 126, 0.15);
+      --red: #FF6B6D;
+      --red-bg: rgba(255, 107, 109, 0.15);
+      --amber: #F5B84B;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  header {
+    padding: 4px 2px 2px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+
+  /* 카테고리 프리셋 칩 */
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* 대표 상품 4가지 바로가기 (2x2 모바일 / 4열 와이드) */
+  .quick-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .quick-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .quick-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .quick-sub {
+    font-size: 11px;
+    color: var(--quiet);
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .quick-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .quick-btn {
+    appearance: none;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 11px 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  @media (prefers-color-scheme: dark) {
+    .quick-btn { border-color: rgba(255, 255, 255, 0.06); }
+  }
+  .quick-btn:active { transform: scale(0.97); background: var(--fill-hover); }
+  .quick-name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quick-meta {
+    font-size: 11px;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quick-price {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: -0.02em;
+  }
+
+  /* 쿠팡 현재가 검색 바 */
+  .search-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-top: 4px;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    .search-bar { border-top-color: rgba(255, 255, 255, 0.07); }
+  }
+  .search-input {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0 13px;
+    border-radius: 12px;
+    outline: none;
+  }
+  .search-input:focus {
+    box-shadow: inset 0 0 0 2px var(--key);
+  }
+  .search-input::placeholder { color: var(--faint); }
+  .search-go {
+    flex: 0 0 auto;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .search-go:active { transform: scale(0.96); }
+  .search-note {
+    font-size: 11px;
+    color: var(--quiet);
+    line-height: 1.35;
+  }
+
+  /* 결과 요약 카드 */
+  .result-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge-best {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .result-unit-note {
+    font-size: 13px;
+    color: var(--quiet);
+  }
+
+  .result-main {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 2px 0 0;
+  }
+  .result-main .unit {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+    margin-left: 3px;
+  }
+
+  .result-sub {
+    font-size: 14px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .result-sub strong {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .result-cta-wrap {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .btn-coupang {
+    appearance: none;
+    border: none;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    height: 46px;
+    border-radius: var(--radius-inner);
+    width: 100%;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn-coupang:active { transform: scale(0.98); }
+  .cta-note {
+    font-size: 11px;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+
+  /* 상품 입력 카드 리스트 */
+  .items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .items {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .item-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    transition: opacity 150ms ease-out;
+  }
+
+  .item-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .item-name {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 8px;
+    margin-left: -8px;
+    border-radius: 8px;
+    width: 100%;
+    min-width: 0;
+    outline: none;
+  }
+  .item-name:focus {
+    background: var(--fill);
+    box-shadow: inset 0 0 0 2px var(--key);
+  }
+  .item-name::placeholder { color: var(--faint); font-weight: 600; }
+
+  .rank-tag {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .rank-tag.best {
+    color: var(--green);
+    background: var(--green-bg);
+  }
+  .rank-tag.worse {
+    color: var(--red);
+    background: var(--red-bg);
+  }
+
+  .btn-del {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--quiet);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  .btn-del:active { transform: scale(0.92); }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.8fr;
+    gap: 8px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .field label {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 500;
+    padding-left: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .field input {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    height: 46px;
+    width: 100%;
+    padding: 0 28px 0 11px;
+    border-radius: var(--radius-inner);
+    outline: none;
+    min-width: 0;
+    transition: box-shadow 120ms ease-out;
+  }
+  .field input:focus {
+    box-shadow: inset 0 0 0 2px var(--key);
+  }
+  .field input::placeholder { color: var(--faint); font-weight: 500; }
+
+  .field .suffix {
+    position: absolute;
+    right: 9px;
+    font-size: 12px;
+    color: var(--quiet);
+    pointer-events: none;
+  }
+
+  .item-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 2px;
+    gap: 8px;
+  }
+
+  .item-unit-price {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .item-unit-price.best { color: var(--green); }
+  .item-unit-price .u {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--quiet);
+    margin-left: 2px;
+  }
+
+  .item-total-qty {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+
+  /* 하단 액션 */
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    appearance: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    flex: 1;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-sub {
+    background: var(--card);
+    color: var(--text);
+  }
+  .btn-key {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* 저장된 비교 기록 */
+  .saved-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .saved-title {
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .saved-empty {
+    font-size: 13px;
+    color: var(--quiet);
+    padding: 6px 0 2px;
+  }
+
+  .saved-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 10px;
+    margin: 0 -10px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    transition: background 120ms ease-out;
+  }
+  .saved-row:active { background: var(--fill); }
+
+  .saved-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .saved-name {
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .saved-meta {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+
+  .note {
+    font-size: 12px;
+    color: var(--quiet);
+    text-align: center;
+    padding: 4px 8px 6px;
+    line-height: 1.45;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+    z-index: 20;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* 전체 도구(허브)로 돌아가기 */
+  .hub-back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    margin: -4px 0 -6px 2px;
+    padding: 6px 2px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--quiet);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color 150ms ease;
+  }
+  .hub-back:hover { color: var(--text); }
+  .hub-back:active { opacity: 0.65; }
+  .hub-back:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="hub-back" href="../" aria-label="전체 도구로 돌아가기">← 전체 도구</a>
+    <header>
+      <h1>단가 계산기</h1>
+      <span class="subtitle">1매 · 100ml · 1개당 진짜 최저가</span>
+    </header>
+
+    <div class="chips" id="presetChips" role="tablist" aria-label="품목 기준"></div>
+
+    <section class="quick-card" aria-label="대표 상품 바로가기">
+      <div class="quick-head">
+        <h2 class="quick-title" id="quickTitle">대표 상품 4종 바로가기</h2>
+        <span class="quick-sub">눌러서 후보에 채우기</span>
+      </div>
+      <div class="quick-grid" id="quickGrid"></div>
+      <div class="search-bar">
+        <input type="search" class="search-input" id="coupangSearchInput" placeholder="다른 상품 현재가 검색 (예: 삼다수 2L)" aria-label="쿠팡 상품 검색어">
+        <a class="search-go" id="coupangSearchLink" href="https://www.coupang.com/np/search?q=%EC%83%9D%EC%88%98" target="_blank" rel="noopener">쿠팡 검색</a>
+      </div>
+      <div class="search-note">※ 입력한 검색어로 쿠팡 현재가를 확인해요. 외부 배포 시 쿠팡 파트너스 링크와 대가성 문구가 연결되는 자리입니다.</div>
+    </section>
+
+    <section class="result-card" aria-live="polite">
+      <div class="result-top">
+        <span class="badge-best" id="bestBadge">가장 저렴</span>
+        <span class="result-unit-note" id="unitNote">100ml 기준</span>
+      </div>
+      <div class="result-main" id="resultMain">-</div>
+      <div class="result-sub" id="resultSub">가격과 용량, 묶음 수를 입력하면 자동으로 줄 세워 드려요.</div>
+      <div class="result-cta-wrap">
+        <button type="button" class="btn-coupang" id="shareBtn">이 비교 링크 보기</button>
+        <input type="text" id="shareUrlBox" readonly style="display:none; width:100%; font-size:12px; padding:10px; border-radius:8px; border:1px solid var(--border, #ccc); background:var(--surface, #fff); color:inherit; user-select:all; -webkit-user-select:all;" aria-label="비교 링크 주소">
+        <div class="cta-note" id="policyNote">※ 입력한 후보 범위 내 비교이며, 배송비·할인 쿠폰 적용 여부에 따라 실제 단가가 달라질 수 있어요. 외부 배포 시 이 자리에 쿠팡 파트너스 버튼 1개와 대가성 안내 문구가 들어갑니다.</div>
+      </div>
+    </section>
+
+    <section class="items" id="itemList"></section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-sub" id="addBtn">+ 후보 추가</button>
+      <button type="button" class="btn btn-key" id="saveBtn">이 비교 저장</button>
+    </div>
+
+    <section class="saved-card">
+      <h2 class="saved-title">
+        <span>저장한 비교</span>
+        <span style="font-size:12px;font-weight:500;color:var(--quiet)" id="savedCount">0건</span>
+      </h2>
+      <div id="savedList"></div>
+    </section>
+
+    <p class="note">
+      외부 공유·배포 버전에는 이 아래에 쿠팡 파트너스 구매 링크와 대가성 안내 문구를 붙이면 바로 수익화용으로 쓸 수 있어요.
+    </p>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+  const PRESETS = [
+    {
+      id: "water",
+      label: "생수",
+      qtyLabel: "용량(ml)",
+      qtySuffix: "ml",
+      baseUnit: 100,
+      baseLabel: "100ml",
+      defaults: [
+        { name: "탐사수 무라벨 2L×12", price: 6590, qty: 2000, count: 12 },
+        { name: "삼다수 2L×12", price: 12200, qty: 2000, count: 12 }
+      ],
+      quick: [
+        { name: "탐사수 무라벨 2L×12", spec: "총 24L · 예시가", price: 6590, qty: 2000, count: 12 },
+        { name: "아이시스 8.0 2L×12", spec: "총 24L · 예시가", price: 9800, qty: 2000, count: 12 },
+        { name: "백산수 2L×12", spec: "총 24L · 예시가", price: 10900, qty: 2000, count: 12 },
+        { name: "삼다수 500ml×40", spec: "총 20L · 예시가", price: 17900, qty: 500, count: 40 }
+      ]
+    },
+    {
+      id: "wipes",
+      label: "물티슈",
+      qtyLabel: "매수",
+      qtySuffix: "매",
+      baseUnit: 1,
+      baseLabel: "1매",
+      defaults: [
+        { name: "코멧 아기물티슈 100매×10", price: 10900, qty: 100, count: 10 },
+        { name: "베베숲 시그니처 70매×20", price: 24900, qty: 70, count: 20 }
+      ],
+      quick: [
+        { name: "코멧 100매×10팩", spec: "1,000매 · 예시가", price: 10900, qty: 100, count: 10 },
+        { name: "미엘 100매×20팩", spec: "2,000매 · 예시가", price: 18900, qty: 100, count: 20 },
+        { name: "베베숲 100매×10팩", spec: "1,000매 · 예시가", price: 14900, qty: 100, count: 10 },
+        { name: "브라운 70매×10팩", spec: "700매 · 예시가", price: 13500, qty: 70, count: 10 }
+      ]
+    },
+    {
+      id: "toilet",
+      label: "화장지",
+      qtyLabel: "롤수",
+      qtySuffix: "롤",
+      baseUnit: 1,
+      baseLabel: "1롤",
+      defaults: [
+        { name: "코멧 순수 3겹 30롤×2", price: 21900, qty: 30, count: 2 },
+        { name: "크리넥스 3겹 30롤", price: 18900, qty: 30, count: 1 }
+      ],
+      quick: [
+        { name: "코멧 순수 3겹 30롤×2", spec: "60롤 · 예시가", price: 21900, qty: 30, count: 2 },
+        { name: "깨끗한나라 30롤×2", spec: "60롤 · 예시가", price: 26900, qty: 30, count: 2 },
+        { name: "크리넥스 데코 24롤×2", spec: "48롤 · 예시가", price: 27900, qty: 24, count: 2 },
+        { name: "잘풀리는집 30롤", spec: "30롤 · 예시가", price: 14500, qty: 30, count: 1 }
+      ]
+    },
+    {
+      id: "detergent",
+      label: "세탁세제",
+      qtyLabel: "용량(ml)",
+      qtySuffix: "ml",
+      baseUnit: 100,
+      baseLabel: "100ml",
+      defaults: [
+        { name: "테크 액체세제 2.5L×2", price: 14900, qty: 2500, count: 2 },
+        { name: "퍼실 파워젤 2.7L", price: 16900, qty: 2700, count: 1 }
+      ],
+      quick: [
+        { name: "테크 액체 2.5L×2", spec: "5,000ml · 예시가", price: 14900, qty: 2500, count: 2 },
+        { name: "다우니 액체 2L×2", spec: "4,000ml · 예시가", price: 19900, qty: 2000, count: 2 },
+        { name: "퍼실 파워젤 2.7L", spec: "2,700ml · 예시가", price: 16900, qty: 2700, count: 1 },
+        { name: "피지 파워젤 2L×2", spec: "4,000ml · 예시가", price: 17500, qty: 2000, count: 2 }
+      ]
+    },
+    {
+      id: "shampoo",
+      label: "샴푸",
+      qtyLabel: "용량(ml)",
+      qtySuffix: "ml",
+      baseUnit: 100,
+      baseLabel: "100ml",
+      defaults: [
+        { name: "엘라스틴 1000ml×2", price: 12900, qty: 1000, count: 2 },
+        { name: "케라시스 1000ml×2", price: 11800, qty: 1000, count: 2 }
+      ],
+      quick: [
+        { name: "케라시스 1L×2", spec: "2,000ml · 예시가", price: 11800, qty: 1000, count: 2 },
+        { name: "엘라스틴 1L×2", spec: "2,000ml · 예시가", price: 12900, qty: 1000, count: 2 },
+        { name: "쿤달 500ml×2", spec: "1,000ml · 예시가", price: 13900, qty: 500, count: 2 },
+        { name: "TS 샴푸 500g×2", spec: "1,000g · 예시가", price: 29900, qty: 500, count: 2 }
+      ]
+    },
+    {
+      id: "coffee",
+      label: "커피",
+      qtyLabel: "입수",
+      qtySuffix: "개",
+      baseUnit: 1,
+      baseLabel: "1개",
+      defaults: [
+        { name: "맥심 모카골드 180T", price: 22900, qty: 180, count: 1 },
+        { name: "카누 미니 120T", price: 23900, qty: 120, count: 1 }
+      ],
+      quick: [
+        { name: "맥심 모카골드 180T", spec: "180스틱 · 예시가", price: 22900, qty: 180, count: 1 },
+        { name: "맥심 화이트골드 180T", spec: "180스틱 · 예시가", price: 24500, qty: 180, count: 1 },
+        { name: "카누 미니 마일드 120T", spec: "120스틱 · 예시가", price: 23900, qty: 120, count: 1 },
+        { name: "일리 캡슐 18입×3", spec: "54캡슐 · 예시가", price: 32900, qty: 18, count: 3 }
+      ]
+    },
+    {
+      id: "ramen",
+      label: "라면",
+      qtyLabel: "봉수",
+      qtySuffix: "봉",
+      baseUnit: 1,
+      baseLabel: "1봉",
+      defaults: [
+        { name: "신라면 멀티팩 5입×4", price: 14900, qty: 5, count: 4 },
+        { name: "진라면 매운맛 40입", price: 24900, qty: 40, count: 1 }
+      ],
+      quick: [
+        { name: "진라면 매운맛 40입", spec: "40봉 · 예시가", price: 24900, qty: 40, count: 1 },
+        { name: "신라면 20입", spec: "20봉 · 예시가", price: 14900, qty: 20, count: 1 },
+        { name: "짜파게티 20입", spec: "20봉 · 예시가", price: 17900, qty: 20, count: 1 },
+        { name: "안성탕면 20입", spec: "20봉 · 예시가", price: 13800, qty: 20, count: 1 }
+      ]
+    },
+    {
+      id: "battery",
+      label: "건전지",
+      qtyLabel: "개수",
+      qtySuffix: "개",
+      baseUnit: 1,
+      baseLabel: "1개",
+      defaults: [
+        { name: "코멧 AA 48입", price: 11900, qty: 48, count: 1 },
+        { name: "에너자이저 AA 24입", price: 15900, qty: 24, count: 1 }
+      ],
+      quick: [
+        { name: "코멧 AA 48입", spec: "48개 · 예시가", price: 11900, qty: 48, count: 1 },
+        { name: "코멧 AAA 48입", spec: "48개 · 예시가", price: 11500, qty: 48, count: 1 },
+        { name: "벡셀 AA 24입", spec: "24개 · 예시가", price: 9900, qty: 24, count: 1 },
+        { name: "에너자이저 AA 24입", spec: "24개 · 예시가", price: 15900, qty: 24, count: 1 }
+      ]
+    }
+  ];
+
+  // 순수 함수: 입력 -> 단가 계산 결과 (부작용 없음, 추후 워커/외부 이식 용이)
+  function calculateUnitRow(it, baseUnit) {
+    const price = parseFloat(it.price) || 0;
+    const qty = parseFloat(it.qty) || 0;
+    const count = parseFloat(it.count) || 0;
+    const totalQty = qty * count;
+    const valid = price > 0 && totalQty > 0;
+    const unitPrice = valid ? (price / totalQty) * baseUnit : Infinity;
+    return { ...it, price, qty, count, totalQty, valid, unitPrice };
+  }
+
+  function encodeStateToQuery(presetId, rows) {
+    // 개인정보 제외: 계산에 필요한 품목/숫자 값만 URL 파라미터에 직렬화
+    const compact = rows.map(r => [r.name || "", r.price || "", r.qty || "", r.count || ""]);
+    const params = new URLSearchParams();
+    params.set("c", presetId);
+    params.set("d", JSON.stringify(compact));
+    return "?" + params.toString();
+  }
+
+  function tryLoadFromQuery() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const c = params.get("c");
+      const d = params.get("d");
+      if (!c || !d) return null;
+      const arr = JSON.parse(d);
+      if (!Array.isArray(arr) || arr.length < 2) return null;
+      return {
+        presetId: PRESETS.some(p => p.id === c) ? c : "water",
+        items: arr.slice(0, MAX_ITEMS).map((t, i) => ({
+          id: "it_" + i,
+          name: String(t[0] || ""),
+          price: t[1] ?? "",
+          qty: t[2] ?? "",
+          count: t[3] ?? 1
+        }))
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  const MAX_ITEMS = 5;
+  const SAVED_PREFIX = "saved_cmp_";
+  const fromUrl = tryLoadFromQuery();
+  let activePresetId = fromUrl ? fromUrl.presetId : (sessionStorage.getItem("active_preset") || "water");
+  let items = fromUrl ? fromUrl.items : loadDraftItems(activePresetId);
+  let toastTimer = null;
+
+  function getPreset(id) {
+    return PRESETS.find(p => p.id === id) || PRESETS[0];
+  }
+
+  function loadDraftItems(presetId) {
+    const raw = sessionStorage.getItem("draft_" + presetId);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length >= 2) return parsed;
+      } catch (e) {}
+    }
+    return getPreset(presetId).defaults.map((d, i) => ({ id: "it_" + i, ...d }));
+  }
+
+  function saveDraftItems() {
+    sessionStorage.setItem("active_preset", activePresetId);
+    sessionStorage.setItem("draft_" + activePresetId, JSON.stringify(items));
+    try {
+      history.replaceState(null, "", encodeStateToQuery(activePresetId, items));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+  }
+
+  function fmt(n) {
+    if (!isFinite(n)) return "-";
+    if (n >= 100) return Math.round(n).toLocaleString("ko-KR");
+    return Number(n.toFixed(1)).toLocaleString("ko-KR");
+  }
+
+  function fmtWon(n) {
+    return Math.round(n).toLocaleString("ko-KR") + "원";
+  }
+
+  function renderChips() {
+    const box = document.getElementById("presetChips");
+    box.innerHTML = "";
+    PRESETS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (p.id === activePresetId ? " active" : "");
+      btn.textContent = p.label;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", p.id === activePresetId ? "true" : "false");
+      btn.addEventListener("click", () => {
+        activePresetId = p.id;
+        items = loadDraftItems(p.id);
+        saveDraftItems();
+        renderAll();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function computeRows() {
+    const preset = getPreset(activePresetId);
+    return items.map((it, idx) => ({ ...calculateUnitRow(it, preset.baseUnit), idx }));
+  }
+
+  function renderResult(rows) {
+    const preset = getPreset(activePresetId);
+    const validRows = rows.filter(r => r.valid).sort((a, b) => a.unitPrice - b.unitPrice);
+    const badge = document.getElementById("bestBadge");
+    const unitNote = document.getElementById("unitNote");
+    const main = document.getElementById("resultMain");
+    const sub = document.getElementById("resultSub");
+
+    unitNote.textContent = preset.baseLabel + "당 기준";
+
+    if (validRows.length === 0) {
+      badge.textContent = "입력 대기";
+      main.innerHTML = `-`;
+      sub.textContent = "가격, 용량, 묶음 수를 입력하면 바로 계산해 드려요.";
+      return;
+    }
+
+    const best = validRows[0];
+    badge.textContent = validRows.length > 1 ? `1위 · ${best.name || "후보 " + (best.idx + 1)}` : (best.name || "후보 " + (best.idx + 1));
+    main.innerHTML = `${fmt(best.unitPrice)}원<span class="unit">/ ${preset.baseLabel}</span>`;
+
+    if (validRows.length >= 2) {
+      const worst = validRows[validRows.length - 1];
+      const diff = worst.unitPrice - best.unitPrice;
+      const pct = worst.unitPrice > 0 ? Math.round((diff / worst.unitPrice) * 100) : 0;
+      const totalSaveOnBestQty = Math.round((diff / preset.baseUnit) * best.totalQty);
+      if (diff < 0.05) {
+        sub.innerHTML = "입력한 후보들의 단가가 거의 같아요.";
+      } else {
+        sub.innerHTML = `${worst.name || "비싼 쪽"}보다 <strong>${fmt(diff)}원(${pct}%) 더 싸요.</strong> 같은 양(${best.totalQty.toLocaleString("ko-KR")}${preset.qtySuffix})이면 약 <strong>${fmtWon(totalSaveOnBestQty)} 절약</strong>돼요.`;
+      }
+    } else {
+      sub.textContent = "후보를 하나 더 입력하면 얼마나 싼지 바로 비교해 드려요.";
+    }
+  }
+
+  function renderItems(rows) {
+    const preset = getPreset(activePresetId);
+    const list = document.getElementById("itemList");
+    const validRows = rows.filter(r => r.valid);
+    const minPrice = validRows.length ? Math.min(...validRows.map(r => r.unitPrice)) : Infinity;
+
+    list.innerHTML = "";
+    rows.forEach((r, i) => {
+      const isBest = r.valid && validRows.length >= 2 && Math.abs(r.unitPrice - minPrice) < 0.001;
+      const pctMore = r.valid && validRows.length >= 2 && !isBest && minPrice > 0
+        ? Math.round(((r.unitPrice - minPrice) / minPrice) * 100)
+        : 0;
+
+      const card = document.createElement("div");
+      card.className = "item-card";
+
+      const head = document.createElement("div");
+      head.className = "item-head";
+
+      const nameInput = document.createElement("input");
+      nameInput.className = "item-name";
+      nameInput.type = "text";
+      nameInput.value = r.name || "";
+      nameInput.placeholder = `후보 ${String.fromCharCode(65 + i)}`;
+      nameInput.addEventListener("input", e => {
+        items[i].name = e.target.value;
+        saveDraftItems();
+        renderResult(computeRows());
+      });
+      head.appendChild(nameInput);
+
+      if (r.valid && validRows.length >= 2) {
+        const tag = document.createElement("span");
+        tag.className = "rank-tag " + (isBest ? "best" : "worse");
+        tag.textContent = isBest ? "최저가" : `+${pctMore}%`;
+        head.appendChild(tag);
+      }
+
+      if (items.length > 2) {
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn-del";
+        del.textContent = "×";
+        del.setAttribute("aria-label", "후보 삭제");
+        del.addEventListener("click", () => {
+          items.splice(i, 1);
+          saveDraftItems();
+          renderAll();
+        });
+        head.appendChild(del);
+      }
+
+      const fields = document.createElement("div");
+      fields.className = "fields";
+
+      const makeField = (label, key, value, suffix, step) => {
+        const f = document.createElement("div");
+        f.className = "field";
+        const lb = document.createElement("label");
+        lb.textContent = label;
+        const w = document.createElement("div");
+        w.className = "input-wrap";
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.inputMode = "decimal";
+        inp.min = "0";
+        inp.step = step || "any";
+        inp.value = value === 0 || value === "" ? "" : value;
+        inp.placeholder = "0";
+        inp.addEventListener("input", e => {
+          items[i][key] = e.target.value;
+          saveDraftItems();
+          updateMetricsOnly();
+        });
+        const sf = document.createElement("span");
+        sf.className = "suffix";
+        sf.textContent = suffix;
+        w.appendChild(inp);
+        w.appendChild(sf);
+        f.appendChild(lb);
+        f.appendChild(w);
+        return f;
+      };
+
+      fields.appendChild(makeField("판매가", "price", r.price, "원", "10"));
+      fields.appendChild(makeField(preset.qtyLabel, "qty", r.qty, preset.qtySuffix, "1"));
+      fields.appendChild(makeField("묶음", "count", r.count, "개", "1"));
+
+      const foot = document.createElement("div");
+      foot.className = "item-foot";
+
+      const up = document.createElement("div");
+      up.className = "item-unit-price" + (isBest ? " best" : "");
+      up.dataset.role = "unitPrice";
+      up.innerHTML = r.valid ? `${fmt(r.unitPrice)}원<span class="u">/ ${preset.baseLabel}</span>` : `-`;
+
+      const tq = document.createElement("div");
+      tq.className = "item-total-qty";
+      tq.dataset.role = "totalQty";
+      tq.textContent = r.valid ? `총 ${r.totalQty.toLocaleString("ko-KR")}${preset.qtySuffix}` : "";
+
+      foot.appendChild(up);
+      foot.appendChild(tq);
+
+      card.appendChild(head);
+      card.appendChild(fields);
+      card.appendChild(foot);
+      list.appendChild(card);
+    });
+  }
+
+  function updateMetricsOnly() {
+    const preset = getPreset(activePresetId);
+    const rows = computeRows();
+    const validRows = rows.filter(r => r.valid);
+    const minPrice = validRows.length ? Math.min(...validRows.map(r => r.unitPrice)) : Infinity;
+
+    renderResult(rows);
+
+    const cards = document.querySelectorAll("#itemList .item-card");
+    rows.forEach((r, i) => {
+      const card = cards[i];
+      if (!card) return;
+      const isBest = r.valid && validRows.length >= 2 && Math.abs(r.unitPrice - minPrice) < 0.001;
+      const pctMore = r.valid && validRows.length >= 2 && !isBest && minPrice > 0
+        ? Math.round(((r.unitPrice - minPrice) / minPrice) * 100)
+        : 0;
+
+      const head = card.querySelector(".item-head");
+      let tag = head.querySelector(".rank-tag");
+      if (r.valid && validRows.length >= 2) {
+        if (!tag) {
+          tag = document.createElement("span");
+          const del = head.querySelector(".btn-del");
+          head.insertBefore(tag, del || null);
+        }
+        tag.className = "rank-tag " + (isBest ? "best" : "worse");
+        tag.textContent = isBest ? "최저가" : `+${pctMore}%`;
+      } else if (tag) {
+        tag.remove();
+      }
+
+      const up = card.querySelector('[data-role="unitPrice"]');
+      up.className = "item-unit-price" + (isBest ? " best" : "");
+      up.innerHTML = r.valid ? `${fmt(r.unitPrice)}원<span class="u">/ ${preset.baseLabel}</span>` : `-`;
+
+      const tq = card.querySelector('[data-role="totalQty"]');
+      tq.textContent = r.valid ? `총 ${r.totalQty.toLocaleString("ko-KR")}${preset.qtySuffix}` : "";
+    });
+  }
+
+  function loadSavedEntries() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(SAVED_PREFIX)) {
+        try {
+          const val = JSON.parse(localStorage.getItem(k));
+          if (val && val.presetId && Array.isArray(val.items)) {
+            out.push({ key: k, ...val });
+          }
+        } catch (e) {}
+      }
+    }
+    return out.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  }
+
+  function renderSaved() {
+    const list = document.getElementById("savedList");
+    const countEl = document.getElementById("savedCount");
+    const entries = loadSavedEntries();
+    countEl.textContent = entries.length + "건";
+    list.innerHTML = "";
+
+    if (!entries.length) {
+      const emp = document.createElement("div");
+      emp.className = "saved-empty";
+      emp.textContent = "아직 저장한 비교가 없어요. 자주 사는 생필품을 저장해 두고 다음 장볼 때 바로 꺼내 보세요.";
+      list.appendChild(emp);
+      return;
+    }
+
+    entries.forEach(entry => {
+      const preset = getPreset(entry.presetId);
+      const row = document.createElement("div");
+      row.className = "saved-row";
+
+      const info = document.createElement("div");
+      info.className = "saved-info";
+      const nm = document.createElement("div");
+      nm.className = "saved-name";
+      nm.textContent = entry.title;
+      const meta = document.createElement("div");
+      meta.className = "saved-meta";
+      meta.textContent = `${preset.label} · ${entry.summary}`;
+      info.appendChild(nm);
+      info.appendChild(meta);
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn-del";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "저장 기록 삭제");
+      del.addEventListener("click", e => {
+        e.stopPropagation();
+        localStorage.removeItem(entry.key);
+        renderSaved();
+        showToast("삭제했어요");
+      });
+
+      row.appendChild(info);
+      row.appendChild(del);
+      row.addEventListener("click", () => {
+        activePresetId = entry.presetId;
+        items = entry.items.map((it, i) => ({ ...it, id: "it_" + i }));
+        saveDraftItems();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("불러왔어요");
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function renderQuickLinks() {
+    const preset = getPreset(activePresetId);
+    const title = document.getElementById("quickTitle");
+    const grid = document.getElementById("quickGrid");
+    if (!title || !grid) return;
+    title.textContent = `${preset.label} 대표 상품 4종 바로가기`;
+    grid.innerHTML = "";
+    (preset.quick || []).slice(0, 4).forEach((q, qIdx) => {
+      const unitCalc = calculateUnitRow(q, preset.baseUnit);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quick-btn";
+      btn.innerHTML = `
+        <span class="quick-name">${q.name}</span>
+        <span class="quick-meta">${q.spec}</span>
+        <span class="quick-price">${fmtWon(q.price)} · ${fmt(unitCalc.unitPrice)}원/${preset.baseLabel}</span>
+      `;
+      btn.addEventListener("click", () => {
+        const slot = qIdx % 2;
+        items[slot] = { id: "it_" + slot, name: q.name, price: q.price, qty: q.qty, count: q.count };
+        saveDraftItems();
+        renderAll();
+        showToast(`${q.name} → 후보 ${slot === 0 ? "A" : "B"}에 채웠어요`);
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function updateSearchLink() {
+    const inp = document.getElementById("coupangSearchInput");
+    const link = document.getElementById("coupangSearchLink");
+    if (!inp || !link) return;
+    const preset = getPreset(activePresetId);
+    const q = (inp.value || "").trim() || preset.label;
+    link.href = "https://www.coupang.com/np/search?q=" + encodeURIComponent(q);
+    link.textContent = (inp.value || "").trim() ? "쿠팡 검색" : `${preset.label} 검색`;
+  }
+
+  const coupangInp = document.getElementById("coupangSearchInput");
+  if (coupangInp) {
+    coupangInp.addEventListener("input", updateSearchLink);
+    coupangInp.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        updateSearchLink();
+        const link = document.getElementById("coupangSearchLink");
+        if (link) link.focus();
+      }
+    });
+  }
+
+  function renderAll() {
+    renderChips();
+    renderQuickLinks();
+    updateSearchLink();
+    const rows = computeRows();
+    renderResult(rows);
+    renderItems(rows);
+    renderSaved();
+    document.getElementById("addBtn").disabled = items.length >= MAX_ITEMS;
+    document.getElementById("addBtn").style.opacity = items.length >= MAX_ITEMS ? "0.45" : "1";
+  }
+
+  document.getElementById("addBtn").addEventListener("click", () => {
+    if (items.length >= MAX_ITEMS) {
+      showToast("최대 5개까지 비교할 수 있어요");
+      return;
+    }
+    const idx = items.length;
+    items.push({ id: "it_" + Date.now(), name: `후보 ${String.fromCharCode(65 + idx)}`, price: "", qty: "", count: 1 });
+    saveDraftItems();
+    renderAll();
+  });
+
+  document.getElementById("shareBtn").addEventListener("click", () => {
+    const query = encodeStateToQuery(activePresetId, items);
+    const base = window.location.origin === "null" ? "" : window.location.origin + window.location.pathname;
+    const url = base + query;
+    const box = document.getElementById("shareUrlBox");
+    box.value = url;
+    box.style.display = "block";
+    box.focus();
+    box.select();
+    showToast("주소를 길게 눌러 복사하세요 (개인정보 없음)");
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    const preset = getPreset(activePresetId);
+    const rows = computeRows().filter(r => r.valid).sort((a, b) => a.unitPrice - b.unitPrice);
+    if (!rows.length) {
+      showToast("가격과 용량을 먼저 입력해 주세요");
+      return;
+    }
+    const best = rows[0];
+    const key = SAVED_PREFIX + Date.now();
+    const entry = {
+      presetId: activePresetId,
+      title: `${best.name || "최저가"} 외 ${rows.length - 1}개`,
+      summary: `1위 ${fmt(best.unitPrice)}원/${preset.baseLabel}`,
+      items: items.map(it => ({ name: it.name, price: it.price, qty: it.qty, count: it.count })),
+      savedAt: Date.now()
+    };
+    localStorage.setItem(key, JSON.stringify(entry));
+    renderSaved();
+    showToast("비교 결과를 저장했어요");
+  });
+
+  renderAll();
+</script>
+</body>
+</html>

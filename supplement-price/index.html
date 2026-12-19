@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>영양제 단가 계산기</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #0E8A4E;
+    --green-bg: rgba(14, 138, 78, 0.11);
+    --red: #D9383A;
+    --red-bg: rgba(217, 56, 58, 0.09);
+    --radius-card: 20px;
+    --radius-inner: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #38C97E;
+      --green-bg: rgba(56, 201, 126, 0.15);
+      --red: #FF6B6D;
+      --red-bg: rgba(255, 107, 109, 0.15);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  header {
+    padding: 4px 2px 2px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .card-note {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+
+  /* 1단: 인기 유형 비교표 */
+  .top-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .top-row {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .top-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .top-name-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .top-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .top-meta {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.35;
+  }
+
+  .top-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .top-price {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .top-price.best { color: var(--green); }
+  .top-price .u {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--quiet);
+    margin-left: 2px;
+  }
+
+  .btn-mini {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .btn-mini:active { transform: scale(0.95); }
+
+  .badge-best {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .badge-worse {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    background: var(--red-bg);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .disclaimer-inline {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.4;
+    padding: 0 2px;
+  }
+
+  /* 2단: 결과 요약 */
+  .result-main {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .result-main .unit {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 3px;
+  }
+  .result-sub {
+    font-size: 14px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .result-sub strong { color: var(--green); font-weight: 700; }
+
+  .result-cta-wrap {
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .btn-coupang {
+    appearance: none;
+    border: none;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    height: 46px;
+    border-radius: var(--radius-inner);
+    width: 100%;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn-coupang:active { transform: scale(0.98); }
+  .cta-note {
+    font-size: 11px;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+
+  /* 2단: 직접 계산 입력 */
+  .items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .items { grid-template-columns: 1fr 1fr; }
+  }
+
+  .item-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .item-name {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 8px;
+    margin-left: -8px;
+    border-radius: 8px;
+    width: 100%;
+    min-width: 0;
+    outline: none;
+  }
+  .item-name:focus {
+    background: var(--fill);
+    box-shadow: inset 0 0 0 2px var(--key);
+  }
+
+  .btn-del {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--quiet);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-del:active { transform: scale(0.92); }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .field label {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 500;
+    padding-left: 2px;
+  }
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .field input {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    height: 44px;
+    width: 100%;
+    padding: 0 38px 0 11px;
+    border-radius: var(--radius-inner);
+    outline: none;
+    min-width: 0;
+  }
+  .field input:focus { box-shadow: inset 0 0 0 2px var(--key); }
+  .field .suffix {
+    position: absolute;
+    right: 9px;
+    font-size: 11px;
+    color: var(--quiet);
+    pointer-events: none;
+  }
+
+  .item-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 2px;
+    gap: 8px;
+  }
+  .item-day-price {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .item-day-price.best { color: var(--green); }
+  .item-day-price .u {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--quiet);
+    margin-left: 2px;
+  }
+  .item-unit-sub {
+    font-size: 12px;
+    color: var(--quiet);
+    text-align: right;
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    appearance: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    flex: 1;
+    transition: transform 120ms ease-out;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-sub { background: var(--card); color: var(--text); }
+  .btn-key { background: var(--key); color: var(--on-key); }
+
+  .saved-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 46px;
+    padding: 8px 10px;
+    margin: 0 -10px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+  }
+  .saved-row:active { background: var(--fill); }
+  .saved-info { min-width: 0; }
+  .saved-name { font-size: 14px; font-weight: 600; }
+  .saved-meta { font-size: 12px; color: var(--quiet); }
+  .saved-empty { font-size: 13px; color: var(--quiet); }
+
+  .coupang-note {
+    font-size: 12px;
+    color: var(--quiet);
+    text-align: center;
+    line-height: 1.5;
+    padding: 4px 10px;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+    z-index: 20;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* 전체 도구(허브)로 돌아가기 */
+  .hub-back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    margin: -4px 0 -6px 2px;
+    padding: 6px 2px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--quiet);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color 150ms ease;
+  }
+  .hub-back:hover { color: var(--text); }
+  .hub-back:active { opacity: 0.65; }
+  .hub-back:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="hub-back" href="../" aria-label="전체 도구로 돌아가기">← 전체 도구</a>
+    <header>
+      <h1>영양제 단가 계산기</h1>
+      <span class="subtitle">1일치 · 핵심 함량당 비교</span>
+    </header>
+
+    <div class="chips" id="presetChips" role="tablist" aria-label="영양제 성분"></div>
+
+    <!-- 1단: 인기 유형 TOP 비교 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title" id="topTitle">오메가3 유형별 비교</h2>
+        <span class="card-note" id="topUnitNote">EPA+DHA 1,000mg당 예시</span>
+      </div>
+      <div class="top-list" id="topList"></div>
+      <div class="disclaimer-inline">
+        ※ 위 표는 이해를 돕기 위한 유형별 예시 가격(2026-12-19 기준 예시)입니다. 본 도구는 의학적 효능·복용 권유 없이 <strong>함량과 가격의 산술 비교</strong>만 제공합니다.
+      </div>
+    </section>
+
+    <!-- 2단: 내 영양제 직접 계산 -->
+    <section class="card" aria-live="polite">
+      <div class="card-head">
+        <span class="badge-best" id="bestBadge">계산 결과</span>
+        <span class="card-note" id="calcNote">1일 섭취분 기준</span>
+      </div>
+      <div class="result-main" id="resultMain">-</div>
+      <div class="result-sub" id="resultSub">아래에 가격·총 알수·하루 섭취량을 입력해 비교해 보세요.</div>
+      <div class="result-cta-wrap">
+        <button type="button" class="btn-coupang" id="shareBtn">이 비교 링크 보기</button>
+        <input type="text" id="shareUrlBox" readonly style="display:none; width:100%; font-size:12px; padding:10px; border-radius:8px; border:1px solid var(--border, #ccc); background:var(--surface, #fff); color:inherit; user-select:all; -webkit-user-select:all;" aria-label="비교 링크 주소">
+        <div class="cta-note">※ 입력한 후보 범위 내 비교이며, 배송비·할인 여부에 따라 실제 가격이 다를 수 있어요. 외부 배포 시 이 자리에 쿠팡 파트너스 링크 1개와 대가성 안내가 들어갑니다.</div>
+      </div>
+    </section>
+
+    <section class="items" id="itemList"></section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-sub" id="addBtn">+ 후보 추가</button>
+      <button type="button" class="btn btn-key" id="saveBtn">이 비교 저장</button>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">저장한 비교</h2>
+        <span class="card-note" id="savedCount">0건</span>
+      </div>
+      <div id="savedList"></div>
+    </section>
+
+    <p class="coupang-note">
+      외부 배포 시 고지 문구 자리: “이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”
+    </p>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+  const PRESETS = [
+    {
+      id: "omega3",
+      label: "오메가3",
+      topTitle: "오메가3 유형별 비교",
+      baseUnit: 1000,
+      baseLabel: "1,000mg",
+      contentLabel: "1일 함량(EPA+DHA)",
+      contentSuffix: "mg",
+      note: "EPA+DHA 1,000mg당",
+      examples: [
+        { name: "초임계 rTG 대용량 (180캡슐)", price: 32900, totalCaps: 180, perDay: 2, dailyContent: 1000 },
+        { name: "초임계 rTG 표준 (60캡슐)", price: 19900, totalCaps: 60, perDay: 1, dailyContent: 800 },
+        { name: "식물성 rTG 소용량 (60캡슐)", price: 24800, totalCaps: 60, perDay: 2, dailyContent: 600 }
+      ]
+    },
+    {
+      id: "magnesium",
+      label: "마그네슘",
+      topTitle: "마그네슘 유형별 비교",
+      baseUnit: 100,
+      baseLabel: "100mg",
+      contentLabel: "1일 원소 함량",
+      contentSuffix: "mg",
+      note: "마그네슘 100mg당",
+      examples: [
+        { name: "산화마그네슘 가성비 (180정)", price: 14900, totalCaps: 180, perDay: 1, dailyContent: 350 },
+        { name: "글리시네이트 (120캡슐)", price: 22900, totalCaps: 120, perDay: 2, dailyContent: 300 },
+        { name: "시트레이트 (90정)", price: 18500, totalCaps: 90, perDay: 2, dailyContent: 250 }
+      ]
+    },
+    {
+      id: "vitd",
+      label: "비타민D",
+      topTitle: "비타민D 유형별 비교",
+      baseUnit: 1000,
+      baseLabel: "1,000IU",
+      contentLabel: "1일 함량(IU)",
+      contentSuffix: "IU",
+      note: "1,000IU당",
+      examples: [
+        { name: "D3 2000IU (180캡슐)", price: 15900, totalCaps: 180, perDay: 1, dailyContent: 2000 },
+        { name: "D3 4000IU (90캡슐)", price: 17900, totalCaps: 90, perDay: 1, dailyContent: 4000 },
+        { name: "D3 1000IU 젤리 (60개)", price: 16500, totalCaps: 60, perDay: 1, dailyContent: 1000 }
+      ]
+    },
+    {
+      id: "probiotics",
+      label: "유산균",
+      topTitle: "유산균 유형별 비교",
+      baseUnit: 1,
+      baseLabel: "1억 CFU",
+      contentLabel: "1일 보장균수(억)",
+      contentSuffix: "억",
+      note: "보장균수 1억당",
+      examples: [
+        { name: "100억 대용량 (90포)", price: 26900, totalCaps: 90, perDay: 1, dailyContent: 100 },
+        { name: "100억 표준 (30포)", price: 15900, totalCaps: 30, perDay: 1, dailyContent: 100 },
+        { name: "10억 기본형 (60포)", price: 12900, totalCaps: 60, perDay: 1, dailyContent: 10 }
+      ]
+    }
+  ];
+
+  // 순수 함수: 입력 -> 영양제 1일치·함량당 단가 (부작용 없음)
+  function calcMetrics(obj, preset) {
+    const price = parseFloat(obj.price) || 0;
+    const totalCaps = parseFloat(obj.totalCaps) || 0;
+    const perDay = parseFloat(obj.perDay) || 0;
+    const dailyContent = parseFloat(obj.dailyContent) || 0;
+    const days = perDay > 0 ? totalCaps / perDay : 0;
+    const valid = price > 0 && days > 0;
+    const dayPrice = valid ? price / days : Infinity;
+    const unitPrice = (valid && dailyContent > 0) ? (dayPrice / dailyContent) * preset.baseUnit : Infinity;
+    return { price, totalCaps, perDay, dailyContent, days, valid, dayPrice, unitPrice };
+  }
+
+  function encodeSuppQuery(presetId, rows) {
+    const compact = rows.map(r => [r.name || "", r.price || "", r.totalCaps || "", r.perDay || "", r.dailyContent || ""]);
+    const params = new URLSearchParams();
+    params.set("c", presetId);
+    params.set("d", JSON.stringify(compact));
+    return "?" + params.toString();
+  }
+
+  function tryLoadSuppQuery() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const c = params.get("c");
+      const d = params.get("d");
+      if (!c || !d) return null;
+      const arr = JSON.parse(d);
+      if (!Array.isArray(arr) || arr.length < 2) return null;
+      return {
+        presetId: PRESETS.some(p => p.id === c) ? c : "omega3",
+        items: arr.slice(0, MAX_ITEMS).map((t, i) => ({
+          id: "s_" + i,
+          name: String(t[0] || ""),
+          price: t[1] ?? "",
+          totalCaps: t[2] ?? "",
+          perDay: t[3] ?? 1,
+          dailyContent: t[4] ?? ""
+        }))
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  const SAVED_PREFIX = "supp_cmp_";
+  const MAX_ITEMS = 5;
+  const fromUrl = tryLoadSuppQuery();
+  let activePresetId = fromUrl ? fromUrl.presetId : (sessionStorage.getItem("supp_preset") || "omega3");
+  let items = fromUrl ? fromUrl.items : loadDraft(activePresetId);
+  let toastTimer = null;
+
+  function getPreset(id) {
+    return PRESETS.find(p => p.id === id) || PRESETS[0];
+  }
+
+  function loadDraft(id) {
+    const raw = sessionStorage.getItem("supp_draft_" + id);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length >= 2) return parsed;
+      } catch (e) {}
+    }
+    return getPreset(id).examples.slice(0, 2).map((d, i) => ({
+      id: "s_" + i,
+      name: d.name,
+      price: d.price,
+      totalCaps: d.totalCaps,
+      perDay: d.perDay,
+      dailyContent: d.dailyContent
+    }));
+  }
+
+  function saveDraft() {
+    sessionStorage.setItem("supp_preset", activePresetId);
+    sessionStorage.setItem("supp_draft_" + activePresetId, JSON.stringify(items));
+    try {
+      history.replaceState(null, "", encodeSuppQuery(activePresetId, items));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+  }
+
+  function fmt(n) {
+    if (!isFinite(n)) return "-";
+    if (n >= 100) return Math.round(n).toLocaleString("ko-KR");
+    return Number(n.toFixed(1)).toLocaleString("ko-KR");
+  }
+
+  function calcMetricsOld_unused() {}
+
+  function renderChips() {
+    const box = document.getElementById("presetChips");
+    box.innerHTML = "";
+    PRESETS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (p.id === activePresetId ? " active" : "");
+      btn.textContent = p.label;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", p.id === activePresetId ? "true" : "false");
+      btn.addEventListener("click", () => {
+        activePresetId = p.id;
+        items = loadDraft(p.id);
+        saveDraft();
+        renderAll();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function renderTop() {
+    const preset = getPreset(activePresetId);
+    document.getElementById("topTitle").textContent = preset.topTitle;
+    document.getElementById("topUnitNote").textContent = preset.note + " 예시";
+    const list = document.getElementById("topList");
+    list.innerHTML = "";
+
+    const computed = preset.examples.map(ex => ({ ...ex, m: calcMetrics(ex, preset) }))
+      .sort((a, b) => a.m.unitPrice - b.m.unitPrice);
+
+    const bestUnit = computed[0].m.unitPrice;
+    computed.forEach((ex, i) => {
+      const row = document.createElement("div");
+      row.className = "top-row";
+
+      const info = document.createElement("div");
+      info.className = "top-info";
+
+      const line = document.createElement("div");
+      line.className = "top-name-line";
+      const nm = document.createElement("span");
+      nm.className = "top-name";
+      nm.textContent = ex.name;
+      line.appendChild(nm);
+
+      const tag = document.createElement("span");
+      if (i === 0) {
+        tag.className = "badge-best";
+        tag.textContent = "함량 가성비 1위";
+      } else {
+        const diffPct = Math.round(((ex.m.unitPrice - bestUnit) / bestUnit) * 100);
+        tag.className = "badge-worse";
+        tag.textContent = `+${diffPct}%`;
+      }
+      line.appendChild(tag);
+
+      const meta = document.createElement("div");
+      meta.className = "top-meta";
+      meta.textContent = `${ex.price.toLocaleString("ko-KR")}원 · 약 ${Math.round(ex.m.days)}일분 · 1일 ${ex.dailyContent.toLocaleString("ko-KR")}${preset.contentSuffix}`;
+
+      info.appendChild(line);
+      info.appendChild(meta);
+
+      const right = document.createElement("div");
+      right.className = "top-right";
+      const pr = document.createElement("div");
+      pr.className = "top-price" + (i === 0 ? " best" : "");
+      pr.innerHTML = `${fmt(ex.m.unitPrice)}원<span class="u">/ ${preset.baseLabel}</span>`;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-mini";
+      btn.textContent = "계산기에 넣기";
+      btn.addEventListener("click", () => {
+        if (items.length < MAX_ITEMS) {
+          items.push({
+            id: "s_" + Date.now(),
+            name: ex.name,
+            price: ex.price,
+            totalCaps: ex.totalCaps,
+            perDay: ex.perDay,
+            dailyContent: ex.dailyContent
+          });
+        } else {
+          items[items.length - 1] = {
+            id: "s_" + Date.now(),
+            name: ex.name,
+            price: ex.price,
+            totalCaps: ex.totalCaps,
+            perDay: ex.perDay,
+            dailyContent: ex.dailyContent
+          };
+        }
+        saveDraft();
+        renderAll();
+        showToast("아래 계산기에 추가했어요");
+      });
+
+      right.appendChild(pr);
+      right.appendChild(btn);
+
+      row.appendChild(info);
+      row.appendChild(right);
+      list.appendChild(row);
+    });
+  }
+
+  function renderResult(rows) {
+    const preset = getPreset(activePresetId);
+    const valid = rows.filter(r => r.m.valid).sort((a, b) => {
+      const av = isFinite(a.m.unitPrice) ? a.m.unitPrice : a.m.dayPrice;
+      const bv = isFinite(b.m.unitPrice) ? b.m.unitPrice : b.m.dayPrice;
+      return av - bv;
+    });
+    const badge = document.getElementById("bestBadge");
+    const note = document.getElementById("calcNote");
+    const main = document.getElementById("resultMain");
+    const sub = document.getElementById("resultSub");
+
+    const byContent = valid.length > 0 && valid.every(r => isFinite(r.m.unitPrice));
+    note.textContent = byContent ? `${preset.baseLabel} 함량당 기준` : "1일 섭취분 기준";
+
+    if (!valid.length) {
+      badge.textContent = "입력 대기";
+      main.textContent = "-";
+      sub.textContent = "판매가, 총 알수, 하루 섭취량을 입력하면 바로 비교해 드려요.";
+      return;
+    }
+
+    const best = valid[0];
+    const bestMetric = byContent ? best.m.unitPrice : best.m.dayPrice;
+    const unitText = byContent ? `/ ${preset.baseLabel}` : `/ 1일`;
+    badge.textContent = valid.length > 1 ? `1위 · ${best.name || "후보"}` : (best.name || "후보");
+    main.innerHTML = `${fmt(bestMetric)}원<span class="unit">${unitText}</span>`;
+
+    if (valid.length >= 2) {
+      const worst = valid[valid.length - 1];
+      const worstMetric = byContent ? worst.m.unitPrice : worst.m.dayPrice;
+      const pct = worstMetric > 0 ? Math.round(((worstMetric - bestMetric) / worstMetric) * 100) : 0;
+      const monthSave = Math.round(((worstMetric - bestMetric) / (byContent ? preset.baseUnit : 1)) * (byContent ? best.m.dailyContent : 1) * 30);
+      sub.innerHTML = `하루 <strong>${fmt(best.m.dayPrice)}원</strong>(약 ${Math.round(best.m.days)}일분). 제일 비싼 후보보다 <strong>${pct}% 저렴</strong>해요.` +
+        (monthSave > 0 ? ` 한 달 기준 약 <strong>${monthSave.toLocaleString("ko-KR")}원</strong> 차이예요.` : "");
+    } else {
+      sub.innerHTML = `하루 <strong>${fmt(best.m.dayPrice)}원</strong> · 총 약 ${Math.round(best.m.days)}일분이에요.`;
+    }
+  }
+
+  function renderItems() {
+    const preset = getPreset(activePresetId);
+    const list = document.getElementById("itemList");
+    const rows = items.map((it, idx) => ({ ...it, idx, m: calcMetrics(it, preset) }));
+    const valid = rows.filter(r => r.m.valid);
+    const byContent = valid.length >= 2 && valid.every(r => isFinite(r.m.unitPrice));
+    const minVal = valid.length ? Math.min(...valid.map(r => byContent ? r.m.unitPrice : r.m.dayPrice)) : Infinity;
+
+    renderResult(rows);
+    list.innerHTML = "";
+
+    rows.forEach((r, i) => {
+      const metric = byContent ? r.m.unitPrice : r.m.dayPrice;
+      const isBest = r.m.valid && valid.length >= 2 && Math.abs(metric - minVal) < 0.001;
+      const pctMore = r.m.valid && valid.length >= 2 && !isBest && minVal > 0
+        ? Math.round(((metric - minVal) / minVal) * 100) : 0;
+
+      const card = document.createElement("div");
+      card.className = "item-card";
+
+      const head = document.createElement("div");
+      head.className = "item-head";
+
+      const nm = document.createElement("input");
+      nm.className = "item-name";
+      nm.value = r.name || "";
+      nm.placeholder = `후보 ${String.fromCharCode(65 + i)}`;
+      nm.addEventListener("input", e => {
+        items[i].name = e.target.value;
+        saveDraft();
+        renderResult(items.map((it, idx) => ({ ...it, idx, m: calcMetrics(it, preset) })));
+      });
+      head.appendChild(nm);
+
+      if (r.m.valid && valid.length >= 2) {
+        const tag = document.createElement("span");
+        tag.className = isBest ? "badge-best" : "badge-worse";
+        tag.textContent = isBest ? "최저가" : `+${pctMore}%`;
+        head.appendChild(tag);
+      }
+
+      if (items.length > 2) {
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn-del";
+        del.textContent = "×";
+        del.setAttribute("aria-label", "삭제");
+        del.addEventListener("click", () => {
+          items.splice(i, 1);
+          saveDraft();
+          renderItems();
+        });
+        head.appendChild(del);
+      }
+
+      const fields = document.createElement("div");
+      fields.className = "fields";
+      const makeField = (label, key, val, suffix) => {
+        const f = document.createElement("div");
+        f.className = "field";
+        const lb = document.createElement("label");
+        lb.textContent = label;
+        const w = document.createElement("div");
+        w.className = "input-wrap";
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.inputMode = "decimal";
+        inp.min = "0";
+        inp.step = "any";
+        inp.value = val === 0 || val === "" ? "" : val;
+        inp.placeholder = "0";
+        inp.addEventListener("input", e => {
+          items[i][key] = e.target.value;
+          saveDraft();
+          updateMetricsOnly();
+        });
+        const sf = document.createElement("span");
+        sf.className = "suffix";
+        sf.textContent = suffix;
+        w.appendChild(inp);
+        w.appendChild(sf);
+        f.appendChild(lb);
+        f.appendChild(w);
+        return f;
+      };
+
+      fields.appendChild(makeField("판매가", "price", r.price, "원"));
+      fields.appendChild(makeField("총 캡슐/포", "totalCaps", r.totalCaps, "개"));
+      fields.appendChild(makeField("1일 섭취량", "perDay", r.perDay, "개"));
+      fields.appendChild(makeField(preset.contentLabel, "dailyContent", r.dailyContent, preset.contentSuffix));
+
+      const foot = document.createElement("div");
+      foot.className = "item-foot";
+      const dp = document.createElement("div");
+      dp.className = "item-day-price" + (isBest ? " best" : "");
+      dp.dataset.role = "dayPrice";
+      dp.innerHTML = r.m.valid ? `${fmt(r.m.dayPrice)}원<span class="u">/ 1일</span>` : `-`;
+
+      const us = document.createElement("div");
+      us.className = "item-unit-sub";
+      us.dataset.role = "unitSub";
+      us.textContent = (r.m.valid && isFinite(r.m.unitPrice))
+        ? `${preset.baseLabel}당 ${fmt(r.m.unitPrice)}원 · ${Math.round(r.m.days)}일분`
+        : (r.m.valid ? `총 약 ${Math.round(r.m.days)}일분` : "");
+
+      foot.appendChild(dp);
+      foot.appendChild(us);
+
+      card.appendChild(head);
+      card.appendChild(fields);
+      card.appendChild(foot);
+      list.appendChild(card);
+    });
+
+    document.getElementById("addBtn").disabled = items.length >= MAX_ITEMS;
+    document.getElementById("addBtn").style.opacity = items.length >= MAX_ITEMS ? "0.45" : "1";
+  }
+
+  function updateMetricsOnly() {
+    const preset = getPreset(activePresetId);
+    const rows = items.map((it, idx) => ({ ...it, idx, m: calcMetrics(it, preset) }));
+    const valid = rows.filter(r => r.m.valid);
+    const byContent = valid.length >= 2 && valid.every(r => isFinite(r.m.unitPrice));
+    const minVal = valid.length ? Math.min(...valid.map(r => byContent ? r.m.unitPrice : r.m.dayPrice)) : Infinity;
+
+    renderResult(rows);
+    const cards = document.querySelectorAll("#itemList .item-card");
+    rows.forEach((r, i) => {
+      const card = cards[i];
+      if (!card) return;
+      const metric = byContent ? r.m.unitPrice : r.m.dayPrice;
+      const isBest = r.m.valid && valid.length >= 2 && Math.abs(metric - minVal) < 0.001;
+      const pctMore = r.m.valid && valid.length >= 2 && !isBest && minVal > 0
+        ? Math.round(((metric - minVal) / minVal) * 100) : 0;
+
+      const head = card.querySelector(".item-head");
+      let tag = head.querySelector(".badge-best, .badge-worse");
+      if (r.m.valid && valid.length >= 2) {
+        if (!tag) {
+          tag = document.createElement("span");
+          head.insertBefore(tag, head.querySelector(".btn-del") || null);
+        }
+        tag.className = isBest ? "badge-best" : "badge-worse";
+        tag.textContent = isBest ? "최저가" : `+${pctMore}%`;
+      } else if (tag) {
+        tag.remove();
+      }
+
+      const dp = card.querySelector('[data-role="dayPrice"]');
+      dp.className = "item-day-price" + (isBest ? " best" : "");
+      dp.innerHTML = r.m.valid ? `${fmt(r.m.dayPrice)}원<span class="u">/ 1일</span>` : `-`;
+
+      const us = card.querySelector('[data-role="unitSub"]');
+      us.textContent = (r.m.valid && isFinite(r.m.unitPrice))
+        ? `${preset.baseLabel}당 ${fmt(r.m.unitPrice)}원 · ${Math.round(r.m.days)}일분`
+        : (r.m.valid ? `총 약 ${Math.round(r.m.days)}일분` : "");
+    });
+  }
+
+  function loadSaved() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(SAVED_PREFIX)) {
+        try {
+          const val = JSON.parse(localStorage.getItem(k));
+          if (val && val.presetId && Array.isArray(val.items)) out.push({ key: k, ...val });
+        } catch (e) {}
+      }
+    }
+    return out.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  }
+
+  function renderSaved() {
+    const box = document.getElementById("savedList");
+    const entries = loadSaved();
+    document.getElementById("savedCount").textContent = entries.length + "건";
+    box.innerHTML = "";
+    if (!entries.length) {
+      const emp = document.createElement("div");
+      emp.className = "saved-empty";
+      emp.textContent = "아직 저장한 비교가 없어요. 지금 먹는 영양제를 저장해 두고 재구매할 때 비교해 보세요.";
+      box.appendChild(emp);
+      return;
+    }
+    entries.forEach(entry => {
+      const preset = getPreset(entry.presetId);
+      const row = document.createElement("div");
+      row.className = "saved-row";
+      const info = document.createElement("div");
+      info.className = "saved-info";
+      info.innerHTML = `<div class="saved-name"></div><div class="saved-meta"></div>`;
+      info.querySelector(".saved-name").textContent = entry.title;
+      info.querySelector(".saved-meta").textContent = `${preset.label} · ${entry.summary}`;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn-del";
+      del.textContent = "×";
+      del.addEventListener("click", e => {
+        e.stopPropagation();
+        localStorage.removeItem(entry.key);
+        renderSaved();
+        showToast("삭제했어요");
+      });
+      row.appendChild(info);
+      row.appendChild(del);
+      row.addEventListener("click", () => {
+        activePresetId = entry.presetId;
+        items = entry.items.map((it, i) => ({ ...it, id: "s_" + i }));
+        saveDraft();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("불러왔어요");
+      });
+      box.appendChild(row);
+    });
+  }
+
+  function renderAll() {
+    renderChips();
+    renderTop();
+    renderItems();
+    renderSaved();
+  }
+
+  document.getElementById("addBtn").addEventListener("click", () => {
+    if (items.length >= MAX_ITEMS) return;
+    items.push({ id: "s_" + Date.now(), name: `후보 ${String.fromCharCode(65 + items.length)}`, price: "", totalCaps: "", perDay: 1, dailyContent: "" });
+    saveDraft();
+    renderItems();
+  });
+
+  document.getElementById("shareBtn").addEventListener("click", () => {
+    const query = encodeSuppQuery(activePresetId, items);
+    const base = window.location.origin === "null" ? "" : window.location.origin + window.location.pathname;
+    const url = base + query;
+    const box = document.getElementById("shareUrlBox");
+    box.value = url;
+    box.style.display = "block";
+    box.focus();
+    box.select();
+    showToast("주소를 길게 눌러 복사하세요 (개인정보 없음)");
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    const preset = getPreset(activePresetId);
+    const rows = items.map(it => ({ it, m: calcMetrics(it, preset) })).filter(x => x.m.valid)
+      .sort((a, b) => a.m.dayPrice - b.m.dayPrice);
+    if (!rows.length) {
+      showToast("가격과 캡슐 수를 먼저 입력해 주세요");
+      return;
+    }
+    const best = rows[0];
+    const key = SAVED_PREFIX + Date.now();
+    localStorage.setItem(key, JSON.stringify({
+      presetId: activePresetId,
+      title: `${best.it.name || "최저가"} 외 ${rows.length - 1}개`,
+      summary: `1일 ${fmt(best.m.dayPrice)}원`,
+      items: items.map(it => ({ name: it.name, price: it.price, totalCaps: it.totalCaps, perDay: it.perDay, dailyContent: it.dailyContent })),
+      savedAt: Date.now()
+    }));
+    renderSaved();
+    showToast("비교 결과를 저장했어요");
+  });
+
+  renderAll();
+</script>
+</body>
+</html>
