@@ -201,57 +201,29 @@
     letter-spacing: -0.02em;
   }
 
-  /* 쿠팡 현재가 검색 바 */
-  .search-bar {
+  /* 쿠팡 파트너스 검색 위젯 */
+  .cp-widget {
     display: flex;
-    gap: 8px;
-    align-items: center;
-    padding-top: 4px;
-    border-top: 1px solid rgba(15, 23, 42, 0.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    .search-bar { border-top-color: rgba(255, 255, 255, 0.07); }
-  }
-  .search-input {
-    appearance: none;
-    flex: 1;
-    min-width: 0;
-    height: 44px;
-    border: none;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 12px 10px;
     background: var(--fill);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 0 13px;
-    border-radius: 12px;
-    outline: none;
+    border-radius: var(--radius-inner);
   }
-  .search-input:focus {
-    box-shadow: inset 0 0 0 2px var(--key);
+  .cp-widget iframe {
+    display: block;
+    width: 100%;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
   }
-  .search-input::placeholder { color: var(--faint); }
-  .search-go {
-    flex: 0 0 auto;
-    height: 44px;
-    padding: 0 14px;
-    border-radius: 12px;
-    background: var(--key);
-    color: var(--on-key);
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    transition: transform 120ms ease-out;
-  }
-  .search-go:active { transform: scale(0.96); }
-  .search-note {
+  .cp-note {
+    margin: 0;
     font-size: 11px;
+    line-height: 1.45;
     color: var(--quiet);
-    line-height: 1.35;
+    text-align: center;
   }
 
   /* 결과 요약 카드 */
@@ -598,14 +570,6 @@
     color: var(--quiet);
   }
 
-  .note {
-    font-size: 12px;
-    color: var(--quiet);
-    text-align: center;
-    padding: 4px 8px 6px;
-    line-height: 1.45;
-  }
-
   .toast {
     position: fixed;
     left: 50%;
@@ -665,11 +629,10 @@
         <span class="quick-sub">눌러서 후보에 채우기</span>
       </div>
       <div class="quick-grid" id="quickGrid"></div>
-      <div class="search-bar">
-        <input type="search" class="search-input" id="coupangSearchInput" placeholder="다른 상품 현재가 검색 (예: 삼다수 2L)" aria-label="쿠팡 상품 검색어">
-        <a class="search-go" id="coupangSearchLink" href="https://www.coupang.com/np/search?q=%EC%83%9D%EC%88%98" target="_blank" rel="noopener">쿠팡 검색</a>
+      <div class="cp-widget" aria-label="쿠팡 파트너스 최저가 검색">
+        <iframe src="https://coupa.ng/cr2WVy" width="100%" height="36" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+        <p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
-      <div class="search-note">※ 입력한 검색어로 쿠팡 현재가를 확인해요. 외부 배포 시 쿠팡 파트너스 링크와 대가성 문구가 연결되는 자리입니다.</div>
     </section>
 
     <section class="result-card" aria-live="polite">
@@ -682,7 +645,7 @@
       <div class="result-cta-wrap">
         <button type="button" class="btn-coupang" id="shareBtn">이 비교 링크 보기</button>
         <input type="text" id="shareUrlBox" readonly style="display:none; width:100%; font-size:12px; padding:10px; border-radius:8px; border:1px solid var(--border, #ccc); background:var(--surface, #fff); color:inherit; user-select:all; -webkit-user-select:all;" aria-label="비교 링크 주소">
-        <div class="cta-note" id="policyNote">※ 입력한 후보 범위 내 비교이며, 배송비·할인 쿠폰 적용 여부에 따라 실제 단가가 달라질 수 있어요. 외부 배포 시 이 자리에 쿠팡 파트너스 버튼 1개와 대가성 안내 문구가 들어갑니다.</div>
+        <div class="cta-note" id="policyNote">※ 입력한 후보 범위 내 비교이며, 배송비·할인 쿠폰 적용 여부에 따라 실제 단가가 달라질 수 있어요.</div>
       </div>
     </section>
 
@@ -701,9 +664,6 @@
       <div id="savedList"></div>
     </section>
 
-    <p class="note">
-      외부 공유·배포 버전에는 이 아래에 쿠팡 파트너스 구매 링크와 대가성 안내 문구를 붙이면 바로 수익화용으로 쓸 수 있어요.
-    </p>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
@@ -1260,33 +1220,9 @@
     });
   }
 
-  function updateSearchLink() {
-    const inp = document.getElementById("coupangSearchInput");
-    const link = document.getElementById("coupangSearchLink");
-    if (!inp || !link) return;
-    const preset = getPreset(activePresetId);
-    const q = (inp.value || "").trim() || preset.label;
-    link.href = "https://www.coupang.com/np/search?q=" + encodeURIComponent(q);
-    link.textContent = (inp.value || "").trim() ? "쿠팡 검색" : `${preset.label} 검색`;
-  }
-
-  const coupangInp = document.getElementById("coupangSearchInput");
-  if (coupangInp) {
-    coupangInp.addEventListener("input", updateSearchLink);
-    coupangInp.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        updateSearchLink();
-        const link = document.getElementById("coupangSearchLink");
-        if (link) link.focus();
-      }
-    });
-  }
-
   function renderAll() {
     renderChips();
     renderQuickLinks();
-    updateSearchLink();
     const rows = computeRows();
     renderResult(rows);
     renderItems(rows);

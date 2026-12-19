@@ -474,14 +474,30 @@
   .saved-meta { font-size: 12px; color: var(--quiet); }
   .saved-empty { font-size: 13px; color: var(--quiet); }
 
-  .coupang-note {
-    font-size: 12px;
+  /* 쿠팡 파트너스 검색 위젯 */
+  .cp-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 12px 10px;
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+  }
+  .cp-widget iframe {
+    display: block;
+    width: 100%;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+  }
+  .cp-note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.45;
     color: var(--quiet);
     text-align: center;
-    line-height: 1.5;
-    padding: 4px 10px;
   }
-
   .toast {
     position: fixed;
     left: 50%;
@@ -555,7 +571,11 @@
       <div class="result-cta-wrap">
         <button type="button" class="btn-coupang" id="shareBtn">이 비교 링크 보기</button>
         <input type="text" id="shareUrlBox" readonly style="display:none; width:100%; font-size:12px; padding:10px; border-radius:8px; border:1px solid var(--border, #ccc); background:var(--surface, #fff); color:inherit; user-select:all; -webkit-user-select:all;" aria-label="비교 링크 주소">
-        <div class="cta-note">※ 입력한 후보 범위 내 비교이며, 배송비·할인 여부에 따라 실제 가격이 다를 수 있어요. 외부 배포 시 이 자리에 쿠팡 파트너스 링크 1개와 대가성 안내가 들어갑니다.</div>
+        <div class="cp-widget" aria-label="쿠팡 파트너스 최저가 검색">
+          <iframe src="https://coupa.ng/cr2WVy" width="100%" height="36" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+          <p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+        <div class="cta-note">※ 입력한 후보 범위 내 비교이며, 배송비·할인 여부에 따라 실제 가격이 다를 수 있어요.</div>
       </div>
     </section>
 
@@ -574,9 +594,6 @@
       <div id="savedList"></div>
     </section>
 
-    <p class="coupang-note">
-      외부 배포 시 고지 문구 자리: “이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”
-    </p>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
