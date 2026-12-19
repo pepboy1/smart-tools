@@ -158,13 +158,26 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  .quick-btn {
-    appearance: none;
+  .quick-item {
+    display: flex;
+    flex-direction: column;
     border: 1px solid rgba(15, 23, 42, 0.06);
     background: var(--fill);
-    color: var(--text);
     border-radius: 14px;
-    padding: 11px 12px;
+    min-width: 0;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  @media (prefers-color-scheme: dark) {
+    .quick-item { border-color: rgba(255, 255, 255, 0.06); }
+  }
+  .quick-item:active { transform: scale(0.97); background: var(--fill-hover); }
+  .quick-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    border-radius: 14px 14px 0 0;
+    padding: 11px 12px 2px;
     text-align: left;
     font-family: inherit;
     cursor: pointer;
@@ -172,12 +185,25 @@
     flex-direction: column;
     gap: 4px;
     min-width: 0;
-    transition: transform 120ms ease-out, background 120ms ease-out;
+    width: 100%;
   }
-  @media (prefers-color-scheme: dark) {
-    .quick-btn { border-color: rgba(255, 255, 255, 0.06); }
+  .quick-btn:focus-visible { outline: 2px solid var(--key); outline-offset: -2px; }
+  .quick-link {
+    align-self: flex-start;
+    margin: 4px 12px 10px;
+    padding: 3px 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--green);
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
   }
-  .quick-btn:active { transform: scale(0.97); background: var(--fill-hover); }
+  .quick-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .quick-link:active { opacity: 0.65; }
+  .quick-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
   .quick-name {
     font-size: 13px;
     font-weight: 700;
@@ -1201,6 +1227,8 @@
     grid.innerHTML = "";
     (preset.quick || []).slice(0, 4).forEach((q, qIdx) => {
       const unitCalc = calculateUnitRow(q, preset.baseUnit);
+      const card = document.createElement("div");
+      card.className = "quick-item";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "quick-btn";
@@ -1216,7 +1244,20 @@
         renderAll();
         showToast(`${q.name} → 후보 ${slot === 0 ? "A" : "B"}에 채웠어요`);
       });
-      grid.appendChild(btn);
+
+      // 상품별 쿠팡 검색 링크. 나중에 상품별 쿠팡 파트너스 링크(link.coupang.com/re/AFF…)가 준비되면
+      // 이 href를 검색 URL 대신 그 상품의 제휴 링크로 바꾸기만 하면 됩니다.
+      const link = document.createElement("a");
+      link.href = "https://www.coupang.com/np/search?q=" + encodeURIComponent(q.name.replace(/×/g, " "));
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.className = "quick-link";
+      link.textContent = "쿠팡 보기 ↗";
+      link.setAttribute("onclick", "event.stopPropagation()");
+
+      card.appendChild(btn);
+      card.appendChild(link);
+      grid.appendChild(card);
     });
   }
 
