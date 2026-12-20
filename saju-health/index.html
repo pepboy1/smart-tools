@@ -408,14 +408,26 @@
     color: var(--accent);
     text-decoration: none;
   }
-  .sit-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .sit-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  @media (max-width: 480px) { .sit-chips { grid-template-columns: 1fr; } }
   .sit-btn {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 12px; padding: 14px 8px; font-size: 16px; font-weight: 700;
-    cursor: pointer; text-align: center; transition: all .15s ease; min-height: 50px;
+    border-radius: 14px; padding: 14px 14px; font-size: 16px; font-weight: 700;
+    cursor: pointer; text-align: left; transition: all .15s ease; min-height: 54px;
+    display: flex; flex-direction: column; gap: 3px; line-height: 1.35;
   }
+  .sit-btn .sit-hook { font-size: 16px; font-weight: 700; color: inherit; }
+  .sit-btn .sit-sub { font-size: 13px; font-weight: 600; color: var(--accent); }
   .sit-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
   .sit-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .sit-btn.active .sit-sub { color: var(--accent-ink); opacity: 0.9; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 10px; padding: 9px 14px; font-size: 15px; font-weight: 700;
+    cursor: pointer; margin-bottom: 12px;
+  }
+  .back-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
   .sit-panel { margin-top: 14px; display: none; }
   .sit-panel.open { display: block; }
   .sit-note {
@@ -438,7 +450,20 @@
   .supp-name { font-size: 18px !important; font-weight: 700; }
   .supp-desc { font-size: 16px !important; line-height: 1.45; }
   .supp-tag { font-size: 13.5px !important; }
-  .btn-link { font-size: 15.5px !important; min-height: 44px; display: inline-flex; align-items: center; }
+  .btn-link {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    padding: 8px 16px !important;
+    min-height: 40px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    width: auto;
+  }
   footer {
     text-align: center;
     font-size: 11.5px;
@@ -464,7 +489,7 @@
 
   <!-- TAB 1: 오행 진단 -->
   <section id="panel-diag" class="panel active">
-    <div class="card">
+    <div class="card" id="diagInputCard">
       <h2>생년월일 &amp; 오늘 컨디션</h2>
       <p class="sub">입력값은 브라우저에서만 계산되며 외부로 전송되지 않습니다. (양력 기준 간이 만세력)</p>
       <div class="field-grid">
@@ -532,56 +557,55 @@
       <button type="button" class="cta" id="runBtn">오행 분포 &amp; 영양 조합 보기</button>
     </div>
 
-    <div id="resultArea">
+    <div id="resultArea" class="hidden">
+      <button type="button" class="back-btn" id="backToInputBtn">← 다시 입력하기</button>
       <div class="card">
         <h2>내 오행 분포 (간이 사주)</h2>
         <div class="pillars" id="pillarsBox"></div>
         <div id="barsBox"></div>
         <div class="summary-box" id="summaryBox"></div>
-        <p class="sub" style="margin:10px 0 0; font-size:11.5px;">※ 절기 경계일(입춘 등)·출생지 진태양시·음력 변환은 간이 계산이라 정통 만세력과 일부 다를 수 있어요.</p>
+        <p class="sub" style="margin:10px 0 0; font-size:13px;">※ 간이 계산이라 정통 만세력과 일부 다를 수 있어요.</p>
       </div>
 
       <div class="card">
-        <h2>추천 생활습관 &amp; 일반 영양 성분 3종</h2>
-        <p class="sub">부족 오행 성향과 방금 체크한 컨디션을 함께 반영한 참고 조합입니다.</p>
+        <h2>나만을 위한 추천 영양 조합 3종</h2>
+        <p class="sub">부족한 오행 기운과 오늘 컨디션을 함께 살펴 골랐어요.</p>
         <div class="supp-list" id="suppBox"></div>
       </div>
 
       <div class="card" id="situationCard">
-        <h2>상황·관심별 맞춤 보기</h2>
-        <p class="sub">고민 버튼을 눌러 보세요. 1순위 3만 원대 · 2순위 10만 원+ 순입니다.</p>
+        <h2>혹시 이런 고민도 있으신가요?</h2>
+        <p class="sub">해당하는 문장을 눌러 보세요. 1순위 3만 원대 · 2순위 10만 원+ 순입니다.</p>
         <div class="sit-chips" id="sitChips">
-          <button type="button" class="sit-btn" data-sit="joint">관절</button>
-          <button type="button" class="sit-btn" data-sit="skin">피부</button>
-          <button type="button" class="sit-btn" data-sit="menopause">갱년기</button>
-          <button type="button" class="sit-btn" data-sit="circ">혈행</button>
-          <button type="button" class="sit-btn" data-sit="bone">뼈건강</button>
-          <button type="button" class="sit-btn" data-sit="gut">장·면역</button>
+          <button type="button" class="sit-btn" data-sit="joint">
+            <span class="sit-hook">계단 오르내릴 때 뻐근하신가요?</span>
+            <span class="sit-sub">관절·연골 맞춤 보기 →</span>
+          </button>
+          <button type="button" class="sit-btn" data-sit="skin">
+            <span class="sit-hook">거울 볼 때 건조·탄력이 신경 쓰이세요?</span>
+            <span class="sit-sub">피부·탄력 맞춤 보기 →</span>
+          </button>
+          <button type="button" class="sit-btn" data-sit="menopause">
+            <span class="sit-hook">밤마다 열감·리듬 변화가 느껴지세요?</span>
+            <span class="sit-sub">갱년기·중년 맞춤 보기 →</span>
+          </button>
+          <button type="button" class="sit-btn" data-sit="circ">
+            <span class="sit-hook">손발 차갑고 혈행이 신경 쓰이세요?</span>
+            <span class="sit-sub">혈행·활력 맞춤 보기 →</span>
+          </button>
+          <button type="button" class="sit-btn" data-sit="bone">
+            <span class="sit-hook">요즘 뼈·근육 기본이 걱정되세요?</span>
+            <span class="sit-sub">뼈건강 맞춤 보기 →</span>
+          </button>
+          <button type="button" class="sit-btn" data-sit="gut">
+            <span class="sit-hook">속이 더부룩하고 쉽게 지치세요?</span>
+            <span class="sit-sub">장·면역 맞춤 보기 →</span>
+          </button>
         </div>
         <div class="sit-panel" id="sitPanel">
           <div class="sit-note">※ 중복 성분을 확인하고 상황에 맞게 고르세요.</div>
           <div id="sitContent"></div>
         </div>
-      </div>
-
-      <div class="card">
-        <h3>1일치 단가 바로 비교</h3>
-        <p class="sub">판매가·총 정/캡슐 수·하루 섭취량을 넣어 1일치 가격을 바로 확인해 보세요.</p>
-        <div class="calc-row">
-          <div>
-            <label class="flabel" for="calcPrice">판매가(원)</label>
-            <input type="number" id="calcPrice" value="24900" min="0">
-          </div>
-          <div>
-            <label class="flabel" for="calcQty">총 개수(정)</label>
-            <input type="number" id="calcQty" value="60" min="1">
-          </div>
-          <div>
-            <label class="flabel" for="calcPerDay">1일 섭취(정)</label>
-            <input type="number" id="calcPerDay" value="1" min="1">
-          </div>
-        </div>
-        <div class="calc-out" id="calcOut">1일치 약 415원 (60일분)</div>
       </div>
     </div>
 
@@ -637,6 +661,26 @@
     <div style="margin-top:8px;">
       <iframe src="https://coupa.ng/cr2WVy" width="100%" height="36" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
     </div>
+  </div>
+
+  <div class="card" id="calcCard">
+    <h3>1일치 단가 비교 (보조 도구)</h3>
+    <p class="sub">가격·총 개수·1일 섭취량을 넣으면 하루 비용을 계산해요.</p>
+    <div class="calc-row">
+      <div>
+        <label class="flabel" for="calcPrice">판매가(원)</label>
+        <input type="number" id="calcPrice" value="24900" min="0">
+      </div>
+      <div>
+        <label class="flabel" for="calcQty">총 개수(정)</label>
+        <input type="number" id="calcQty" value="60" min="1">
+      </div>
+      <div>
+        <label class="flabel" for="calcPerDay">1일 섭취(정)</label>
+        <input type="number" id="calcPerDay" value="1" min="1">
+      </div>
+    </div>
+    <div class="calc-out" id="calcOut">1일치 약 415원 (60일분)</div>
   </div>
 
   <footer>
@@ -947,9 +991,18 @@
     });
   });
 
+  const diagInputCard = document.getElementById("diagInputCard");
+  const resultArea = document.getElementById("resultArea");
   document.getElementById("runBtn").addEventListener("click", () => {
     renderAll();
-    document.getElementById("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
+    diagInputCard.classList.add("hidden");
+    resultArea.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.getElementById("backToInputBtn").addEventListener("click", () => {
+    resultArea.classList.add("hidden");
+    diagInputCard.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   // 1일치 계산기
@@ -1032,13 +1085,25 @@
       '비중이 적은 오행은 <strong>' + EL_META[weakEl].label + '</strong>, 강한 오행은 <strong>' + EL_META[strongEl].label + '</strong>입니다.<br>' +
       '<span style="color:var(--muted);font-size:12.5px;">참고 포인트: ' + EL_META[weakEl].care + '</span>';
 
-    // 추천 성분 3종 (부족 오행 2개 + 컨디션 우선 1개)
+    // 추천 성분 3종 (부족 오행 2개 + 컨디션 우선 1개) — 자상하고 개인 맞춤 톤으로 설명 보강
+    const warmText = (item, isCond) => {
+      if (isCond) {
+        return {
+          name: item.name, tag: item.tag, q: item.q,
+          desc: "요즘 " + item.tag.replace("컨디션 · ", "") + " 쪽이 신경 쓰이신다고 체크해 주셨죠. 사주에서 약한 " + EL_META[weakEl].label + " 기운까지 감안하면, " + item.name + "을 가볍게 챙겨 주실 때 한결 편안하실 거예요."
+        };
+      }
+      return {
+        name: item.name, tag: item.tag, q: item.q,
+        desc: "지금 사주에서 " + EL_META[weakEl].label + " 기운이 조금 약한 편이라 " + EL_META[weakEl].care + " 쪽이 쉽게 흔들릴 수 있어요. 그래서 " + item.name + "을 곁에 두고 챙겨 주시면 좋은 도움이 될 수 있어요."
+      };
+    };
     const recs = [];
-    if (state.sleep === "tired") recs.push(COND_SUPP.sleep);
-    if (state.digest === "heavy" && recs.length < 1) recs.push(COND_SUPP.digest);
-    if (state.fatigue === "low" && recs.length < 1) recs.push(COND_SUPP.fatigue);
-    (SUPP_BY_EL[weakEl] || []).forEach(s => { if (recs.length < 3) recs.push(s); });
-    if (recs.length < 3) recs.push(SUPP_BY_EL[strongEl][0]);
+    if (state.sleep === "tired") recs.push(warmText(COND_SUPP.sleep, true));
+    if (state.digest === "heavy" && recs.length < 1) recs.push(warmText(COND_SUPP.digest, true));
+    if (state.fatigue === "low" && recs.length < 1) recs.push(warmText(COND_SUPP.fatigue, true));
+    (SUPP_BY_EL[weakEl] || []).forEach(s => { if (recs.length < 3) recs.push(warmText(s, false)); });
+    if (recs.length < 3) recs.push(warmText(SUPP_BY_EL[strongEl][0], false));
     document.getElementById("suppBox").innerHTML = recs.map(suppCardHtml).join("");
 
     // TAB 2: 오늘의 운세
