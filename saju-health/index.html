@@ -436,9 +436,14 @@
       <h2>생년월일 &amp; 오늘 컨디션</h2>
       <p class="sub">입력값은 브라우저에서만 계산되며 외부로 전송되지 않습니다. (양력 기준 간이 만세력)</p>
       <div class="field-grid">
-        <div>
-          <label class="flabel" for="birthDate">생년월일 (양력)</label>
-          <input type="date" id="birthDate" value="1990-05-15">
+        <div style="grid-column: 1 / -1;">
+          <label class="flabel" for="birthYear">생년월일 (양력)</label>
+          <div class="birth-select-row" style="display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:8px;">
+            <select id="birthYear" aria-label="출생 연도"></select>
+            <select id="birthMonth" aria-label="출생 월"></select>
+            <select id="birthDay" aria-label="출생 일"></select>
+          </div>
+          <input type="hidden" id="birthDate" value="1990-05-15">
         </div>
         <div>
           <label class="flabel" for="birthHour">태어난 시각</label>
@@ -720,10 +725,57 @@
     try { localStorage.setItem(key, val); } catch (e) {}
   }
 
-  // 초기값 복원
+  // 초기값 복원 (연/월/일 드롭다운 3칸 + 숨김 YYYY-MM-DD 동기화)
   const birthInput = document.getElementById("birthDate");
+  const birthYear = document.getElementById("birthYear");
+  const birthMonth = document.getElementById("birthMonth");
+  const birthDay = document.getElementById("birthDay");
   const hourSelect = document.getElementById("birthHour");
-  birthInput.value = loadState("saju_birth", "1990-05-15");
+
+  const maxBirthYear = Math.max(2026, new Date().getFullYear());
+  for (let yr = maxBirthYear; yr >= 1930; yr--) {
+    const opt = document.createElement("option");
+    opt.value = String(yr);
+    opt.textContent = yr + "년";
+    birthYear.appendChild(opt);
+  }
+  for (let mo = 1; mo <= 12; mo++) {
+    const opt = document.createElement("option");
+    opt.value = String(mo);
+    opt.textContent = mo + "월";
+    birthMonth.appendChild(opt);
+  }
+
+  function populateDays(year, month, keepDay) {
+    const maxDay = new Date(year, month, 0).getDate();
+    const targetDay = Math.min(Math.max(1, Number(keepDay) || 1), maxDay);
+    birthDay.innerHTML = "";
+    for (let dy = 1; dy <= maxDay; dy++) {
+      const opt = document.createElement("option");
+      opt.value = String(dy);
+      opt.textContent = dy + "일";
+      birthDay.appendChild(opt);
+    }
+    birthDay.value = String(targetDay);
+  }
+
+  function syncBirthValue() {
+    const y = Number(birthYear.value) || 1990;
+    const m = Number(birthMonth.value) || 5;
+    const d = Number(birthDay.value) || 15;
+    birthInput.value = y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+    return birthInput.value;
+  }
+
+  const savedBirth = loadState("saju_birth", "1990-05-15");
+  const savedParts = savedBirth.split("-").map(Number);
+  const initY = (savedParts[0] >= 1930 && savedParts[0] <= maxBirthYear) ? savedParts[0] : 1990;
+  const initM = (savedParts[1] >= 1 && savedParts[1] <= 12) ? savedParts[1] : 5;
+  const initD = (savedParts[2] >= 1 && savedParts[2] <= 31) ? savedParts[2] : 15;
+  birthYear.value = String(initY);
+  birthMonth.value = String(initM);
+  populateDays(initY, initM, initD);
+  syncBirthValue();
   hourSelect.value = loadState("saju_hour", "unknown");
 
   const state = {
@@ -751,7 +803,16 @@
   bindChips("digestChips", "digest", "saju_cond_digest");
   bindChips("fatigueChips", "fatigue", "saju_cond_fatigue");
 
-  birthInput.addEventListener("change", () => { saveState("saju_birth", birthInput.value); renderAll(); });
+  function onBirthSelectChange() {
+    const y = Number(birthYear.value) || 1990;
+    const m = Number(birthMonth.value) || 5;
+    populateDays(y, m, birthDay.value);
+    saveState("saju_birth", syncBirthValue());
+    renderAll();
+  }
+  birthYear.addEventListener("change", onBirthSelectChange);
+  birthMonth.addEventListener("change", onBirthSelectChange);
+  birthDay.addEventListener("change", () => { saveState("saju_birth", syncBirthValue()); renderAll(); });
   hourSelect.addEventListener("change", () => { saveState("saju_hour", hourSelect.value); renderAll(); });
 
   // 탭 전환
