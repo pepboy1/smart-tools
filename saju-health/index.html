@@ -407,6 +407,33 @@
     color: var(--accent);
     text-decoration: none;
   }
+  .sit-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .sit-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 10px; padding: 10px 8px; font-size: 13px; font-weight: 700;
+    cursor: pointer; text-align: center; transition: all .15s ease;
+  }
+  .sit-btn:hover { border-color: var(--earth); background: #faf7f0; }
+  .sit-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .sit-panel { margin-top: 12px; display: none; }
+  .sit-panel.open { display: block; }
+  .sit-note {
+    font-size: 11.5px; color: var(--earth); background: #faf6eb; border: 1px solid #e7ddc2;
+    border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.45;
+  }
+  .tier-label {
+    font-size: 12px; font-weight: 800; color: var(--ink); margin: 12px 0 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tier-badge {
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: #eaf3ef; color: var(--wood);
+  }
+  .tier-badge.prem { background: #f5ede0; color: #8c5a20; }
+  .age-tag {
+    font-size: 10.5px; color: var(--muted); background: var(--bg);
+    padding: 2px 6px; border-radius: 5px; margin-left: 6px; font-weight: 600;
+  }
   footer {
     text-align: center;
     font-size: 11.5px;
@@ -515,6 +542,23 @@
         <div class="supp-list" id="suppBox"></div>
       </div>
 
+      <div class="card" id="situationCard">
+        <h2>상황·관심별 맞춤 보기</h2>
+        <p class="sub">필요한 고민 버튼을 눌러 펼쳐 보세요. 1순위(3만 원 내외 데일리) → 2순위(10만 원대 이상 프리미엄) 순으로 정리했습니다.</p>
+        <div class="sit-chips" id="sitChips">
+          <button type="button" class="sit-btn" data-sit="joint">관절</button>
+          <button type="button" class="sit-btn" data-sit="skin">피부</button>
+          <button type="button" class="sit-btn" data-sit="menopause">갱년기</button>
+          <button type="button" class="sit-btn" data-sit="circ">혈행</button>
+          <button type="button" class="sit-btn" data-sit="bone">뼈건강</button>
+          <button type="button" class="sit-btn" data-sit="gut">장·면역</button>
+        </div>
+        <div class="sit-panel" id="sitPanel">
+          <div class="sit-note">※ 위 오행·컨디션 추천과 전부 함께 드시라는 의미가 아닙니다. 중복 성분을 확인하고 상황에 맞춰 선택하세요.</div>
+          <div id="sitContent"></div>
+        </div>
+      </div>
+
       <div class="card">
         <h3>1일치 단가 바로 비교</h3>
         <p class="sub">판매가·총 정/캡슐 수·하루 섭취량을 넣어 1일치 가격을 바로 확인해 보세요.</p>
@@ -616,24 +660,92 @@
   const SUPP_BY_EL = {
     "목": [
       { name: "루테인·지아잔틴", tag: "목 · 눈 루틴", desc: "화면 보는 시간이 긴 날 눈 피로 관리용 일반 성분이에요.", q: "루테인 지아잔틴" },
-      { name: "밀크씨슬(실리마린)", tag: "목 · 활력 관리", desc: "바쁜 일정·야근이 잦을 때 일상 컨디션 보조로 많이 찾아요.", q: "밀크씨슬 실리마린" }
+      { name: "밀크씨슬(실리마린)", tag: "목 · 활력 관리", desc: "바쁜 일정·야근이 잦을 때 일상 컨디션 보조로 많이 찾아요.", q: "밀크씨슬 실리마린" },
+      { name: "비타민 B군", tag: "목 · 아침 활력", desc: "아침에 개운하게 시작하고 싶을 때 참고하는 기본 비타민이에요.", q: "활성형 비타민B" }
     ],
     "화": [
       { name: "마그네슘", tag: "화 · 저녁 이완", desc: "밤에 긴장이 풀리지 않을 때 저녁 식후 루틴으로 자주 선택해요.", q: "마그네슘 영양제" },
-      { name: "테아닌", tag: "화 · 릴랙스", desc: "카페인에 예민하거나 쉬기 어려운 날 참고해 볼 수 있어요.", q: "L테아닌" }
+      { name: "테아닌", tag: "화 · 릴랙스", desc: "카페인에 예민하거나 쉬기 어려운 날 참고해 볼 수 있어요.", q: "L테아닌" },
+      { name: "코엔자임 Q10", tag: "화 · 순환·에너지", desc: "활동량이 많거나 활력이 신경 쓰일 때 식후에 챙기는 편이에요.", q: "코엔자임Q10" }
     ],
     "토": [
       { name: "유산균(프로바이오틱스)", tag: "토 · 장 습관", desc: "식사 시간이 불규칙할 때 꾸준히 챙기기 좋은 기본 조합이에요.", q: "프로바이오틱스 유산균" },
-      { name: "소화효소", tag: "토 · 식후 가벼움", desc: "밀가루·과식 뒤 더부룩함이 신경 쓰일 때 많이 비교해요.", q: "소화효소" }
+      { name: "소화효소", tag: "토 · 식후 가벼움", desc: "밀가루·과식 뒤 더부룩함이 신경 쓰일 때 많이 비교해요.", q: "소화효소" },
+      { name: "종합비타민", tag: "토 · 기본 균형", desc: "바쁜 일상에서 식사가 고르지 않을 때 채워 보는 기본 구성이에요.", q: "종합비타민" }
     ],
     "금": [
       { name: "비타민 C", tag: "금 · 환절기 기본", desc: "건조한 계절·컨디션 흔들릴 때 가볍게 챙기는 기본 영양소예요.", q: "비타민C" },
-      { name: "오메가3", tag: "금 · 건조·순환", desc: "건조한 실내 생활이 많은 날 식사와 함께 챙기는 편이에요.", q: "알티지 오메가3" }
+      { name: "오메가3", tag: "금 · 건조·순환", desc: "건조한 실내 생활이 많은 날 식사와 함께 챙기는 편이에요.", q: "알티지 오메가3" },
+      { name: "아연", tag: "금 · 환절기 방어", desc: "계절이 바뀔 때 기본 컨디션 유지용으로 함께 비교해요.", q: "아연 영양제" }
     ],
     "수": [
       { name: "비타민 D", tag: "수 · 기본 채움", desc: "실내 생활이 길고 햇빛 보기 어려운 날 체크하는 대표 성분이에요.", q: "비타민D" },
-      { name: "전해질·미네랄 워터", tag: "수 · 수분 루틴", desc: "물 섭취량이 적은 날 미지근한 물과 함께 습관 만들기 좋아요.", q: "전해질 분말" }
+      { name: "전해질·미네랄 워터", tag: "수 · 수분 루틴", desc: "물 섭취량이 적은 날 미지근한 물과 함께 습관 만들기 좋아요.", q: "전해질 분말" },
+      { name: "칼슘·마그네슘·비타민D", tag: "수 · 기본 미네랄", desc: "실내 위주 생활이 길 때 뼈·근육 기본 관리로 많이 찾아요.", q: "칼마디 영양제" }
     ]
+  };
+
+  const SITUATION_DATA = {
+    joint: {
+      title: "관절·연골 관심 루틴",
+      daily: [
+        { name: "MSM · 보스웰리아", age: "40대+ 공통", price: "3만 원 내외", desc: "일상 활동·계단이 신경 쓰일 때 가볍게 비교하는 입문 라인이에요.", q: "MSM 보스웰리아" },
+        { name: "콘드로이친", age: "50대+ 공통", price: "3만 원 내외", desc: "연골 구성 성분 기반으로 꾸준히 찾는 데일리 제품군이에요.", q: "콘드로이친 영양제" }
+      ],
+      premium: [
+        { name: "고함량 관절 프리미엄 세트", age: "50대+ 공통", price: "10만 원 이상", desc: "관절보궁 등 공식 상담형 브랜드 대신 쿠팡 내 프리미엄 세트로 비교해 보세요.", q: "관절보궁 프리미엄 세트" }
+      ]
+    },
+    skin: {
+      title: "피부·탄력 관심 루틴",
+      daily: [
+        { name: "저분자 콜라겐", age: "40대+ 여성", price: "3만 원 내외", desc: "건조함·탄력이 신경 쓰일 때 꾸준히 챙기기 좋은 기본 라인이에요.", q: "저분자 콜라겐 펩타이드" },
+        { name: "히알루론산", age: "40대+ 공통", price: "3만 원 내외", desc: "실내 건조한 환경에서 수분 보충 습관과 함께 비교해요.", q: "히알루론산 영양제" }
+      ],
+      premium: [
+        { name: "프리미엄 마시는 콜라겐 세트", age: "40대+ 여성", price: "10만 원 이상", desc: "집중 이너뷰티 루틴을 원할 때 비교하는 고함량 박스 구성이에요.", q: "마시는 콜라겐 선물세트" }
+      ]
+    },
+    menopause: {
+      title: "갱년기·중년 컨디션 루틴",
+      daily: [
+        { name: "석류 · 회화나무열매 · 감마리놀렌산", age: "40~50대 여성", price: "3만 원 내외", desc: "중년 여성 리듬 변화를 관리할 때 참고하는 데일리 라인이에요.", q: "회화나무열매 갱년기 영양제" },
+        { name: "쏘팔메토 · 아연 · 마카", age: "40~50대 남성", price: "3만 원 내외", desc: "중년 남성 일상 활력과 컨디션 유지를 위한 기본 구성이에요.", q: "쏘팔메토 아연 마카" }
+      ],
+      premium: [
+        { name: "중년 여성 프리미엄 라인 (화애락 등)", age: "40~50대 여성", price: "10만 원 이상", desc: "리피어라 등 상담형 제품은 쿠팡 취급 여부를 확인해 동급 프리미엄으로 비교하세요.", q: "정관장 화애락" },
+        { name: "프리미엄 홍삼·흑염소 진액", age: "50대+ 남성·공통", price: "10만 원 이상", desc: "기력·체력 관심 시 많이 비교하는 프리미엄 액상·진액 라인이에요.", q: "흑염소 진액 선물세트" }
+      ]
+    },
+    circ: {
+      title: "혈행·활력 관심 루틴",
+      daily: [
+        { name: "알티지(rTG) 오메가3", age: "40대+ 공통", price: "3만 원 내외", desc: "식후에 꾸준히 챙기기 좋은 대표적인 혈행 관심 영양소예요.", q: "알티지 오메가3" },
+        { name: "코엔자임 Q10", age: "40대+ 공통", price: "3만 원 내외", desc: "활력과 항산화 관리를 함께 살펴볼 때 많이 비교해요.", q: "코엔자임Q10" }
+      ],
+      premium: [
+        { name: "홍삼정 · 침향 프리미엄 세트", age: "50대+ 공통", price: "10만 원 이상", desc: "기력 관리용으로 부모님·본인 선물용으로도 찾는 고가 라인이에요.", q: "홍삼정 침향 세트" }
+      ]
+    },
+    bone: {
+      title: "뼈건강 관심 루틴",
+      daily: [
+        { name: "칼슘 + 마그네슘 + 비타민D (칼마디)", age: "40대+ 공통", price: "3만 원 내외", desc: "가장 기본적인 뼈·근육 조합으로 가성비 비교가 쉬워요.", q: "칼슘 마그네슘 비타민D" }
+      ],
+      premium: [
+        { name: "칼마디 + K2 대용량 프리미엄 세트", age: "50대+ 공통", price: "10만 원 이상", desc: "장기 섭취·가족용 대용량으로 비교하기 좋은 프리미엄 구성이에요.", q: "칼마디 K2 프리미엄 대용량" }
+      ]
+    },
+    gut: {
+      title: "장·면역 관심 루틴",
+      daily: [
+        { name: "프로바이오틱스 유산균", age: "전 연령 공통", price: "3만 원 내외", desc: "식사 시간이 불규칙하거나 속이 예민할 때 기본으로 챙겨요.", q: "프로바이오틱스 유산균" },
+        { name: "비타민 C · 아연", age: "전 연령 공통", price: "3만 원 내외", desc: "환절기 기본 컨디션 유지를 위한 데일리 조합이에요.", q: "비타민C 아연" }
+      ],
+      premium: [
+        { name: "프리미엄 홍삼·유산균 복합 세트", age: "40대+ 공통", price: "10만 원 이상", desc: "장·기력을 한 번에 챙기려는 분들께 비교되는 고가 라인이에요.", q: "홍삼 유산균 프리미엄 세트" }
+      ]
+    }
   };
 
   const COND_SUPP = {
@@ -980,6 +1092,44 @@
   }
 
   renderAll();
+
+  // 상황·관심별 버튼형 토글
+  const sitPanel = document.getElementById("sitPanel");
+  const sitContent = document.getElementById("sitContent");
+  let activeSit = null;
+  function renderSitCard(item, isPrem) {
+    return (
+      '<div class="supp-item">' +
+        '<div class="supp-top">' +
+          '<span class="supp-name">' + item.name + '<span class="age-tag">' + item.age + '</span></span>' +
+          '<span class="supp-tag" style="' + (isPrem ? 'background:#f5ede0;color:#8c5a20;' : '') + '">' + item.price + '</span>' +
+        '</div>' +
+        '<p class="supp-desc">' + item.desc + '</p>' +
+        '<a class="btn-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener">쿠팡에서 보기 ↗</a>' +
+      '</div>'
+    );
+  }
+  document.querySelectorAll("#sitChips .sit-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.sit;
+      if (activeSit === key) {
+        activeSit = null;
+        btn.classList.remove("active");
+        sitPanel.classList.remove("open");
+        return;
+      }
+      activeSit = key;
+      document.querySelectorAll("#sitChips .sit-btn").forEach(x => x.classList.toggle("active", x === btn));
+      const d = SITUATION_DATA[key];
+      if (!d) return;
+      sitContent.innerHTML =
+        '<div class="tier-label"><span class="tier-badge">1순위</span> 데일리 입문 (3만 원 내외)</div>' +
+        '<div class="supp-list">' + d.daily.map(it => renderSitCard(it, false)).join("") + '</div>' +
+        '<div class="tier-label"><span class="tier-badge prem">2순위</span> 프리미엄 집중 (10만 원 이상)</div>' +
+        '<div class="supp-list">' + d.premium.map(it => renderSitCard(it, true)).join("") + '</div>';
+      sitPanel.classList.add("open");
+    });
+  });
 })();
 </script>
 </body>
