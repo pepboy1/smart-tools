@@ -76,8 +76,8 @@
   }
   .tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
     background: var(--surface-soft);
     padding: 5px;
     border-radius: 14px;
@@ -574,7 +574,7 @@
   h2 { font-size: 23px !important; line-height: 1.35; }
   .lead { font-size: 18.5px !important; line-height: 1.55; }
   .sub { font-size: 17px !important; line-height: 1.55; }
-  .tab-btn { font-size: 20.5px !important; padding: 11px 6px !important; letter-spacing: -0.02em; }
+  .tab-btn { font-size: 17.5px !important; padding: 11px 2px !important; letter-spacing: -0.03em; white-space: nowrap; }
   .cta { font-size: 22.5px !important; padding: 12px 10px !important; letter-spacing: -0.01em; }
   .btn-link { font-size: 21.5px !important; padding: 10px 12px !important; line-height: 1.2; font-weight: 800 !important; }
   .sit-btn { padding: 12px 14px !important; }
@@ -617,9 +617,10 @@
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="diag" role="tab" aria-selected="true">오행 진단</button>
+    <button class="tab-btn active" data-tab="diag" role="tab" aria-selected="true">오행진단</button>
     <button class="tab-btn" data-tab="today" role="tab" aria-selected="false">오늘운세</button>
-    <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027 월별</button>
+    <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027월별</button>
+    <button class="tab-btn" data-tab="food" role="tab" aria-selected="false">밥상·차</button>
   </nav>
 
   <!-- TAB 1: 오행 진단 -->
@@ -774,7 +775,7 @@
     </div>
 
     <div class="notice">
-      <strong>안내</strong> 사주·오행 해석은 재미와 생활습관 참고용이며 의학적 진단·처방이 아닙니다. 질환이 있거나 복용 중인 약·임신·수유 중이라면 섭취 전 의사·약사와 상담하세요. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      <strong>안내</strong> 사주·오행 해석은 재미와 생활습관 참고용이며 의학적 진단·처방이 아닙니다. 질환이 있거나 복용 중인 약·임신·수유 중이라면 섭취 전 의사·약사와 상담하세요. 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
     </div>
   </section>
 
@@ -832,6 +833,25 @@
     </div>
   </section>
 
+  <!-- TAB 4: 밥상·차 -->
+  <section id="panel-food" class="panel">
+    <div class="card">
+      <h2 id="foodMenuTitle">오늘의 오행 추천 메뉴</h2>
+      <p class="sub" id="foodMenuSub">내 부족한 기운과 오늘 날짜에 맞춰 점심·저녁을 가볍게 골라 드려요.</p>
+      <div id="todayMealBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>평소 가까이하면 좋은 차 · 식재료</h2>
+      <p class="sub" id="foodHabitSub">부족한 오행 기운을 일상 식탁에서 부드럽게 채우는 참고 목록이에요.</p>
+      <div id="habitFoodBox"></div>
+    </div>
+
+    <div class="notice">
+      음식·차 추천은 전통 오행 개념을 바탕으로 한 일상 식습관 참고용이며, 특정 질환의 예방·치료를 단정하지 않습니다. 알레르기·복용 중인 약이 있으시면 재료를 꼭 확인해 주세요.
+    </div>
+  </section>
+
   <div class="card">
     <h2>다른 영양제 현재가 검색</h2>
     <p class="sub">쿠팡에서 직접 검색해 가격과 후기를 확인해 보세요.</p>
@@ -862,7 +882,7 @@
 
   <footer>
     오행 웰니스 MVP 초안 · 입력 정보 서버 미저장<br>
-    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   </footer>
 </div>
 
@@ -1404,6 +1424,7 @@
     const sorted = order.slice().sort((a, b) => counts[a] - counts[b]);
     const weakEl = sorted[0];
     window.__weakEls = sorted.slice(0, 2);
+    if (typeof window.renderFoodTab === 'function') window.renderFoodTab(sorted.slice(0, 2));
     const strongEl = sorted[sorted.length - 1];
     const dayEl = STEM_EL[dp.stem];
 
@@ -1560,6 +1581,122 @@
   }
 
   renderAll();
+
+  const FOOD_BY_EL = {
+    "목": {
+      lunch: [
+        { name: "새싹 비빔밥 · 된장국", desc: "산뜻한 푸른 채소와 구수한 장으로 점심 속을 가볍게 깨워 보세요.", q: "비빔밥 나물 밀키트" },
+        { name: "시금치·버섯 솥밥", desc: "향이 좋은 채소와 밥을 따뜻하게 지어 오전 피로를 부드럽게 달래 줍니다.", q: "버섯 솥밥 밀키트" }
+      ],
+      dinner: [
+        { name: "매생이·굴국밥", desc: "부드럽고 따뜻한 바다 채소 국물로 저녁 식사를 편안히 마무리하세요.", q: "매생이국 간편식" },
+        { name: "브로콜리·닭가슴살 볶음", desc: "담백한 단백질과 푸른 채소를 가볍게 볶아 속 부담을 줄여 보세요.", q: "닭가슴살 볶음 밀키트" }
+      ],
+      tea: { name: "결명자차 · 국화차", desc: "컴퓨터·휴대폰을 오래 본 날 따뜻하게 우려 마시기 좋은 꽃·씨앗 차예요.", q: "국화차 티백" },
+      ingredient: { name: "푸른 잎채소 · 부추 · 미나리", desc: "초록빛 채소를 반찬 한 접시만 곁들여도 식탁이 훨씬 산뜻해집니다.", q: "국내산 부추 미나리" }
+    },
+    "화": {
+      lunch: [
+        { name: "토마토 해산물 파스타", desc: "붉은 토마토의 산뜻한 감칠맛으로 오후 활력을 기분 좋게 살려 보세요.", q: "토마토 파스타 밀키트" },
+        { name: "김치 순두부찌개", desc: "따뜻하고 부드러운 국물로 차가워진 몸에 기분 좋은 온기를 더해 줍니다.", q: "순두부찌개 간편식" }
+      ],
+      dinner: [
+        { name: "닭백숙 · 삼계탕", desc: "기운이 떨어지기 쉬운 저녁, 든든하고 따뜻한 한 그릇으로 채워 보세요.", q: "삼계탕 간편식" },
+        { name: "연어 스테이크 · 구운 파프리카", desc: "담백한 생선과 붉은 채소를 곁들여 가볍고 든든한 저녁상을 차려 보세요.", q: "연어 스테이크 밀키트" }
+      ],
+      tea: { name: "대추차 · 오미자차", desc: "은은한 단맛과 따뜻함이 마음을 포근하게 감싸 주는 전통 차예요.", q: "국내산 대추차" },
+      ingredient: { name: "토마토 · 비트 · 붉은 파프리카", desc: "따뜻한 붉은빛 식재료를 조금씩 챙기면 식사에 활기가 돕니다.", q: "방울토마토 산지직송" }
+    },
+    "토": {
+      lunch: [
+        { name: "단호박·고구마 들깨 수제비", desc: "고소하고 든든한 황토빛 한 그릇으로 속을 편안하게 채워 보세요.", q: "들깨 수제비 밀키트" },
+        { name: "현미·잡곡 된장 보리밥", desc: "꼭꼭 씹어 먹는 곡물 밥상으로 오후 집중력을 차분하게 유지해 보세요.", q: "잡곡 즉석밥" }
+      ],
+      dinner: [
+        { name: "소고기 미역국 · 계란찜", desc: "자극이 적고 부드러운 조합이라 편안한 저녁 식사로 잘 어울려요.", q: "소고기 미역국 간편식" },
+        { name: "황태콩나물 해장국", desc: "담백하고 개운한 국물로 하루 동안 지친 속을 부드럽게 달래 보세요.", q: "황태국 간편식" }
+      ],
+      tea: { name: "둥굴레차 · 보리차", desc: "구수하고 부담 없어 물 대신 매일 곁들이기 좋은 편안한 차예요.", q: "둥굴레차 티백" },
+      ingredient: { name: "단호박 · 고구마 · 마 · 기장", desc: "은은한 단맛의 노란빛 식재료로 속을 든든하고 따뜻하게 챙겨 보세요.", q: "미니 밤단호박" }
+    },
+    "금": {
+      lunch: [
+        { name: "무·소고기 맑은 탕국", desc: "깔끔하고 개운한 맑은 국물로 입안과 컨디션을 정돈하기 좋아요.", q: "소고기 무국 간편식" },
+        { name: "배추·버섯 샤브샤브", desc: "담백한 채소와 맑은 육수로 깔끔하게 즐기는 건강 점심 한 끼예요.", q: "샤브샤브 밀키트" }
+      ],
+      dinner: [
+        { name: "도라지·더덕 무침 백반", desc: "향이 맑은 뿌리채소 반찬으로 저녁 식탁을 정갈하게 채워 보세요.", q: "더덕구이 밀키트" },
+        { name: "대구·동태 맑은 탕", desc: "기름기 적은 하얀 생선탕으로 저녁 속을 가볍고 시원하게 지켜 보세요.", q: "동태탕 밀키트" }
+      ],
+      tea: { name: "배도라지차 · 생강차", desc: "건조한 날이나 목이 칼칼할 때 따뜻하게 챙겨 마시기 좋은 차예요.", q: "배도라지차 스틱" },
+      ingredient: { name: "배 · 도라지 · 무 · 연근", desc: "맑은 하얀빛 뿌리채소와 과일을 평소 식탁에 가볍게 곁들여 보세요.", q: "국산 배도라지즙" }
+    },
+    "수": {
+      lunch: [
+        { name: "검은콩 두부국수 · 들기름 막국수", desc: "고소한 검은콩·들기름 조합으로 담백하고 든든한 점심을 즐겨 보세요.", q: "들기름 막국수 밀키트" },
+        { name: "미역·해초 비빔밥", desc: "부드러운 해조류를 듬뿍 넣어 부담 없이 챙기는 바다 한 그릇이에요.", q: "해초 비빔밥 간편식" }
+      ],
+      dinner: [
+        { name: "전복·미역 죽", desc: "바쁜 날 저녁, 따뜻하고 소화가 편한 한 그릇으로 휴식을 준비하세요.", q: "전복 미역죽 간편식" },
+        { name: "고등어 무조림", desc: "담백한 등푸른 생선과 부드러운 무를 함께 즐기는 든든한 집밥 메뉴예요.", q: "고등어 조림 간편식" }
+      ],
+      tea: { name: "검은콩차 · 우엉차", desc: "고소하고 깊은 맛으로 저녁에도 카페인 부담 없이 마시기 좋은 차예요.", q: "국산 검은콩차 티백" },
+      ingredient: { name: "검은콩 · 검은깨 · 미역 · 다시마", desc: "진한 블랙푸드와 해조류를 평소 밥상과 간식으로 꾸준히 챙겨 보세요.", q: "볶은 서리태 검은콩" }
+    }
+  };
+
+  window.renderFoodTab = function(weakEls) {
+    const els = (weakEls && weakEls.length) ? weakEls : ["목", "수"];
+    const el1 = els[0] || "목";
+    const el2 = els[1] || el1;
+    const now = new Date();
+    const dayIdx = now.getDate() % 2;
+    const lunch = (FOOD_BY_EL[el1] || FOOD_BY_EL["목"]).lunch[dayIdx];
+    const dinner = (FOOD_BY_EL[el2] || FOOD_BY_EL["수"]).dinner[dayIdx];
+
+    const sub = document.getElementById("foodMenuSub");
+    if (sub) sub.textContent = "부족한 " + el1 + " · " + el2 + " 기운과 오늘(" + (now.getMonth()+1) + "월 " + now.getDate() + "일) 기준 추천이에요.";
+
+    const mealBox = document.getElementById("todayMealBox");
+    if (mealBox) {
+      mealBox.innerHTML =
+        '<div class="supp-item" style="margin-top:8px;">' +
+          '<div class="supp-head"><span class="supp-name">☀️ 점심 · ' + lunch.name + '</span></div>' +
+          '<p class="supp-desc">' + lunch.desc + '</p>' +
+          '<a class="btn-link" href="' + coupangSearch(lunch.q) + '" target="_blank" rel="noopener sponsored">간편식·밀키트 보기 ↗</a>' +
+        '</div>' +
+        '<div class="supp-item" style="margin-top:10px;">' +
+          '<div class="supp-head"><span class="supp-name">🌙 저녁 · ' + dinner.name + '</span></div>' +
+          '<p class="supp-desc">' + dinner.desc + '</p>' +
+          '<a class="btn-link" href="' + coupangSearch(dinner.q) + '" target="_blank" rel="noopener sponsored">간편식·밀키트 보기 ↗</a>' +
+        '</div>';
+    }
+
+    const habitSub = document.getElementById("foodHabitSub");
+    if (habitSub) habitSub.textContent = "내 사주에서 부족한 " + el1 + " · " + el2 + " 기운에 어울리는 차와 식재료예요.";
+
+    const habitBox = document.getElementById("habitFoodBox");
+    if (habitBox) {
+      const uniqueEls = el1 === el2 ? [el1] : [el1, el2];
+      habitBox.innerHTML = uniqueEls.map(el => {
+        const d = FOOD_BY_EL[el] || FOOD_BY_EL["목"];
+        return (
+          '<div class="supp-item" style="margin-top:10px;">' +
+            '<div class="supp-head"><span class="supp-name">🍵 [' + el + '] ' + d.tea.name + '</span></div>' +
+            '<p class="supp-desc">' + d.tea.desc + '</p>' +
+            '<a class="btn-link" href="' + coupangSearch(d.tea.q) + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기 ↗</a>' +
+          '</div>' +
+          '<div class="supp-item" style="margin-top:8px;">' +
+            '<div class="supp-head"><span class="supp-name">🥬 [' + el + '] ' + d.ingredient.name + '</span></div>' +
+            '<p class="supp-desc">' + d.ingredient.desc + '</p>' +
+            '<a class="btn-link" href="' + coupangSearch(d.ingredient.q) + '" target="_blank" rel="noopener sponsored">식재료 보기 ↗</a>' +
+          '</div>'
+        );
+      }).join("");
+    }
+  };
+  // 초기 기본 렌더
+  window.renderFoodTab(["목", "수"]);
 
   const INTERIOR_BY_EL = {
     "목": [
