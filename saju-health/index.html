@@ -425,6 +425,53 @@
   .sit-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
   .sit-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .sit-btn.active .sit-sub { color: var(--accent-ink); opacity: 0.9; }
+  .fortune-toggle-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .fortune-toggle-btn:hover { background: var(--accent); color: var(--accent-ink); }
+  .fortune-detail {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .fortune-detail.open { display: block; }
+  .fortune-item { margin-bottom: 12px; }
+  .fortune-item:last-child { margin-bottom: 0; }
+  .fortune-item strong { display: block; font-size: 17.5px; color: var(--accent); margin-bottom: 2px; }
+  .lucky-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lucky-info { font-size: 16.5px; line-height: 1.45; }
+  .lucky-info strong { color: var(--text); font-size: 17.5px; }
+  .lucky-swatch {
+    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+    vertical-align: -2px; margin-right: 5px; border: 1px solid rgba(0,0,0,0.18);
+  }
   .back-btn {
     display: inline-flex; align-items: center; gap: 6px;
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -570,6 +617,8 @@
         <div class="pillars" id="pillarsBox"></div>
         <div id="barsBox"></div>
         <div class="summary-box" id="summaryBox"></div>
+        <button type="button" class="fortune-toggle-btn" id="sajuDetailBtn">사주 해석 자세히 보기 ▼</button>
+        <div class="fortune-detail" id="sajuDetailBox"></div>
         <p class="sub" style="margin:10px 0 0; font-size: 15.5px;">※ 간이 계산이라 정통 만세력과 일부 다를 수 있어요.</p>
       </div>
 
@@ -626,6 +675,8 @@
       <h2 id="todayTitle">오늘의 컨디션 운세</h2>
       <p class="sub" id="todayMeta"></p>
       <div class="summary-box" id="todayFortune"></div>
+      <button type="button" class="fortune-toggle-btn" id="todayDetailBtn">오늘의 운세 자세히 보기 ▼</button>
+      <div class="fortune-detail" id="todayDetailBox"></div>
     </div>
 
     <div class="card">
@@ -648,6 +699,8 @@
       <h2>2027 정미년(丁未年) 흐름 한눈에</h2>
       <p class="sub">불(丁)과 흙(未)의 기운이 강한 해 · 내 오행과의 균형 팁</p>
       <div class="summary-box" id="yearSummary"></div>
+      <button type="button" class="fortune-toggle-btn" id="yearDetailBtn">2027 정미년 운세 자세히 보기 ▼</button>
+      <div class="fortune-detail" id="yearDetailBox"></div>
     </div>
 
     <div class="card">
@@ -1011,6 +1064,20 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  [
+    ["sajuDetailBtn", "sajuDetailBox", "사주 해석 자세히 보기"],
+    ["todayDetailBtn", "todayDetailBox", "오늘의 운세 자세히 보기"],
+    ["yearDetailBtn", "yearDetailBox", "2027 정미년 운세 자세히 보기"]
+  ].forEach(([btnId, boxId, label]) => {
+    const btn = document.getElementById(btnId);
+    const box = document.getElementById(boxId);
+    if (!btn || !box) return;
+    btn.addEventListener("click", () => {
+      const open = box.classList.toggle("open");
+      btn.textContent = label + (open ? " ▲" : " ▼");
+    });
+  });
+
   // 1일치 계산기
   const cPrice = document.getElementById("calcPrice");
   const cQty = document.getElementById("calcQty");
@@ -1091,6 +1158,46 @@
       '비중이 적은 오행은 <strong>' + EL_META[weakEl].label + '</strong>, 강한 오행은 <strong>' + EL_META[strongEl].label + '</strong>입니다.<br>' +
       '<span style="color:var(--muted);font-size: 15.5px;">참고 포인트: ' + EL_META[weakEl].care + '</span>';
 
+    const LUCKY_BY_EL = {
+      "목": { colorName: "포레스트 그린 · 민트", hex: "#2f7d5b", item: "그린 텀블러·원목 팔찌", q: "그린 원목 팔찌",
+        personality: "새로운 시작과 성장을 좋아하는 기운이에요. 마음이 답답할 때 산책하거나 무언가 하나를 새로 배우면 기분이 금방 살아나요.",
+        work: "기획·아이디어·사람과 연결하는 일에서 강점이 드러나요. 한 번에 다 벌이기보다 우선순위 2개만 잡으면 결과가 더 단단해집니다.",
+        money: "기분이 들뜰 때 충동 소비가 늘기 쉬운 편이에요. 하루만 묵혀 두고 결정하시면 새는 돈을 꽤 줄일 수 있어요.",
+        health: "눈과 어깨·목 주변이 먼저 피로해지기 쉬워요. 아래 추천 영양 루틴과 스트레칭을 함께 곁들이시면 한결 가벼우실 거예요." },
+      "화": { colorName: "코랄 · 버건디", hex: "#c8553d", item: "로즈골드 반지·따뜻한 머플러", q: "로즈골드 반지 액세서리",
+        personality: "따뜻한 에너지와 표현력이 돋보이는 기운이에요. 주변 분위기를 밝게 만드는 힘이 있고, 솔직하고 시원한 성향이 많아요.",
+        work: "발표·소통·고객 응대처럼 사람 앞에 서는 자리에서 빛나요. 다만 일정이 빽빽하면 금방 과열되기 쉬워 중간 휴식이 꼭 필요해요.",
+        money: "마음이 통하는 사람에게 베푸는 소비가 잦은 편이에요. 월별 한도를 먼저 정해 두시면 기분도 챙기고 잔고도 든든해집니다.",
+        health: "저녁에도 긴장이 잘 안 풀려 수면이 얕아지기 쉬워요. 아래 이완 루틴과 영양 조합을 함께 보시면 도움이 될 수 있어요." },
+      "토": { colorName: "베이지 · 머스타드", hex: "#b0843c", item: "베이지 가죽 지갑·도자기 머그", q: "베이지 가죽 지갑",
+        personality: "듬직하고 중심이 잘 잡힌 기운이에요. 주변 사람들이 고민이 있을 때 먼저 기대고 싶어 하는 안정적인 매력이 있어요.",
+        work: "꾸준히 관리하고 정리하는 역할에서 실력을 발휘해요. 변화가 갑작스러운 날엔 체크리스트를 적어 두면 훨씬 편안해져요.",
+        money: "한 번에 크게 벌기보다 차곡차곡 모으는 흐름에 강해요. 생활비와 비상금 통장을 나눠 두시면 복이 오래 머무는 편입니다.",
+        health: "식사가 불규칙해지거나 스트레스를 받으면 속부터 불편해지기 쉬워요. 아래 장·소화 맞춤 조합을 함께 챙겨 보시는 걸 권해요." },
+      "금": { colorName: "화이트 · 실버", hex: "#9aa5b1", item: "실버 귀걸이/목걸이·메탈 시계", q: "실버 미니 목걸이",
+        personality: "깔끔하고 분별력이 뛰어난 기운이에요. 복잡한 일도 핵심만 콕 짚어 정리해 내는 단정한 판단력이 강점입니다.",
+        work: "검수·분석·정리·계약처럼 정확도가 중요한 일에서 돋보여요. 완벽하게 하려다 지칠 땐 80% 선에서 한 숨 돌리셔도 충분해요.",
+        money: "가성비와 품질을 꼼꼼히 따져 쓰는 편이에요. 꼭 필요한 물건에 오래 쓰는 투자를 하시면 만족도가 높게 남습니다.",
+        health: "건조한 실내나 환절기에 호흡기·피부가 예민해지기 쉬워요. 습도 관리와 함께 아래 추천 성분을 살펴보시면 좋아요." },
+      "수": { colorName: "네이비 · 딥블루", hex: "#355c7d", item: "네이비 스카프·사파이어 톤 소품", q: "네이비 스카프",
+        personality: "깊은 생각과 유연한 적응력을 가진 기운이에요. 조용히 상황을 읽고 흐름에 맞춰 지혜롭게 길을 찾는 편입니다.",
+        work: "조사·전략·연구·비교처럼 깊게 파고드는 일에 잘 맞아요. 혼자 정리하는 시간이 있어야 좋은 답이 또렷하게 떠오릅니다.",
+        money: "흐름을 읽는 감각이 있어 큰 그림을 볼 줄 알아요. 다만 컨디션이 지칠 때 판단이 흐려지기 쉬우니 밤늦은 결제는 피하세요.",
+        health: "체온과 수분 균형이 떨어지면 피로가 오래 남기 쉬워요. 미지근한 물과 아래 추천 영양 루틴을 함께 곁들여 보세요." }
+    };
+    const lkWeak = LUCKY_BY_EL[weakEl];
+    const lkDay = LUCKY_BY_EL[dayEl];
+    document.getElementById("sajuDetailBox").innerHTML =
+      '<div class="fortune-item"><strong>성격과 강점 (' + EL_META[dayEl].label + ' 기질)</strong>' + lkDay.personality + '</div>' +
+      '<div class="fortune-item"><strong>일 · 대인 스타일</strong>' + lkDay.work + '</div>' +
+      '<div class="fortune-item"><strong>재물 · 소비 습관</strong>' + lkDay.money + '</div>' +
+      '<div class="fortune-item"><strong>건강 · 컨디션 약점 (' + EL_META[weakEl].label + ' 보완)</strong>' + lkWeak.health + '</div>' +
+      '<div class="lucky-box">' +
+        '<div class="lucky-info"><strong>부족한 ' + EL_META[weakEl].label + ' 기운을 채우는 행운 아이템</strong><br>' +
+        '<span class="lucky-swatch" style="background:' + lkWeak.hex + '"></span>행운색: ' + lkWeak.colorName + ' · ' + lkWeak.item + '</div>' +
+        '<a class="btn-link" href="' + coupangSearch(lkWeak.q) + '" target="_blank" rel="noopener sponsored">행운템 보기 ↗</a>' +
+      '</div>';
+
     // 추천 성분 3종 (부족 오행 2개 + 컨디션 우선 1개) — 자상하고 개인 맞춤 톤으로 설명 보강
     const warmText = (item, isCond) => {
       if (isCond) {
@@ -1130,6 +1237,18 @@
     document.getElementById("todayMeta").textContent = "오늘의 일진: " + STEMS_KR[todayP.stem] + BRANCHES_KR[todayP.branch] + "일 (" + EL_META[todayEl].label + ") · 내 일간: " + STEMS_KR[dp.stem] + "(" + EL_META[dayEl].label + ")";
     document.getElementById("todayFortune").innerHTML = '<strong>오늘의 흐름 · ' + EL_META[todayEl].label + '</strong><br>' + relTips[todayEl];
 
+    const lkToday = LUCKY_BY_EL[todayEl];
+    document.getElementById("todayDetailBox").innerHTML =
+      '<div class="fortune-item"><strong>오늘의 총운</strong>' + relTips[todayEl] + ' 서두르지 않고 내 속도를 지키시면 기분 좋은 소식이 따라올 수 있어요.</div>' +
+      '<div class="fortune-item"><strong>일 · 대인운</strong>' + lkToday.work + '</div>' +
+      '<div class="fortune-item"><strong>금전 · 소비 팁</strong>' + lkToday.money + '</div>' +
+      '<div class="fortune-item"><strong>오늘의 컨디션 연결</strong>' + lkToday.health + '</div>' +
+      '<div class="lucky-box">' +
+        '<div class="lucky-info"><strong>오늘의 행운색 &amp; 소품</strong><br>' +
+        '<span class="lucky-swatch" style="background:' + lkToday.hex + '"></span>' + lkToday.colorName + ' · ' + lkToday.item + '</div>' +
+        '<a class="btn-link" href="' + coupangSearch(lkToday.q) + '" target="_blank" rel="noopener sponsored">행운템 보기 ↗</a>' +
+      '</div>';
+
     const tSupp = SUPP_BY_EL[todayEl][0];
     document.getElementById("todaySuppBox").innerHTML = suppCardHtml(tSupp);
     document.getElementById("todayRoutineText").textContent = "오늘의 루틴 완료: " + EL_META[todayEl].care;
@@ -1154,6 +1273,16 @@
       yearMsg = "2027년 정미년(火·土)은 추진력을 쓰기 좋은 해예요. 상반기 속도를 너무 올리지 말고 <strong>" + EL_META[weakEl].label + " 기운</strong> 보완 루틴을 함께 두면 흐름이 안정적이에요.";
     }
     document.getElementById("yearSummary").innerHTML = yearMsg;
+
+    document.getElementById("yearDetailBox").innerHTML =
+      '<div class="fortune-item"><strong>2027 상반기 흐름 (1~6월)</strong>초반에 의욕이 올라와 새 일을 벌이기 좋아요. 다만 3~5월 환절기엔 수면과 수분 리듬이 먼저 흔들리기 쉬우니 체력을 아끼며 속도를 조절해 주세요.</div>' +
+      '<div class="fortune-item"><strong>2027 하반기 흐름 (7~12월)</strong>불·흙 기운이 짙어지는 여름을 넘기면 가을부터 정리가 잘 풀리는 흐름이에요. 상반기에 다져 둔 루틴과 지출 관리가 하반기에 빛을 발합니다.</div>' +
+      '<div class="fortune-item"><strong>2027 조심할 점 &amp; 기회</strong>마음이 급할 때 서명·큰 소비를 미루시면 손해를 줄일 수 있어요. 내 약한 기운(' + EL_META[weakEl].label + ')을 채우는 아래 행운 소품과 월별 영양 루틴을 함께 챙겨 보세요.</div>' +
+      '<div class="lucky-box">' +
+        '<div class="lucky-info"><strong>2027년 나를 지켜 주는 행운색 &amp; 아이템</strong><br>' +
+        '<span class="lucky-swatch" style="background:' + lkWeak.hex + '"></span>' + lkWeak.colorName + ' · ' + lkWeak.item + '</div>' +
+        '<a class="btn-link" href="' + coupangSearch(lkWeak.q) + '" target="_blank" rel="noopener sponsored">행운템 보기 ↗</a>' +
+      '</div>';
 
     document.getElementById("monthGrid").innerHTML = MONTH_PLAN.map(item => (
       '<div class="month-item">' +
