@@ -88,9 +88,11 @@
     background: transparent;
     color: var(--muted);
     font-family: inherit;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 19px;
+    font-weight: 800;
     min-height: 48px;
+    padding: 4px 6px;
+    line-height: 1.15;
     border-radius: 10px;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
@@ -200,8 +202,10 @@
     background: var(--accent);
     color: var(--accent-ink);
     font-family: inherit;
-    font-size: 17.5px;
-    font-weight: 700;
+    font-size: 21px;
+    font-weight: 800;
+    padding: 8px 12px;
+    line-height: 1.15;
     cursor: pointer;
   }
   .cta:active { opacity: 0.9; transform: scale(0.99); }
@@ -416,8 +420,8 @@
     cursor: pointer; text-align: left; transition: all .15s ease; min-height: 54px;
     display: flex; flex-direction: column; gap: 3px; line-height: 1.35;
   }
-  .sit-btn .sit-hook { font-size: 16px; font-weight: 700; color: inherit; }
-  .sit-btn .sit-sub { font-size: 15.5px; font-weight: 600; color: var(--accent); }
+  .sit-btn .sit-hook { font-size: 18.5px; font-weight: 800; color: inherit; line-height: 1.3; }
+  .sit-btn .sit-sub { font-size: 16px; font-weight: 700; color: var(--accent); }
   .sit-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
   .sit-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .sit-btn.active .sit-sub { color: var(--accent-ink); opacity: 0.9; }
@@ -451,10 +455,12 @@
   .supp-desc { font-size: 18px !important; line-height: 1.6; }
   .supp-tag { font-size: 16px !important; }
   .btn-link {
-    font-size: 18px !important;
-    font-weight: 700 !important;
-    padding: 10px 18px !important;
-    min-height: 40px !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    padding: 6px 14px !important;
+    min-height: 42px !important;
+    line-height: 1.15 !important;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -708,29 +714,29 @@
 
   const SUPP_BY_EL = {
     "목": [
-      { name: "루테인·지아잔틴", tag: "목 · 눈", desc: "화면 많이 볼 때 눈 피로 루틴", q: "루테인 지아잔틴" },
-      { name: "밀크씨슬(실리마린)", tag: "목 · 활력", desc: "바쁜 일정·야근 시 컨디션 보조", q: "밀크씨슬 실리마린" },
-      { name: "비타민 B군", tag: "목 · 아침", desc: "오전 에너지 리듬 기본 비타민", q: "활성형 비타민B" }
+      { name: "루테인·지아잔틴", tag: "목 · 눈", desc: "화면 보는 시간이 길어 눈이 뻑뻑해지기 쉬운 날, 눈의 피로와 황반 건강을 부드럽게 챙기는 데 도움이 될 수 있어요.", q: "루테인 지아잔틴" },
+      { name: "밀크씨슬(실리마린)", tag: "목 · 간", desc: "바쁜 일정과 야근이 겹쳐 피로가 쌓이기 쉬운 체질이라면, 지친 간 건강과 컨디션 관리에 곁들이기 좋을 수 있어요.", q: "밀크씨슬 실리마린" },
+      { name: "비타민 B군", tag: "목 · 활력", desc: "쉽게 지칠 수 있는 체질에 낮 동안 활력을 더해 주는 데 도움이 될 수 있어요.", q: "활성형 비타민B" }
     ],
     "화": [
-      { name: "마그네슘", tag: "화 · 이완", desc: "저녁 식후 긴장 완화 루틴", q: "마그네슘 영양제" },
-      { name: "테아닌", tag: "화 · 휴식", desc: "카페인 예민·휴식 어려울 때", q: "L테아닌" },
-      { name: "코엔자임 Q10", tag: "화 · 에너지", desc: "활동량 많을 때 식후 활력 보조", q: "코엔자임Q10" }
+      { name: "마그네슘", tag: "화 · 이완", desc: "밤에도 긴장이 잘 내려놓아지지 않을 때, 저녁 식후에 몸과 마음을 차분히 이완하는 데 도움이 될 수 있어요.", q: "마그네슘 영양제" },
+      { name: "테아닌", tag: "화 · 휴식", desc: "카페인에 예민하거나 머리가 쉽게 복잡해지는 날, 편안한 휴식 리듬을 찾는 데 좋을 수 있어요.", q: "L테아닌" },
+      { name: "코엔자임 Q10", tag: "화 · 에너지", desc: "활동량이 많고 오후에 기력이 뚝 떨어지기 쉬운 날, 식후 활력과 항산화 관리에 잘 어울려요.", q: "코엔자임Q10" }
     ],
     "토": [
-      { name: "유산균(프로바이오틱스)", tag: "토 · 장", desc: "식사 불규칙할 때 장 습관 기본", q: "프로바이오틱스 유산균" },
-      { name: "소화효소", tag: "토 · 식후", desc: "과식·밀가루 뒤 편안한 식후용", q: "소화효소" },
-      { name: "종합비타민", tag: "토 · 균형", desc: "식사 놓칠 때 기본 영양 채움", q: "종합비타민" }
+      { name: "유산균(프로바이오틱스)", tag: "토 · 장", desc: "식사 시간이 불규칙하고 속이 예민한 편이라면, 장 환경을 꾸준히 편안하게 다지는 데 도움이 될 수 있어요.", q: "프로바이오틱스 유산균" },
+      { name: "소화효소", tag: "토 · 식후", desc: "밀가루나 기름진 음식 뒤에 쉽게 더부룩해지는 체질이라면, 식후 한결 가볍게 보내는 데 좋을 수 있어요.", q: "소화효소" },
+      { name: "종합비타민", tag: "토 · 균형", desc: "바쁜 하루로 끼니를 고르게 챙기기 어려운 날, 빈틈없이 기본 영양을 채워 주는 데 도움이 될 수 있어요.", q: "종합비타민" }
     ],
     "금": [
-      { name: "비타민 C", tag: "금 · 기본", desc: "건조·환절기 기본 컨디션 관리", q: "비타민C" },
-      { name: "오메가3", tag: "금 · 혈행", desc: "건조한 실내 생활, 식사 함께", q: "알티지 오메가3" },
-      { name: "아연", tag: "금 · 방어", desc: "계절 바뀔 때 기본 컨디션용", q: "아연 영양제" }
+      { name: "비타민 C", tag: "금 · 기본", desc: "건조한 계절이나 환절기에 컨디션이 흔들리기 쉬운 날, 기본 항산화와 활력을 챙기기에 잘 맞아요.", q: "비타민C" },
+      { name: "오메가3", tag: "금 · 혈행", desc: "실내 생활이 길고 건조함과 순환이 신경 쓰일 때, 식사와 함께 꾸준히 챙겨 주시면 도움이 될 수 있어요.", q: "알티지 오메가3" },
+      { name: "아연", tag: "금 · 방어", desc: "계절이 바뀌는 시기에 기본 체력이 걱정되실 때, 일상의 기초 방어력을 다지는 데 좋을 수 있어요.", q: "아연 영양제" }
     ],
     "수": [
-      { name: "비타민 D", tag: "수 · 기본", desc: "햇빛 부족한 실내 생활 대표 성분", q: "비타민D" },
-      { name: "전해질·미네랄 워터", tag: "수 · 수분", desc: "물 적게 마시는 날 수분 루틴", q: "전해질 분말" },
-      { name: "칼슘·마그네슘·비타민D", tag: "수 · 뼈", desc: "뼈·근육 기본 미네랄 3종", q: "칼마디 영양제" }
+      { name: "비타민 D", tag: "수 · 햇빛", desc: "실내에 오래 머물러 햇빛을 보기 어려운 생활이라면, 부족해지기 쉬운 기본 영양을 채우는 데 도움이 될 수 있어요.", q: "비타민D" },
+      { name: "전해질·미네랄 워터", tag: "수 · 수분", desc: "평소 물 섭취량이 적어 건조하거나 나른해지기 쉬운 날, 미지근한 물과 함께 수분 균형을 맞추는 데 좋아요.", q: "전해질 분말" },
+      { name: "칼슘·마그네슘·비타민D", tag: "수 · 뼈", desc: "움직임이 적고 실내 위주 생활이 길 때, 뼈와 근육의 기본 건강을 함께 돌보는 데 도움이 될 수 있어요.", q: "칼마디 영양제" }
     ]
   };
 
@@ -1095,7 +1101,7 @@
       }
       return {
         name: item.name, tag: item.tag, q: item.q,
-        desc: EL_META[weakEl].label + " 기운이 다소 약한 편이라 " + EL_META[weakEl].care + " 쪽이 쉽게 지칠 수 있어요. " + item.name + "을 꾸준히 곁들이시면 한결 편안하실 수 있어요."
+        desc: item.desc
       };
     };
     const recs = [];
