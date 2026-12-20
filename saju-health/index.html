@@ -76,8 +76,8 @@
   }
   .tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
     background: var(--surface-soft);
     padding: 5px;
     border-radius: 14px;
@@ -574,7 +574,7 @@
   h2 { font-size: 23px !important; line-height: 1.35; }
   .lead { font-size: 18.5px !important; line-height: 1.55; }
   .sub { font-size: 17px !important; line-height: 1.55; }
-  .tab-btn { font-size: 17.5px !important; padding: 11px 2px !important; letter-spacing: -0.03em; white-space: nowrap; }
+  .tab-btn { font-size: 19.5px !important; padding: 13px 8px !important; letter-spacing: -0.02em; white-space: nowrap; }
   .cta { font-size: 22.5px !important; padding: 12px 10px !important; letter-spacing: -0.01em; }
   .btn-link { font-size: 21.5px !important; padding: 10px 12px !important; line-height: 1.2; font-weight: 800 !important; }
   .sit-btn { padding: 12px 14px !important; }
@@ -617,10 +617,10 @@
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="diag" role="tab" aria-selected="true">오행진단</button>
+    <button class="tab-btn active" data-tab="diag" role="tab" aria-selected="true">오행 진단</button>
     <button class="tab-btn" data-tab="today" role="tab" aria-selected="false">오늘운세</button>
-    <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027월별</button>
-    <button class="tab-btn" data-tab="food" role="tab" aria-selected="false">밥상·차</button>
+    <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027 신년운세</button>
+    <button class="tab-btn" data-tab="food" role="tab" aria-selected="false">오늘뭐먹지?</button>
   </nav>
 
   <!-- TAB 1: 오행 진단 -->
@@ -837,7 +837,7 @@
   <section id="panel-food" class="panel">
     <div class="card">
       <h2 id="foodMenuTitle">오늘의 오행 추천 메뉴</h2>
-      <p class="sub" id="foodMenuSub">내 부족한 기운과 오늘 날짜에 맞춰 점심·저녁을 가볍게 골라 드려요.</p>
+      <p class="sub" id="foodMenuSub">내 부족한 기운과 오늘 날짜에 맞춰 점심·저녁·내일 아침까지 한 번에 골라 드려요.</p>
       <div id="todayMealBox"></div>
     </div>
 
@@ -896,11 +896,31 @@
   const BRANCH_EL = ["수","토","목","목","토","화","화","토","금","금","토","수"];
 
   const EL_META = {
-    "목": { color: "var(--wood)", label: "목(木)", trait: "추진력·성장·아침 리듬", care: "눈·스트레칭·규칙적인 기상" },
-    "화": { color: "var(--fire)", label: "화(火)", trait: "열정·순환·활동성", care: "수면 리듬·저녁 과열 진정" },
-    "토": { color: "var(--earth)", label: "토(土)", trait: "중심·안정·소화 습관", care: "규칙적인 식사·가벼운 산책" },
-    "금": { color: "var(--metal)", label: "금(金)", trait: "정리·호흡·피부 컨디션", care: "실내 습도·수분 보충·호흡 정리" },
-    "수": { color: "var(--water)", label: "수(水)", trait: "휴식·수분·회복력", care: "미지근한 물·충분한 휴식" }
+    "목": {
+      breakfast: [
+        { name: "시금치·계란 스크램블 · 통밀빵", desc: "아침에 가볍게 곁들이기 좋은 푸른 채소와 단백질 조합이에요.", q: "통밀식빵 간편식" },
+        { name: "사과·케일 그린 스무디 · 견과", desc: "상큼하고 산뜻하게 하루를 시작하고 싶을 때 잘 어울려요.", q: "그린스무디 간편식" }
+      ], color: "var(--wood)", label: "목(木)", trait: "추진력·성장·아침 리듬", care: "눈·스트레칭·규칙적인 기상" },
+    "화": {
+      breakfast: [
+        { name: "토마토 에그 컵 · 따뜻한 스프", desc: "아침 공복에 부드럽고 따뜻하게 속을 열어 주는 한 끼예요.", q: "토마토 스프 간편식" },
+        { name: "딸기·요거트 · 구운 귀리", desc: "상큼한 붉은 과일로 기분 좋게 아침 에너지를 채워 보세요.", q: "그릭요거트 그래놀라" }
+      ], color: "var(--fire)", label: "화(火)", trait: "열정·순환·활동성", care: "수면 리듬·저녁 과열 진정" },
+    "토": {
+      breakfast: [
+        { name: "단호박·고구마 죽", desc: "바쁜 아침에도 속이 편안하고 든든한 황토빛 한 그릇이에요.", q: "단호박죽 간편식" },
+        { name: "누룽지 · 반숙 달걀", desc: "구수하고 부담 없어 매일 아침 챙기기 좋은 소박한 식사예요.", q: "즉석 누룽지" }
+      ], color: "var(--earth)", label: "토(土)", trait: "중심·안정·소화 습관", care: "규칙적인 식사·가벼운 산책" },
+    "금": {
+      breakfast: [
+        { name: "배·사과 슬라이스 · 두유", desc: "깔끔하고 목 넘김이 편안한 아침 조합으로 가볍게 시작하세요.", q: "국산 콩 두유" },
+        { name: "오트밀 · 배도라지 즙 한 포", desc: "건조한 아침에 따뜻하고 부드럽게 챙겨 먹기 좋은 구성이에요.", q: "오트밀 간편식" }
+      ], color: "var(--metal)", label: "금(金)", trait: "정리·호흡·피부 컨디션", care: "실내 습도·수분 보충·호흡 정리" },
+    "수": {
+      breakfast: [
+        { name: "검은콩 선식 · 바나나", desc: "출근·외출 전에 빠르게 챙겨 마시기 좋은 고소한 아침이에요.", q: "검은콩 선식" },
+        { name: "흑임자 죽 · 구운 아몬드", desc: "진하고 고소한 블랙푸드로 아침을 든든하게 채워 보세요.", q: "흑임자죽 간편식" }
+      ], color: "var(--water)", label: "수(水)", trait: "휴식·수분·회복력", care: "미지근한 물·충분한 휴식" }
   };
 
   const SUPP_BY_EL = {
@@ -1653,9 +1673,11 @@
     const dayIdx = now.getDate() % 2;
     const lunch = (FOOD_BY_EL[el1] || FOOD_BY_EL["목"]).lunch[dayIdx];
     const dinner = (FOOD_BY_EL[el2] || FOOD_BY_EL["수"]).dinner[dayIdx];
+    const tomorrowIdx = (now.getDate() + 1) % 2;
+    const breakfast = (FOOD_BY_EL[el1] || FOOD_BY_EL["목"]).breakfast[tomorrowIdx];
 
     const sub = document.getElementById("foodMenuSub");
-    if (sub) sub.textContent = "부족한 " + el1 + " · " + el2 + " 기운과 오늘(" + (now.getMonth()+1) + "월 " + now.getDate() + "일) 기준 추천이에요.";
+    if (sub) sub.textContent = "부족한 " + el1 + " · " + el2 + " 기운과 오늘(" + (now.getMonth()+1) + "월 " + now.getDate() + "일) 기준 · 배송 일정은 링크에서 확인하세요.";
 
     const mealBox = document.getElementById("todayMealBox");
     if (mealBox) {
@@ -1669,6 +1691,11 @@
           '<div class="supp-head"><span class="supp-name">🌙 저녁 · ' + dinner.name + '</span></div>' +
           '<p class="supp-desc">' + dinner.desc + '</p>' +
           '<a class="btn-link" href="' + coupangSearch(dinner.q) + '" target="_blank" rel="noopener sponsored">간편식·밀키트 보기 ↗</a>' +
+        '</div>' +
+        '<div class="supp-item" style="margin-top:10px;">' +
+          '<div class="supp-head"><span class="supp-name">🌅 내일 아침 · ' + breakfast.name + '</span></div>' +
+          '<p class="supp-desc">' + breakfast.desc + '</p>' +
+          '<a class="btn-link" href="' + coupangSearch(breakfast.q) + '" target="_blank" rel="noopener sponsored">아침 간편식 미리 보기 ↗</a>' +
         '</div>';
     }
 
