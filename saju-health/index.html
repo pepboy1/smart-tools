@@ -1347,6 +1347,8 @@
     return birthInput.value;
   }
 
+  const hasSavedBirth = Boolean(loadState("saju_birth", ""));
+  let userPickedBirth = hasSavedBirth;
   const savedBirth = loadState("saju_birth", "1990-05-15");
   const savedParts = savedBirth.split("-").map(Number);
   const initY = (savedParts[0] >= 1930 && savedParts[0] <= maxBirthYear) ? savedParts[0] : 1990;
@@ -1418,6 +1420,9 @@
     resultArea.classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+  [birthYear, birthMonth, birthDay].forEach(el => {
+    el.addEventListener("change", () => { userPickedBirth = true; });
+  });
   document.getElementById("backToInputBtn").addEventListener("click", () => {
     resultArea.classList.add("hidden");
     diagInputCard.classList.remove("hidden");
@@ -1467,7 +1472,7 @@
     );
   }
 
-  function renderGameStats(counts, total, dp, weakEl, strongEl, hasHour) {
+  function renderGameStats(counts, total, dp, weakEl, strongEl, hasHour, isSampleBirth) {
     const STAT_META = {
       "목": { name: "성장·추진", el: "목(木)", color: "#4da37c" },
       "화": { name: "열정·활력", el: "화(火)", color: "#e06d53" },
@@ -1513,8 +1518,8 @@
 
     const dayEl = STEM_EL[dp.stem];
     const titleEl = TITLE_MAP[strongEl] || TITLE_MAP[dayEl];
-    document.getElementById("statTitle").textContent = titleEl;
-    document.getElementById("statBadge").innerHTML = ovGrade + '<small>균형 ' + balanceScore + '</small>';
+    document.getElementById("statTitle").textContent = (isSampleBirth ? "[예시] " : "") + titleEl;
+    document.getElementById("statBadge").innerHTML = ovGrade + '<small>' + (isSampleBirth ? '예시 ' : '균형 ') + balanceScore + '</small>';
 
     // SVG 오각형 레이더 차트
     const cx = 130, cy = 122, R = 82;
@@ -1565,7 +1570,13 @@
       '아래 추천 영양 루틴과 식단에서 이 기운을 편하게 보충할 수 있어요.';
 
     const copyBtn = document.getElementById("statCopyBtn");
+    copyBtn.textContent = isSampleBirth ? "내 생년월일 입력 후 공유하기 (현재 예시)" : "능력치 결과 복사해서 공유하기";
     copyBtn.onclick = async () => {
+      if (isSampleBirth) {
+        copyBtn.textContent = "먼저 ← 다시 입력하기에서 생일을 골라 주세요!";
+        setTimeout(() => { copyBtn.textContent = "내 생년월일 입력 후 공유하기 (현재 예시)"; }, 2400);
+        return;
+      }
       const lines = [
         "[오행 능력치 카드] " + titleEl + " (균형 " + ovGrade + "등급 · " + balanceScore + "점)",
         ...order.map(k => "- " + STAT_META[k].name + "(" + k + "): " + gradeOf(scores[k]) + " (" + scores[k] + ")"),
@@ -1633,7 +1644,8 @@
     if (typeof window.renderFoodTab === 'function') window.renderFoodTab(sorted.slice(0, 2));
     const strongEl = sorted[sorted.length - 1];
     const dayEl = STEM_EL[dp.stem];
-    renderGameStats(counts, total, dp, weakEl, strongEl, hp !== null);
+    const isSampleBirth = !userPickedBirth && birthInput.value === "1990-05-15";
+    renderGameStats(counts, total, dp, weakEl, strongEl, hp !== null, isSampleBirth);
 
     document.getElementById("summaryBox").innerHTML =
       '태어난 날의 기운(일간)은 <strong>' + STEMS_KR[dp.stem] + '(' + EL_META[dayEl].label + ')</strong>이며, ' +
