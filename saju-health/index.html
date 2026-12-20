@@ -482,6 +482,20 @@
   .luck-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .luck-panel { display: none; margin-top: 12px; }
   .luck-panel.open { display: block; }
+  .tab-btn { white-space: nowrap; }
+  .interior-btn {
+    width: 100%; margin-top: 10px;
+    border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+    border-radius: 12px; padding: 13px 12px; font-size: 20px; font-weight: 800;
+    cursor: pointer; text-align: center; line-height: 1.25;
+  }
+  .interior-btn.active { background: var(--accent); color: var(--accent-ink); }
+  .interior-panel { display: none; margin-top: 12px; }
+  .interior-panel.open { display: block; }
+  .interior-sub {
+    font-size: 17px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px;
+  }
   .remind-box {
     margin-top: 12px; padding: 14px; border-radius: 14px;
     background: var(--surface-soft); border: 1px solid var(--border);
@@ -604,7 +618,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="diag" role="tab" aria-selected="true">오행 진단</button>
-    <button class="tab-btn" data-tab="today" role="tab" aria-selected="false">오늘의 운세</button>
+    <button class="tab-btn" data-tab="today" role="tab" aria-selected="false">오늘운세</button>
     <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027 월별</button>
   </nav>
 
@@ -751,6 +765,11 @@
         <div class="luck-panel" id="luckPanel">
           <div id="luckContent"></div>
         </div>
+        <button type="button" class="interior-btn" id="interiorBtn">🏠 운수대통 인테리어 보기</button>
+        <div class="interior-panel" id="interiorPanel">
+          <div class="interior-sub" id="interiorSub">부족한 오행 기운을 채우는 공간 소품·가구</div>
+          <div id="interiorContent"></div>
+        </div>
       </div>
     </div>
 
@@ -798,7 +817,7 @@
       <h2>2027 정미년(丁未年) 흐름 한눈에</h2>
       <p class="sub">불(丁)과 흙(未)의 기운이 강한 해 · 내 오행과의 균형 팁</p>
       <div class="summary-box" id="yearSummary"></div>
-      <button type="button" class="fortune-toggle-btn" id="yearDetailBtn">2027 정미년 운세 자세히 보기 ▼</button>
+      <button type="button" class="fortune-toggle-btn" id="yearDetailBtn">2027 정미년 전체흐름 보기 ▼</button>
       <div class="fortune-detail" id="yearDetailBox"></div>
     </div>
 
@@ -1301,7 +1320,7 @@
   [
     ["sajuDetailBtn", "sajuDetailBox", "사주 해석 자세히 보기"],
     ["todayDetailBtn", "todayDetailBox", "오늘의 운세 자세히 보기"],
-    ["yearDetailBtn", "yearDetailBox", "2027 정미년 운세 자세히 보기"]
+    ["yearDetailBtn", "yearDetailBox", "2027 정미년 전체흐름 보기"]
   ].forEach(([btnId, boxId, label]) => {
     const btn = document.getElementById(btnId);
     const box = document.getElementById(boxId);
@@ -1384,6 +1403,7 @@
     // 부족·과다 오행
     const sorted = order.slice().sort((a, b) => counts[a] - counts[b]);
     const weakEl = sorted[0];
+    window.__weakEls = sorted.slice(0, 2);
     const strongEl = sorted[sorted.length - 1];
     const dayEl = STEM_EL[dp.stem];
 
@@ -1540,6 +1560,59 @@
   }
 
   renderAll();
+
+  const INTERIOR_BY_EL = {
+    "목": [
+      { name: "대형 공기정화 화분 · 스투키/몬스테라", desc: "거실 한쪽에 푸른 식물을 두어 부족한 목(木) 기운을 생동감 있게 채워 줍니다.", q: "거실 대형 화분 인테리어" },
+      { name: "내추럴 원목 협탁 · 우드 선반", desc: "따뜻한 나무 결 가구로 집안 분위기를 편안하고 안정감 있게 다듬어 보세요.", q: "원목 협탁 사이드테이블" }
+    ],
+    "화": [
+      { name: "따뜻한 전구색 장스탠드 조명", desc: "어두운 코너를 부드럽게 밝혀 부족한 화(火) 기운과 집안 온기를 살려 줍니다.", q: "거실 단스탠드 따뜻한 조명" },
+      { name: "테라코타 · 버건디 포인트 러그", desc: "발이 닿는 공간에 포근한 따뜻한 색을 더해 활기찬 흐름을 만들어 줍니다.", q: "베이지 버건디 거실 러그" }
+    ],
+    "토": [
+      { name: "도자기 화병 · 세라믹 오브제", desc: "흙의 기운을 담은 도자 소품으로 흔들리는 마음과 중심을 차분히 잡아 줍니다.", q: "도자기 화병 인테리어 오브제" },
+      { name: "아이보리 · 베이지 패브릭 쿠션", desc: "소파나 침대에 편안한 흙 톤을 더해 아늑한 휴식 공간을 완성해 보세요.", q: "베이지 린넨 쿠션 커버" }
+    ],
+    "금": [
+      { name: "골드 · 실버 메탈 프레임 거울/액자", desc: "깔끔한 금속 소재로 공간을 정리하고 맑은 금(金) 기운과 집중력을 높여 줍니다.", q: "골드 프레임 인테리어 거울" },
+      { name: "화이트 · 스테인리스 데스크 트레이", desc: "현관이나 책상 위 물건을 가지런히 정리해 기운이 막히지 않게 돕습니다.", q: "스테인리스 정리 트레이" }
+    ],
+    "수": [
+      { name: "실내 미니 탁상 분수 · 가습기", desc: "잔잔히 흐르는 물 소리로 부족한 수(水) 기운을 채우고 실내 건조함도 덜어 줍니다.", q: "실내 미니 탁상 분수 인테리어" },
+      { name: "수경재배 유리 화병 · 네이비 침구", desc: "투명한 물과 차분한 딥블루 색감으로 집안에 시원하고 맑은 흐름을 더해 줍니다.", q: "유리 수경재배 화병" }
+    ]
+  };
+
+  const interiorBtn = document.getElementById("interiorBtn");
+  const interiorPanel = document.getElementById("interiorPanel");
+  const interiorSub = document.getElementById("interiorSub");
+  const interiorContent = document.getElementById("interiorContent");
+  if (interiorBtn) {
+    interiorBtn.addEventListener("click", () => {
+      const opening = !interiorPanel.classList.contains("open");
+      if (!opening) {
+        interiorPanel.classList.remove("open");
+        interiorBtn.classList.remove("active");
+        return;
+      }
+      const weakEls = window.__weakEls || ["목", "수"];
+      interiorSub.textContent = "부족한 " + weakEls.join(" · ") + " 기운 보완 인테리어 (사주 참고용)";
+      let items = [];
+      weakEls.forEach(el => {
+        (INTERIOR_BY_EL[el] || []).forEach(it => items.push({ ...it, el }));
+      });
+      interiorContent.innerHTML = items.map(it => (
+        '<div class="supp-item" style="margin-top:8px;">' +
+          '<div class="supp-head"><span class="supp-name">[' + it.el + '] ' + it.name + '</span></div>' +
+          '<p class="supp-desc">' + it.desc + '</p>' +
+          '<a class="btn-link" href="' + coupangSearch(it.q) + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기 ↗</a>' +
+        '</div>'
+      )).join("");
+      interiorPanel.classList.add("open");
+      interiorBtn.classList.add("active");
+    });
+  }
 
   // 운별 행운 소품 카테고리 버튼
   const luckPanel = document.getElementById("luckPanel");
