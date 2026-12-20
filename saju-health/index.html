@@ -102,7 +102,7 @@
     color: var(--text);
     box-shadow: var(--shadow);
   }
-  /* 6탭 3×2 균형 배치: 1줄 오행 진단·사주 점수·오늘운세 / 2줄 2027 신년운세·오늘뭐먹지?·풍수 인테리어 */
+  /* 6탭 3×2 균형 배치: 1줄 오행 진단·사주 점수·오늘운세 / 2줄 2027 신년운세·오늘뭐먹지?·행운템 */
   .panel { display: none; }
   .panel.active { display: block; }
   .card {
@@ -679,27 +679,24 @@
   .sipshin-god.on { background: var(--accent); color: var(--accent-ink); }
   .sipshin-group-desc { font-size: 15.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
 
-  /* 살·귀인 카드 (컴팩트 2열) */
-  .shinsal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .shinsal-card { border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; background: var(--bg); min-width: 0; }
+  /* 살·귀인 카드 (원래 큰 카드 · 1열, 12종) */
+  .shinsal-grid { display: grid; gap: 10px; }
+  .shinsal-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px; background: var(--bg); }
   .shinsal-card.on { border-color: var(--accent); background: var(--accent-soft); }
-  .shinsal-card.off { opacity: 0.55; }
-  .shinsal-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 3px; }
-  .shinsal-name { font-size: 15.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; }
+  .shinsal-card.off { opacity: 0.66; }
+  .shinsal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .shinsal-name { font-size: 19.5px; font-weight: 800; line-height: 1.3; }
+  .shinsal-tag { font-size: 14.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+  .shinsal-card.on .shinsal-tag { color: var(--accent); }
   .shinsal-state {
-    font-size: 11.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+    font-size: 15px; font-weight: 800; padding: 4px 11px; border-radius: 999px;
     background: var(--surface-soft); color: var(--muted); white-space: nowrap; flex: 0 0 auto;
   }
   .shinsal-card.on .shinsal-state { background: var(--accent); color: var(--accent-ink); }
-  .shinsal-desc { font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.4; word-break: keep-all; }
-  .shinsal-where { font-size: 12.5px; color: var(--accent); margin: 0 0 2px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
-  .shinsal-count { font-size: 16px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
-  @media (max-width: 360px) {
-    .shinsal-card { padding: 8px 8px; }
-    .shinsal-name { font-size: 14.5px; }
-    .shinsal-state { font-size: 11px; padding: 2px 5px; }
-    .shinsal-desc { font-size: 13px; }
-  }
+  .shinsal-desc { font-size: 17px; color: var(--text); margin: 0; line-height: 1.55; }
+  .shinsal-where { font-size: 15.5px; color: var(--muted); margin: 6px 0 0; font-weight: 700; }
+  .shinsal-card.on .shinsal-where { color: var(--accent); }
+  .shinsal-count { font-size: 17px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
   .shinsal-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
   .shinsal-summary-title { width: 100%; font-size: 17px; font-weight: 800; color: var(--text); margin: 0; }
   .shinsal-chip {
@@ -771,7 +768,7 @@
     <button class="tab-btn" data-tab="today" role="tab" aria-selected="false">오늘운세</button>
     <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027 신년운세</button>
     <button class="tab-btn" data-tab="food" role="tab" aria-selected="false">오늘뭐먹지?</button>
-    <button class="tab-btn" data-tab="fengshui" role="tab" aria-selected="false">풍수 인테리어</button>
+    <button class="tab-btn" data-tab="fengshui" role="tab" aria-selected="false">행운템</button>
   </nav>
 
   <!-- TAB 1: 오행 진단 -->
@@ -910,9 +907,9 @@
       </div>
 
       <div class="card" id="fengshuiCtaCard">
-        <h2>기운을 북돋아 주는 행운 소품 · 풍수 인테리어</h2>
-        <p class="sub">부족한 오행에 맞춘 인테리어 소품과 재물·연애·사업·건강운 행운 소품은 새로 추가한 <strong>풍수 인테리어</strong> 탭에서 한눈에 볼 수 있어요.</p>
-        <button type="button" class="next-tab-btn" data-next="fengshui">🏠 만사형통 풍수 인테리어 보기 →</button>
+        <h2>기운을 북돋아 주는 행운템 · 인테리어</h2>
+        <p class="sub">운수대통 인테리어와 재물·연애·사업·건강운 행운 소품은 새로 추가한 <strong>행운템</strong> 탭에서 한눈에 볼 수 있어요.</p>
+        <button type="button" class="next-tab-btn" data-next="fengshui">🍀 행운템 보기 →</button>
       </div>
 
       <div class="score-cta-card">
@@ -960,7 +957,7 @@
 
     <div class="card">
       <h2>내 살 · 귀인 (신살 · 길성 12종)</h2>
-      <p class="sub">일간·삼합·일주 기준으로 원국에 들어 있는 항목부터 먼저 보여 드려요. 재미·참고용 해석이에요.</p>
+      <p class="sub">사람들이 많이 아는 살·귀인 12종을 일간·삼합·일주 기준으로 살펴요. 원국에 들어 있는 항목부터 먼저 보여 드려요. 재미·참고용 해석이에요.</p>
       <p class="shinsal-count" id="shinsalCount"></p>
       <div class="shinsal-grid" id="shinsalBox"></div>
     </div>
@@ -1048,16 +1045,30 @@
       음식·차 추천은 전통 오행 개념을 바탕으로 한 일상 식습관 참고용이며, 특정 질환의 예방·치료를 단정하지 않습니다. 알레르기·복용 중인 약이 있으시면 재료를 꼭 확인해 주세요.
     </div>
 
-    <button type="button" class="next-tab-btn" data-next="fengshui">다음: 만사형통 풍수 인테리어 보기 →</button>
+    <button type="button" class="next-tab-btn" data-next="fengshui">다음: 행운템 보기 →</button>
   </section>
 
-  <!-- TAB 6: 만사형통 풍수 인테리어 -->
+  <!-- TAB 6: 행운템 (운수대통 인테리어 · 행운 소품) -->
   <section id="panel-fengshui" class="panel">
     <div class="card">
-      <h2>만사형통 풍수 인테리어</h2>
+      <h2>운수대통 인테리어 · 만사형통 풍수 인테리어</h2>
       <p class="sub">내 사주에서 부족한 오행(상위 2개)에 맞춰 집에 두면 좋은 소품·가구와 추천 위치를 골라 드려요. 재미·참고용 풍수 팁이에요.</p>
       <div class="interior-sub" id="fsWeakSub"></div>
       <div id="fsWeakBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>행운템 — 재물 · 연애 · 사업 · 건강운 행운 소품</h2>
+      <p class="sub">운별로 골라 보는 실용 소품이에요. 버튼을 눌러 원하는 운을 확인해 보세요.</p>
+      <div class="luck-chips" id="fsLuckChips">
+        <button type="button" class="luck-btn" data-luck="wealth">💰 재물운 소품</button>
+        <button type="button" class="luck-btn" data-luck="love">💗 연애·대인운 소품</button>
+        <button type="button" class="luck-btn" data-luck="business">📈 사업·직장운 소품</button>
+        <button type="button" class="luck-btn" data-luck="health">🌿 건강운 소품</button>
+      </div>
+      <div class="luck-panel" id="fsLuckPanel">
+        <div id="fsLuckContent"></div>
+      </div>
     </div>
 
     <div class="card">
@@ -1080,20 +1091,6 @@
           <p class="fs-space-title">💻 책상 · 서재</p>
           <p class="fs-space-desc">등 뒤에 문이 오지 않게 벽이나 창을 등지고 앉으세요. 자주 쓰는 물건만 놓고 나머지는 트레이에 정리하면 집중력이 올라갑니다.</p>
         </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>재물 · 연애 · 사업 · 건강운 행운 소품</h2>
-      <p class="sub">운별로 골라 보는 실용 소품이에요. 버튼을 눌러 원하는 운을 확인해 보세요.</p>
-      <div class="luck-chips" id="fsLuckChips">
-        <button type="button" class="luck-btn" data-luck="wealth">💰 재물운 소품</button>
-        <button type="button" class="luck-btn" data-luck="love">💗 연애·대인운 소품</button>
-        <button type="button" class="luck-btn" data-luck="business">📈 사업·직장운 소품</button>
-        <button type="button" class="luck-btn" data-luck="health">🌿 건강운 소품</button>
-      </div>
-      <div class="luck-panel" id="fsLuckPanel">
-        <div id="fsLuckContent"></div>
       </div>
     </div>
 
@@ -1186,18 +1183,18 @@
   const BAEKHO_DAY_PAIRS = [[0,4],[1,7],[2,10],[3,1],[4,4],[8,10],[9,1]];
 
   const SHINSAL_META = [
-    { key: "천을귀인", tag: "귀인·길성", desc: "어려울 때 손을 내미는 대표 귀인" },
-    { key: "문창귀인", tag: "귀인·길성", desc: "공부·글·시험에 빛나는 배움의 귀인" },
-    { key: "학당귀인", tag: "귀인·길성", desc: "배움·집중력·자격운을 돕는 귀인" },
-    { key: "도화살", tag: "특징살", desc: "사람을 끄는 매력·인기의 별" },
-    { key: "홍염살", tag: "특징살", desc: "매력·친화력·인기, 분위기를 밝히는 별" },
-    { key: "역마살", tag: "특징살", desc: "이동·여행·새 도전에서 기회를 찾는 별" },
-    { key: "화개살", tag: "특징살", desc: "예술·철학, 깊이 파고드는 별" },
-    { key: "장성살", tag: "특징살", desc: "리더십·추진력, 중심을 잡는 별" },
-    { key: "반안살", tag: "특징살", desc: "승진·안정, 한 계단 성장하는 별" },
-    { key: "괴강살", tag: "특징살", desc: "카리스마·결단력, 큰 그릇의 별" },
-    { key: "백호대살", tag: "특징살", desc: "강한 에너지·돌파력, 속도 조절이 포인트" },
-    { key: "양인살", tag: "특징살", desc: "추진력·승부욕·강한 의지를 가진 별" }
+    { key: "천을귀인", tag: "귀인·길성", desc: "어려울 때마다 도와주는 귀한 사람이 따라준다고 보는 대표 길성. 위기에서 손을 내밀어 주는 인연이에요." },
+    { key: "문창귀인", tag: "귀인·길성", desc: "공부·글쓰기·시험·표현에 재능이 있다고 보는 길성. 배움과 기록에서 빛을 발해요." },
+    { key: "학당귀인", tag: "귀인·길성", desc: "배움과 집중력, 자격운을 뒷받침해 주는 귀인. 공부·시험·자격증 준비에 힘을 보태요." },
+    { key: "도화살", tag: "특징살", desc: "사람을 끄는 매력과 인기의 별. 표현력이 좋고 분위기를 밝히는 힘이 있어요." },
+    { key: "홍염살", tag: "특징살", desc: "타고난 매력과 친화력으로 사람들의 시선을 끄는 별. 인기와 분위기 메이킹에 강해요." },
+    { key: "역마살", tag: "특징살", desc: "움직임과 변화를 즐기는 별. 여행·이동·새 도전에서 기회를 찾아요." },
+    { key: "화개살", tag: "특징살", desc: "예술·철학처럼 깊이 파고드는 별. 혼자만의 시간에서 영감과 안정을 얻어요." },
+    { key: "장성살", tag: "특징살", desc: "리더십과 추진력이 살아 있는 별. 무리 가운데 중심을 잡고 방향을 이끄는 힘이 있어요." },
+    { key: "반안살", tag: "특징살", desc: "승진과 안정, 한 계단 성장을 돕는 별. 차근차근 자리를 넓혀 가는 흐름에 잘 어울려요." },
+    { key: "괴강살", tag: "특징살", desc: "카리스마와 결단력이 강한 별. 큰일을 맡아도 흔들리지 않는 큰 그릇의 기운이에요." },
+    { key: "백호대살", tag: "특징살", desc: "강한 에너지와 돌파력이 돋보이는 별. 추진력이 좋은 만큼 속도 조절과 안전 챙기기를 함께 기억해요." },
+    { key: "양인살", tag: "특징살", desc: "추진력과 승부욕, 강한 의지를 가진 별. 목표를 향해 밀고 나가는 힘이 있어요." }
   ];
 
   const EL_META = {
@@ -1799,11 +1796,11 @@
       return (
         '<div class="shinsal-card ' + (info.present ? 'on' : 'off') + '">' +
           '<div class="shinsal-head">' +
-            '<span class="shinsal-name">' + m.key + '</span>' +
+            '<span class="shinsal-name">' + m.key + '<span class="shinsal-tag">' + m.tag + '</span></span>' +
             '<span class="shinsal-state">' + (info.present ? '있음 ✓' : '없음') + '</span>' +
           '</div>' +
-          (info.present ? '<p class="shinsal-where">' + info.where.join(" · ") + '</p>' : '') +
           '<p class="shinsal-desc">' + m.desc + '</p>' +
+          (info.present ? '<p class="shinsal-where">' + info.where.join(" · ") + '에 자리해요</p>' : '') +
         '</div>'
       );
     }).join("");
