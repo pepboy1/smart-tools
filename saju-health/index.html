@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>오행 웰니스 · 사주 영양 루틴</title>
+<title>맞춤사주 · 내 오행 웰빙 루틴</title>
 <style>
   :root {
     --bg: #FAF9F6;
@@ -64,9 +64,9 @@
   }
   h1 {
     font-family: "Hahmlet", "Pretendard", serif;
-    font-size: 26px;
+    font-size: 36px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     margin: 0 0 6px;
   }
   .lead {
@@ -102,7 +102,7 @@
     color: var(--text);
     box-shadow: var(--shadow);
   }
-  /* 6탭 3×2 균형 배치: 1줄 오행 진단·사주 점수·오늘운세 / 2줄 2027 신년운세·오늘뭐먹지?·행운템 */
+  /* 6탭 3×2 균형 배치: 1줄 오행 진단·사주 점수·오늘운세 / 2줄 신년운세·오늘뭐먹지?·행운템 */
   .panel { display: none; }
   .panel.active { display: block; }
   .card {
@@ -522,8 +522,9 @@
     cursor: pointer; margin-bottom: 12px;
   }
   .back-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .sit-panel { margin-top: 14px; display: none; }
+  .sit-panel { margin-top: 14px; display: none; grid-column: 1 / -1; }
   .sit-panel.open { display: block; }
+  .sit-chips > .sit-panel { margin-top: 0; }
   .sit-note {
     font-size: 16.5px; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--border);
     border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; line-height: 1.45; font-weight: 600;
@@ -571,11 +572,11 @@
 
   /* Senior-friendly legibility & max text inside buttons */
   body { font-size: 18px; line-height: 1.62; }
-  h1 { font-size: 29px !important; line-height: 1.3; }
+  h1 { font-size: 42px !important; font-weight: 800 !important; line-height: 1.15; letter-spacing: -0.03em; }
   h2 { font-size: 23px !important; line-height: 1.35; }
   .lead { font-size: 18.5px !important; line-height: 1.55; }
   .sub { font-size: 17px !important; line-height: 1.55; }
-  .tab-btn { font-size: 17.5px !important; padding: 11px 4px !important; letter-spacing: -0.03em; white-space: nowrap; }
+  .tab-btn { font-size: 19px !important; padding: 11px 4px !important; letter-spacing: -0.035em; white-space: nowrap; }
   .cta { font-size: 22.5px !important; padding: 12px 10px !important; letter-spacing: -0.01em; }
   .btn-link { font-size: 21.5px !important; padding: 10px 12px !important; line-height: 1.2; font-weight: 800 !important; }
   .sit-btn { padding: 12px 14px !important; }
@@ -745,28 +746,29 @@
   .fs-space-desc { font-size: 16px; color: var(--text); margin: 0; line-height: 1.55; word-break: keep-all; }
 
   @media (max-width: 480px) {
-    .tab-btn { font-size: 15px !important; padding: 10px 3px !important; letter-spacing: -0.04em; }
+    .tab-btn { font-size: 18px !important; padding: 10px 2px !important; letter-spacing: -0.045em; }
   }
   @media (max-width: 400px) {
-    .tab-btn { font-size: 14px !important; padding: 10px 2px !important; letter-spacing: -0.045em; }
+    .tabs { gap: 5px; padding: 4px; }
+    .tab-btn { font-size: 18px !important; padding: 10px 1px !important; letter-spacing: -0.05em; }
   }
   @media (max-width: 340px) {
-    .tab-btn { font-size: 13px !important; padding: 10px 1px !important; letter-spacing: -0.05em; }
+    .tab-btn { font-size: 16px !important; padding: 10px 0 !important; letter-spacing: -0.055em; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>오행 웰니스 · 사주 영양 루틴</h1>
-    <p class="lead">재미로 보는 오행 성향 × 생활습관 체크 · 생년월일은 기기 안에서만 계산해요(서버 무저장)</p>
+    <h1>맞춤사주</h1>
+    <p class="lead">내 오행 웰빙 루틴 · 재미로 보는 오행 성향 × 생활습관 체크 · 생년월일은 기기 안에서만 계산해요(서버 무저장)</p>
   </header>
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="diag" role="tab" aria-selected="true">오행 진단</button>
     <button class="tab-btn" data-tab="score" role="tab" aria-selected="false">사주 점수</button>
     <button class="tab-btn" data-tab="today" role="tab" aria-selected="false">오늘운세</button>
-    <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027 신년운세</button>
+    <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">신년운세</button>
     <button class="tab-btn" data-tab="food" role="tab" aria-selected="false">오늘뭐먹지?</button>
     <button class="tab-btn" data-tab="fengshui" role="tab" aria-selected="false">행운템</button>
   </nav>
@@ -906,12 +908,6 @@
         </div>
       </div>
 
-      <div class="card" id="fengshuiCtaCard">
-        <h2>기운을 북돋아 주는 행운템 · 인테리어</h2>
-        <p class="sub">운수대통 인테리어와 재물·연애·사업·건강운 행운 소품은 새로 추가한 <strong>행운템</strong> 탭에서 한눈에 볼 수 있어요.</p>
-        <button type="button" class="next-tab-btn" data-next="fengshui">🍀 행운템 보기 →</button>
-      </div>
-
       <div class="score-cta-card">
         <button type="button" class="score-cta-btn" id="goScoreBtn">내 사주 6대 점수 보기 →</button>
         <p class="score-cta-sub">십신 · 살 · 귀인으로 보는 재물 · 연애 · 사업 · 건강 · 인간관계 · 명예 6축 점수</p>
@@ -1048,10 +1044,10 @@
     <button type="button" class="next-tab-btn" data-next="fengshui">다음: 행운템 보기 →</button>
   </section>
 
-  <!-- TAB 6: 행운템 (운수대통 인테리어 · 행운 소품) -->
+  <!-- TAB 6: 행운템 (운수대통 행운템 · 행운 소품) -->
   <section id="panel-fengshui" class="panel">
     <div class="card">
-      <h2>운수대통 인테리어 · 만사형통 풍수 인테리어</h2>
+      <h2>운수대통 행운템 · 풍수 인테리어</h2>
       <p class="sub">내 사주에서 부족한 오행(상위 2개)에 맞춰 집에 두면 좋은 소품·가구와 추천 위치를 골라 드려요. 재미·참고용 풍수 팁이에요.</p>
       <div class="interior-sub" id="fsWeakSub"></div>
       <div id="fsWeakBox"></div>
@@ -1130,7 +1126,7 @@
   </div>
 
   <footer>
-    오행 웰니스 MVP 초안 · 입력 정보 서버 미저장<br>
+    맞춤사주 MVP 초안 · 입력 정보 서버 미저장<br>
     이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   </footer>
 </div>
@@ -1670,7 +1666,7 @@
   function renderFengshuiTab(weakEls) {
     const els = (weakEls && weakEls.length) ? weakEls.slice(0, 2) : ["목", "수"];
     const sub = document.getElementById("fsWeakSub");
-    if (sub) sub.textContent = "부족한 " + els.join(" · ") + " 기운 보완 인테리어 (사주 참고용)";
+    if (sub) sub.textContent = "부족한 " + els.join(" · ") + " 기운 보완 행운템 (사주 참고용)";
     const box = document.getElementById("fsWeakBox");
     if (!box) return;
     box.innerHTML = els.map(el => {
@@ -1685,7 +1681,7 @@
             '<div class="supp-item" style="margin-top:8px;">' +
               '<div class="supp-head"><span class="supp-name">' + it.name + '</span></div>' +
               '<p class="supp-desc">' + it.desc + '</p>' +
-              '<a class="btn-link" href="' + coupangSearch(it.q) + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기 ↗</a>' +
+              '<a class="btn-link" href="' + coupangSearch(it.q) + '" target="_blank" rel="noopener sponsored">보러가기 ↗</a>' +
             '</div>'
           )).join("") +
         '</div>'
@@ -1823,7 +1819,7 @@
         "강점: " + topA.name + " / 보완: " + bottomA.name,
         "살·귀인: " + (presentSal.length ? presentSal.join(", ") : "없음"),
         "십신: " + tgLine,
-        "※ 생년월일 미포함 · 재미로 보는 오행 웰니스 (의학적 진단 아님)",
+        "※ 생년월일 미포함 · 재미로 보는 맞춤사주 (의학적 진단 아님)",
         "https://pepboy1.github.io/smart-tools/saju-health/"
       ].join("\n");
       try {
@@ -2023,7 +2019,7 @@
           '<span class="supp-tag">' + item.tag + '</span>' +
         '</div>' +
         '<p class="supp-desc">' + item.desc + '</p>' +
-        '<a class="btn-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener">쿠팡에서 보기 ↗</a>' +
+        '<a class="btn-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener">보러가기 ↗</a>' +
       '</div>'
     );
   }
@@ -2246,7 +2242,7 @@
         '</div>' +
         '<div class="month-supp">' +
           '<strong>✨ 이달의 행운 소품·액세서리:</strong> ' + item.title + ' — ' + item.body +
-          '<div style="margin-top:10px;"><a class="btn-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기 ↗</a></div>' +
+          '<div style="margin-top:10px;"><a class="btn-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener sponsored">보러가기 ↗</a></div>' +
         '</div>' +
       '</div>'
     )).join("");
@@ -2364,7 +2360,7 @@
           '<div class="supp-item" style="margin-top:10px;">' +
             '<div class="supp-head"><span class="supp-name">🍵 [' + el + '] ' + d.tea.name + '</span></div>' +
             '<p class="supp-desc">' + d.tea.desc + '</p>' +
-            '<a class="btn-link" href="' + coupangSearch(d.tea.q) + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기 ↗</a>' +
+            '<a class="btn-link" href="' + coupangSearch(d.tea.q) + '" target="_blank" rel="noopener sponsored">보러가기 ↗</a>' +
           '</div>' +
           '<div class="supp-item" style="margin-top:8px;">' +
             '<div class="supp-head"><span class="supp-name">🥬 [' + el + '] ' + d.ingredient.name + '</span></div>' +
@@ -2393,7 +2389,7 @@
         '<div class="supp-item" style="margin-top:8px;">' +
           '<div class="supp-head"><span class="supp-name">' + it.name + '</span></div>' +
           '<p class="supp-desc">' + it.desc + '</p>' +
-          '<a class="btn-link" href="' + coupangSearch(it.q) + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기 ↗</a>' +
+          '<a class="btn-link" href="' + coupangSearch(it.q) + '" target="_blank" rel="noopener sponsored">보러가기 ↗</a>' +
         '</div>'
       )).join("");
       fsLuckPanel.classList.add("open");
@@ -2461,7 +2457,7 @@
     });
   }
 
-  // 상황·관심별 버튼형 토글
+  // 상황·관심별 버튼형 토글 (누른 버튼 바로 아래에 인라인으로 펼침)
   const sitPanel = document.getElementById("sitPanel");
   const sitContent = document.getElementById("sitContent");
   let activeSit = null;
@@ -2473,7 +2469,7 @@
           '<span class="supp-tag" style="' + (isPrem ? 'background:#f5ede0;color:#8c5a20;' : '') + '">' + item.price + '</span>' +
         '</div>' +
         '<p class="supp-desc">' + item.desc + '</p>' +
-        '<a class="btn-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener">쿠팡에서 보기 ↗</a>' +
+        '<a class="btn-link" href="' + coupangSearch(item.q) + '" target="_blank" rel="noopener">보러가기 ↗</a>' +
       '</div>'
     );
   }
@@ -2495,6 +2491,8 @@
         '<div class="supp-list">' + d.daily.map(it => renderSitCard(it, false)).join("") + '</div>' +
         '<div class="tier-label"><span class="tier-badge prem">2순위</span> 프리미엄 집중 (10만 원 이상)</div>' +
         '<div class="supp-list">' + d.premium.map(it => renderSitCard(it, true)).join("") + '</div>';
+      // 누른 버튼 바로 아래로 패널을 옮겨 펼친다 (2열 그리드에서는 grid-column: 1 / -1 로 행 전체 아래)
+      btn.insertAdjacentElement("afterend", sitPanel);
       sitPanel.classList.add("open");
     });
   });
