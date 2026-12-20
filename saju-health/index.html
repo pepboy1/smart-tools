@@ -607,6 +607,52 @@
   .check-tile { font-size: 18.5px !important; }
   .streak-badge { font-size: 16.5px !important; }
   .sit-note, .disclaimer, .footer-note { font-size: 16.5px !important; line-height: 1.55; }
+
+  /* 게임 스탯(능력치) 카드 - 공유·캡처용 */
+  .stat-card {
+    background: linear-gradient(155deg, #17231e 0%, #243b31 100%);
+    color: #f6f3ec;
+    border: 1px solid #355447;
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(23, 35, 30, 0.18);
+  }
+  .stat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .stat-kicker { font-size: 14.5px; color: #9ecbb6; font-weight: 700; letter-spacing: 0.04em; margin: 0 0 4px; }
+  .stat-title { font-size: 23px; font-weight: 800; margin: 0; color: #fff; line-height: 1.3; }
+  .stat-badge {
+    background: #f4c45d; color: #241b06;
+    font-size: 22px; font-weight: 900;
+    padding: 6px 14px; border-radius: 12px;
+    min-width: 58px; text-align: center; line-height: 1.1;
+    box-shadow: 0 3px 10px rgba(244, 196, 93, 0.35);
+  }
+  .stat-badge small { display: block; font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .stat-radar-wrap { display: flex; justify-content: center; margin: 8px 0 12px; }
+  .stat-list { display: grid; gap: 9px; margin-top: 6px; }
+  .stat-row { display: grid; grid-template-columns: 92px 1fr 48px; align-items: center; gap: 8px; }
+  .stat-name { font-size: 17px; font-weight: 700; color: #eef5f1; white-space: nowrap; }
+  .stat-track { height: 14px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+  .stat-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .stat-grade { font-size: 16.5px; font-weight: 800; text-align: right; color: #f4c45d; }
+  .stat-desc { font-size: 15.5px; color: #cde0d6; margin: 12px 0 0; line-height: 1.55; }
+  .stat-tip {
+    margin-top: 12px; padding: 11px 13px; border-radius: 12px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+    font-size: 16px; line-height: 1.5; color: #f6f3ec;
+  }
+  .stat-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+  .stat-share-btn {
+    width: 100%; padding: 13px 12px; border-radius: 12px; border: 0;
+    background: #f4c45d; color: #241b06; font-size: 18px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .stat-privacy { font-size: 13.5px; color: #a9c4b8; text-align: center; margin: 8px 0 0; }
+  .basis-details { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
+  .basis-details summary { font-size: 16.5px; font-weight: 700; color: var(--accent); cursor: pointer; list-style: none; }
+  .basis-details summary::-webkit-details-marker { display: none; }
+  .basis-details p { font-size: 15.5px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
 </style>
 </head>
 <body>
@@ -702,7 +748,28 @@
         <div class="summary-box" id="summaryBox"></div>
         <button type="button" class="fortune-toggle-btn" id="sajuDetailBtn">사주 해석 자세히 보기 ▼</button>
         <div class="fortune-detail" id="sajuDetailBox"></div>
-        <p class="sub" style="margin:10px 0 0; font-size: 15.5px;">※ 간이 계산이라 정통 만세력과 일부 다를 수 있어요.</p>
+        <details class="basis-details">
+          <summary>계산 기준 보기 ▾</summary>
+          <p>· 연주/월주는 절기(입춘 등) 기준 간이 계산을 사용합니다.<br>· 태어난 시각을 모르면 시주를 뺀 3기둥(6글자)으로 집계합니다.<br>· 재미와 생활습관 참고용이며 정통 만세력과 일부 다를 수 있어요.</p>
+        </details>
+      </div>
+
+      <div class="stat-card" id="statCard">
+        <div class="stat-head">
+          <div>
+            <p class="stat-kicker">내 오행 능력치 카드 (공유용)</p>
+            <h2 class="stat-title" id="statTitle">균형 잡힌 생활가</h2>
+          </div>
+          <div class="stat-badge" id="statBadge">A<small>종합</small></div>
+        </div>
+        <div class="stat-radar-wrap" id="statRadar"></div>
+        <div class="stat-list" id="statBars"></div>
+        <p class="stat-desc" id="statDesc"></p>
+        <div class="stat-tip" id="statTip"></div>
+        <div class="stat-actions">
+          <button type="button" class="stat-share-btn" id="statCopyBtn">능력치 결과 복사해서 공유하기</button>
+        </div>
+        <p class="stat-privacy">※ 생년월일은 카드에 표시되지 않아요. 캡처·복사해서 편하게 공유하세요.</p>
       </div>
 
       <div class="card">
@@ -1400,6 +1467,125 @@
     );
   }
 
+  function renderGameStats(counts, total, dp, weakEl, strongEl, hasHour) {
+    const STAT_META = {
+      "목": { name: "성장·추진", el: "목(木)", color: "#4da37c" },
+      "화": { name: "열정·활력", el: "화(火)", color: "#e06d53" },
+      "토": { name: "안정·끈기", el: "토(土)", color: "#d4a44d" },
+      "금": { name: "결단·집중", el: "금(金)", color: "#b6c2cf" },
+      "수": { name: "지혜·회복", el: "수(水)", color: "#5d90b8" }
+    };
+    const TITLE_MAP = {
+      "목": "새싹을 틔우는 개척가",
+      "화": "분위기를 밝히는 열정가",
+      "토": "중심을 잡는 든든한 설계가",
+      "금": "핵심을 짚는 단정한 전략가",
+      "수": "흐름을 읽는 유연한 지혜가"
+    };
+    const SUB_MAP = {
+      "목": "아이디어와 실행력을",
+      "화": "에너지와 표현력을",
+      "토": "신뢰와 생활 리듬을",
+      "금": "정리력과 결단력을",
+      "수": "사고력과 회복력을"
+    };
+    const order = ["목", "화", "토", "금", "수"];
+    const maxCnt = Math.max(...order.map(k => counts[k]), 1);
+    const scoreOf = (cnt) => {
+      const ratio = cnt / total;
+      return Math.max(35, Math.min(98, Math.round(45 + ratio * 125)));
+    };
+    const gradeOf = (s) => {
+      if (s >= 90) return "SS";
+      if (s >= 80) return "S";
+      if (s >= 70) return "A";
+      if (s >= 58) return "B";
+      return "C";
+    };
+
+    const scores = {};
+    order.forEach(k => { scores[k] = scoreOf(counts[k]); });
+    const present = order.filter(k => counts[k] > 0).length;
+    const balanceScore = Math.round(
+      (order.reduce((acc, k) => acc + scores[k], 0) / 5) * 0.65 + (present / 5) * 35
+    );
+    const ovGrade = balanceScore >= 84 ? "S" : balanceScore >= 74 ? "A" : balanceScore >= 64 ? "B" : "C";
+
+    const dayEl = STEM_EL[dp.stem];
+    const titleEl = TITLE_MAP[strongEl] || TITLE_MAP[dayEl];
+    document.getElementById("statTitle").textContent = titleEl;
+    document.getElementById("statBadge").innerHTML = ovGrade + '<small>균형 ' + balanceScore + '</small>';
+
+    // SVG 오각형 레이더 차트
+    const cx = 130, cy = 122, R = 82;
+    const pt = (idx, scale) => {
+      const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
+      return [cx + R * scale * Math.cos(ang), cy + R * scale * Math.sin(ang)];
+    };
+    const polyStr = (scaleFn) => order.map((k, i) => pt(i, scaleFn(k)).map(v => v.toFixed(1)).join(",")).join(" ");
+    const gridPolys = [0.25, 0.5, 0.75, 1].map(sc =>
+      '<polygon points="' + polyStr(() => sc) + '" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>'
+    ).join("");
+    const axes = order.map((_, i) => {
+      const [x, y] = pt(i, 1);
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>';
+    }).join("");
+    const dataPoly = '<polygon points="' + polyStr(k => scores[k] / 100) + '" fill="rgba(244,196,93,0.34)" stroke="#f4c45d" stroke-width="2.5"/>';
+    const dots = order.map((k, i) => {
+      const [x, y] = pt(i, scores[k] / 100);
+      return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.2" fill="' + STAT_META[k].color + '" stroke="#fff" stroke-width="1.2"/>';
+    }).join("");
+    const labels = order.map((k, i) => {
+      const [x, y] = pt(i, 1.24);
+      return '<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" fill="#eef5f1" font-size="13.5" font-weight="700">' + STAT_META[k].name.split("·")[0] + '(' + k + ')</text>';
+    }).join("");
+    document.getElementById("statRadar").innerHTML =
+      '<svg width="260" height="242" viewBox="0 0 260 242" role="img" aria-label="오행 능력치 레이더 차트">' +
+      gridPolys + axes + dataPoly + dots + labels + '</svg>';
+
+    // 스탯 바 + 등급
+    document.getElementById("statBars").innerHTML = order.map(k => {
+      const s = scores[k];
+      const g = gradeOf(s);
+      return (
+        '<div class="stat-row">' +
+          '<span class="stat-name">' + STAT_META[k].name + '</span>' +
+          '<div class="stat-track"><div class="stat-fill" style="width:' + s + '%;background:' + STAT_META[k].color + '"></div></div>' +
+          '<span class="stat-grade">' + g + '</span>' +
+        '</div>'
+      );
+    }).join("");
+
+    document.getElementById("statDesc").textContent =
+      '산정 근거: ' + (hasHour ? '4기둥 8글자' : '3기둥 6글자(시주 미입력)') +
+      ' 중 ' + EL_META[strongEl].label + '이 가장 강해 ' + SUB_MAP[strongEl] +
+      ' 타고난 무기로 쓰는 유형입니다. (오행 분포 기반 재미 지표)';
+    document.getElementById("statTip").innerHTML =
+      '<strong>채워 주면 좋은 스탯: ' + STAT_META[weakEl].name + ' (' + EL_META[weakEl].label + ')</strong><br>' +
+      '아래 추천 영양 루틴과 식단에서 이 기운을 편하게 보충할 수 있어요.';
+
+    const copyBtn = document.getElementById("statCopyBtn");
+    copyBtn.onclick = async () => {
+      const lines = [
+        "[오행 능력치 카드] " + titleEl + " (균형 " + ovGrade + "등급 · " + balanceScore + "점)",
+        ...order.map(k => "- " + STAT_META[k].name + "(" + k + "): " + gradeOf(scores[k]) + " (" + scores[k] + ")"),
+        "강점 기운: " + EL_META[strongEl].label + " / 보완 포인트: " + STAT_META[weakEl].label,
+        "※ 생년월일 미포함 · 재미로 보는 오행 웰니스",
+        "https://pepboy1.github.io/smart-tools/saju-health/"
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(lines);
+        copyBtn.textContent = "복사 완료! 원하는 곳에 붙여넣으세요 ✓";
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = lines; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+        copyBtn.textContent = "복사 완료! 원하는 곳에 붙여넣으세요 ✓";
+      }
+      setTimeout(() => { copyBtn.textContent = "능력치 결과 복사해서 공유하기"; }, 2400);
+    };
+  }
+
   function renderAll() {
     const parts = (birthInput.value || "1990-05-15").split("-").map(Number);
     const y = parts[0] || 1990, m = parts[1] || 5, d = parts[2] || 15;
@@ -1447,6 +1633,7 @@
     if (typeof window.renderFoodTab === 'function') window.renderFoodTab(sorted.slice(0, 2));
     const strongEl = sorted[sorted.length - 1];
     const dayEl = STEM_EL[dp.stem];
+    renderGameStats(counts, total, dp, weakEl, strongEl, hp !== null);
 
     document.getElementById("summaryBox").innerHTML =
       '태어난 날의 기운(일간)은 <strong>' + STEMS_KR[dp.stem] + '(' + EL_META[dayEl].label + ')</strong>이며, ' +
