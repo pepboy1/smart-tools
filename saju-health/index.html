@@ -76,7 +76,7 @@
   }
   .tabs {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 8px;
     background: var(--surface-soft);
     padding: 5px;
@@ -102,6 +102,9 @@
     color: var(--text);
     box-shadow: var(--shadow);
   }
+  /* 5탭 배치: 1줄 오행 진단·사주 점수·오늘운세(2칸씩) / 2줄 2027 신년운세·오늘뭐먹지?(3칸씩) */
+  .tab-btn[data-tab="diag"], .tab-btn[data-tab="score"], .tab-btn[data-tab="today"] { grid-column: span 2; }
+  .tab-btn[data-tab="year"], .tab-btn[data-tab="food"] { grid-column: span 3; }
   .panel { display: none; }
   .panel.active { display: block; }
   .card {
@@ -608,8 +611,8 @@
   .streak-badge { font-size: 16.5px !important; }
   .sit-note, .disclaimer, .footer-note { font-size: 16.5px !important; line-height: 1.55; }
 
-  /* 게임 스탯(능력치) 카드 - 공유·캡처용 */
-  .stat-card {
+  /* 사주 점수(십신·살·귀인 6축) 공유·캡처용 카드 */
+  .score-card {
     background: linear-gradient(155deg, #17231e 0%, #243b31 100%);
     color: #f6f3ec;
     border: 1px solid #355447;
@@ -618,41 +621,113 @@
     margin-bottom: 14px;
     box-shadow: 0 8px 24px rgba(23, 35, 30, 0.18);
   }
-  .stat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-  .stat-kicker { font-size: 14.5px; color: #9ecbb6; font-weight: 700; letter-spacing: 0.04em; margin: 0 0 4px; }
-  .stat-title { font-size: 23px; font-weight: 800; margin: 0; color: #fff; line-height: 1.3; }
-  .stat-badge {
+  .score-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .score-kicker { font-size: 15px; color: #9ecbb6; font-weight: 700; letter-spacing: 0.04em; margin: 0 0 4px; }
+  .score-title { font-size: 24px; font-weight: 800; margin: 0; color: #fff; line-height: 1.3; }
+  .score-badge {
     background: #f4c45d; color: #241b06;
-    font-size: 22px; font-weight: 900;
-    padding: 6px 14px; border-radius: 12px;
-    min-width: 58px; text-align: center; line-height: 1.1;
+    font-size: 24px; font-weight: 900;
+    padding: 6px 12px; border-radius: 12px;
+    min-width: 68px; text-align: center; line-height: 1.1;
     box-shadow: 0 3px 10px rgba(244, 196, 93, 0.35);
   }
-  .stat-badge small { display: block; font-size: 12px; font-weight: 700; margin-top: 2px; }
-  .stat-radar-wrap { display: flex; justify-content: center; margin: 8px 0 12px; }
-  .stat-list { display: grid; gap: 9px; margin-top: 6px; }
-  .stat-row { display: grid; grid-template-columns: 92px 1fr 48px; align-items: center; gap: 8px; }
-  .stat-name { font-size: 17px; font-weight: 700; color: #eef5f1; white-space: nowrap; }
-  .stat-track { height: 14px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
-  .stat-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-  .stat-grade { font-size: 16.5px; font-weight: 800; text-align: right; color: #f4c45d; }
-  .stat-desc { font-size: 15.5px; color: #cde0d6; margin: 12px 0 0; line-height: 1.55; }
-  .stat-tip {
-    margin-top: 12px; padding: 11px 13px; border-radius: 12px;
-    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
-    font-size: 16px; line-height: 1.5; color: #f6f3ec;
+  .score-badge small { display: block; font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+  .score-radar-wrap { display: flex; justify-content: center; margin: 6px 0 12px; }
+  .score-list { display: grid; gap: 12px; margin-top: 6px; }
+  .score-item { display: grid; gap: 4px; }
+  .score-row { display: grid; grid-template-columns: 104px 1fr 62px; align-items: center; gap: 8px; }
+  .score-name { font-size: 18px; font-weight: 800; color: #eef5f1; white-space: nowrap; }
+  .score-track { height: 15px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+  .score-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .score-num { font-size: 18.5px; font-weight: 900; text-align: right; color: #f4c45d; white-space: nowrap; }
+  .score-basis { font-size: 15.5px; color: #cde0d6; margin: 0; line-height: 1.45; padding-left: 2px; }
+  .score-desc { font-size: 16.5px; color: #cde0d6; margin: 14px 0 0; line-height: 1.55; }
+  .score-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+  .score-share-btn {
+    width: 100%; padding: 14px 12px; border-radius: 12px; border: 0;
+    background: #f4c45d; color: #241b06; font-size: 19px; font-weight: 800;
+    cursor: pointer; font-family: inherit; line-height: 1.25;
   }
-  .stat-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
-  .stat-share-btn {
-    width: 100%; padding: 13px 12px; border-radius: 12px; border: 0;
-    background: #f4c45d; color: #241b06; font-size: 18px; font-weight: 800;
-    cursor: pointer; font-family: inherit;
+  .score-privacy { font-size: 14px; color: #a9c4b8; text-align: center; margin: 8px 0 0; line-height: 1.45; }
+  .score-card .basis-details { border-top: 1px dashed rgba(255,255,255,0.22); margin-top: 14px; padding-top: 12px; }
+  .score-card .basis-details summary { color: #f4c45d; font-size: 17px; }
+  .score-card .basis-details p, .score-card .basis-details li { color: #d9e6df; font-size: 15.5px; line-height: 1.6; }
+  .score-card .basis-details ul { margin: 8px 0 0; padding-left: 18px; }
+  .score-sample-note {
+    background: var(--warn-bg); color: var(--warn-ink);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; font-size: 17px; font-weight: 600; line-height: 1.5;
+    margin-bottom: 12px;
   }
-  .stat-privacy { font-size: 13.5px; color: #a9c4b8; text-align: center; margin: 8px 0 0; }
+
+  /* 십신(十神) 구성 */
+  .sipshin-day {
+    background: var(--accent-soft); color: var(--text);
+    border-radius: 12px; padding: 11px 13px; font-size: 18px; font-weight: 700;
+    margin-bottom: 10px; line-height: 1.5;
+  }
+  .sipshin-grid { display: grid; gap: 8px; }
+  .sipshin-group { border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; background: var(--bg); }
+  .sipshin-group-title {
+    font-size: 17.5px; font-weight: 800; color: var(--accent);
+    margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .sipshin-group-count { color: var(--text); white-space: nowrap; }
+  .sipshin-line { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sipshin-god {
+    font-size: 16.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    background: var(--surface-soft); color: var(--muted); white-space: nowrap;
+  }
+  .sipshin-god.on { background: var(--accent); color: var(--accent-ink); }
+  .sipshin-group-desc { font-size: 15.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
+
+  /* 살·귀인 카드 */
+  .shinsal-grid { display: grid; gap: 10px; }
+  .shinsal-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px; background: var(--bg); }
+  .shinsal-card.on { border-color: var(--accent); background: var(--accent-soft); }
+  .shinsal-card.off { opacity: 0.66; }
+  .shinsal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .shinsal-name { font-size: 19.5px; font-weight: 800; line-height: 1.3; }
+  .shinsal-tag { font-size: 14.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+  .shinsal-card.on .shinsal-tag { color: var(--accent); }
+  .shinsal-state {
+    font-size: 15px; font-weight: 800; padding: 4px 11px; border-radius: 999px;
+    background: var(--surface-soft); color: var(--muted); white-space: nowrap;
+  }
+  .shinsal-card.on .shinsal-state { background: var(--accent); color: var(--accent-ink); }
+  .shinsal-desc { font-size: 17px; color: var(--text); margin: 0; line-height: 1.55; }
+  .shinsal-where { font-size: 15.5px; color: var(--muted); margin: 6px 0 0; font-weight: 700; }
+  .shinsal-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .shinsal-summary-title { width: 100%; font-size: 17px; font-weight: 800; color: var(--text); margin: 0; }
+  .shinsal-chip {
+    font-size: 17px; font-weight: 800; padding: 6px 13px; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink); white-space: nowrap;
+  }
+  .shinsal-chip.none { background: var(--surface-soft); color: var(--muted); }
+  .shinsal-summary-note { width: 100%; font-size: 15.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* 풀이 화면 하단 점수 보기 CTA */
+  .score-cta-card {
+    background: var(--accent-soft); border: 1.5px solid var(--accent);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+  }
+  .score-cta-btn {
+    width: 100%; min-height: 58px; border: 0; border-radius: 12px;
+    background: var(--accent); color: var(--accent-ink);
+    font-family: inherit; font-size: 22px; font-weight: 800;
+    padding: 12px 10px; cursor: pointer; line-height: 1.25;
+  }
+  .score-cta-btn:active { opacity: 0.9; transform: scale(0.99); }
+  .score-cta-sub { font-size: 17px; color: var(--muted); text-align: center; margin: 8px 0 0; line-height: 1.5; }
+
   .basis-details { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
   .basis-details summary { font-size: 16.5px; font-weight: 700; color: var(--accent); cursor: pointer; list-style: none; }
   .basis-details summary::-webkit-details-marker { display: none; }
   .basis-details p { font-size: 15.5px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
+
+  @media (max-width: 400px) {
+    .tab-btn { font-size: 17px !important; padding: 12px 3px !important; letter-spacing: -0.035em; }
+  }
 </style>
 </head>
 <body>
@@ -664,6 +739,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="diag" role="tab" aria-selected="true">오행 진단</button>
+    <button class="tab-btn" data-tab="score" role="tab" aria-selected="false">사주 점수</button>
     <button class="tab-btn" data-tab="today" role="tab" aria-selected="false">오늘운세</button>
     <button class="tab-btn" data-tab="year" role="tab" aria-selected="false">2027 신년운세</button>
     <button class="tab-btn" data-tab="food" role="tab" aria-selected="false">오늘뭐먹지?</button>
@@ -746,30 +822,13 @@
         <div class="pillars" id="pillarsBox"></div>
         <div id="barsBox"></div>
         <div class="summary-box" id="summaryBox"></div>
+        <div class="shinsal-summary" id="diagShinsalSummary"></div>
         <button type="button" class="fortune-toggle-btn" id="sajuDetailBtn">사주 해석 자세히 보기 ▼</button>
         <div class="fortune-detail" id="sajuDetailBox"></div>
         <details class="basis-details">
           <summary>계산 기준 보기 ▾</summary>
           <p>· 연주/월주는 절기(입춘 등) 기준 간이 계산을 사용합니다.<br>· 태어난 시각을 모르면 시주를 뺀 3기둥(6글자)으로 집계합니다.<br>· 재미와 생활습관 참고용이며 정통 만세력과 일부 다를 수 있어요.</p>
         </details>
-      </div>
-
-      <div class="stat-card" id="statCard">
-        <div class="stat-head">
-          <div>
-            <p class="stat-kicker">내 오행 능력치 카드 (공유용)</p>
-            <h2 class="stat-title" id="statTitle">균형 잡힌 생활가</h2>
-          </div>
-          <div class="stat-badge" id="statBadge">A<small>종합</small></div>
-        </div>
-        <div class="stat-radar-wrap" id="statRadar"></div>
-        <div class="stat-list" id="statBars"></div>
-        <p class="stat-desc" id="statDesc"></p>
-        <div class="stat-tip" id="statTip"></div>
-        <div class="stat-actions">
-          <button type="button" class="stat-share-btn" id="statCopyBtn">능력치 결과 복사해서 공유하기</button>
-        </div>
-        <p class="stat-privacy">※ 생년월일은 카드에 표시되지 않아요. 캡처·복사해서 편하게 공유하세요.</p>
       </div>
 
       <div class="card">
@@ -839,10 +898,58 @@
           <div id="interiorContent"></div>
         </div>
       </div>
+
+      <div class="score-cta-card">
+        <button type="button" class="score-cta-btn" id="goScoreBtn">내 사주 6대 점수 보기 →</button>
+        <p class="score-cta-sub">십신 · 살 · 귀인으로 보는 재물 · 연애 · 사업 · 건강 · 인간관계 · 명예 6축 점수</p>
+      </div>
     </div>
 
     <div class="notice">
       <strong>안내</strong> 사주·오행 해석은 재미와 생활습관 참고용이며 의학적 진단·처방이 아닙니다. 질환이 있거나 복용 중인 약·임신·수유 중이라면 섭취 전 의사·약사와 상담하세요. 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </div>
+  </section>
+
+  <!-- TAB: 사주 점수 (십신·살·귀인 6축 100점) -->
+  <section id="panel-score" class="panel">
+    <div class="score-sample-note hidden" id="scoreSampleNote">지금은 <strong>예시 생년월일(1990-05-15)</strong> 기준이에요. 위 <strong>오행 진단</strong> 탭에서 내 생년월일을 골라 주세요.</div>
+
+    <div class="score-card" id="scoreCard">
+      <div class="score-head">
+        <div>
+          <p class="score-kicker">십신 · 살 · 귀인 6축 100점</p>
+          <h2 class="score-title" id="scoreTitle">내 사주 6대 점수</h2>
+        </div>
+        <div class="score-badge" id="scoreBadge">00<small>종합</small></div>
+      </div>
+      <div class="score-radar-wrap" id="scoreRadar"></div>
+      <div class="score-list" id="scoreBars"></div>
+      <p class="score-desc" id="scoreDesc"></p>
+      <div class="score-actions">
+        <button type="button" class="score-share-btn" id="scoreCopyBtn">사주 점수 복사해서 공유하기</button>
+      </div>
+      <p class="score-privacy">※ 생년월일은 카드에 표시되지 않아요. 캡처·복사해서 편하게 공유하세요.</p>
+      <details class="basis-details">
+        <summary>계산 기준 보기 ▾</summary>
+        <div id="scoreBasis"></div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>내 십신(十神) 구성</h2>
+      <p class="sub">일간(태어난 날 천간)을 기준으로 본 기운의 역할이에요.</p>
+      <div class="sipshin-day" id="sipshinDay"></div>
+      <div class="sipshin-grid" id="sipshinBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>내 살 · 귀인 (신살 · 길성)</h2>
+      <p class="sub">원국 지지에 들어 있으면 카드에 표시돼요. 재미·참고용 해석이에요.</p>
+      <div class="shinsal-grid" id="shinsalBox"></div>
+    </div>
+
+    <div class="notice">
+      사주 점수와 살·귀인 해석은 십신·신살·오행 분포를 바탕으로 재미와 참고로 보는 지표이며, 의학적 진단이나 미래를 단정하는 내용이 아닙니다. 건강·활력 점수는 생활 리듬을 돌아보는 참고용이에요.
     </div>
   </section>
 
@@ -961,6 +1068,37 @@
   const BRANCHES = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
   const BRANCHES_KR = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
   const BRANCH_EL = ["수","토","목","목","토","화","화","토","금","금","토","수"];
+
+  // ── 십신(十神) · 살/귀인(神殺·吉星) · 6축 점수 데이터 ──
+  const EL_CYCLE = ["목","화","토","금","수"];
+  const TEN_GODS = ["비견","겁재","식신","상관","편재","정재","편관","정관","편인","정인"];
+  const TEN_GOD_GROUPS = [
+    { key: "비겁", gods: ["비견","겁재"], desc: "나와 같은 기운 · 자아·추진력" },
+    { key: "식상", gods: ["식신","상관"], desc: "내가 내보내는 기운 · 표현·재능" },
+    { key: "재성", gods: ["편재","정재"], desc: "내가 다스리는 기운 · 재물·현실감각" },
+    { key: "관성", gods: ["편관","정관"], desc: "나를 다스리는 기운 · 직장·명예" },
+    { key: "인성", gods: ["편인","정인"], desc: "나를 도와주는 기운 · 배움·안정" }
+  ];
+  // 지지 본기 천간 인덱스: 子癸 丑己 寅甲 卯乙 辰戊 巳丙 午丁 未己 申庚 酉辛 戌戊 亥壬
+  const BRANCH_MAIN = [9,5,0,1,4,2,3,5,6,7,4,8];
+  // 천을귀인(일간 기준): 甲戊庚 丑未 / 乙己 子申 / 丙丁 亥酉 / 壬癸 卯巳 / 辛 寅午
+  const CHEONEUL_BY_STEM = [[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[2,6],[3,5],[3,5]];
+  // 문창귀인(일간 기준): 甲巳 乙午 丙戊申 丁己酉 庚亥 辛子 壬寅 癸卯
+  const MUNCHANG_BY_STEM = [5,6,8,9,8,9,11,0,2,3];
+  // 도화·역마·화개살: 연지·일지 삼합 기준 → 원국 지지에서 찾을 글자(지지 인덱스)
+  // 申子辰→酉·寅·辰 / 寅午戌→卯·申·戌 / 巳酉丑→午·亥·丑 / 亥卯未→子·巳·未
+  const SAMHAP_SAL = {
+    "도화살": [9,6,3,0,9,6,3,0,9,6,3,0],
+    "역마살": [2,11,8,5,2,11,8,5,2,11,8,5],
+    "화개살": [4,1,10,7,4,1,10,7,4,1,10,7]
+  };
+  const SHINSAL_META = [
+    { key: "천을귀인", tag: "귀인·길성", desc: "어려울 때마다 도와주는 귀한 사람이 따라준다고 보는 대표 길성. 위기에서 손을 내밀어 주는 인연이에요." },
+    { key: "문창귀인", tag: "귀인·길성", desc: "공부·글쓰기·시험·표현에 재능이 있다고 보는 길성. 배움과 기록에서 빛을 발해요." },
+    { key: "도화살", tag: "특징살", desc: "사람을 끄는 매력과 인기의 별. 표현력이 좋고 분위기를 밝히는 힘이 있어요." },
+    { key: "역마살", tag: "특징살", desc: "움직임과 변화를 즐기는 별. 여행·이동·새 도전에서 기회를 찾아요." },
+    { key: "화개살", tag: "특징살", desc: "예술·철학처럼 깊이 파고드는 별. 혼자만의 시간에서 영감과 안정을 얻어요." }
+  ];
 
   const EL_META = {
     "목": {
@@ -1291,6 +1429,242 @@
     return { stem: mod(ziStem + hourBranch, 10), branch: hourBranch };
   }
 
+  // 십신: 일간 기준으로 오행 생극·음양 관계 판정
+  function tenGodOf(dayStem, otherStem) {
+    const de = EL_CYCLE.indexOf(STEM_EL[dayStem]);
+    const oe = EL_CYCLE.indexOf(STEM_EL[otherStem]);
+    const diff = mod(oe - de, 5);
+    const same = (dayStem % 2 === 0) === (otherStem % 2 === 0);
+    if (diff === 0) return same ? "비견" : "겁재";
+    if (diff === 1) return same ? "식신" : "상관";
+    if (diff === 2) return same ? "편재" : "정재";
+    if (diff === 3) return same ? "편관" : "정관";
+    return same ? "편인" : "정인";
+  }
+
+  // 살·귀인: pillars = [{name:"연주"|"월주"|"일주"|"시주", p:{stem,branch}}]
+  function computeShinsal(dayStem, pillars) {
+    const findWhere = (targets) => pillars
+      .filter(x => targets.indexOf(x.p.branch) !== -1)
+      .map(x => x.name + "지 " + BRANCHES[x.p.branch]);
+    const yearBranch = pillars[0].p.branch;
+    const dayBranch = pillars.filter(x => x.name === "일주")[0].p.branch;
+    const hitMap = {};
+    hitMap["천을귀인"] = findWhere(CHEONEUL_BY_STEM[dayStem]);
+    hitMap["문창귀인"] = findWhere([MUNCHANG_BY_STEM[dayStem]]);
+    Object.keys(SAMHAP_SAL).forEach(key => {
+      const targets = [SAMHAP_SAL[key][yearBranch]];
+      const fromDay = SAMHAP_SAL[key][dayBranch];
+      if (targets.indexOf(fromDay) === -1) targets.push(fromDay);
+      hitMap[key] = findWhere(targets);
+    });
+    const result = {};
+    SHINSAL_META.forEach(m => {
+      const where = hitMap[m.key] || [];
+      result[m.key] = { present: where.length > 0, where: where };
+    });
+    return result;
+  }
+
+  function clampScore(v) { return Math.max(30, Math.min(95, Math.round(v))); }
+
+  // 6축 100점제(재물·연애/결혼·사업/직업·건강/활력·인간관계·명예/권력)
+  // 살·귀인을 근거 줄 맨 앞에 두고, 십신 개수로 가점 (결과는 30~95점으로 클램프)
+  function computeSixScores(tg, shinsal, counts, gender) {
+    const has = (k) => shinsal[k].present;
+    const bigyeop = tg["비견"] + tg["겁재"];
+    const siksang = tg["식신"] + tg["상관"];
+    const jaesung = tg["편재"] + tg["정재"];
+    const gwansung = tg["편관"] + tg["정관"];
+    const inseong = tg["편인"] + tg["정인"];
+
+    const vals = ["목","화","토","금","수"].map(k => counts[k]);
+    const presentEl = vals.filter(v => v > 0).length;
+    const spread = Math.max.apply(null, vals) - Math.min.apply(null, vals);
+    const balance = Math.max(0, 100 - (5 - presentEl) * 12 - spread * 14);
+
+    const addCnt = (arr, name, n) => { if (n > 0) arr.push(name + " " + n); };
+    const addSal = (arr, keys) => { keys.forEach(k => { if (has(k)) arr.push(k); }); };
+    const finish = (arr) => { if (arr.length === 0) arr.push("기본점"); return arr.join(" · "); };
+
+    const bWealth = []; addSal(bWealth, ["천을귀인","문창귀인"]); addCnt(bWealth, "편재", tg["편재"]); addCnt(bWealth, "정재", tg["정재"]); addCnt(bWealth, "식상", siksang);
+    const bLove = []; addSal(bLove, ["도화살","천을귀인","화개살"]);
+    if (gender === "female") { addCnt(bLove, "편관", tg["편관"]); addCnt(bLove, "정관", tg["정관"]); }
+    else { addCnt(bLove, "편재", tg["편재"]); addCnt(bLove, "정재", tg["정재"]); }
+    addCnt(bLove, "식상", siksang);
+    const bWork = []; addSal(bWork, ["역마살","문창귀인"]); addCnt(bWork, "정관", tg["정관"]); addCnt(bWork, "편관", tg["편관"]); addCnt(bWork, "식상", siksang); addCnt(bWork, "비겁", bigyeop);
+    const bHealth = []; addSal(bHealth, ["천을귀인","화개살"]); bHealth.push("오행 균형 " + balance); addCnt(bHealth, "인성", inseong); addCnt(bHealth, "식신", tg["식신"]);
+    const bSocial = []; addSal(bSocial, ["천을귀인","도화살","화개살"]); addCnt(bSocial, "비겁", bigyeop); addCnt(bSocial, "식상", siksang);
+    const bHonor = []; addSal(bHonor, ["문창귀인","천을귀인"]); addCnt(bHonor, "정관", tg["정관"]); addCnt(bHonor, "편관", tg["편관"]); addCnt(bHonor, "정인", tg["정인"]); addCnt(bHonor, "편인", tg["편인"]);
+
+    const loveRaw = 42 + (gender === "female" ? gwansung * 9 : jaesung * 9) + siksang * 4
+      + (has("도화살") ? 12 : 0) + (has("천을귀인") ? 4 : 0) + (has("화개살") ? 2 : 0);
+
+    return [
+      { name: "재물", color: "#f4c45d", score: clampScore(44 + tg["편재"]*12 + tg["정재"]*10 + siksang*4 + (has("천을귀인")?6:0) + (has("문창귀인")?3:0)), basis: finish(bWealth) },
+      { name: "연애·결혼", color: "#e87a8f", score: clampScore(loveRaw), basis: finish(bLove) },
+      { name: "사업·직업", color: "#6fa8dc", score: clampScore(42 + tg["정관"]*7 + tg["편관"]*8 + siksang*5 + bigyeop*4 + (has("역마살")?10:0) + (has("문창귀인")?4:0)), basis: finish(bWork) },
+      { name: "건강·활력", color: "#6cc08b", score: clampScore(30 + balance*0.42 + inseong*5 + tg["식신"]*5 + (has("천을귀인")?4:0) + (has("화개살")?3:0)), basis: finish(bHealth) },
+      { name: "인간관계", color: "#a58be0", score: clampScore(42 + bigyeop*5 + siksang*6 + (has("천을귀인")?14:0) + (has("도화살")?10:0) + (has("화개살")?3:0)), basis: finish(bSocial) },
+      { name: "명예·권력", color: "#e0915a", score: clampScore(44 + tg["정관"]*10 + tg["편관"]*7 + tg["정인"]*7 + tg["편인"]*4 + (has("문창귀인")?12:0) + (has("천을귀인")?7:0)), basis: finish(bHonor) }
+    ];
+  }
+
+  // 오행 진단 탭: 살·귀인 한눈에 요약
+  function renderDiagShinsal(shinsal) {
+    const box = document.getElementById("diagShinsalSummary");
+    if (!box) return;
+    const present = SHINSAL_META.filter(m => shinsal[m.key].present).map(m => m.key);
+    box.innerHTML =
+      '<p class="shinsal-summary-title">살 · 귀인 한눈에</p>' +
+      (present.length
+        ? present.map(k => '<span class="shinsal-chip">' + k + '</span>').join("")
+        : '<span class="shinsal-chip none">이번 원국엔 뚜렷한 살·귀인이 없어요</span>') +
+      '<p class="shinsal-summary-note">' +
+        (present.length ? present.join(" · ") + '이 원국에 자리해요. ' : '') +
+        '십신·살·귀인 자세한 풀이는 <strong>사주 점수</strong> 탭에서 볼 수 있어요.' +
+      '</p>';
+  }
+
+  // 사주 점수 탭 렌더링
+  function renderScoreTab(ctx) {
+    const tg = ctx.tg;
+    const shinsal = ctx.shinsal;
+    const axes = computeSixScores(tg, shinsal, ctx.counts, ctx.gender);
+    const overall = Math.round(axes.reduce((acc, a) => acc + a.score, 0) / axes.length);
+    const sortedHigh = axes.slice().sort((a, b) => b.score - a.score);
+    const topA = sortedHigh[0];
+    const bottomA = sortedHigh[sortedHigh.length - 1];
+    const dayEl = STEM_EL[ctx.dp.stem];
+
+    const sampleNote = document.getElementById("scoreSampleNote");
+    if (sampleNote) sampleNote.classList.toggle("hidden", !ctx.isSampleBirth);
+    document.getElementById("scoreTitle").textContent = (ctx.isSampleBirth ? "[예시] " : "") + "내 사주 6대 점수";
+    document.getElementById("scoreBadge").innerHTML = overall + '<small>' + (ctx.isSampleBirth ? '예시 종합' : '종합') + '</small>';
+
+    // SVG 육각형 레이더 차트
+    const cx = 160, cy = 150, R = 86;
+    const pt = (idx, scale) => {
+      const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 6;
+      return [cx + R * scale * Math.cos(ang), cy + R * scale * Math.sin(ang)];
+    };
+    const hexStr = (scaleFn) => axes.map((a, i) => pt(i, scaleFn(a)).map(v => v.toFixed(1)).join(",")).join(" ");
+    const gridPolys = [0.25, 0.5, 0.75, 1].map(sc =>
+      '<polygon points="' + hexStr(() => sc) + '" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>'
+    ).join("");
+    const axisLines = axes.map((_, i) => {
+      const [x, y] = pt(i, 1);
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>';
+    }).join("");
+    const dataPoly = '<polygon points="' + hexStr(a => a.score / 100) + '" fill="rgba(244,196,93,0.34)" stroke="#f4c45d" stroke-width="2.5"/>';
+    const dots = axes.map((a, i) => {
+      const [x, y] = pt(i, a.score / 100);
+      return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.6" fill="' + a.color + '" stroke="#fff" stroke-width="1.2"/>';
+    }).join("");
+    const labels = axes.map((a, i) => {
+      const [x, y] = pt(i, 1.3);
+      return '<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" fill="#eef5f1" font-size="14.5" font-weight="800">' + a.name + '</text>';
+    }).join("");
+    document.getElementById("scoreRadar").innerHTML =
+      '<svg width="320" height="300" viewBox="0 0 320 300" role="img" aria-label="사주 6대 점수 육각형 레이더 차트" style="max-width:100%;height:auto;">' +
+      gridPolys + axisLines + dataPoly + dots + labels + '</svg>';
+
+    document.getElementById("scoreBars").innerHTML = axes.map(a =>
+      '<div class="score-item">' +
+        '<div class="score-row">' +
+          '<span class="score-name">' + a.name + '</span>' +
+          '<div class="score-track"><div class="score-fill" style="width:' + a.score + '%;background:' + a.color + '"></div></div>' +
+          '<span class="score-num">' + a.score + '점</span>' +
+        '</div>' +
+        '<p class="score-basis">근거: ' + a.basis + '</p>' +
+      '</div>'
+    ).join("");
+
+    document.getElementById("scoreDesc").textContent =
+      '산정 근거: ' + (ctx.hasHour ? '4기둥 8글자' : '3기둥 6글자(시주 미입력)') +
+      '에서 일간(' + STEMS_KR[ctx.dp.stem] + '·' + EL_META[dayEl].label + ') 기준 십신과 살·귀인을 집계했어요. ' +
+      '가장 높은 축은 ' + topA.name + '(' + topA.score + '점), 보완하면 좋은 축은 ' + bottomA.name + '(' + bottomA.score + '점)입니다.';
+
+    // 계산 기준 보기
+    document.getElementById("scoreBasis").innerHTML =
+      '<p>· 점수는 일간(태어난 날 천간) 기준 십신(十神)과 살·귀인, 오행 분포를 함께 계산한 재미·참고용 지표예요. 의학적 진단이 아닙니다.</p>' +
+      '<p>· 공통: 기본점 + 십신 개수 가점 + 살·귀인 보정, 결과는 30~95점으로 맞춰요. 시주를 모르면 3기둥(일간 제외 5글자), 시주를 넣으면 4기둥(7글자)을 집계합니다.</p>' +
+      '<ul>' +
+        '<li>재물 = 44 + 편재×12 + 정재×10 + 식상×4 + 천을귀인 6 + 문창귀인 3</li>' +
+        '<li>연애·결혼 = 42 + ' + (ctx.gender === "female" ? "관성(편관·정관)" : "재성(편재·정재)") + '×9 + 식상×4 + 도화살 12 + 천을귀인 4 + 화개살 2 (남성은 재성, 여성은 관성 기준)</li>' +
+        '<li>사업·직업 = 42 + 정관×7 + 편관×8 + 식상×5 + 비겁×4 + 역마살 10 + 문창귀인 4</li>' +
+        '<li>건강·활력 = 30 + 오행 균형×0.42 + 인성×5 + 식신×5 + 천을귀인 4 + 화개살 3 (오행 균형 = 100 − 빠진 오행×12 − 최다·최소 차이×14)</li>' +
+        '<li>인간관계 = 42 + 비겁×5 + 식상×6 + 천을귀인 14 + 도화살 10 + 화개살 3</li>' +
+        '<li>명예·권력 = 44 + 정관×10 + 편관×7 + 정인×7 + 편인×4 + 문창귀인 12 + 천을귀인 7</li>' +
+      '</ul>' +
+      '<p>· 살·귀인: 천을귀인·문창귀인은 일간 기준, 도화·역마·화개살은 연지·일지 삼합 기준이며 원국 지지에 해당 글자가 있을 때 켜집니다.</p>' +
+      '<p>· 십신: 일간을 뺀 나머지 천간과 지지 본기(子癸·丑己·寅甲·卯乙·辰戊·巳丙·午丁·未己·申庚·酉辛·戌戊·亥壬)를 셉니다.</p>';
+
+    // 십신 구성
+    document.getElementById("sipshinDay").innerHTML =
+      '일간: <strong>' + STEMS[ctx.dp.stem] + '(' + STEMS_KR[ctx.dp.stem] + ' · ' + EL_META[dayEl].label + ' · ' + (ctx.dp.stem % 2 === 0 ? '양' : '음') + ')</strong> · 집계 ' + ctx.itemCount + '글자(일간 제외)';
+    document.getElementById("sipshinBox").innerHTML = TEN_GOD_GROUPS.map(g => {
+      const sum = g.gods.reduce((acc, x) => acc + tg[x], 0);
+      return (
+        '<div class="sipshin-group">' +
+          '<p class="sipshin-group-title"><span>' + g.key + ' (' + g.gods.join("·") + ')</span><span class="sipshin-group-count">' + sum + '개</span></p>' +
+          '<div class="sipshin-line">' +
+            g.gods.map(x => '<span class="sipshin-god' + (tg[x] > 0 ? ' on' : '') + '">' + x + ' ' + tg[x] + '</span>').join("") +
+          '</div>' +
+          '<p class="sipshin-group-desc">' + g.desc + '</p>' +
+        '</div>'
+      );
+    }).join("");
+
+    // 살·귀인 상세 카드
+    document.getElementById("shinsalBox").innerHTML = SHINSAL_META.map(m => {
+      const info = shinsal[m.key];
+      return (
+        '<div class="shinsal-card ' + (info.present ? 'on' : 'off') + '">' +
+          '<div class="shinsal-head">' +
+            '<span class="shinsal-name">' + m.key + '<span class="shinsal-tag">' + m.tag + '</span></span>' +
+            '<span class="shinsal-state">' + (info.present ? '있음 ✓' : '없음') + '</span>' +
+          '</div>' +
+          '<p class="shinsal-desc">' + m.desc + '</p>' +
+          (info.present ? '<p class="shinsal-where">' + info.where.join(", ") + '에 자리해요</p>' : '') +
+        '</div>'
+      );
+    }).join("");
+
+    // 공유 복사 (생년월일 미포함 · 예시 생일이면 차단)
+    const copyBtn = document.getElementById("scoreCopyBtn");
+    const copyLabel = ctx.isSampleBirth ? "내 생년월일 입력 후 공유하기 (현재 예시)" : "사주 점수 복사해서 공유하기";
+    copyBtn.textContent = copyLabel;
+    copyBtn.onclick = async () => {
+      if (ctx.isSampleBirth) {
+        copyBtn.textContent = "먼저 [오행 진단] 탭에서 생일을 골라 주세요!";
+        setTimeout(() => { copyBtn.textContent = copyLabel; }, 2400);
+        return;
+      }
+      const presentSal = SHINSAL_META.filter(m => shinsal[m.key].present).map(m => m.key);
+      const tgLine = TEN_GOD_GROUPS.map(g => g.gods.map(x => x + " " + tg[x]).join(", ")).join(" · ");
+      const lines = [
+        "[사주 6대 점수] 종합 " + overall + "점",
+        ...axes.map(a => "- " + a.name + ": " + a.score + "점"),
+        "강점: " + topA.name + " / 보완: " + bottomA.name,
+        "살·귀인: " + (presentSal.length ? presentSal.join(", ") : "없음"),
+        "십신: " + tgLine,
+        "※ 생년월일 미포함 · 재미로 보는 오행 웰니스 (의학적 진단 아님)",
+        "https://pepboy1.github.io/smart-tools/saju-health/"
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(lines);
+        copyBtn.textContent = "복사 완료! 원하는 곳에 붙여넣으세요 ✓";
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = lines; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+        copyBtn.textContent = "복사 완료! 원하는 곳에 붙여넣으세요 ✓";
+      }
+      setTimeout(() => { copyBtn.textContent = copyLabel; }, 2400);
+    };
+  }
+
   function coupangSearch(q) {
     return "https://www.coupang.com/np/search?q=" + encodeURIComponent(q);
   }
@@ -1398,19 +1772,24 @@
   hourSelect.addEventListener("change", () => { saveState("saju_hour", hourSelect.value); renderAll(); });
 
   // 탭 전환
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.tab;
-      document.querySelectorAll(".tab-btn").forEach(x => {
-        const on = x === btn;
-        x.classList.toggle("active", on);
-        x.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      document.querySelectorAll(".panel").forEach(p => {
-        p.classList.toggle("active", p.id === "panel-" + target);
-      });
+  function switchTab(target, scrollTop) {
+    document.querySelectorAll(".tab-btn").forEach(x => {
+      const on = x.dataset.tab === target;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
     });
+    document.querySelectorAll(".panel").forEach(p => {
+      p.classList.toggle("active", p.id === "panel-" + target);
+    });
+    if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab, false));
   });
+  const goScoreBtn = document.getElementById("goScoreBtn");
+  if (goScoreBtn) {
+    goScoreBtn.addEventListener("click", () => switchTab("score", true));
+  }
 
   const diagInputCard = document.getElementById("diagInputCard");
   const resultArea = document.getElementById("resultArea");
@@ -1472,131 +1851,6 @@
     );
   }
 
-  function renderGameStats(counts, total, dp, weakEl, strongEl, hasHour, isSampleBirth) {
-    const STAT_META = {
-      "목": { name: "추진력", el: "목(木)", color: "#4da37c" },
-      "화": { name: "표현력", el: "화(火)", color: "#e06d53" },
-      "토": { name: "안정감", el: "토(土)", color: "#d4a44d" },
-      "금": { name: "결단력", el: "금(金)", color: "#b6c2cf" },
-      "수": { name: "통찰력", el: "수(水)", color: "#5d90b8" }
-    };
-    const TITLE_MAP = {
-      "목": "새싹을 틔우는 개척가",
-      "화": "분위기를 밝히는 열정가",
-      "토": "중심을 잡는 든든한 설계가",
-      "금": "핵심을 짚는 단정한 전략가",
-      "수": "흐름을 읽는 유연한 지혜가"
-    };
-    const SUB_MAP = {
-      "목": "아이디어와 실행력을",
-      "화": "에너지와 표현력을",
-      "토": "신뢰와 생활 리듬을",
-      "금": "정리력과 결단력을",
-      "수": "사고력과 회복력을"
-    };
-    const order = ["목", "화", "토", "금", "수"];
-    const maxCnt = Math.max(...order.map(k => counts[k]), 1);
-    const scoreOf = (cnt) => {
-      const ratio = cnt / total;
-      return Math.max(35, Math.min(98, Math.round(45 + ratio * 125)));
-    };
-    const gradeOf = (s) => {
-      if (s >= 90) return "SS";
-      if (s >= 80) return "S";
-      if (s >= 70) return "A";
-      if (s >= 58) return "B";
-      return "C";
-    };
-
-    const scores = {};
-    order.forEach(k => { scores[k] = scoreOf(counts[k]); });
-    const present = order.filter(k => counts[k] > 0).length;
-    const balanceScore = Math.round(
-      (order.reduce((acc, k) => acc + scores[k], 0) / 5) * 0.65 + (present / 5) * 35
-    );
-    const ovGrade = balanceScore >= 84 ? "S" : balanceScore >= 74 ? "A" : balanceScore >= 64 ? "B" : "C";
-
-    const dayEl = STEM_EL[dp.stem];
-    const titleEl = TITLE_MAP[strongEl] || TITLE_MAP[dayEl];
-    document.getElementById("statTitle").textContent = (isSampleBirth ? "[예시] " : "") + titleEl;
-    document.getElementById("statBadge").innerHTML = ovGrade + '<small>' + (isSampleBirth ? '예시 ' : '균형 ') + balanceScore + '</small>';
-
-    // SVG 오각형 레이더 차트
-    const cx = 130, cy = 122, R = 82;
-    const pt = (idx, scale) => {
-      const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
-      return [cx + R * scale * Math.cos(ang), cy + R * scale * Math.sin(ang)];
-    };
-    const polyStr = (scaleFn) => order.map((k, i) => pt(i, scaleFn(k)).map(v => v.toFixed(1)).join(",")).join(" ");
-    const gridPolys = [0.25, 0.5, 0.75, 1].map(sc =>
-      '<polygon points="' + polyStr(() => sc) + '" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>'
-    ).join("");
-    const axes = order.map((_, i) => {
-      const [x, y] = pt(i, 1);
-      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>';
-    }).join("");
-    const dataPoly = '<polygon points="' + polyStr(k => scores[k] / 100) + '" fill="rgba(244,196,93,0.34)" stroke="#f4c45d" stroke-width="2.5"/>';
-    const dots = order.map((k, i) => {
-      const [x, y] = pt(i, scores[k] / 100);
-      return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.2" fill="' + STAT_META[k].color + '" stroke="#fff" stroke-width="1.2"/>';
-    }).join("");
-    const labels = order.map((k, i) => {
-      const [x, y] = pt(i, 1.24);
-      return '<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" fill="#eef5f1" font-size="13.5" font-weight="700">' + STAT_META[k].name.split("·")[0] + '(' + k + ')</text>';
-    }).join("");
-    document.getElementById("statRadar").innerHTML =
-      '<svg width="260" height="242" viewBox="0 0 260 242" role="img" aria-label="오행 능력치 레이더 차트">' +
-      gridPolys + axes + dataPoly + dots + labels + '</svg>';
-
-    // 스탯 바 + 등급
-    document.getElementById("statBars").innerHTML = order.map(k => {
-      const s = scores[k];
-      const g = gradeOf(s);
-      return (
-        '<div class="stat-row">' +
-          '<span class="stat-name">' + STAT_META[k].name + '</span>' +
-          '<div class="stat-track"><div class="stat-fill" style="width:' + s + '%;background:' + STAT_META[k].color + '"></div></div>' +
-          '<span class="stat-grade">' + g + '</span>' +
-        '</div>'
-      );
-    }).join("");
-
-    document.getElementById("statDesc").textContent =
-      '산정 근거: ' + (hasHour ? '4기둥 8글자' : '3기둥 6글자(시주 미입력)') +
-      ' 중 ' + EL_META[strongEl].label + '이 가장 강해 ' + SUB_MAP[strongEl] +
-      ' 타고난 무기로 쓰는 유형입니다. (오행 분포 기반 재미 지표)';
-    document.getElementById("statTip").innerHTML =
-      '<strong>채워 주면 좋은 스탯: ' + STAT_META[weakEl].name + ' (' + EL_META[weakEl].label + ')</strong><br>' +
-      '아래 추천 영양 루틴과 식단에서 이 기운을 편하게 보충할 수 있어요.';
-
-    const copyBtn = document.getElementById("statCopyBtn");
-    copyBtn.textContent = isSampleBirth ? "내 생년월일 입력 후 공유하기 (현재 예시)" : "능력치 결과 복사해서 공유하기";
-    copyBtn.onclick = async () => {
-      if (isSampleBirth) {
-        copyBtn.textContent = "먼저 ← 다시 입력하기에서 생일을 골라 주세요!";
-        setTimeout(() => { copyBtn.textContent = "내 생년월일 입력 후 공유하기 (현재 예시)"; }, 2400);
-        return;
-      }
-      const lines = [
-        "[오행 능력치 카드] " + titleEl + " (균형 " + ovGrade + "등급 · " + balanceScore + "점)",
-        ...order.map(k => "- " + STAT_META[k].name + "(" + k + "): " + gradeOf(scores[k]) + " (" + scores[k] + ")"),
-        "강점 기운: " + EL_META[strongEl].label + " / 보완 포인트: " + STAT_META[weakEl].label,
-        "※ 생년월일 미포함 · 재미로 보는 오행 웰니스",
-        "https://pepboy1.github.io/smart-tools/saju-health/"
-      ].join("\n");
-      try {
-        await navigator.clipboard.writeText(lines);
-        copyBtn.textContent = "복사 완료! 원하는 곳에 붙여넣으세요 ✓";
-      } catch (e) {
-        const ta = document.createElement("textarea");
-        ta.value = lines; document.body.appendChild(ta); ta.select();
-        document.execCommand("copy"); ta.remove();
-        copyBtn.textContent = "복사 완료! 원하는 곳에 붙여넣으세요 ✓";
-      }
-      setTimeout(() => { copyBtn.textContent = "능력치 결과 복사해서 공유하기"; }, 2400);
-    };
-  }
-
   function renderAll() {
     const parts = (birthInput.value || "1990-05-15").split("-").map(Number);
     const y = parts[0] || 1990, m = parts[1] || 5, d = parts[2] || 15;
@@ -1645,7 +1899,28 @@
     const strongEl = sorted[sorted.length - 1];
     const dayEl = STEM_EL[dp.stem];
     const isSampleBirth = !userPickedBirth && birthInput.value === "1990-05-15";
-    renderGameStats(counts, total, dp, weakEl, strongEl, hp !== null, isSampleBirth);
+
+    // 십신 · 살/귀인 · 6축 점수 계산
+    const scorePillars = [
+      { name: "연주", p: yp },
+      { name: "월주", p: mp },
+      { name: "일주", p: dp }
+    ];
+    if (hp) scorePillars.push({ name: "시주", p: hp });
+    const tgCounts = {};
+    TEN_GODS.forEach(g => { tgCounts[g] = 0; });
+    scorePillars.forEach(x => {
+      if (x.name !== "일주") tgCounts[tenGodOf(dp.stem, x.p.stem)]++;
+      tgCounts[tenGodOf(dp.stem, BRANCH_MAIN[x.p.branch])]++;
+    });
+    const itemCount = TEN_GODS.reduce((acc, g) => acc + tgCounts[g], 0);
+    const shinsal = computeShinsal(dp.stem, scorePillars);
+    renderDiagShinsal(shinsal);
+    renderScoreTab({
+      tg: tgCounts, itemCount: itemCount, shinsal: shinsal,
+      counts: counts, gender: state.gender, dp: dp,
+      hasHour: hp !== null, isSampleBirth: isSampleBirth
+    });
 
     document.getElementById("summaryBox").innerHTML =
       '태어난 날의 기운(일간)은 <strong>' + STEMS_KR[dp.stem] + '(' + EL_META[dayEl].label + ')</strong>이며, ' +
@@ -1873,7 +2148,8 @@
     const lunch = (FOOD_BY_EL[el1] || FOOD_BY_EL["목"]).lunch[dayIdx];
     const dinner = (FOOD_BY_EL[el2] || FOOD_BY_EL["수"]).dinner[dayIdx];
     const tomorrowIdx = (now.getDate() + 1) % 2;
-    const breakfast = (FOOD_BY_EL[el1] || FOOD_BY_EL["목"]).breakfast[tomorrowIdx];
+    const breakfastList = (FOOD_BY_EL[el1] && FOOD_BY_EL[el1].breakfast) || (EL_META[el1] && EL_META[el1].breakfast) || EL_META["목"].breakfast;
+    const breakfast = breakfastList[tomorrowIdx];
 
     const sub = document.getElementById("foodMenuSub");
     if (sub) sub.textContent = "부족한 " + el1 + " · " + el2 + " 기운과 오늘(" + (now.getMonth()+1) + "월 " + now.getDate() + "일) 기준 · 배송 일정은 링크에서 확인하세요.";
