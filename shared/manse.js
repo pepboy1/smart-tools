@@ -345,7 +345,9 @@
     if (god === "비견") name = "건록격";
     else if (god === "겁재") name = "양인격";
     else name = god + "격";
-    var basis = "월지 " + BRANCHES[mb] + "의 " + roles[roleIdx] + " " + STEMS[chosen] + (exposed ? "이(가) 천간에 투출" : "을(를) 취함") + " → " + god + " · " + name;
+    var krCh = STEMS_KR[chosen];
+    var bbCh = hasBatchim(krCh) === true;
+    var basis = "월지 " + BRANCHES[mb] + "의 " + roles[roleIdx] + " " + STEMS[chosen] + "(" + krCh + ")" + (exposed ? (bbCh ? "이" : "가") + " 천간에 투출" : (bbCh ? "을" : "를") + " 취함") + " → " + god + " · " + name;
     return { name: name, tenGod: god, stem: chosen, branch: mb, exposed: exposed, basis: basis };
   }
 
@@ -360,20 +362,20 @@
     if (strength.label === "신강") {
       if (g["관성"] < 0.9 && g["식상"] >= 0.9) {
         yong = elOut; hee = elRe; gi = elIn + "·" + de; kind = "설기";
-        basis = "신강한 기운을 식상(" + elOut + ")으로 내보내 균형을 맞추는 용신. 희신 " + elRe + "은 재물로 이어지는 통로, 기신은 " + elIn + "·" + de + "(인성·비겁)";
+        basis = "신강한 기운을 식상(" + elOut + ")으로 내보내 균형을 맞추는 용신. 희신 " + josa(elRe, "은", "는") + " 재물로 이어지는 통로, 기신은 " + elIn + "·" + de + "(인성·비겁)";
       } else {
         yong = elGwan; hee = elRe; gi = elIn + "·" + de; kind = "억제";
-        basis = "신강한 기운을 관성(" + elGwan + ")으로 제어하는 용신. 희신 " + elRe + "이 관성을 도와주고, 기신은 " + elIn + "·" + de + "(인성·비겁)";
+        basis = "신강한 기운을 관성(" + elGwan + ")으로 제어하는 용신. 희신 " + josa(elRe, "이", "가") + " 관성을 도와주고, 기신은 " + elIn + "·" + de + "(인성·비겁)";
       }
     } else if (strength.label === "신약") {
       yong = elIn; hee = de; gi = elRe + "·" + elGwan; kind = "보강";
-      basis = "신약한 기운을 인성(" + elIn + ")으로 채우는 용신. 희신 " + de + "(비겁)이 힘을 보태고, 기신은 " + elRe + "·" + elGwan + "(재성·관성)";
+      basis = "신약한 기운을 인성(" + elIn + ")으로 채우는 용신. 희신 " + de + "(비겁)" + josa(de, "이", "가") + " 힘을 보태고, 기신은 " + elRe + "·" + elGwan + "(재성·관성)";
     } else {
       yong = el.weakest;
       hee = EL_CYCLE[mod(EL_CYCLE.indexOf(yong) - 1, 5)];
       gi = el.strongest;
       kind = "중화 보완";
-      basis = "중화 사주라 가장 약한 오행 " + yong + "을(를) 보완하는 용신. 희신 " + hee + "이 용신을 생해 주고, 기신은 가장 강한 " + gi;
+      basis = "중화 사주라 가장 약한 오행 " + josa(yong, "을", "를") + " 보완하는 용신. 희신 " + josa(hee, "이", "가") + " 용신을 생해 주고, 기신은 가장 강한 " + gi;
     }
     var johu = "";
     var mb = pil[1].branch;
