@@ -568,6 +568,8 @@
     margin-top: 18px;
     line-height: 1.5;
   }
+  footer .footer-contact { margin: 10px 0 0; }
+  footer .footer-contact a { color: var(--accent); font-weight: 700; text-decoration: underline; }
   .hidden { display: none; }
 
   /* Senior-friendly legibility & max text inside buttons */
@@ -608,7 +610,7 @@
   .field select, .field input { font-size: 19px !important; }
   .check-tile { font-size: 18.5px !important; }
   .streak-badge { font-size: 16.5px !important; }
-  .sit-note, .disclaimer, .footer-note { font-size: 16.5px !important; line-height: 1.55; }
+  .sit-note, .disclaimer, .footer-note, footer .footer-contact { font-size: 16.5px !important; line-height: 1.55; }
 
   /* 사주 점수(십신·살·귀인 6축) 공유·캡처용 카드 */
   .score-card {
@@ -1128,6 +1130,7 @@
   <footer>
     맞춤사주 MVP 초안 · 입력 정보 서버 미저장<br>
     이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    <p class="footer-contact">문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a></p>
   </footer>
 </div>
 
@@ -1278,7 +1281,7 @@
       ],
       premium: [
         { name: "화애락 등 여성 프리미엄", age: "40~50대 여", price: "10만 원+", desc: "쿠팡 취급 프리미엄 라인 비교", q: "정관장 화애락" },
-        { name: "홍삼 · 흑염소 진액", age: "50대+ 남", price: "10만 원+", desc: "기력·체력 프리미엄 진액", q: "흑염소 진액 선물세트" }
+        { name: "홍삼", age: "50대+ 남", price: "10만 원+", desc: "기력·체력 프리미엄 홍삼 세트", q: "홍삼정 침향 세트" }
       ]
     },
     circ: {
@@ -1835,9 +1838,9 @@
     };
   }
 
-  // ── 쿠팡 파트너스 제휴 링크 맵 (2026-12-21 반영 · 고유 검색키워드 112/113) ──
+  // ── 쿠팡 파트너스 제휴 링크 맵 (2026-12-21 반영 · 고유 검색키워드 112/112 · 버튼 117/117) ──
   // 출처: 상품리스트_쿠파스링크완료.xlsx (검색키워드 → 쿠팡 파트너스 발급 링크)
-  // 27번 '흑염소 진액 선물세트'는 쿠팡파트너스 검색결과가 없어 맵에 없음 → coupangSearch가 기존 쿠팡 검색 URL로 폴백
+  // 기존 27번 키워드는 쿠팡파트너스 검색결과가 없어 갱년기·중년 프리미엄 카드를 '홍삼'으로 교체하고, 기존 '홍삼정 침향 세트' 제휴 링크를 재사용함
   const COUPANG_LINKS = {
     "루테인 지아잔틴": "https://link.coupang.com/a/jEFTdV4vaC",
     "밀크씨슬 실리마린": "https://link.coupang.com/a/jEFUYOweAu",
