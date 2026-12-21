@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>정통사주 — 정밀 만세력 · 원국 · 대운</title>
+<meta name="description" content="출생 지역·시각까지 반영한 정밀 만세력으로 사주 원국 8글자, 오행·격국·용신, 대운과 2027 정미년 세운·월운, 정통 5대 풀이를 한 번에. 가입·설치 없이 무료로 보는 정통사주.">
+<meta name="theme-color" content="#f6f0e2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="스마트 도구 · 정통사주">
+<meta property="og:title" content="정통사주 — 정밀 만세력 · 원국 · 대운">
+<meta property="og:description" content="정밀 만세력으로 풀어 보는 사주 원국 8글자 · 오행·격국·용신 · 대운 · 2027 정미년 세운과 월운 · 정통 5대 풀이.">
+<meta property="og:url" content="https://pepboy1.github.io/smart-tools/jeongtong-saju/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="정통사주 — 정밀 만세력 · 원국 · 대운">
+<meta name="twitter:description" content="정밀 만세력으로 풀어 보는 사주 원국 8글자 · 오행·격국·용신 · 대운 · 2027 정미년 세운과 월운.">
+<link rel="canonical" href="https://pepboy1.github.io/smart-tools/jeongtong-saju/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23221c14'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23c8a45c' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23e7c983' font-family='serif'%3E命%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --paper: #f6f0e2;
+    --paper-2: #efe5cf;
+    --card: #fffdf6;
+    --card-2: #faf4e6;
+    --fill: #f1e8d5;
+    --line: rgba(70, 52, 22, 0.14);
+    --line-strong: rgba(70, 52, 22, 0.26);
+    --ink: #231c13;
+    --ink-soft: #574c3c;
+    --ink-faint: #8a7d68;
+    --gold: #a07a33;
+    --gold-deep: #7d5d22;
+    --gold-soft: #d9bd7e;
+    --gold-bg: rgba(160, 122, 51, 0.11);
+    --seal: #9c3a2a;
+    --mok: #2f7a4c;
+    --hwa: #bf4027;
+    --to: #9a6322;
+    --geum: #6d6a7c;
+    --su: #2b5d8c;
+    --good: #2f7a4c;
+    --warn: #b04a2a;
+    --calm: #7a6a4f;
+    --shadow: 0 1px 2px rgba(50, 36, 10, 0.05), 0 14px 30px -22px rgba(50, 36, 10, 0.35);
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", "Georgia", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14110d;
+      --paper-2: #1c1812;
+      --card: #211c15;
+      --card-2: #272119;
+      --fill: rgba(255, 240, 210, 0.07);
+      --line: rgba(255, 236, 200, 0.12);
+      --line-strong: rgba(255, 236, 200, 0.24);
+      --ink: #f2e9d6;
+      --ink-soft: #c7bca5;
+      --ink-faint: #94896f;
+      --gold: #d6b25e;
+      --gold-deep: #e7c983;
+      --gold-soft: #8a6d2c;
+      --gold-bg: rgba(214, 178, 94, 0.14);
+      --seal: #d0705c;
+      --mok: #6fbf8f;
+      --hwa: #ee7a5f;
+      --to: #dba054;
+      --geum: #b3aec8;
+      --su: #79aae0;
+      --good: #6fbf8f;
+      --warn: #ee7a5f;
+      --calm: #b5a688;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 500px at 50% -120px, rgba(200, 164, 92, 0.16), transparent 70%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: calc(22px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ── 헤더 ── */
+  .hero { display: flex; flex-direction: column; gap: 8px; padding: 6px 2px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold-deep); }
+  .seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 7px;
+    background: var(--seal); color: #fff7ea;
+    font-family: var(--serif); font-size: 16px; font-weight: 700; line-height: 1;
+  }
+  h1 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 8.4vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .lead { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink-soft); letter-spacing: -0.01em; }
+
+  /* ── 입력 패널 ── */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 18px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: var(--fill); border-radius: 16px; }
+  .seg button {
+    appearance: none; border: 0; background: transparent; color: var(--ink-soft);
+    font: inherit; font-size: 16px; font-weight: 700; padding: 11px 8px; border-radius: 12px; cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+  .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px -2px rgba(60, 40, 10, 0.25); border: 1px solid var(--line); }
+  @media (prefers-color-scheme: dark) { .seg button.on { background: #3a3225; box-shadow: none; } }
+  .row { display: flex; flex-direction: column; gap: 6px; }
+  .row-label { font-size: 13px; font-weight: 700; color: var(--ink-faint); letter-spacing: 0.02em; margin: 0; }
+  .grid3 { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .grid-time { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  select, input[type="text"], input[type="number"] {
+    appearance: none; -webkit-appearance: none;
+    width: 100%; height: 50px; padding: 0 30px 0 12px;
+    border: 1px solid var(--line-strong); border-radius: 13px;
+    background: var(--card-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a7d68' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    color: var(--ink); font: inherit; font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  select:disabled, input:disabled { opacity: 0.45; }
+  .pills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pills button {
+    appearance: none; border: 1px solid var(--line-strong); background: var(--card-2); color: var(--ink-soft);
+    font: inherit; font-size: 16px; font-weight: 700; height: 48px; border-radius: 13px; cursor: pointer;
+  }
+  .pills button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  @media (prefers-color-scheme: dark) { .pills button.on { background: var(--gold-deep); border-color: var(--gold-deep); color: #1c160d; } }
+  .check-chip {
+    display: flex; align-items: center; gap: 9px;
+    padding: 0 12px; height: 48px; border-radius: 13px;
+    border: 1px solid var(--line-strong); background: var(--card-2);
+    font-size: 15px; font-weight: 700; color: var(--ink-soft); cursor: pointer; user-select: none;
+  }
+  .check-chip input { width: 19px; height: 19px; accent-color: var(--gold); margin: 0; }
+  .check-chip.on { border-color: var(--gold); background: var(--gold-bg); color: var(--gold-deep); }
+  .hint { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-faint); letter-spacing: -0.005em; }
+  .hint.error { color: var(--warn); font-weight: 700; }
+  .hidden { display: none !important; }
+  .custom-lon { display: flex; align-items: center; gap: 8px; }
+  .custom-lon input { padding: 0 12px; }
+  .custom-lon span { font-size: 13.5px; color: var(--ink-faint); font-weight: 600; white-space: nowrap; }
+
+  .btn-primary {
+    appearance: none; border: 0; width: 100%; height: 56px; border-radius: 16px;
+    background: linear-gradient(180deg, #33291b, #1f1810); color: #f5e6c4;
+    font: inherit; font-size: 18px; font-weight: 800; letter-spacing: 0.01em; cursor: pointer;
+    box-shadow: 0 10px 22px -12px rgba(35, 25, 10, 0.6);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform 120ms ease;
+  }
+  .btn-primary:active { transform: scale(0.99); }
+  @media (prefers-color-scheme: dark) {
+    .btn-primary { background: linear-gradient(180deg, #e7c983, #c8a45c); color: #1d1609; box-shadow: none; }
+  }
+
+  /* ── 결과 공통 ── */
+  #result { display: flex; flex-direction: column; gap: 12px; }
+  .meta-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+    padding: 10px 12px; border-radius: 14px; background: var(--gold-bg);
+    border: 1px solid rgba(160, 122, 51, 0.22);
+    font-size: 12.5px; line-height: 1.45; color: var(--gold-deep); font-weight: 600; letter-spacing: -0.005em;
+  }
+  .meta-strip .dot-sep { opacity: 0.5; }
+  .meta-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 9px; border-radius: 999px; background: var(--seal); color: #fff7ea;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.01em;
+  }
+  .head-card {
+    background: linear-gradient(180deg, var(--card-2), var(--card));
+    border: 1px solid var(--line); border-radius: 20px; padding: 16px 16px 14px;
+    display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+  }
+  .head-pillars { display: flex; justify-content: space-between; align-items: stretch; gap: 4px; }
+  .hp { display: flex; flex-direction: column; align-items: center; gap: 1px; flex: 1; min-width: 0; padding: 6px 2px; border-radius: 12px; }
+  .hp .hp-lab { font-size: 11.5px; color: var(--ink-faint); font-weight: 700; letter-spacing: 0.02em; }
+  .hp .hp-char { font-family: var(--serif); font-size: 27px; font-weight: 800; line-height: 1.15; letter-spacing: 0.02em; white-space: nowrap; }
+  .hp.day { background: var(--gold-bg); }
+  .head-sub { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13.5px; color: var(--ink-soft); font-weight: 600; }
+  .head-sub .chip { padding: 4px 10px; border-radius: 999px; background: var(--fill); font-size: 12.5px; }
+
+  /* 탭 */
+  .tabs {
+    position: sticky; top: 0; z-index: 20;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    padding: 8px 4px; margin: 0 -4px;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs button {
+    appearance: none; border: 0; background: transparent; color: var(--ink-faint);
+    font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em;
+    padding: 10px 2px; border-radius: 12px; cursor: pointer; line-height: 1.2;
+  }
+  .tabs button.on { background: var(--ink); color: var(--paper); }
+  @media (prefers-color-scheme: dark) { .tabs button.on { background: var(--gold-deep); color: #1c160d; } }
+  .tab-panel { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 16px 14px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card-title { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .card-title .no { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; background: var(--ink); color: var(--paper); font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 12px; font-weight: 800; }
+  @media (prefers-color-scheme: dark) { .card-title .no { background: var(--gold-deep); color: #1c160d; } }
+  .card-sub { margin: 0; font-size: 13.5px; color: var(--ink-faint); line-height: 1.55; }
+  p { margin: 0; }
+  .body-text { font-size: 15.5px; line-height: 1.72; color: var(--ink); letter-spacing: -0.012em; }
+  .body-text + .body-text { margin-top: 2px; }
+
+  /* 원국표 */
+  .wol { display: grid; gap: 5px 3px; align-items: stretch; }
+  .wol.n4 { grid-template-columns: 42px repeat(4, minmax(0, 1fr)); }
+  .wol.n3 { grid-template-columns: 42px repeat(3, minmax(0, 1fr)); }
+  .wol .rl { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; color: var(--ink-faint); line-height: 1.25; letter-spacing: -0.03em; }
+  .wol .wh { text-align: center; font-size: 13px; font-weight: 800; color: var(--gold-deep); padding: 2px 0 4px; border-bottom: 1px solid var(--line); letter-spacing: 0.02em; }
+  .wol .wc { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4px 1px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); min-height: 40px; }
+  .wol .wc.plain { background: transparent; border-color: transparent; min-height: 0; padding: 2px 0; }
+  .char-big { font-family: var(--serif); font-size: 33px; font-weight: 800; line-height: 1.12; letter-spacing: 0; }
+  .char-big small { font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 11.5px; font-weight: 700; color: var(--ink-faint); margin-left: 1px; }
+  .god-chip { font-size: 12.5px; font-weight: 800; padding: 3px 6px; border-radius: 7px; background: var(--fill); color: var(--ink-soft); white-space: nowrap; letter-spacing: -0.02em; }
+  .god-chip.me { background: var(--ink); color: var(--paper); }
+  @media (prefers-color-scheme: dark) { .god-chip.me { background: var(--gold-deep); color: #1c160d; } }
+  .ws { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.3; letter-spacing: -0.03em; }
+  .ws small { display: block; font-size: 10.5px; color: var(--ink-faint); font-weight: 600; margin-top: 1px; }
+  .hidden-list { display: flex; flex-direction: column; gap: 1px; font-size: 11.5px; line-height: 1.35; color: var(--ink-soft); font-weight: 600; }
+  .hidden-list b { font-family: var(--serif); font-size: 12.5px; margin-right: 1px; }
+  .gm { display: inline-block; font-family: var(--serif); font-size: 13px; font-weight: 800; color: #fff7ea; background: var(--seal); border-radius: 6px; padding: 1px 5px; line-height: 1.4; }
+  .dash { color: var(--ink-faint); }
+  .el-mok { color: var(--mok); } .el-hwa { color: var(--hwa); } .el-to { color: var(--to); } .el-geum { color: var(--geum); } .el-su { color: var(--su); }
+  .el-bg-mok { background: rgba(47, 122, 76, 0.12); } .el-bg-hwa { background: rgba(191, 64, 39, 0.12); } .el-bg-to { background: rgba(154, 99, 34, 0.13); } .el-bg-geum { background: rgba(109, 106, 124, 0.13); } .el-bg-su { background: rgba(43, 93, 140, 0.12); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--ink-faint); font-weight: 600; }
+  .legend b { font-family: var(--serif); font-size: 13px; margin-right: 2px; }
+  .dm-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--card-2); border: 1px solid var(--line); }
+  .dm-char { width: 54px; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 31px; font-weight: 800; background: var(--gold-bg); border: 1px solid rgba(160, 122, 51, 0.3); flex: 0 0 auto; }
+  .dm-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dm-info b { font-size: 16px; letter-spacing: -0.01em; }
+  .dm-info span { font-size: 13px; color: var(--ink-soft); }
+
+  .sinsal-list { display: flex; flex-direction: column; gap: 8px; }
+  .sinsal-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 11px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); }
+  .sinsal-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-deep); margin-top: 1px; white-space: nowrap; }
+  .sinsal-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .sinsal-body b { font-size: 15px; font-weight: 800; }
+  .sinsal-body b small { font-weight: 600; font-size: 12px; color: var(--ink-faint); margin-left: 5px; }
+  .sinsal-body span { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* 오행·용신 */
+  .el-row { display: grid; grid-template-columns: 58px 1fr 76px; gap: 8px; align-items: center; }
+  .el-name { font-size: 15px; font-weight: 800; display: inline-flex; align-items: baseline; gap: 2px; }
+  .el-name b { font-family: var(--serif); font-size: 19px; }
+  .bar { height: 16px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 999px; min-width: 3px; }
+  .bar .b-mok { background: var(--mok); } .bar .b-hwa { background: var(--hwa); } .bar .b-to { background: var(--to); } .bar .b-geum { background: var(--geum); } .bar .b-su { background: var(--su); }
+  .el-val { font-size: 12.5px; color: var(--ink-soft); font-weight: 700; text-align: right; white-space: nowrap; }
+  .strength-box { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 16px; background: var(--card-2); border: 1px solid var(--line); }
+  .strength-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .strength-top b { font-size: 17px; }
+  .strength-top .idx { font-family: var(--serif); font-size: 30px; font-weight: 800; color: var(--gold-deep); line-height: 1; }
+  .gauge { position: relative; height: 12px; border-radius: 999px; display: flex; overflow: hidden; }
+  .gauge span { height: 100%; }
+  .gauge .z1 { width: 44%; background: rgba(43, 93, 140, 0.32); } .gauge .z2 { width: 12%; background: rgba(160, 122, 51, 0.35); } .gauge .z3 { width: 44%; background: rgba(191, 64, 39, 0.32); }
+  .gauge .mark { position: absolute; top: -4px; width: 4px; height: 20px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); }
+  .gauge-labs { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-faint); font-weight: 700; }
+  .basis { font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .ys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ys-box { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 11px 4px; border-radius: 15px; background: var(--card-2); border: 1px solid var(--line); text-align: center; }
+  .ys-box .ys-k { font-size: 12px; font-weight: 800; color: var(--ink-faint); letter-spacing: 0.04em; }
+  .ys-box .ys-el { font-family: var(--serif); font-size: 25px; font-weight: 800; line-height: 1.2; }
+  .ys-box .ys-el small { font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 12px; font-weight: 700; margin-left: 2px; }
+  .ys-box.yong { border-color: var(--gold); background: var(--gold-bg); }
+  .gyeok-name { font-family: var(--serif); font-size: 24px; font-weight: 800; color: var(--gold-deep); }
+  .kv { display: flex; flex-direction: column; gap: 6px; }
+  .kv-row { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.55; }
+  .kv-row b { flex: 0 0 58px; font-size: 12.5px; color: var(--ink-faint); font-weight: 800; padding-top: 2px; }
+  .kv-row span { color: var(--ink); }
+
+  /* 대운 */
+  .daeun-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 -2px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .dw { flex: 0 0 auto; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 9px; border-radius: 16px; background: var(--card-2); border: 1px solid var(--line); text-align: center; }
+  .dw.cur { border-color: var(--gold); background: var(--gold-bg); box-shadow: 0 0 0 2px rgba(160, 122, 51, 0.2); }
+  .dw .dw-age { font-size: 11.5px; font-weight: 700; color: var(--ink-faint); }
+  .dw .dw-g { font-family: var(--serif); font-size: 22px; font-weight: 800; line-height: 1.2; }
+  .dw .dw-g small { display: block; font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 10.5px; font-weight: 700; color: var(--ink-faint); margin-top: 1px; }
+  .dw .dw-tg { font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+  .dw .dw-yr { font-size: 10.5px; color: var(--ink-faint); font-weight: 600; }
+  .dw .cur-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--ink); color: var(--paper); }
+  @media (prefers-color-scheme: dark) { .dw .cur-badge { background: var(--gold-deep); color: #1c160d; } }
+  .seun-card { display: flex; flex-direction: column; gap: 10px; }
+  .seun-head { display: flex; align-items: center; gap: 12px; }
+  .seun-ganji { font-family: var(--serif); font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: 0.03em; }
+  .seun-ganji small { display: block; font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 12px; font-weight: 700; color: var(--ink-faint); letter-spacing: 0; margin-top: 3px; text-align: center; }
+  .seun-gods { display: flex; flex-wrap: wrap; gap: 5px; }
+  .seun-rel { display: flex; flex-direction: column; gap: 4px; }
+  .rel-chip { display: inline-block; padding: 4px 9px; border-radius: 999px; background: var(--fill); font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 0 4px 4px 0; }
+  .month-list { display: flex; flex-direction: column; gap: 8px; }
+  .mo-item { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: start; padding: 11px 11px 11px 10px; border-radius: 15px; background: var(--card-2); border: 1px solid var(--line); border-left: 4px solid var(--calm); }
+  .mo-item.good { border-left-color: var(--good); }
+  .mo-item.caution { border-left-color: var(--warn); }
+  .mo-num { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .mo-num b { font-family: var(--serif); font-size: 19px; font-weight: 800; line-height: 1.1; }
+  .mo-num span { font-size: 10.5px; color: var(--ink-faint); font-weight: 700; }
+  .mo-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+  .mo-head b { font-size: 15.5px; font-weight: 800; }
+  .mo-head .mo-g { font-family: var(--serif); font-size: 16px; font-weight: 800; color: var(--gold-deep); }
+  .mo-head small { font-size: 11.5px; color: var(--ink-faint); font-weight: 600; }
+  .mo-text { font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+
+  /* 5대 풀이 */
+  .story { display: flex; flex-direction: column; gap: 8px; }
+  .story-icon { width: 34px; height: 34px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--gold-bg); border: 1px solid rgba(160, 122, 51, 0.26); font-family: var(--serif); font-size: 18px; font-weight: 800; color: var(--gold-deep); flex: 0 0 auto; }
+  .story-head { display: flex; align-items: center; gap: 10px; }
+  .story-head h3 { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+  .note-line { font-size: 12px; color: var(--ink-faint); line-height: 1.5; margin: 0; }
+
+  /* 공유 */
+  .share-btn { appearance: none; border: 1px solid var(--gold); background: var(--gold-bg); color: var(--gold-deep); font: inherit; font-size: 16.5px; font-weight: 800; border-radius: 15px; padding: 15px 12px; cursor: pointer; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .link-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; border-radius: 16px; background: var(--card-2); border: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .link-card b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .link-card span { display: block; font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin-top: 2px; }
+  .link-card .go { font-size: 20px; color: var(--gold-deep); flex: 0 0 auto; }
+  .preview-box { width: 100%; min-height: 150px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--card-2); color: var(--ink); font: inherit; font-size: 13.5px; line-height: 1.6; padding: 11px; resize: vertical; }
+
+  /* 푸터 */
+  footer { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.65; color: var(--ink-faint); letter-spacing: -0.005em; }
+  footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  footer .visit-counter { display: inline-flex; align-items: center; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--fill); color: var(--ink-soft); font-size: 12px; font-weight: 600; }
+  footer .visit-counter[hidden] { display: none; }
+  footer .visit-counter .vc-dot { width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: var(--gold); flex: 0 0 auto; }
+  footer .visit-counter b { color: var(--ink); font-weight: 700; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+    background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 180ms ease; z-index: 60; max-width: 86vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-color-scheme: dark) { .toast { background: var(--gold-deep); color: #1c160d; } }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="brand"><span class="seal" aria-hidden="true">命</span>정통사주 · 만세력</p>
+      <h1>정통사주 · 만세력</h1>
+      <p class="lead">입춘·백로 같은 절입 시각과 진태양시까지 반영한 정밀 만세력으로 사주 여덟 글자를 세우고, 원국·오행·격국·용신·대운과 2027 정미년의 흐름을 정통 명리학으로 풀어 드립니다.</p>
+    </header>
+
+    <section class="panel" aria-label="생년월일 입력">
+      <div class="seg" role="tablist" aria-label="양력·음력">
+        <button type="button" id="calSolar" class="on" role="tab" aria-selected="true">양력</button>
+        <button type="button" id="calLunar" role="tab" aria-selected="false">음력</button>
+      </div>
+
+      <div class="row">
+        <p class="row-label">생년월일</p>
+        <div class="grid3">
+          <select id="selYear" aria-label="연도"></select>
+          <select id="selMonth" aria-label="월"></select>
+          <select id="selDay" aria-label="일"></select>
+        </div>
+        <label class="check-chip hidden" id="leapChip"><input type="checkbox" id="chkLeap"><span id="leapText">윤달</span></label>
+        <p class="hint hidden" id="leapHint"></p>
+      </div>
+
+      <div class="row">
+        <p class="row-label">성별</p>
+        <div class="pills">
+          <button type="button" id="genM" class="on">남성</button>
+          <button type="button" id="genF">여성</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <p class="row-label">태어난 시각</p>
+        <div class="grid-time">
+          <select id="selHour" aria-label="시"></select>
+          <select id="selMinute" aria-label="분"></select>
+        </div>
+        <label class="check-chip" id="unknownChip"><input type="checkbox" id="chkUnknown"><span>출생 시간을 몰라요 (3기둥으로 보기)</span></label>
+      </div>
+
+      <div class="row">
+        <p class="row-label">출생 지역 (진태양시 보정)</p>
+        <select id="selRegion" aria-label="출생 지역"></select>
+        <div class="custom-lon hidden" id="lonRow">
+          <input type="number" id="inpLon" value="127" step="0.1" min="-180" max="180" aria-label="출생지 경도">
+          <span>° 동경 · (경도 − 135) × 4분으로 보정</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <p class="row-label">자시 기준 (밤 11시 ~ 12시 출생)</p>
+        <select id="selYaja" aria-label="야자시·조자시">
+          <option value="0" selected>조자시 — 자정(00:00)에 날짜가 바뀜 (기본)</option>
+          <option value="1">야자시 — 23시부터 다음 날로 봄</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnCalc">사주 보기 ✦</button>
+      <p class="hint" id="formMsg"></p>
+      <p class="hint">입력한 정보는 이 기기(브라우저) 안에서만 계산되며 서버로 전송되지 않습니다.</p>
+    </section>
+
+    <section id="result" hidden aria-live="polite">
+      <div class="meta-strip" id="metaStrip"></div>
+      <div class="head-card" id="headCard"></div>
+
+      <nav class="tabs" role="tablist" aria-label="결과 구분">
+        <button type="button" class="on" data-tab="wol" role="tab" aria-selected="true">원국표</button>
+        <button type="button" data-tab="elem" role="tab" aria-selected="false">오행·용신</button>
+        <button type="button" data-tab="daeun" role="tab" aria-selected="false">대운·2027</button>
+        <button type="button" data-tab="story" role="tab" aria-selected="false">5대 풀이</button>
+        <button type="button" data-tab="share" role="tab" aria-selected="false">공유</button>
+      </nav>
+
+      <div class="tab-panel" id="panel-wol" role="tabpanel"></div>
+      <div class="tab-panel hidden" id="panel-elem" role="tabpanel"></div>
+      <div class="tab-panel hidden" id="panel-daeun" role="tabpanel"></div>
+      <div class="tab-panel hidden" id="panel-story" role="tabpanel"></div>
+      <div class="tab-panel hidden" id="panel-share" role="tabpanel"></div>
+    </section>
+
+    <footer>
+      <p>정통 명리학 이론(만세력·절기·음양오행)을 바탕으로 한 참고용 풀이입니다. 의학적 진단·치료나 투자·법률 조언이 아닙니다.</p>
+      <p class="visit-counter" id="visitCounter" hidden><span class="vc-dot" aria-hidden="true"></span>방문 오늘 <b id="vcToday">–</b>명 · 누적 <b id="vcTotal">–</b>명</p>
+      <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../shared/manse.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MS = window.ManSe;
+  var EL_CLASS = { "목": "mok", "화": "hwa", "토": "to", "금": "geum", "수": "su" };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function elCls(el) { return "el-" + EL_CLASS[el]; }
+  function elBg(el) { return "el-bg-" + EL_CLASS[el]; }
+
+  /* ── 상태 ── */
+  var st = { calendar: "solar", gender: "M", unknown: false, chart: null };
+
+  /* ── 셀렉트 채우기 ── */
+  function fillYears() {
+    var yr = $("selYear"), html = "";
+    for (var y = MS.YEAR_MIN; y <= MS.YEAR_MAX; y++) html += '<option value="' + y + '">' + y + '년</option>';
+    yr.innerHTML = html;
+    yr.value = "1990";
+  }
+  function fillMonths() {
+    var mo = $("selMonth"), html = "";
+    for (var m = 1; m <= 12; m++) html += '<option value="' + m + '">' + m + '월</option>';
+    mo.innerHTML = html;
+  }
+  function fillDays(keep) {
+    var y = +$("selYear").value, m = +$("selMonth").value, dSel = $("selDay");
+    var max;
+    if (st.calendar === "lunar") {
+      max = MS.lunarMonthDays(y, m, $("chkLeap").checked);
+      if (!max) max = 30;
+    } else {
+      max = MS.daysInSolarMonth(y, m);
+    }
+    var prev = keep ? +dSel.value : 1;
+    var html = "";
+    for (var d = 1; d <= max; d++) html += '<option value="' + d + '">' + d + '일</option>';
+    dSel.innerHTML = html;
+    dSel.value = String(Math.min(prev || 1, max));
+  }
+  function fillHours() {
+    var hSel = $("selHour"), mSel = $("selMinute"), html = "", i;
+    for (i = 0; i < 24; i++) html += '<option value="' + i + '">' + (i < 10 ? "0" : "") + i + '시</option>';
+    hSel.innerHTML = html; hSel.value = "12";
+    html = "";
+    for (i = 0; i < 60; i++) html += '<option value="' + i + '">' + (i < 10 ? "0" : "") + i + '분</option>';
+    mSel.innerHTML = html; mSel.value = "0";
+  }
+  function fillRegions() {
+    var rSel = $("selRegion"), html = "";
+    MS.REGIONS.forEach(function (r) {
+      var offTxt = r.offset === null ? "" : (r.offset === 0 ? " (보정 없음)" : " (" + r.offset + "분)");
+      html += '<option value="' + r.key + '">' + r.name + offTxt + '</option>';
+    });
+    rSel.innerHTML = html; rSel.value = "seoul";
+  }
+
+  function syncCalendarUI() {
+    var lunar = st.calendar === "lunar";
+    $("calSolar").classList.toggle("on", !lunar);
+    $("calLunar").classList.toggle("on", lunar);
+    $("calSolar").setAttribute("aria-selected", String(!lunar));
+    $("calLunar").setAttribute("aria-selected", String(lunar));
+    $("leapChip").classList.toggle("hidden", !lunar);
+    var lp = MS.lunarLeapMonth(+$("selYear").value);
+    var chk = $("chkLeap");
+    if (!lunar) { chk.checked = false; $("selMonth").disabled = false; $("leapHint").classList.add("hidden"); }
+    else {
+      if (lp) {
+        $("leapText").textContent = $("selYear").value + "년 윤" + lp + "월";
+        $("leapHint").textContent = lp ? "" : "";
+        $("leapHint").classList.add("hidden");
+        $("leapChip").style.opacity = "1";
+        chk.disabled = false;
+        if (chk.checked) $("selMonth").value = String(lp);
+        $("selMonth").disabled = chk.checked;
+      } else {
+        chk.checked = false;
+        chk.disabled = true;
+        $("selMonth").disabled = false;
+        $("leapChip").style.opacity = "0.5";
+        $("leapText").textContent = "윤달";
+        $("leapHint").textContent = "음력 " + $("selYear").value + "년에는 윤달이 없어요.";
+        $("leapHint").classList.remove("hidden");
+      }
+      if (chk.checked && lp) $("selMonth").value = String(lp);
+    }
+    $("leapChip").classList.toggle("on", chk.checked);
+    fillDays(true);
+  }
+
+  function syncUnknownUI() {
+    var un = $("chkUnknown").checked;
+    st.unknown = un;
+    $("selHour").disabled = un; $("selMinute").disabled = un;
+    $("unknownChip").classList.toggle("on", un);
+  }
+  function syncRegionUI() {
+    $("lonRow").classList.toggle("hidden", $("selRegion").value !== "custom");
+  }
+
+  /* ── 초기화 ── */
+  fillYears(); fillMonths(); fillDays(false); fillHours(); fillRegions(); syncCalendarUI();
+
+  $("calSolar").addEventListener("click", function () { st.calendar = "solar"; syncCalendarUI(); });
+  $("calLunar").addEventListener("click", function () { st.calendar = "lunar"; syncCalendarUI(); });
+  $("selYear").addEventListener("change", function () { syncCalendarUI(); });
+  $("selMonth").addEventListener("change", function () {
+    if (st.calendar === "lunar" && $("chkLeap").checked) {
+      var lp = MS.lunarLeapMonth(+$("selYear").value);
+      if (lp) $("selMonth").value = String(lp);
+    }
+    fillDays(true);
+  });
+  $("chkLeap").addEventListener("change", function () {
+    var chk = $("chkLeap"), lp = MS.lunarLeapMonth(+$("selYear").value);
+    if (chk.checked && lp) { $("selMonth").value = String(lp); $("selMonth").disabled = true; }
+    else { $("selMonth").disabled = false; }
+    $("leapChip").classList.toggle("on", chk.checked);
+    fillDays(true);
+  });
+  $("genM").addEventListener("click", function () { st.gender = "M"; $("genM").classList.add("on"); $("genF").classList.remove("on"); });
+  $("genF").addEventListener("click", function () { st.gender = "F"; $("genF").classList.add("on"); $("genM").classList.remove("on"); });
+  $("chkUnknown").addEventListener("change", syncUnknownUI);
+  $("selRegion").addEventListener("change", syncRegionUI);
+
+  /* ── 탭 ── */
+  function switchTab(key) {
+    var btns = document.querySelectorAll(".tabs button");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-tab") === key;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-selected", String(on));
+    }
+    ["wol", "elem", "daeun", "story", "share"].forEach(function (k) {
+      $("panel-" + k).classList.toggle("hidden", k !== key);
+    });
+  }
+  var tabBtns = document.querySelectorAll(".tabs button");
+  for (var tb = 0; tb < tabBtns.length; tb++) {
+    tabBtns[tb].addEventListener("click", function () { switchTab(this.getAttribute("data-tab")); });
+  }
+
+  /* ── 계산 ── */
+  function onCalc() {
+    var msg = $("formMsg");
+    msg.textContent = ""; msg.classList.remove("error");
+    var region = $("selRegion").value;
+    var inp = {
+      calendar: st.calendar,
+      year: +$("selYear").value, month: +$("selMonth").value, day: +$("selDay").value,
+      leap: $("chkLeap").checked,
+      hour: +$("selHour").value, minute: +$("selMinute").value,
+      unknownTime: $("chkUnknown").checked,
+      gender: st.gender,
+      region: region,
+      longitude: region === "custom" ? Number($("inpLon").value) : undefined,
+      yaja: $("selYaja").value === "1"
+    };
+    var ch;
+    try {
+      ch = MS.computeChart(inp);
+    } catch (err) {
+      msg.textContent = err && err.message ? err.message : "입력값을 확인해 주세요.";
+      msg.classList.add("error");
+      return;
+    }
+    st.chart = ch;
+    renderAll(ch);
+    $("result").hidden = false;
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("btnCalc").addEventListener("click", onCalc);
+
+  /* ── 결과 렌더 ── */
+  function renderAll(ch) {
+    renderMeta(ch);
+    renderHead(ch);
+    renderWol(ch);
+    renderElem(ch);
+    renderDaeun(ch);
+    renderStory(ch);
+    renderShare(ch);
+    switchTab("wol");
+  }
+
+  function renderMeta(ch) {
+    var parts = [];
+    var solarTxt = ch.solar.y + "." + ch.solar.m + "." + ch.solar.d + (ch.unknownTime ? "" : " " + (ch.inputHour < 10 ? "0" : "") + ch.inputHour + ":" + (ch.inputMinute < 10 ? "0" : "") + ch.inputMinute);
+    if (ch.calendar === "lunar") {
+      parts.push("음력 " + ch.lunarInput.y + "." + ch.lunarInput.m + "." + ch.lunarInput.d + (ch.lunarInput.leap ? " (윤달)" : "") + " → 양력 " + solarTxt);
+    } else {
+      parts.push("양력 " + solarTxt);
+    }
+    var offTxt = ch.offsetMin === 0 ? "진태양시 보정 없음" : ch.regionName + " " + (ch.offsetMin < 0 ? "−" : "+") + Math.abs(ch.offsetMin) + "분 진태양시 보정";
+    parts.push(offTxt);
+    parts.push(ch.unknownTime ? "시간 미상(연·월은 정오 기준)" : (ch.yaja ? "야자시 기준" : "조자시 기준"));
+    var html = "<span>" + esc(parts.join(" · ")) + "</span>";
+    if (ch.unknownTime) html += '<span class="meta-badge">시간 미상 · 6글자(3기둥) 기준</span>';
+    if (ch.yajaShifted) html += '<span class="meta-badge">야자시 적용 · 일주 +1일</span>';
+    $("metaStrip").innerHTML = html;
+  }
+
+  function renderHead(ch) {
+    var html = '<div class="head-pillars">';
+    ch.pillars.forEach(function (p) {
+      var dm = p.key === "day";
+      html += '<div class="hp' + (dm ? " day" : "") + '">' +
+        '<span class="hp-lab">' + (dm ? "일주 · 나" : p.label) + '</span>' +
+        '<span class="hp-char"><span class="' + elCls(p.stemEl) + '">' + p.stemHanja + '</span><span class="' + elCls(p.branchEl) + '">' + p.branchHanja + '</span></span>' +
+        '<span class="hp-lab">' + p.ganjiKr + '</span>' +
+        '</div>';
+    });
+    html += '</div>';
+    html += '<div class="head-sub">' +
+      '<span class="chip">일간 <b class="' + elCls(ch.dayElement) + '">' + ch.dayStemHanja + ' ' + ch.dayElementHanja + '</b>(' + ch.dayStemKr + ') · ' + ch.dayElement + '</span>' +
+      '<span class="chip">' + ch.strength.label + ' ' + ch.strength.index + '점</span>' +
+      '<span class="chip">' + ch.gyeokguk.name + '</span>' +
+      '<span class="chip">용신 ' + ch.yongsin.yong + '(' + MS.EL_HANJA[ch.yongsin.yong] + ')</span>' +
+      '</div>';
+    $("headCard").innerHTML = html;
+  }
+
+  function renderWol(ch) {
+    var n = ch.pillars.length;
+    var h = '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">1</span>사주 원국표</h2>';
+    h += '<div class="wol ' + (n === 3 ? "n3" : "n4") + '">';
+    // header
+    h += '<div class="rl"></div>';
+    ch.pillars.forEach(function (p) { h += '<div class="wh">' + (p.key === "day" ? "일주(나)" : p.label) + '</div>'; });
+    // 천간 십신
+    h += '<div class="rl">십신</div>';
+    ch.pillars.forEach(function (p) { h += '<div class="wc plain"><span class="god-chip' + (p.key === "day" ? " me" : "") + '">' + p.stemGod + '</span></div>'; });
+    // 천간
+    h += '<div class="rl">천간</div>';
+    ch.pillars.forEach(function (p) {
+      h += '<div class="wc"><span class="char-big ' + elCls(p.stemEl) + '">' + p.stemHanja + '<small>' + p.stemKr + '</small></span><span class="ws">' + MS.EL_HANJA[p.stemEl] + ' · ' + p.stemEl + '</span></div>';
+    });
+    // 지지
+    h += '<div class="rl">지지</div>';
+    ch.pillars.forEach(function (p) {
+      h += '<div class="wc"><span class="char-big ' + elCls(p.branchEl) + '">' + p.branchHanja + '<small>' + p.branchKr + '</small></span><span class="ws">' + MS.EL_HANJA[p.branchEl] + ' · ' + p.branchEl + '</span></div>';
+    });
+    // 지지 십신(정기)
+    h += '<div class="rl">지지<br>십신</div>';
+    ch.pillars.forEach(function (p) { h += '<div class="wc plain"><span class="god-chip">' + p.mainGod + '</span></div>'; });
+    // 지장간
+    h += '<div class="rl">지장간</div>';
+    ch.pillars.forEach(function (p) {
+      var inner = '<div class="hidden-list">';
+      p.hidden.forEach(function (hd) {
+        inner += '<span><b class="' + elCls(hd.el) + '">' + hd.hanja + '</b>' + hd.god + '</span>';
+      });
+      inner += '</div>';
+      h += '<div class="wc">' + inner + '</div>';
+    });
+    // 12운성
+    h += '<div class="rl">12<br>운성</div>';
+    ch.pillars.forEach(function (p) { h += '<div class="wc"><span class="ws">' + p.unseong + '</span></div>'; });
+    // 12신살
+    h += '<div class="rl">12<br>신살</div>';
+    ch.pillars.forEach(function (p) {
+      var same = p.shinsal12Year === p.shinsal12Day;
+      h += '<div class="wc"><span class="ws">' + p.shinsal12Year + (same ? "" : '<small>일지 ' + p.shinsal12Day + '</small>') + '</span></div>';
+    });
+    // 공망
+    h += '<div class="rl">공망</div>';
+    ch.pillars.forEach(function (p) { h += '<div class="wc plain">' + (p.gongmang ? '<span class="gm">空</span>' : '<span class="dash">–</span>') + '</div>'; });
+    h += '</div>';
+    h += '<div class="legend"><span><b class="el-mok">木</b>목</span><span><b class="el-hwa">火</b>화</span><span><b class="el-to">土</b>토</span><span><b class="el-geum">金</b>금</span><span><b class="el-su">水</b>수</span><span>· 글자색 = 오행</span></div>';
+    h += '</div>';
+
+    // 일간 카드
+    h += '<div class="card">';
+    h += '<div class="dm-card"><div class="dm-char ' + elCls(ch.dayElement) + '">' + ch.dayStemHanja + '</div><div class="dm-info"><b>일간(나) — ' + ch.dayStemHanja + '(' + ch.dayStemKr + ') · ' + ch.dayElementHanja + ' ' + ch.dayElement + '</b><span>' + (ch.dayStemYang ? "양(陽)" : "음(陰)") + '의 기운 · ' + ch.strength.label + ' ' + ch.strength.index + '점 · 월지 ' + ch.pillars[1].branchHanja + '에서 「' + ch.monthTerm.name + '」 절입 이후</span></div></div>';
+    h += '<p class="basis">일주가 속한 旬(공망)에서 비는 두 지지: <b>' + ch.gongmang.join(" · ") + '</b> — 공망에 해당하는 자리는 그 기운이 옅어진다고 봅니다.</p>';
+    h += '</div>';
+
+    // 살·귀인
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">2</span>대표 살 · 귀인</h2>';
+    if (ch.sinsal.length) {
+      h += '<div class="sinsal-list">';
+      ch.sinsal.forEach(function (s) {
+        h += '<div class="sinsal-item"><span class="sinsal-tag">' + s.tag + '</span><div class="sinsal-body"><b>' + s.key + '<small>' + esc(s.where.slice(0, 3).join(", ")) + (s.where.length > 3 ? " 외" : "") + '</small></b><span>' + s.desc + '</span></div></div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<p class="body-text">대표적인 살·귀인 배지에 해당하는 자리는 없습니다. 원국 글자 자체의 기운을 중심으로 보면 됩니다.</p>';
+    }
+    h += '</div>';
+    $("panel-wol").innerHTML = h;
+  }
+
+  function renderElem(ch) {
+    var el = ch.elements, h = "";
+    // 오행 분포
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">1</span>오행 분포</h2>';
+    h += '<p class="card-sub">지장간까지 반영한 기운 비율과 8글자 기준 개수를 함께 보여 드립니다.</p>';
+    MS.EL_CYCLE.forEach(function (e) {
+      var pct = el.pct[e] || 0;
+      h += '<div class="el-row">' +
+        '<span class="el-name ' + elCls(e) + '"><b>' + MS.EL_HANJA[e] + '</b>' + e + '</span>' +
+        '<div class="bar"><i class="b-' + EL_CLASS[e] + '" style="width:' + Math.max(2, pct) + '%"></i></div>' +
+        '<span class="el-val">' + pct + '% · ' + el.count[e] + '글자</span>' +
+        '</div>';
+    });
+    var missTxt = el.missing.length ? el.missing.join(", ") : "없음";
+    var strongTxt = el.strong.length ? el.strong.join(", ") : "없음";
+    h += '<p class="basis">8글자 기준 — ' + MS.EL_CYCLE.map(function (e) { return e + " " + el.count[e]; }).join(" / ") + '<br>부족한 오행: <b>' + missTxt + '</b> · 두드러진 오행: <b>' + strongTxt + '</b></p>';
+    h += '</div>';
+
+    // 신강/신약
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">2</span>신강 · 신약 지수</h2>';
+    h += '<div class="strength-box">' +
+      '<div class="strength-top"><b>' + ch.strength.label + '</b><span class="idx">' + ch.strength.index + '</span></div>' +
+      '<div class="gauge"><span class="z1"></span><span class="z2"></span><span class="z3"></span><span class="mark" style="left:' + ch.strength.index + '%"></span></div>' +
+      '<div class="gauge-labs"><span>신약</span><span>중화</span><span>신강</span></div>' +
+      '<p class="basis">나를 돕는 기운(비겁 ' + el.groups["비겁"].toFixed(1) + ' + 인성 ' + el.groups["인성"].toFixed(1) + ' = ' + ch.strength.self.toFixed(1) + ')과 나를 쓰는 기운(식상 ' + el.groups["식상"].toFixed(1) + ' + 재성 ' + el.groups["재성"].toFixed(1) + ' + 관성 ' + el.groups["관성"].toFixed(1) + ' = ' + ch.strength.other.toFixed(1) + ')의 비율 — 월지의 계절 기운을 가장 무겁게 반영했습니다.</p>' +
+      '</div>';
+    h += '<p class="body-text">' + (ch.strength.label === "신강" ? "스스로의 기운이 넉넉한 사주예요. 내 뜻이 분명하고 추진력이 좋지만, 기운을 안으로만 모으면 답답해질 수 있어 밖으로 쓰고 나누는 균형이 중요합니다." : ch.strength.label === "신약" ? "섬세하고 주변의 기운에 영향을 잘 받는 사주예요. 혼자 무리하기보다 좋은 환경과 사람을 곁에 두고 체력을 아껴 가며 꾸준히 쌓는 방식이 잘 맞아요." : "치우침 없이 균형이 잡힌 사주예요. 한쪽으로 쏠리지 않아 어떤 상황에서도 유연하게 균형을 찾아갑니다.") + '</p>';
+    h += '</div>';
+
+    // 격국
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">3</span>격국 (월지 기준)</h2>';
+    h += '<div class="gyeok-name">' + ch.gyeokguk.name + '</div>';
+    h += '<p class="basis">' + esc(ch.gyeokguk.basis) + '</p>';
+    h += '<p class="body-text">' + ch.texts.personality[1].split("월지로 보면 ")[1] + '</p>';
+    h += '</div>';
+
+    // 용신·희신·기신
+    var ys = ch.yongsin;
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">4</span>용신 · 희신 · 기신</h2>';
+    h += '<div class="ys-grid">' +
+      '<div class="ys-box yong"><span class="ys-k">용신</span><span class="ys-el ' + elCls(ys.yong) + '">' + MS.EL_HANJA[ys.yong] + '<small>' + ys.yong + '</small></span></div>' +
+      '<div class="ys-box"><span class="ys-k">희신</span><span class="ys-el ' + elCls(ys.hee) + '">' + MS.EL_HANJA[ys.hee] + '<small>' + ys.hee + '</small></span></div>' +
+      '<div class="ys-box"><span class="ys-k">기신</span><span class="ys-el">' + ys.gi.split("·").map(function (g) { return MS.EL_HANJA[g] + '<small>' + g + '</small>'; }).join(" · ") + '</span></div>' +
+      '</div>';
+    h += '<div class="kv"><div class="kv-row"><b>추정 근거</b><span>' + esc(ys.basis) + '</span></div>' +
+      (ys.johu ? '<div class="kv-row"><b>조후 참고</b><span>' + esc(ys.johu) + '</span></div>' : '') +
+      '<div class="kv-row"><b>쉬운 풀이</b><span>일간 ' + ch.dayStemHanja + '의 기운을 기준으로 보면, 이 사주에는 ' + ys.yong + '(' + MS.EL_HANJA[ys.yong] + ')의 기운이 부족한 쪽을 채워 균형을 잡아 줍니다. 옷·소품·일의 방향에 ' + ys.yong + ' 기운(계열 색·분야)을 살짝 더해 보면 기분 좋게 흐르기 쉬워요.</span></div></div>';
+    h += '</div>';
+    $("panel-elem").innerHTML = h;
+  }
+
+  function renderDaeun(ch) {
+    var d = ch.daeun, s = ch.seun2027, ms = ch.monthly2027, h = "";
+    // 대운
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">1</span>10년 대운</h2>';
+    h += '<p class="card-sub">' + esc(d.basis) + ' · ' + esc(d.startAgeText) + '(' + d.startYear + '년)부터 10년씩 흐릅니다.</p>';
+    h += '<div class="daeun-scroll">';
+    d.list.forEach(function (x, i) {
+      h += '<div class="dw' + (i === d.currentIndex ? " cur" : "") + '">' +
+        (i === d.currentIndex ? '<span class="cur-badge">현재 · 2027</span>' : '') +
+        '<span class="dw-age">' + x.startAge + '~' + x.endAge + '세</span>' +
+        '<span class="dw-g">' + x.ganji + '<small>' + x.ganjiKr + '</small></span>' +
+        '<span class="dw-tg">' + x.tenGod + ' · ' + x.unseong + '</span>' +
+        '<span class="dw-yr">' + x.startYear + '~' + x.endYear + '</span>' +
+        '</div>';
+    });
+    h += '</div>';
+    if (d.currentIndex === -1) h += '<p class="basis">아직 첫 대운이 들어오기 전이에요 — ' + esc(d.startAgeText) + '(' + d.startYear + '년)부터 첫 대운이 시작됩니다.</p>';
+    else {
+      var cur = d.list[d.currentIndex];
+      h += '<p class="basis">2027년은 <b>' + cur.ganji + '(' + cur.ganjiKr + ')</b> 대운 — 천간 <b>' + cur.tenGod + '</b>, 12운성 <b>' + cur.unseong + '</b>의 자리입니다. ' + (cur.startYear + "~" + cur.endYear + "년 · " + cur.startAge + "~" + cur.endAge + "세") + '</p>';
+    }
+    h += '</div>';
+
+    // 세운 2027
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">2</span>2027 정미년 세운</h2>';
+    h += '<div class="seun-head">' +
+      '<div class="seun-ganji"><span class="' + elCls(s.stemEl) + '">' + MS.STEMS[s.stem] + '</span><span class="' + elCls(s.branchEl) + '">' + MS.BRANCHES[s.branch] + '</span><small>' + s.ganjiKr + ' · 정미년</small></div>' +
+      '<div class="seun-gods"><span class="god-chip">천간 ' + s.stemGod + '</span><span class="god-chip">지지 ' + s.branchGod + '</span><span class="god-chip">' + s.stemEl + ' · ' + s.branchEl + '</span></div>' +
+      '</div>';
+    h += '<p class="body-text">2027 정미년은 천간 <b>丁(정)</b>이 일간 ' + ch.dayStemHanja + '에게 <b>「' + s.stemGod + '」</b>으로 작용하는 해입니다. ' + TEN_GOD_YEAR[s.stemGod] + '</p>';
+    if (s.relations.length) {
+      h += '<div class="seun-rel"><span class="row-label">원국과의 작용</span><div>' + s.relations.map(function (r) { return '<span class="rel-chip">' + r + '</span>'; }).join("") + '</div></div>';
+    } else {
+      h += '<p class="basis">지지 未와 원국 지지의 특별한 합·충은 없어, 천간 ' + s.stemGod + '의 기운을 중심으로 비교적 무난하게 흐르는 해입니다.</p>';
+    }
+    h += '</div>';
+
+    // 월운
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">3</span>2027년 월운 (1~12월)</h2>';
+    h += '<p class="card-sub">각 달에 드는 절입(節入)과 월주를 기준으로 한 달의 흐름을 요약했습니다. 월주는 절입 시각에 바뀝니다.</p>';
+    h += '<div class="month-list">';
+    ms.forEach(function (m) {
+      var rel = m.relations.slice(0, 2).concat(m.toSeun ? [m.toSeun] : []);
+      var relTxt = rel.length ? " · " + rel.join(" · ") : "";
+      h += '<div class="mo-item ' + m.tone + '">' +
+        '<div class="mo-num"><b>' + m.month + '</b><span>월</span></div>' +
+        '<div class="mo-body">' +
+        '<div class="mo-head"><b>' + m.stemGod + '월</b><span class="mo-g">' + m.ganji + ' <small style="font-family:Pretendard,sans-serif">' + m.ganjiKr + '</small></span><small>' + m.period + '</small></div>' +
+        '<p class="mo-text">' + MONTH_SHORT[m.stemGod] + relTxt + (rel.length ? '.' : '') + '</p>' +
+        '</div></div>';
+    });
+    h += '</div></div>';
+    $("panel-daeun").innerHTML = h;
+  }
+
+  var TEN_GOD_YEAR = {
+    "비견": "스스로의 판을 넓히기 좋은 해예요. 독립·새 출발·내 이름으로 하는 일에 힘이 실리지만, 경쟁과 지출도 함께 늘 수 있어요.",
+    "겁재": "경쟁과 변화의 기운이 큰 해예요. 과감하게 도전하되 동업·보증·큰 지출은 한 번 더 확인하는 신중함이 필요해요.",
+    "식신": "표현과 활동, 복이 따르는 해예요. 새로 배우거나 만들어 내는 일, 건강한 취미와 콘텐츠 활동에 좋은 흐름이에요.",
+    "상관": "재능과 재치가 빛나는 해예요. 창작·영업·홍보에서 성과가 나기 쉽지만, 말과 자존심 다툼은 조심하세요.",
+    "편재": "기회와 활동의 폭이 넓어지는 해예요. 부업·사업·영업 등 움직이며 찾는 수익에 유리하되, 과한 지출은 경계하세요.",
+    "정재": "꾸준한 수입과 성실함이 결실을 맺는 해예요. 안정적인 재물 관리와 계획에 좋아요.",
+    "편관": "책임과 도전이 커지는 해예요. 어려운 일을 맡거나 승부를 걸어야 할 일이 있지만, 잘 넘기면 한 단계 성장합니다.",
+    "정관": "명예·책임·공식 자리의 기운이 드는 해예요. 시험·승진·계약·자격 등 공적인 일에 좋아요.",
+    "편인": "생각과 공부가 깊어지는 해예요. 자격증·연구·새 분야 탐색에 좋고, 고민이 많아지면 루틴을 지키세요.",
+    "정인": "배움과 지원, 안정의 기운이 드는 해예요. 공부·계약·문서·윗사람의 도움에 좋아요."
+  };
+  var MONTH_SHORT = {
+    "비견": "자신감이 오르는 달 — 내 페이스대로 밀어붙이기 좋아요.",
+    "겁재": "경쟁·지출이 겹치기 쉬운 달 — 큰 결정은 한 박자 쉬어가세요.",
+    "식신": "활력과 창의가 살아나는 달 — 맛있는 것, 만들기, 새 시도에 좋아요.",
+    "상관": "표현이 풍성한 달 — 홍보·발표엔 좋고, 말다툼은 조심하세요.",
+    "편재": "움직이며 기회를 찾는 달 — 영업·부업·활동에 활기가 돕니다.",
+    "정재": "차곡차곡 모으기 좋은 달 — 수입·저축·계획 정리에 유리해요.",
+    "편관": "일이 몰리고 긴장이 오르는 달 — 우선순위를 정하면 버틸 만해요.",
+    "정관": "공적인 일이 잘 풀리는 달 — 시험·보고·계약에 좋은 흐름이에요.",
+    "편인": "생각이 깊어지는 달 — 공부·기획에 좋지만 잡생각은 덜어내세요.",
+    "정인": "도움과 안정이 따르는 달 — 배움·문서·휴식에 좋아요."
+  };
+
+  function renderStory(ch) {
+    var t = ch.texts;
+    var defs = [
+      { key: "personality", title: "성격 · 기질", icon: "性" },
+      { key: "wealth", title: "재물운", icon: "財" },
+      { key: "career", title: "직업 · 사업운", icon: "業" },
+      { key: "love", title: "연애 · 결혼운", icon: "緣" },
+      { key: "health", title: "건강 · 컨디션", icon: "養" }
+    ];
+    var h = "";
+    defs.forEach(function (d, i) {
+      h += '<div class="card story">' +
+        '<div class="story-head"><span class="story-icon">' + d.icon + '</span><h3>' + (i + 1) + '. ' + d.title + '</h3></div>';
+      (t[d.key] || []).forEach(function (p) {
+        if (p) h += '<p class="body-text">' + esc(p) + '</p>';
+      });
+      if (d.key === "health") h += '<p class="note-line">생활 리듬을 위한 명리학 관점의 참고이며, 의학적 진단·치료 조언이 아닙니다.</p>';
+      h += '</div>';
+    });
+    $("panel-story").innerHTML = h;
+  }
+
+  function renderShare(ch) {
+    var h = "";
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">1</span>결과 요약 복사</h2>';
+    h += '<p class="card-sub">생년월일·출생지 같은 개인정보를 뺀 사주 요약만 복사됩니다. 메신저·카페에 자유롭게 붙여 넣어 보세요.</p>';
+    h += '<button type="button" class="share-btn" id="btnCopySaju">결과 요약 복사하기</button>';
+    h += '<textarea class="preview-box" id="sharePreview" readonly aria-label="복사될 요약 내용">' + esc(ch.summary) + '</textarea>';
+    h += '</div>';
+
+    h += '<div class="card">';
+    h += '<h2 class="card-title"><span class="no">2</span>이어서 보기</h2>';
+    h += '<a class="link-card" href="../saju-health/"><div><b>맞춤사주 — 영양 · 웰빙 루틴</b><span>내 오행 분포에 맞는 식사·생활 루틴과 오늘 운세, 2027 신년운세 보기</span></div><span class="go" aria-hidden="true">→</span></a>';
+    h += '<a class="link-card" href="../gunghap/"><div><b>궁합 — 연인 · 썸 · 부부 · 친구 · 동업</b><span>두 사람의 사주로 보는 5축 케미와 잘 맞는 점·부딪힐 점 보기</span></div><span class="go" aria-hidden="true">→</span></a>';
+    h += '<a class="link-card" href="../"><div><b>스마트 도구 전체 보기</b><span>맞춤사주 · 궁합 · 정통사주 · 단가 계산기 · 영양제 단가 · 가격 레이더</span></div><span class="go" aria-hidden="true">→</span></a>';
+    h += '</div>';
+
+    $("panel-share").innerHTML = h;
+    $("btnCopySaju").addEventListener("click", function () {
+      copyText(ch.summary, "사주 요약을 복사했어요 ✦");
+    });
+  }
+
+  /* ── 복사·토스트 ── */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) showToast(okMsg);
+      else {
+        showToast("복사가 안 되면 아래 요약 상자를 길게 눌러 직접 복사해 주세요.");
+        if ($("sharePreview")) { $("sharePreview").focus(); $("sharePreview").select(); }
+        switchTab("share");
+      }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ── 방문자 카운터 (허브·맞춤사주와 동일 방식) ── */
+  (function () {
+    var el = document.getElementById("visitCounter");
+    if (!el) return;
+    var NS = "pepboy1-smart-tools";
+    var PAGE = "jeongtong";
+    var BASE = "https://abacus.jasoncameron.dev";
+    var host = location.hostname;
+    var isLocal = location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "0.0.0.0";
+    var today;
+    try {
+      today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+    var TOTAL_KEY = PAGE + "-total";
+    var DAY_KEY = PAGE + "-" + today;
+    var flagKey = "vc_hit_" + PAGE + "_" + today;
+    var cacheKey = "vc_cache_" + PAGE;
+    var hitState = {};
+    try { hitState = JSON.parse(sessionStorage.getItem(flagKey) || "{}") || {}; } catch (e) {}
+    var cache = {};
+    try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}") || {}; } catch (e) {}
+
+    function count(method, key) {
+      return new Promise(function (resolve) {
+        if (typeof fetch !== "function" || typeof AbortController !== "function") return resolve(null);
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+        fetch(BASE + "/" + method + "/" + NS + "/" + key, { method: "GET", cache: "no-store", credentials: "omit", signal: ctrl.signal })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (j) {
+            clearTimeout(timer);
+            resolve(j && typeof j.value === "number" && isFinite(j.value) ? j.value : null);
+          })
+          .catch(function () { clearTimeout(timer); resolve(null); });
+      });
+    }
+    function countOnce(part, key) {
+      var method = (!isLocal && !hitState[part]) ? "hit" : "get";
+      return count(method, key).then(function (v) {
+        if (v !== null) {
+          if (method === "hit") {
+            hitState[part] = 1;
+            try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {}
+          }
+          return v;
+        }
+        return method === "hit" ? count("get", key).then(function (v2) {
+          if (v2 !== null) {
+            hitState[part] = 1;
+            try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {}
+          }
+          return v2;
+        }) : null;
+      });
+    }
+    function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+
+    var todayEl = document.getElementById("vcToday");
+    var totalEl = document.getElementById("vcTotal");
+
+    Promise.all([countOnce("total", TOTAL_KEY), countOnce("day", DAY_KEY)]).then(function (r) {
+      var total = r[0];
+      var day = r[1];
+      if (total !== null) cache.total = total;
+      if (day !== null) cache.day = { date: today, value: day };
+      if (total !== null || day !== null) {
+        try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (e) {}
+      }
+      if (total === null && typeof cache.total === "number") total = cache.total;
+      if (day === null && cache.day && cache.day.date === today && typeof cache.day.value === "number") day = cache.day.value;
+      if (total === null && day === null) return;
+      if (todayEl) todayEl.textContent = day === null ? "–" : fmt(day);
+      if (totalEl) totalEl.textContent = total === null ? "–" : fmt(total);
+      el.hidden = false;
+    });
+  })();
+})();
+</script>
+</body>
+</html>
