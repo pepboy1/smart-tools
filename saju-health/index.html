@@ -584,6 +584,29 @@
   }
   footer .footer-contact { margin: 10px 0 0; }
   footer .footer-contact a { color: var(--accent); font-weight: 700; text-decoration: underline; }
+  footer .visit-counter {
+    display: inline-flex;
+    align-items: center;
+    margin: 12px 0 0;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+  footer .visit-counter[hidden] { display: none; }
+  footer .visit-counter .vc-dot {
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+  footer .visit-counter b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
   .hidden { display: none; }
 
   /* Senior-friendly legibility & max text inside buttons */
@@ -1144,6 +1167,7 @@
   <footer>
     맞춤사주 — 내 오행 웰빙 루틴 · 입력 정보는 서버에 저장하지 않아요<br>
     이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    <p class="visit-counter" id="visitCounter" hidden><span class="vc-dot" aria-hidden="true"></span>방문 오늘 <b id="vcToday">–</b>명 · 누적 <b id="vcTotal">–</b>명</p>
     <p class="footer-contact">문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a></p>
   </footer>
 </div>
@@ -2632,6 +2656,76 @@
       btn.insertAdjacentElement("afterend", sitPanel);
       sitPanel.classList.add("open");
     });
+  });
+})();
+</script>
+<script>
+(function () {
+  var el = document.getElementById("visitCounter");
+  if (!el) return;
+  var NS = "pepboy1-smart-tools";
+  var PAGE = "saju";
+  var BASE = "https://abacus.jasoncameron.dev";
+  var host = location.hostname;
+  var isLocal = location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "0.0.0.0";
+  var today;
+  try {
+    today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  } catch (e) {
+    today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  var TOTAL_KEY = PAGE + "-total";
+  var DAY_KEY = PAGE + "-" + today;
+  var flagKey = "vc_hit_" + PAGE + "_" + today;
+  var cacheKey = "vc_cache_" + PAGE;
+  var hitState = {};
+  try { hitState = JSON.parse(sessionStorage.getItem(flagKey) || "{}") || {}; } catch (e) {}
+  var cache = {};
+  try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}") || {}; } catch (e) {}
+
+  function count(method, key) {
+    return new Promise(function (resolve) {
+      if (typeof fetch !== "function" || typeof AbortController !== "function") return resolve(null);
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 4500);
+      fetch(BASE + "/" + method + "/" + NS + "/" + key, { method: "GET", cache: "no-store", credentials: "omit", signal: ctrl.signal })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (j) {
+          clearTimeout(timer);
+          resolve(j && typeof j.value === "number" && isFinite(j.value) ? j.value : null);
+        })
+        .catch(function () { clearTimeout(timer); resolve(null); });
+    });
+  }
+  function countOnce(part, key) {
+    var method = (!isLocal && !hitState[part]) ? "hit" : "get";
+    return count(method, key).then(function (v) {
+      if (v !== null && method === "hit") {
+        hitState[part] = 1;
+        try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {}
+      }
+      return v;
+    });
+  }
+  function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+
+  var todayEl = document.getElementById("vcToday");
+  var totalEl = document.getElementById("vcTotal");
+
+  Promise.all([countOnce("total", TOTAL_KEY), countOnce("day", DAY_KEY)]).then(function (r) {
+    var total = r[0];
+    var day = r[1];
+    if (total !== null) cache.total = total;
+    if (day !== null) cache.day = { date: today, value: day };
+    if (total !== null || day !== null) {
+      try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (e) {}
+    }
+    if (total === null && typeof cache.total === "number") total = cache.total;
+    if (day === null && cache.day && cache.day.date === today && typeof cache.day.value === "number") day = cache.day.value;
+    if (total === null && day === null) return;
+    if (todayEl) todayEl.textContent = day === null ? "–" : fmt(day);
+    if (totalEl) totalEl.textContent = total === null ? "–" : fmt(total);
+    el.hidden = false;
   });
 })();
 </script>
