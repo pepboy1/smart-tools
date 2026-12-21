@@ -390,6 +390,32 @@
   .link-card .go { font-size: 20px; color: var(--gold-deep); flex: 0 0 auto; }
   .preview-box { width: 100%; min-height: 150px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--card-2); color: var(--ink); font: inherit; font-size: 13.5px; line-height: 1.6; padding: 11px; resize: vertical; }
 
+  /* 나의 운을 보완해 주는 아이템 (쿠팡 파트너스) */
+  .lucky-card { border-color: rgba(160, 122, 51, 0.34); background: linear-gradient(180deg, var(--gold-bg), var(--card) 42%); }
+  .lucky-title { flex-wrap: wrap; }
+  .lucky-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lucky-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--fill); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.3; letter-spacing: -0.01em; }
+  .lucky-chip b { font-weight: 800; }
+  .lucky-chip.main { border-color: var(--gold); }
+  .lucky-list { display: flex; flex-direction: column; gap: 8px; }
+  .lucky-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px; border-radius: 15px; background: var(--card-2); border: 1px solid var(--line-strong); text-decoration: none; color: inherit; transition: border-color 140ms ease, transform 120ms ease; }
+  .lucky-item:hover { border-color: var(--gold); }
+  .lucky-item:active { transform: scale(0.995); }
+  .lucky-item:focus-visible, .lucky-mini:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .lucky-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .lucky-tag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-deep); border: 1px solid rgba(160, 122, 51, 0.28); line-height: 1.45; }
+  .lucky-name { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+  .lucky-desc { font-size: 13px; line-height: 1.5; color: var(--ink-soft); letter-spacing: -0.01em; }
+  .lucky-go { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 800; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .lucky-go { background: var(--gold-deep); color: #1c160d; } }
+  .lucky-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--card-2); border: 1px dashed var(--line-strong); }
+  .lucky-sub-k { font-size: 13px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
+  .lucky-sub-k b { font-weight: 800; }
+  .lucky-mini { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 11px; background: var(--gold-bg); border: 1px solid var(--gold); color: var(--gold-deep); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; line-height: 1.3; }
+  .lucky-note { margin: 0; font-size: 12px; line-height: 1.55; color: var(--ink-faint); letter-spacing: -0.005em; }
+  .lucky-note.affiliate { padding: 9px 11px; border-radius: 11px; background: var(--fill); color: var(--ink-soft); font-weight: 600; }
+  footer .affiliate-note { color: var(--ink-soft); font-weight: 600; }
+
   /* 푸터 */
   footer { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.65; color: var(--ink-faint); letter-spacing: -0.005em; }
   footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -494,6 +520,7 @@
 
     <footer>
       <p>정통 명리학 이론(만세력·절기·음양오행)을 바탕으로 한 참고용 풀이입니다. 의학적 진단·치료나 투자·법률 조언이 아닙니다.</p>
+      <p class="affiliate-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p class="visit-counter" id="visitCounter" hidden><span class="vc-dot" aria-hidden="true"></span>방문 오늘 <b id="vcToday">–</b>명 · 누적 <b id="vcTotal">–</b>명</p>
       <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a></p>
     </footer>
@@ -512,6 +539,97 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function elCls(el) { return "el-" + EL_CLASS[el]; }
   function elBg(el) { return "el-bg-" + EL_CLASS[el]; }
+
+  /* ── 나의 운을 보완해 주는 아이템 (쿠팡 파트너스) ──
+     링크는 맞춤사주(saju-health/index.html)의 COUPANG_LINKS에 실제로 등록된 제휴 링크만 사용합니다. (2026-12-21 확인)
+     상품명(name)은 COUPANG_LINKS의 검색 키워드와 정확히 같습니다. */
+  var AFFILIATE_NOTE = "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+  var LUCKY_ITEMS_BY_EL = {
+    "목": {
+      intro: "싱그러운 초록빛 소품과 푸른 식물, 꽃차로 木(목) 기운을 일상 가까이 두어 보세요.",
+      items: [
+        { cat: "행운 소품", name: "그린 원목 팔찌", desc: "초록빛과 나무의 결을 손목에 가볍게 두는 행운 소품이에요.", url: "https://link.coupang.com/a/jEGCMHXzCm" },
+        { cat: "공간 인테리어", name: "거실 대형 화분 인테리어", desc: "거실 한쪽에 푸른 식물을 두어 부족한 목(木) 기운을 생동감 있게 채워 줍니다.", url: "https://link.coupang.com/a/jEGHdFHeHR" },
+        { cat: "추천 차", name: "국화차 티백", desc: "은은한 꽃향으로 지친 눈과 마음을 맑게 가라앉혀 주는 차예요.", url: "https://link.coupang.com/a/jEHae2VXAi" }
+      ]
+    },
+    "화": {
+      intro: "따뜻한 조명과 붉은 포인트, 대추차로 火(화) 기운과 집안 온기를 살려 보세요.",
+      items: [
+        { cat: "행운 소품", name: "로즈골드 반지 액세서리", desc: "따뜻한 로즈골드 빛을 손끝에 더해 주는 행운 액세서리예요.", url: "https://link.coupang.com/a/jEGDByUGNE" },
+        { cat: "공간 인테리어", name: "거실 단스탠드 따뜻한 조명", desc: "어두운 코너를 부드럽게 밝혀 부족한 화(火) 기운과 집안 온기를 살려 줍니다.", url: "https://link.coupang.com/a/jEGJaxR3Iq" },
+        { cat: "추천 차", name: "국내산 대추차", desc: "은은한 단맛과 따뜻함이 마음을 포근하게 감싸 주는 전통 차예요.", url: "https://link.coupang.com/a/jEHikL6NWe" }
+      ]
+    },
+    "토": {
+      intro: "도자기와 베이지 소품, 구수한 차로 土(토) 기운과 중심을 차분히 다져 보세요.",
+      items: [
+        { cat: "행운 소품", name: "베이지 가죽 지갑", desc: "한 번에 크게 벌기보다 차곡차곡 모으는 토(土) 기운에 잘 맞는 베이지 지갑이에요.", url: "https://link.coupang.com/a/jEGEGHpHQ4" },
+        { cat: "공간 인테리어", name: "도자기 화병 인테리어 오브제", desc: "흙의 기운을 담은 도자 소품으로 흔들리는 마음과 중심을 차분히 잡아 줍니다.", url: "https://link.coupang.com/a/jEGKUpPGxg" },
+        { cat: "추천 차", name: "둥굴레차 티백", desc: "구수하고 부담 없어 물 대신 매일 곁들이기 좋은 편안한 차예요.", url: "https://link.coupang.com/a/jEHoduOH5o" }
+      ]
+    },
+    "금": {
+      intro: "실버 액세서리와 메탈 소품, 맑은 차로 金(금) 기운을 깔끔하게 더해 보세요.",
+      items: [
+        { cat: "행운 소품", name: "실버 미니 목걸이", desc: "깔끔한 실버 빛으로 단정하고 맑은 금(金) 기운을 더해 주는 미니 목걸이예요.", url: "https://link.coupang.com/a/jEGFwOH6Wa" },
+        { cat: "공간 인테리어", name: "골드 프레임 인테리어 거울", desc: "깔끔한 금속 소재로 공간을 정리하고 맑은 금(金) 기운과 집중력을 높여 줍니다.", url: "https://link.coupang.com/a/jEGMOZV7lY" },
+        { cat: "추천 차", name: "배도라지차 스틱", desc: "건조한 날이나 목이 칼칼할 때 따뜻하게 챙겨 마시기 좋은 차예요.", url: "https://link.coupang.com/a/jEHubFay0i" }
+      ]
+    },
+    "수": {
+      intro: "네이비 소품과 물소리 인테리어, 검은콩차로 水(수) 기운을 차분히 채워 보세요.",
+      items: [
+        { cat: "행운 소품", name: "네이비 스카프", desc: "차분한 딥블루 색감으로 깊고 유연한 수(水) 기운을 곁들여 주는 스카프예요.", url: "https://link.coupang.com/a/jEGGl0yfWS" },
+        { cat: "공간 인테리어", name: "실내 미니 탁상 분수 인테리어", desc: "잔잔히 흐르는 물 소리로 부족한 수(水) 기운을 채우고 실내 건조함도 덜어 줍니다.", url: "https://link.coupang.com/a/jEGOxDRBim" },
+        { cat: "추천 차", name: "국산 검은콩차 티백", desc: "고소하고 깊은 맛으로 저녁에도 카페인 부담 없이 마시기 좋은 차예요.", url: "https://link.coupang.com/a/jEHAop9xbE" }
+      ]
+    }
+  };
+
+  /* 용신 오행을 1순위로, 없으면 부족한 오행으로 보완 아이템 카드를 만든다. */
+  function luckyItemsHTML(ch) {
+    var ys = ch.yongsin || {};
+    var hasYong = !!(ys.yong && LUCKY_ITEMS_BY_EL[ys.yong]);
+    var el = hasYong ? ys.yong : (((ch.elements && ch.elements.missing) || [])[0] || "목");
+    if (!LUCKY_ITEMS_BY_EL[el]) el = "목";
+    var data = LUCKY_ITEMS_BY_EL[el];
+    var hj = MS.EL_HANJA[el];
+    var h = '';
+    h += '<div class="card lucky-card" id="luckyItems">';
+    h += '<h2 class="card-title lucky-title"><span class="no">5</span>나의 운을 보완해 주는 아이템 보기</h2>';
+    h += '<div class="lucky-meta">';
+    h += '<span class="lucky-chip main ' + elBg(el) + '"><b class="' + elCls(el) + '">' + (hasYong ? "용신 " : "보완 오행 ") + el + '(' + hj + ')</b></span>';
+    if (ys.hee && ys.hee !== el && MS.EL_HANJA[ys.hee]) {
+      h += '<span class="lucky-chip">희신 ' + ys.hee + '(' + MS.EL_HANJA[ys.hee] + ')</span>';
+    }
+    var miss = (ch.elements && ch.elements.missing) || [];
+    if (miss.length) {
+      h += '<span class="lucky-chip">부족한 오행 ' + miss.map(function (m) { return m + '(' + MS.EL_HANJA[m] + ')'; }).join('·') + '</span>';
+    }
+    h += '</div>';
+    h += '<p class="card-sub">' + esc(data.intro) + '</p>';
+    h += '<div class="lucky-list">';
+    data.items.forEach(function (it) {
+      h += '<a class="lucky-item" href="' + it.url + '" target="_blank" rel="noopener noreferrer sponsored" aria-label="' + esc(it.name) + ' (' + esc(it.cat) + ', 쿠팡 파트너스, 새 창에서 열기)">' +
+        '<span class="lucky-info"><span class="lucky-tag">' + esc(it.cat) + '</span>' +
+        '<span class="lucky-name">' + esc(it.name) + '</span>' +
+        '<span class="lucky-desc">' + esc(it.desc) + '</span></span>' +
+        '<span class="lucky-go">보러가기 ↗</span></a>';
+    });
+    h += '</div>';
+    if (ys.hee && ys.hee !== el && LUCKY_ITEMS_BY_EL[ys.hee]) {
+      var hi = LUCKY_ITEMS_BY_EL[ys.hee].items[0];
+      h += '<div class="lucky-sub">' +
+        '<span class="lucky-sub-k">함께 보태면 좋은 <b class="' + elCls(ys.hee) + '">희신 ' + ys.hee + '(' + MS.EL_HANJA[ys.hee] + ')</b> 대표 아이템</span>' +
+        '<a class="lucky-mini" href="' + hi.url + '" target="_blank" rel="noopener noreferrer sponsored" aria-label="' + esc(hi.name) + ' (희신 보완 아이템, 쿠팡 파트너스, 새 창에서 열기)">' + esc(hi.name) + ' ↗</a>' +
+        '</div>';
+    }
+    h += '<p class="lucky-note">행운 아이템은 전통 오행의 상징을 바탕으로 한 재미·참고용 추천이며, 효능을 단정하지 않습니다.</p>';
+    h += '<p class="lucky-note affiliate">' + AFFILIATE_NOTE + '</p>';
+    h += '</div>';
+    return h;
+  }
 
   /* ── 상태 ── */
   var st = { calendar: "solar", gender: "M", unknown: false, chart: null };
@@ -897,6 +1015,10 @@
       (ys.johu ? '<div class="kv-row"><b>조후 참고</b><span>' + esc(ys.johu) + '</span></div>' : '') +
       '<div class="kv-row"><b>쉬운 풀이</b><span>' + easyYongsin(ch) + '</span></div></div>';
     h += '</div>';
+
+    // 나의 운을 보완해 주는 아이템 (용신 오행 기준 · 쿠팡 파트너스)
+    h += luckyItemsHTML(ch);
+
     h += nextStepHTML("elem");
     $("panel-elem").innerHTML = h;
   }
