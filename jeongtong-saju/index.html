@@ -1204,6 +1204,7 @@
     h += '<a class="link-card" href="../"><div><b>스마트 도구 전체 보기</b><span>맞춤사주 · 궁합 · 정통사주 · 단가 계산기 · 영양제 단가 · 가격 레이더</span></div><span class="go" aria-hidden="true">→</span></a>';
     h += '</div>';
 
+    h += nextStepHTML("share");
     $("panel-share").innerHTML = h;
     $("btnCopySaju").addEventListener("click", function () {
       copyText(ch.summary, "사주 요약을 복사했어요 ✦");
