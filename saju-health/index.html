@@ -2687,7 +2687,7 @@
     return new Promise(function (resolve) {
       if (typeof fetch !== "function" || typeof AbortController !== "function") return resolve(null);
       var ctrl = new AbortController();
-      var timer = setTimeout(function () { ctrl.abort(); }, 4500);
+      var timer = setTimeout(function () { ctrl.abort(); }, 8000);
       fetch(BASE + "/" + method + "/" + NS + "/" + key, { method: "GET", cache: "no-store", credentials: "omit", signal: ctrl.signal })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (j) {
@@ -2700,11 +2700,21 @@
   function countOnce(part, key) {
     var method = (!isLocal && !hitState[part]) ? "hit" : "get";
     return count(method, key).then(function (v) {
-      if (v !== null && method === "hit") {
-        hitState[part] = 1;
-        try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {}
+      if (v !== null) {
+        if (method === "hit") {
+          hitState[part] = 1;
+          try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {}
+        }
+        return v;
       }
-      return v;
+      // 응답이 없으면: hit였다면 증가 없이 현재 값만이라도 읽어 온다 (중복 증가 방지 위해 시도 표시)
+      return method === "hit" ? count("get", key).then(function (v2) {
+        if (v2 !== null) {
+          hitState[part] = 1;
+          try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {}
+        }
+        return v2;
+      }) : null;
     });
   }
   function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
