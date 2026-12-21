@@ -696,10 +696,16 @@
     $("tipsCard").innerHTML = '<h2 class="card-title"><span class="dot"></span>오래 잘 지내는 꿀팁 🍯</h2>' + res.review.tips.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join("");
 
     // 공유 카드
-    var shareTxt = MS.buildCompatShareText(a, b, res);
-    var sh = '<h2 class="card-title"><span class="dot"></span>상대방에게 결과 보내기 💌</h2>';
-    sh += '<p class="card-sub">생년월일은 빠지고 점수·케미 요약과 궁합 링크만 담겨요. 복사해서 단톡방·스토리에 보내 보세요!</p>';
-    sh += '<button type="button" class="share-btn" id="btnCopyCompat">상대방에게 결과 보내기 💌</button>';
+    var bShare = b;
+    if (!b.name || b.name === PERSON_META.b.defaultName) {
+      bShare = {};
+      for (var bk in b) if (Object.prototype.hasOwnProperty.call(b, bk)) bShare[bk] = b[bk];
+      bShare.name = "너";
+    }
+    var shareTxt = MS.buildCompatShareText(a, bShare, res);
+    var sh = '<h2 class="card-title"><span class="dot"></span>결과 공유하기 💌</h2>';
+    sh += '<p class="card-sub">생년월일은 빠지고 점수·케미 요약과 궁합 링크만 담겨요. 복사해서 단톡방·스토리, 친구·연인·동료 누구에게든 보내 보세요!</p>';
+    sh += '<button type="button" class="share-btn" id="btnCopyCompat" aria-label="궁합 결과 공유하기">결과 공유하기 💌</button>';
     sh += '<textarea class="preview-box" id="sharePreview" readonly aria-label="복사될 공유 문구">' + esc(shareTxt) + '</textarea>';
     sh += '<div class="link-row">' +
       '<a class="link-pill" href="../jeongtong-saju/"><b>🌙 정통사주 보기</b><span>내 원국·대운·2027 운세 자세히</span></a>' +
