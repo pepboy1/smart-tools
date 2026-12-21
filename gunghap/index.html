@@ -286,6 +286,31 @@
   .link-pill b { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
   .link-pill span { font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
 
+  /* 선물 추천 (쿠팡 파트너스) */
+  .card.gift { background: linear-gradient(160deg, #fff8fb 0%, #f7f2ff 52%, #effbf6 100%); border-color: #ffe3ee; }
+  .gift-kicker { margin: 0; font-size: 13px; font-weight: 800; color: var(--pink-deep); letter-spacing: -0.005em; line-height: 1.5; }
+  .gift-item {
+    display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 18px;
+    background: rgba(255, 255, 255, 0.88); border: 1.5px solid #fff; box-shadow: 0 8px 18px -16px rgba(190, 110, 140, 0.7);
+  }
+  .gift-el {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px; display: inline-flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 16px; font-weight: 800; line-height: 1.1;
+  }
+  .gift-el small { font-size: 10px; font-weight: 800; opacity: 0.85; }
+  .gift-item-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gift-item-body b { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+  .gift-item-body span { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+  .gift-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; padding: 10px 14px;
+    border-radius: 999px; text-decoration: none; color: #fff; font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+    background: linear-gradient(135deg, #ff7aa2 0%, #ff8fae 35%, #a78bfa 100%);
+    box-shadow: 0 14px 24px -12px rgba(255, 122, 162, 0.8); transition: transform 120ms ease;
+  }
+  .gift-btn:active { transform: scale(0.985); }
+  .gift-note { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-soft); text-align: center; }
+  footer .affiliate-note { color: var(--ink-soft); }
+
   footer { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; padding-top: 14px; font-size: 12px; line-height: 1.6; color: var(--ink-faint); }
   footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   footer .visit-counter { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line); color: var(--ink-soft); font-size: 12px; font-weight: 600; }
@@ -335,10 +360,13 @@
       <div class="card tip review" id="tipsCard"></div>
 
       <div class="card" id="shareCardBox"></div>
+
+      <div class="card gift" id="giftCard"></div>
     </section>
 
     <footer>
       <p>사주로 재미있게 보는 참고용 궁합 풀이예요. 관계의 정답은 두 사람의 대화에 있답니다 💬</p>
+      <p class="affiliate-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p class="visit-counter" id="visitCounter" hidden><span class="vc-dot" aria-hidden="true"></span>방문 오늘 <b id="vcToday">–</b>명 · 누적 <b id="vcTotal">–</b>명</p>
       <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a></p>
     </footer>
@@ -357,6 +385,70 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function cCls(el) { return "c-" + EL_CLASS[el]; }
   function bCls(el) { return "bg-" + EL_CLASS[el]; }
+
+  /* ── 선물 추천 (쿠팡 파트너스) ──
+     링크는 saju-health/index.html의 COUPANG_LINKS에 실제 발급된 link.coupang.com/a/... 링크만 재사용했어요. */
+  var GIFT_NOTE = "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+  var GIFT_REL = {
+    love: "💕 연인에게 — 마음을 담아 건네기 좋은 한 가지",
+    crush: "💌 썸에게 — 부담 없이 설렘을 전하기 좋은 한 가지",
+    married: "💍 부부에게 — 일상에 온기를 더하는 한 가지",
+    friend: "👯 친구에게 — 웃으며 건네기 좋은 한 가지",
+    biz: "🤝 동업 파트너에게 — 감사를 전하는 한 가지"
+  };
+  var GIFT_ITEMS = {
+    love: {
+      "목": { n: "그린 원목 팔찌", u: "https://link.coupang.com/a/jEGCMHXzCm", d: "자연스러운 우드 감성이라 커플로 나눠 끼기 좋아요" },
+      "화": { n: "로즈쿼츠 원석 팔찌", u: "https://link.coupang.com/a/jEGxstiaFo", d: "핑크빛 원석이라 설렘을 담아 커플로 맞추기 좋아요" },
+      "토": { n: "도자기 화병 인테리어 오브제", u: "https://link.coupang.com/a/jEGKUpPGxg", d: "데이트날 받은 꽃 한 송이 꽂아 두기 좋아요" },
+      "금": { n: "실버 미니 목걸이", u: "https://link.coupang.com/a/jEGFwOH6Wa", d: "데일리로 레이어드하기 좋은 커플 목걸이예요" },
+      "수": { n: "보온 텀블러", u: "https://link.coupang.com/a/jEGB0HXQgC", d: "따뜻한 차 한 잔을 건네기 좋은 커플 텀블러예요" }
+    },
+    crush: {
+      "목": { n: "미니 금전수 화분", u: "https://link.coupang.com/a/jEGwy6BdcW", d: "책상에 올려 두기 좋은 부담 없는 첫 선물" },
+      "화": { n: "아로마 캔들", u: "https://link.coupang.com/a/jEGYJ8BPr2", d: "은은한 향과 불빛으로 설렘을 살짝 더해요" },
+      "토": { n: "베이지 린넨 쿠션 커버", u: "https://link.coupang.com/a/jEGLP4zhu0", d: "집에서 포근하게 쓰기 좋은 감성 소품" },
+      "금": { n: "로즈골드 반지 액세서리", u: "https://link.coupang.com/a/jEGDByUGNE", d: "포인트로 가볍게 건네기 좋은 액세서리" },
+      "수": { n: "국화차 티백", u: "https://link.coupang.com/a/jEHae2VXAi", d: "함께 따뜻한 차 한 잔 나누기 좋은 선물" }
+    },
+    married: {
+      "목": { n: "거실 대형 화분 인테리어", u: "https://link.coupang.com/a/jEGHdFHeHR", d: "집 안에 싱그러운 활기를 더해요" },
+      "화": { n: "거실 단스탠드 따뜻한 조명", u: "https://link.coupang.com/a/jEGJaxR3Iq", d: "저녁 거실 분위기를 따뜻하게 밝혀 줘요" },
+      "토": { n: "베이지 버건디 거실 러그", u: "https://link.coupang.com/a/jEGJ4F0PAa", d: "거실 바닥에 포근함을 더해요" },
+      "금": { n: "골드 프레임 인테리어 거울", u: "https://link.coupang.com/a/jEGMOZV7lY", d: "집 안 분위기를 화사하게 바꿔 줘요" },
+      "수": { n: "실내 미니 탁상 분수 인테리어", u: "https://link.coupang.com/a/jEGOxDRBim", d: "물소리로 집 안에 편안함을 더해요" }
+    },
+    friend: {
+      "목": { n: "그린 키링 가방고리", u: "https://link.coupang.com/a/jEGRfOrYiW", d: "가방에 달아 주기 좋은 깜찍한 선물" },
+      "화": { n: "플로럴 머그컵", u: "https://link.coupang.com/a/jEGR6c2sOy", d: "꽃무늬 카페 감성 머그컵, 커피 한 잔의 선물" },
+      "토": { n: "베이지 가죽 지갑", u: "https://link.coupang.com/a/jEGEGHpHQ4", d: "생일 선물로 무난한 실용 아이템" },
+      "금": { n: "실버 카드지갑", u: "https://link.coupang.com/a/jEGQpWzKxg", d: "슬림하게 들고 다니기 좋은 실용 선물" },
+      "수": { n: "국산 검은콩차 티백", u: "https://link.coupang.com/a/jEHAop9xbE", d: "고소하게 마시기 좋은 든든한 차 선물" }
+    },
+    biz: {
+      "목": { n: "유리 수경재배 화병", u: "https://link.coupang.com/a/jEGPrguTIW", d: "사무실 책상에 두기 좋은 수경 식물 화병" },
+      "화": { n: "플로럴 실내 디퓨저", u: "https://link.coupang.com/a/jEGyhTKvhQ", d: "사무실 분위기를 밝혀 주는 향기 선물" },
+      "토": { n: "베이지 골드 가죽 지갑", u: "https://link.coupang.com/a/jEGvIyoIfY", d: "감사 인사로 무난한 가죽 지갑" },
+      "금": { n: "고급 메탈 볼펜 다이어리", u: "https://link.coupang.com/a/jEGy6PXlXU", d: "비즈니스 선물로 정평이 난 실용 아이템" },
+      "수": { n: "보냉 텀블러", u: "https://link.coupang.com/a/jEGUY9UqiW", d: "시원한 음료를 오래 차갑게, 사무실에서 쓰기 좋은 텀블러" }
+    }
+  };
+  /* 상대방(B)에게 가장 부족한 오행 — 동률이면 A가 채워 주는 오행 우선, 그래도 같으면 木·火·土·金·水 순 */
+  function pickGiftEl(res) {
+    var els = res.elCompare || [];
+    var min = Infinity, cands = [];
+    els.forEach(function (r) {
+      if (r.b < min) { min = r.b; cands = [r.el]; }
+      else if (r.b === min) cands.push(r.el);
+    });
+    if (cands.length > 1) {
+      var notes = res.compNotes || [];
+      for (var i = 0; i < notes.length; i++) {
+        if (notes[i].to === "b" && cands.indexOf(notes[i].el) !== -1) return notes[i].el;
+      }
+    }
+    return cands[0] || "수";
+  }
 
   /* ── 상태 ── */
   var st = { rel: "love", a: null, b: null, res: null, chartA: null, chartB: null };
@@ -714,6 +806,20 @@
     sh += '<a class="link-pill" href="../" style="grid-column:span 2"><b>✨ 스마트 도구 전체 보기 →</b><span>맞춤사주 · 궁합 · 정통사주 · 단가 계산기 · 영양제 단가 · 가격 레이더</span></a>';
     $("shareCardBox").innerHTML = sh;
     $("btnCopyCompat").addEventListener("click", function () { copyText(shareTxt, "공유 문구를 복사했어요 💌"); });
+
+    // 선물 추천 카드 (쿠팡 파트너스)
+    var gEl = pickGiftEl(res);
+    var gRelKey = GIFT_ITEMS[res.relKey] ? res.relKey : "love";
+    var gItem = GIFT_ITEMS[gRelKey][gEl] || GIFT_ITEMS[gRelKey]["수"];
+    var gHtml = '<h2 class="card-title"><span class="dot"></span>상대에게 주기 좋은 선물 💝</h2>' +
+      '<p class="gift-kicker">' + GIFT_REL[gRelKey] + '</p>' +
+      '<div class="gift-item">' +
+        '<span class="gift-el ' + bCls(gEl) + ' ' + cCls(gEl) + '" aria-hidden="true">' + MS.EL_HANJA[gEl] + '<small>' + gEl + '</small></span>' +
+        '<div class="gift-item-body"><b>' + esc(gItem.n) + '</b><span>' + esc(b.name) + '에게 부족한 ' + gEl + '(' + MS.EL_HANJA[gEl] + ') 기운을 채워 주는 선물 · ' + esc(gItem.d) + '</span></div>' +
+      '</div>' +
+      '<a class="gift-btn" id="btnGiftCoupang" href="' + esc(gItem.u) + '" target="_blank" rel="noopener noreferrer sponsored" data-gift-el="' + gEl + '" data-gift-key="' + esc(gItem.n) + '" aria-label="' + esc(gItem.n) + ' 쿠팡 상품 페이지 새 창에서 열기">상대에게 줄 선물 고르기 🎁</a>' +
+      '<p class="gift-note">' + GIFT_NOTE + '</p>';
+    $("giftCard").innerHTML = gHtml;
   }
 
   /* ── 복사·토스트 ── */
