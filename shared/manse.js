@@ -60,6 +60,17 @@
 
   /* ══════════════ 3. 날짜 유틸 ══════════════ */
   function mod(n, m) { return ((n % m) + m) % m; }
+  function hasBatchim(str) {
+    if (!str) return null;
+    var c = str.charCodeAt(str.length - 1);
+    if (c < 0xac00 || c > 0xd7a3) return null;
+    return (c - 0xac00) % 28 !== 0;
+  }
+  function josa(str, a, b) {
+    var v = hasBatchim(str);
+    if (v === null) return str + a + "(" + b + ")";
+    return str + (v ? a : b);
+  }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
   function fromDayNum(dn) {
@@ -455,12 +466,13 @@
     pil.forEach(function (p) {
       var b = p.branch;
       if (b === target) return;
-      if (isYukhap(target, b)) out.push(labelOf[p.key] + " " + BRANCHES_KR[b] + "와 육합");
-      else if (isClash(target, b)) out.push(labelOf[p.key] + " " + BRANCHES_KR[b] + "와 충");
-      else if (isHyung(target, b)) out.push(labelOf[p.key] + " " + BRANCHES_KR[b] + "와 형");
-      else if (isWonjin(target, b)) out.push(labelOf[p.key] + " " + BRANCHES_KR[b] + "와 원진");
-      else if (isHae(target, b)) out.push(labelOf[p.key] + " " + BRANCHES_KR[b] + "와 해");
-      else if (isPa(target, b)) out.push(labelOf[p.key] + " " + BRANCHES_KR[b] + "와 파");
+      var bw = josa(BRANCHES_KR[b], "과", "와");
+      if (isYukhap(target, b)) out.push(labelOf[p.key] + " " + bw + " 육합");
+      else if (isClash(target, b)) out.push(labelOf[p.key] + " " + bw + " 충");
+      else if (isHyung(target, b)) out.push(labelOf[p.key] + " " + bw + " 형");
+      else if (isWonjin(target, b)) out.push(labelOf[p.key] + " " + bw + " 원진");
+      else if (isHae(target, b)) out.push(labelOf[p.key] + " " + bw + " 해");
+      else if (isPa(target, b)) out.push(labelOf[p.key] + " " + bw + " 파");
     });
     // 삼합/반합 (원국에 두 글자 이상 있을 때)
     SAMHAP_GROUPS.forEach(function (g) {
@@ -470,7 +482,7 @@
         if (g.members.indexOf(p.branch) !== -1 && p.branch !== target && others.indexOf(p.branch) === -1) others.push(p.branch);
       });
       if (others.length >= 2) out.push("원국과 " + g.hanja + " 삼합 완성");
-      else if (others.length === 1) out.push("원국 " + BRANCHES_KR[others[0]] + "와 " + g.hanja + " 반합");
+      else if (others.length === 1) out.push("원국 " + josa(BRANCHES_KR[others[0]], "과", "와") + " " + g.hanja + " 반합");
     });
     return out;
   }
@@ -892,20 +904,20 @@
     total = Math.max(30, Math.min(98, Math.round(total)));
 
     var tier = total >= 82 ? "hot" : (total >= 68 ? "good" : (total >= 54 ? "mild" : "work"));
+    // 일주(일간·일지)에서 바로 일어난 매칭을 우선, 그다음 종류별 우선순위
     var bestMatch = null, worstMatch = null;
-    matches.forEach(function (m) {
-      if (m.tone === "good" && (!bestMatch || m.kind === "천간합" || m.kind === "육합")) bestMatch = bestMatch || m;
-      if (m.tone === "warn" && !worstMatch) worstMatch = m;
-    });
-    // 우선순위: 천간합/육합을 best로
     var goodOnes = matches.filter(function (m) { return m.tone === "good"; });
     var warnOnes = matches.filter(function (m) { return m.tone === "warn"; });
-    if (goodOnes.length) {
-      bestMatch = goodOnes.slice().sort(function (x, y) { return (["천간합", "육합", "반합", "일간상생"].indexOf(x.kind) + 10) % 10 - (["천간합", "육합", "반합", "일간상생"].indexOf(y.kind) + 10) % 10; })[0];
+    function pickMatch(list, prio) {
+      return list.slice().sort(function (x, y) {
+        var dx = x.title.indexOf("곳") === -1 ? 0 : 1;
+        var dy = y.title.indexOf("곳") === -1 ? 0 : 1;
+        if (dx !== dy) return dx - dy;
+        return mod(prio.indexOf(x.kind) + 20, 20) - mod(prio.indexOf(y.kind) + 20, 20);
+      })[0];
     }
-    if (warnOnes.length) {
-      worstMatch = warnOnes.slice().sort(function (x, y) { return (["육충", "천간충", "원진", "형", "충", "해", "파"].indexOf(x.kind) + 10) % 10 - (["육충", "천간충", "원진", "형", "충", "해", "파"].indexOf(y.kind) + 10) % 10; })[0];
-    }
+    if (goodOnes.length) bestMatch = pickMatch(goodOnes, ["천간합", "육합", "반합", "일간상생", "일간같음"]);
+    if (warnOnes.length) worstMatch = pickMatch(warnOnes, ["육충", "천간충", "원진", "형", "충", "해", "파", "일간상극"]);
 
     var result = {
       relKey: rel.key, relName: rel.name, relEmoji: rel.emoji,
@@ -1163,18 +1175,6 @@
     "배우자 자리에 亥 — 넓은 마음과 유머가 있는 사람, 편안함을 주는 인연이에요."
   ];
 
-  function hasBatchim(str) {
-    if (!str) return null;
-    var c = str.charCodeAt(str.length - 1);
-    if (c < 0xac00 || c > 0xd7a3) return null;
-    return (c - 0xac00) % 28 !== 0;
-  }
-  function josa(str, a, b) {
-    var v = hasBatchim(str);
-    if (v === null) return str + a + "(" + b + ")";
-    return str + (v ? a : b);
-  }
-
   function topGodGroup(ch) {
     var g = ch.elements.groups;
     var order = ["비겁", "식상", "재성", "관성", "인성"];
@@ -1211,7 +1211,7 @@
     }
     if (g["편재"] > g["정재"] && g["편재"] >= 1.0) w.push("편재가 강해 움직이며 기회를 잡는 활동형 재물에 강해요. 부업·영업·거래처럼 발로 뛰는 일에서 수익이 잘 붙어요.");
     else if (g["정재"] >= 1.0) w.push("정재가 받쳐 줘 안정적으로 모으는 재물에 강해요. 급한 일에 쓸 비상금을 먼저 떼어 두면 마음이 든든해져요.");
-    else w.push("재물의 기운이 옅은 편이라, 식상(내 재능)으로 돈이 되는 길을 먼저 뚫어 두면 재물운이 점점 커져요.");
+    else w.push("재성의 기운이 옅은 편이라 재물은 '한 번에 크게 버는 힘'보다 '모으는 습관'에서 커져요. 통장을 나눠 두는 것만으로도 효과가 있어요.");
     if (sik >= 1.8) w.push("식상이 살아 있어 아이디어·콘텐츠·기술이 수입으로 이어지기 좋은 구조예요.");
     if (seun.stemGod === "식신" || seun.stemGod === "상관") w.push("2027년에는 재능·활동이 재물로 이어지기 좋은 흐름이에요. 새 수입원을 가볍게 실험해 보기 좋아요.");
     else if (seun.stemGod === "편재" || seun.stemGod === "정재") w.push("2027년은 재물의 기운이 직접 들어오는 해예요. 기회가 오는 만큼 지출도 함께 늘 수 있으니 씀씀이 기준을 먼저 정해 두세요.");
@@ -1290,8 +1290,14 @@
     var warn = res.matches.filter(function (m) { return m.tone === "warn"; });
     var prioGood = ["천간합", "육합", "반합", "일간상생", "일간같음"];
     var prioWarn = ["육충", "천간충", "원진", "형", "충", "해", "파", "일간상극"];
-    good.sort(function (x, y) { return mod(prioGood.indexOf(x.kind) + 10, 10) - mod(prioGood.indexOf(y.kind) + 10, 10); });
-    warn.sort(function (x, y) { return mod(prioWarn.indexOf(x.kind) + 10, 10) - mod(prioWarn.indexOf(y.kind) + 10, 10); });
+    function dayFirst(x, y, prio) {
+      var dx = x.title.indexOf("곳") === -1 ? 0 : 1;
+      var dy = y.title.indexOf("곳") === -1 ? 0 : 1;
+      if (dx !== dy) return dx - dy;
+      return mod(prio.indexOf(x.kind) + 20, 20) - mod(prio.indexOf(y.kind) + 20, 20);
+    }
+    good.sort(function (x, y) { return dayFirst(x, y, prioGood); });
+    warn.sort(function (x, y) { return dayFirst(x, y, prioWarn); });
     var bm = good[0] || null, wm = warn[0] || null;
 
     var dayLine;

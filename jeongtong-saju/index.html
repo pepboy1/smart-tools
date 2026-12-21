@@ -184,6 +184,7 @@
 
   /* ── 결과 공통 ── */
   #result { display: flex; flex-direction: column; gap: 12px; }
+  #result[hidden] { display: none !important; }
   .meta-strip {
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
     padding: 10px 12px; border-radius: 14px; background: var(--gold-bg);
@@ -426,8 +427,8 @@
       <div class="row">
         <p class="row-label">자시 기준 (밤 11시 ~ 12시 출생)</p>
         <select id="selYaja" aria-label="야자시·조자시">
-          <option value="0" selected>조자시 — 자정(00:00)에 날짜가 바뀜 (기본)</option>
-          <option value="1">야자시 — 23시부터 다음 날로 봄</option>
+          <option value="0" selected>조자시 (자정 기준 · 기본)</option>
+          <option value="1">야자시 (23시부터 다음 날)</option>
         </select>
       </div>
 
@@ -761,6 +762,16 @@
     $("panel-wol").innerHTML = h;
   }
 
+  function easyYongsin(ch) {
+    var ys = ch.yongsin, yh = ys.yong + '(' + MS.EL_HANJA[ys.yong] + ')';
+    var lead;
+    if (ys.kind === "설기") lead = "기운이 넉넉한 편이라 식상(표현·재능)에 해당하는 " + yh + " 기운으로 에너지를 밖으로 내보내면 균형이 잡혀요.";
+    else if (ys.kind === "억제") lead = "기운이 강한 편이라 관성(책임·절제)에 해당하는 " + yh + " 기운으로 중심을 잡아 주면 균형이 잡혀요.";
+    else if (ys.kind === "보강") lead = "기운이 아직 단단하지 않아 인성(배움·안정)에 해당하는 " + yh + " 기운으로 나를 채워 주면 균형이 잡혀요.";
+    else lead = "전체적으로 균형이 잡혀 있어, 가장 약한 " + yh + " 기운을 살짝 보태면 더 좋아요.";
+    return lead + " 옷·소품·일의 방향에 " + ys.yong + " 계열을 가볍게 더해 보세요.";
+  }
+
   function renderElem(ch) {
     var el = ch.elements, h = "";
     // 오행 분포
@@ -811,7 +822,7 @@
       '</div>';
     h += '<div class="kv"><div class="kv-row"><b>추정 근거</b><span>' + esc(ys.basis) + '</span></div>' +
       (ys.johu ? '<div class="kv-row"><b>조후 참고</b><span>' + esc(ys.johu) + '</span></div>' : '') +
-      '<div class="kv-row"><b>쉬운 풀이</b><span>일간 ' + ch.dayStemHanja + '의 기운을 기준으로 보면, 이 사주에는 ' + ys.yong + '(' + MS.EL_HANJA[ys.yong] + ')의 기운이 부족한 쪽을 채워 균형을 잡아 줍니다. 옷·소품·일의 방향에 ' + ys.yong + ' 기운(계열 색·분야)을 살짝 더해 보면 기분 좋게 흐르기 쉬워요.</span></div></div>';
+      '<div class="kv-row"><b>쉬운 풀이</b><span>' + easyYongsin(ch) + '</span></div></div>';
     h += '</div>';
     $("panel-elem").innerHTML = h;
   }
