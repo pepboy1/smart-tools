@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>유럽 5개국어 어휘 랩 — 영·불·독·스·포 동계어·거짓 친구 비교 | 스마트 도구</title>
+<meta name="description" content="영어·프랑스어·독일어·스페인어·포르투갈어를 비슷한 단어끼리 묶어 외우는 무료 어휘 학습 웹앱. 동계어 110세트, 거짓 친구 30세트, 다른 어근 41세트(총 181세트·905단어), 5개국어 발음 듣기와 비교 퀴즈까지.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="스마트 도구 · 유럽 5개국어 어휘 랩">
+<meta property="og:title" content="유럽 5개국어 어휘 랩 — 영·불·독·스·포 동계어·거짓 친구 비교">
+<meta property="og:description" content="영어·프랑스어·독일어·스페인어·포르투갈어를 비슷한 단어끼리 묶어 한 번에. 5개국어 발음 듣기와 비교 퀴즈가 있는 무료 어휘 학습 웹앱.">
+<meta property="og:url" content="https://pepboy1.github.io/smart-tools/eu-word-lab/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="유럽 5개국어 어휘 랩 — 영·불·독·스·포 동계어·거짓 친구 비교">
+<meta name="twitter:description" content="영어·프랑스어·독일어·스페인어·포르투갈어를 비슷한 단어끼리 묶어 한 번에. 5개국어 발음 듣기와 비교 퀴즈.">
+<link rel="canonical" href="https://pepboy1.github.io/smart-tools/eu-word-lab/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161d29'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-weight='800' fill='%23f4f1ea' font-family='Georgia,serif'%3EEU%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&amp;display=swap">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e131b" media="(prefers-color-scheme:dark)">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f1ea; --bg2:#e9e5db; --card:#fffdf8; --ink:#161d29; --sub:#47536a; --faint:#6d788a;
+  --line:#d6d0c1; --line2:#e7e2d7;
+  --en:#1d4ed8; --fr:#4338ca; --de:#b45309; --es:#b91c1c; --pt:#047857;
+  --en-t:rgba(29,78,216,.10); --fr-t:rgba(67,56,202,.10); --de-t:rgba(180,83,9,.11); --es-t:rgba(185,28,28,.10); --pt-t:rgba(4,120,87,.11);
+  --ok:#1f7a48; --ok-t:rgba(31,122,72,.12);
+  --warn:#a1550a; --warn-t:rgba(180,83,9,.13);
+  --info:#33529a; --info-t:rgba(51,82,154,.11);
+  --star:#c58a06; --danger:#b3372b; --danger-t:rgba(179,55,43,.11);
+  --shadow:0 12px 28px -24px rgba(22,29,41,.5);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e131b; --bg2:#151c27; --card:#17212e; --ink:#eef1f6; --sub:#aab5c6; --faint:#7f8b9e;
+    --line:#2c3a4c; --line2:#222d3d;
+    --en:#8db0ff; --fr:#aeb1ff; --de:#f2b45e; --es:#ff9389; --pt:#63d6ab;
+    --en-t:rgba(74,124,255,.20); --fr-t:rgba(129,130,255,.20); --de-t:rgba(242,180,94,.18); --es-t:rgba(255,110,98,.18); --pt-t:rgba(60,200,150,.18);
+    --ok:#6fcb92; --ok-t:rgba(111,203,146,.15);
+    --warn:#f2b45e; --warn-t:rgba(242,180,94,.16);
+    --info:#9db6ee; --info-t:rgba(141,176,236,.16);
+    --star:#e8b93c; --danger:#f29a8c; --danger-t:rgba(242,154,140,.15);
+    --shadow:0 12px 28px -24px rgba(0,0,0,.85);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;min-height:100vh}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.serif{font-family:Hahmlet,Georgia,"Times New Roman",serif}
+
+.wrap{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--sub);text-decoration:none;font-size:13.5px;font-weight:700}
+.rate{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px;gap:2px}
+.rbtn{appearance:none;border:0;background:transparent;color:var(--sub);min-height:44px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rbtn.on{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:10px;padding:4px 2px 0}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.mark{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:Hahmlet,Georgia,serif;font-size:19px;font-weight:800;letter-spacing:.02em}
+h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;letter-spacing:-.02em}
+.lead{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--sub)}
+.lead b{color:var(--ink)}
+.langs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.langs li{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.langs li b{font-weight:900;letter-spacing:.03em}
+.lb-en{color:var(--en);background:var(--en-t)}
+.lb-fr{color:var(--fr);background:var(--fr-t)}
+.lb-de{color:var(--de);background:var(--de-t)}
+.lb-es{color:var(--es);background:var(--es-t)}
+.lb-pt{color:var(--pt);background:var(--pt-t)}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 0;background:var(--bg)}
+.tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:13.5px;font-weight:800;min-height:44px;border-radius:12px;cursor:pointer;padding:0 4px;white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:active{transform:scale(.98)}
+main{min-width:0}
+.panel{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+/* search + chips */
+.search{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 6px 0 12px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;height:48px;padding:0}
+.search input::placeholder{color:var(--faint);font-size:14px}
+.clr{appearance:none;border:0;background:var(--bg2);color:var(--sub);min-width:44px;height:44px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:700;padding:0 8px;flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--sub);min-height:44px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.chip .n{font-weight:700;color:var(--faint);font-size:11.5px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on .n{color:var(--bg);opacity:.75}
+.chip.tcog.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.tfalse.on{background:var(--warn);border-color:var(--warn);color:#fff}
+.chip.troot.on{background:var(--info);border-color:var(--info);color:#fff}
+@media (prefers-color-scheme:dark){.chip.tcog.on,.chip.tfalse.on,.chip.troot.on{color:#0e131b}}
+.count{font-size:12.5px;color:var(--faint);padding:0 2px}
+.count b{color:var(--sub)}
+
+/* cards */
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);cursor:pointer;min-width:0}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card.mastered{border-color:var(--ok)}
+.ctop{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:44px}
+.tbadge{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.tbadge.cog{background:var(--ok-t);color:var(--ok)}
+.tbadge.false{background:var(--warn-t);color:var(--warn)}
+.tbadge.root{background:var(--info-t);color:var(--info)}
+.catbadge{font-size:11.5px;font-weight:700;color:var(--sub);background:var(--bg2);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ctrls{margin-left:auto;display:flex;gap:2px}
+.iconbtn{appearance:none;border:0;background:transparent;color:var(--faint);width:44px;height:44px;border-radius:10px;cursor:pointer;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.iconbtn.on{color:var(--star)}
+.iconbtn.ok.on{color:var(--ok)}
+.ctitle{margin:0;font-family:Hahmlet,Georgia,serif;font-weight:700;font-size:22px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.cko{margin:-2px 0 2px;font-size:13.5px;font-weight:700;color:var(--sub)}
+
+.rows{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line2);min-height:46px}
+.row:last-child{border-bottom:0}
+.lg{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:.02em;border-radius:7px;height:24px;padding:0 5px;min-width:32px}
+.lg-en{color:var(--en);background:var(--en-t)}
+.lg-fr{color:var(--fr);background:var(--fr-t)}
+.lg-de{color:var(--de);background:var(--de-t)}
+.lg-es{color:var(--es);background:var(--es-t)}
+.lg-pt{color:var(--pt);background:var(--pt-t)}
+.rmain{min-width:0;display:flex;flex-direction:column;gap:0}
+.rline{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.rword{font-size:15.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.rm{font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--bg2);color:var(--sub);white-space:nowrap}
+.rm.trap{background:var(--warn-t);color:var(--warn)}
+.rpron{font-size:11.5px;color:var(--faint);line-height:1.3}
+.speak{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--sub);min-width:44px;min-height:44px;border-radius:11px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0}
+.speak.speaking{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tip-line{font-size:12.5px;color:var(--sub);line-height:1.5;padding-top:2px;border-top:1px dashed var(--line2)}
+.tip-line b{color:var(--ink);font-weight:700}
+.empty{text-align:center;color:var(--faint);font-size:14px;padding:36px 10px;border:1px dashed var(--line);border-radius:16px}
+
+/* sheet */
+.sheet-back{position:fixed;inset:0;background:rgba(10,14,20,.52);z-index:50}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;z-index:60;padding:10px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -18px 40px -24px rgba(0,0,0,.5);animation:up .18s ease-out}
+@keyframes up{from{transform:translate(-50%,24px);opacity:.6}to{transform:translate(-50%,0);opacity:1}}
+.grab{width:40px;height:4px;border-radius:999px;background:var(--line);margin:0 auto 2px}
+.shead{display:flex;align-items:flex-start;gap:10px}
+.shead-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sbadges{display:flex;gap:5px;flex-wrap:wrap}
+.stitle{margin:0;font-family:Hahmlet,Georgia,serif;font-size:26px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+.sko{margin:0;font-size:14.5px;font-weight:700;color:var(--sub)}
+.closebtn{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--sub);width:44px;height:44px;border-radius:12px;font-size:16px;cursor:pointer;flex:0 0 auto}
+.trapbox{background:var(--warn-t);border:1px solid transparent;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.trapbox h3{margin:0;font-size:12.5px;font-weight:800;color:var(--warn);letter-spacing:.01em}
+.trap-item{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:1px 0}
+.trap-txt{font-size:13.5px;line-height:1.45;min-width:0}
+.trap-txt .rword{font-size:14px}
+.trap-txt b{font-weight:800}
+.tipbox{background:var(--bg2);border-radius:14px;padding:10px 12px}
+.tipbox h3{margin:0 0 3px;font-size:12px;font-weight:800;color:var(--faint);letter-spacing:.03em}
+.tipbox p{margin:0;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.sactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;padding-top:4px;background:var(--card)}
+.act{appearance:none;min-height:48px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--sub);font-size:14px;font-weight:800;cursor:pointer}
+.act.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.act.book.on{background:var(--star);border-color:var(--star);color:#1a1200}
+@media (prefers-color-scheme:dark){.act.on{color:#0e131b}.act.book.on{color:#1a1200}}
+
+/* quiz */
+.qhome{display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-family:Hahmlet,Georgia,serif;font-size:21px;line-height:1.3}
+.hint{margin:0;font-size:13px;color:var(--sub);line-height:1.55}
+.modes{display:flex;flex-direction:column;gap:9px}
+.mode{appearance:none;text-align:left;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px;min-height:64px;cursor:pointer;box-shadow:var(--shadow);width:100%}
+.mode:active{transform:scale(.99)}
+.mode-ic{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.mode-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mode-body b{font-size:15px;font-weight:800}
+.mode-body small{font-size:12px;color:var(--sub);line-height:1.45}
+.mode-best{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--faint);display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.mode-best b{font-size:13px;color:var(--ink)}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--sub)}
+.qtop .qmode{color:var(--faint);font-weight:700}
+.qbar{height:6px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--ink);border-radius:999px;transition:width .2s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.qlabel{font-size:14.5px;font-weight:800;line-height:1.5}
+.qlabel .hl{font-family:Hahmlet,Georgia,serif;font-weight:700}
+.qstem{display:flex;flex-direction:column;gap:4px}
+.qbig{font-family:Hahmlet,Georgia,serif;font-weight:700;font-size:30px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+.qpron{font-size:12.5px;color:var(--faint)}
+.qset-ko{font-size:14px;font-weight:700;color:var(--sub)}
+.stem-words{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.stem-words .sw{display:flex;align-items:center;gap:8px;padding:6px 9px;border-bottom:1px solid var(--line2);font-size:14.5px;font-weight:700}
+.stem-words .sw:last-child{border-bottom:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{appearance:none;display:flex;align-items:center;gap:9px;text-align:left;width:100%;min-height:52px;border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:9px 12px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink);line-height:1.4}
+.opt .onum{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--bg2);color:var(--sub);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-t)}
+.opt.right .onum{background:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--danger);background:var(--danger-t)}
+.opt.wrong .onum{background:var(--danger);color:#fff}
+.feed{display:flex;flex-direction:column;gap:10px}
+.fhead{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+.fhead.ok{color:var(--ok)}
+.fhead.ng{color:var(--danger)}
+.fhead small{font-weight:700;color:var(--sub);font-size:13px}
+.explain{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.exp-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.exp-ko{font-family:Hahmlet,Georgia,serif;font-size:20px;font-weight:700;margin:0}
+.exp-tip{font-size:13px;color:var(--sub);line-height:1.55}
+.btn{appearance:none;min-height:50px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer;padding:0 16px}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.block{width:100%}
+.btn:active{transform:scale(.99)}
+.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:var(--shadow)}
+.ring{width:112px;height:112px;border-radius:50%;border:8px solid var(--bg2);display:flex;align-items:baseline;justify-content:center;gap:2px;padding-top:30px;line-height:1}
+.ring b{font-family:Hahmlet,Georgia,serif;font-size:40px;font-weight:800}
+.ring span{font-size:14px;color:var(--faint);font-weight:800}
+.ring.perfect{border-color:var(--ok)}
+.ring.good{border-color:var(--info)}
+.ring.low{border-color:var(--warn)}
+.res h3{margin:4px 0 0;font-family:Hahmlet,Georgia,serif;font-size:20px}
+.res p{margin:0;font-size:13px;color:var(--sub);line-height:1.55}
+.rdots{display:flex;gap:6px}
+.rdots i{width:22px;height:22px;border-radius:50%;background:var(--bg2);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;color:var(--faint)}
+.rdots i.ok{background:var(--ok);color:var(--bg)}
+.rdots i.ng{background:var(--danger-t);color:var(--danger)}
+.res-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}
+
+/* stats */
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow)}
+.stat-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800}
+.stat-head b{font-family:Hahmlet,Georgia,serif;font-size:22px}
+.stat-sub{font-size:12px;color:var(--faint)}
+.bar{height:9px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--ink);transition:width .25s}
+.bar.ok i{background:var(--ok)} .bar.warn i{background:var(--warn)} .bar.info i{background:var(--info)}
+.stat-h3{font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.01em;display:flex;justify-content:space-between;align-items:baseline}
+.stat-h3 span{font-size:12px;color:var(--faint);font-weight:700}
+.tr{display:flex;flex-direction:column;gap:4px}
+.tr-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.tr-top small{color:var(--faint);font-weight:700}
+.catstats{display:flex;flex-direction:column;gap:8px}
+.bm-list,.quiz-list{display:flex;flex-direction:column;gap:6px}
+.bm{appearance:none;text-align:left;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--bg);border-radius:12px;padding:8px 10px;min-height:46px;cursor:pointer;width:100%}
+.bm-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.bm-main b{font-size:14px;font-weight:800;font-family:Hahmlet,Georgia,serif}
+.bm-main small{font-size:12px;color:var(--sub)}
+.bm-x{appearance:none;border:0;background:transparent;color:var(--faint);width:44px;height:44px;border-radius:9px;cursor:pointer;font-size:14px;flex:0 0 auto}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;padding:7px 2px;border-bottom:1px solid var(--line2)}
+.qrow:last-child{border-bottom:0}
+.qrow .ql{color:var(--sub);font-weight:700}
+.qrow .qs{font-weight:800;white-space:nowrap}
+.qrow .qs.s5{color:var(--ok)}
+.qrow .qs.s0{color:var(--danger)}
+.nothing{font-size:13px;color:var(--faint);padding:6px 2px}
+.actions-col{display:flex;flex-direction:column;gap:8px}
+.danger{appearance:none;min-height:48px;border-radius:13px;border:1px solid var(--danger);background:transparent;color:var(--danger);font-size:14px;font-weight:800;cursor:pointer;padding:0 14px}
+.danger.solid{background:var(--danger);color:#fff;border-color:var(--danger)}
+@media (prefers-color-scheme:dark){.danger.solid{color:#1a0d0c}}
+.confirm{background:var(--danger-t);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.confirm p{margin:0;font-size:13.5px;color:var(--ink);font-weight:700;line-height:1.5}
+.confirm .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+footer{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:14px 0 4px;font-size:12.5px;color:var(--faint);line-height:1.6}
+footer a{color:var(--sub);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.vc{font-size:12px;color:var(--faint);text-align:center}
+.vc b{color:var(--sub)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,10px);max-width:min(90vw,420px);background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;line-height:1.45;padding:11px 16px;border-radius:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="../">← 스마트 도구</a>
+    <div class="rate" role="group" aria-label="듣기 속도">
+      <button type="button" class="rbtn" id="rate10" data-rate="1">1.0x 보통</button>
+      <button type="button" class="rbtn" id="rate075" data-rate="0.75">0.75x 천천히</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hd">
+      <div class="mark" aria-hidden="true">EU</div>
+      <div>
+        <h1>유럽 5개국어 어휘 랩</h1>
+        <p class="lead">영어·프랑스어·독일어·스페인어·포르투갈어를 <b>비슷한 단어끼리</b> 묶어 한 번에 외워요. 5개국어 비교 행을 누르면 소리도 들을 수 있어요.</p>
+      </div>
+    </div>
+    <ul class="langs" aria-label="학습 언어 5개">
+      <li class="lb-en"><b>EN</b> 영어</li>
+      <li class="lb-fr"><b>FR</b> 프랑스어</li>
+      <li class="lb-de"><b>DE</b> 독일어</li>
+      <li class="lb-es"><b>ES</b> 스페인어</li>
+      <li class="lb-pt"><b>PT</b> 포르투갈어</li>
+    </ul>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="학습 메뉴">
+    <button type="button" class="tab on" data-tab="learn" role="tab" aria-selected="true" aria-controls="panel-learn">상황별 어휘</button>
+    <button type="button" class="tab" data-tab="quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">비교 퀴즈</button>
+    <button type="button" class="tab" data-tab="stats" role="tab" aria-selected="false" aria-controls="panel-stats">학습 현황</button>
+  </nav>
+
+  <main>
+    <!-- 1. 상황별 어휘 -->
+    <section id="panel-learn" class="panel" role="tabpanel" aria-label="상황별 어휘">
+      <div class="search">
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="한국어 뜻·5개국어 철자 검색 (예: 사과, informação)" aria-label="단어 검색">
+        <button type="button" class="clr" id="qClr" hidden>지움</button>
+      </div>
+      <div class="chips" id="catChips" role="group" aria-label="상황 그룹"></div>
+      <div class="chips" id="typeChips" role="group" aria-label="단어 유형"></div>
+      <div class="count" id="countLine"></div>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty" hidden></div>
+    </section>
+
+    <!-- 2. 비교 퀴즈 -->
+    <section id="panel-quiz" class="panel" role="tabpanel" aria-label="비교 퀴즈" hidden>
+      <div id="quizHome" class="qhome">
+        <h2>비교 퀴즈</h2>
+        <p class="hint">4지선다 5문항이에요. 틀리면 5개국어를 나란히 놓은 해설 카드로 바로 확인하고, 소리도 다시 들어 보세요.</p>
+        <div id="modeList" class="modes"></div>
+      </div>
+
+      <div id="quizPlay" hidden>
+        <div class="qtop"><span id="qProg">1 / 5</span><span class="qmode" id="qModeName"></span></div>
+        <div class="qbar" style="margin:6px 0 12px"><i id="qBar"></i></div>
+        <div class="qcard" id="qCard"></div>
+        <div class="feed" id="qFeed" hidden></div>
+        <div style="margin-top:10px"><button type="button" class="btn block primary" id="qNext" hidden>다음 문제 →</button></div>
+      </div>
+
+      <div id="quizResult" hidden></div>
+    </section>
+
+    <!-- 3. 학습 현황 -->
+    <section id="panel-stats" class="panel" role="tabpanel" aria-label="학습 현황" hidden>
+      <h2>학습 현황</h2>
+      <div id="statsBody" class="panel"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div><a href="../">← 다른 스마트 도구 보기</a></div>
+    <div>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a></div>
+    <div>순수 학습용 웹앱 · 광고 없음 · 학습 기록은 이 기기에만 저장돼요</div>
+  </footer>
+  <div class="vc" id="visitCounter" hidden>오늘 <b id="vcToday">–</b>명 · 누적 <b id="vcTotal">–</b>명 방문</div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="sheetBack" class="sheet-back" hidden></div>
+<section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="shead">
+    <div class="shead-main">
+      <div class="sbadges" id="sBadges"></div>
+      <h2 class="stitle" id="sTitle"></h2>
+      <p class="sko" id="sKo"></p>
+    </div>
+    <button type="button" class="closebtn" id="sClose" aria-label="닫기">✕</button>
+  </div>
+  <div id="sTrap" class="trapbox" hidden></div>
+  <div id="sRows" class="rows"></div>
+  <div class="tipbox">
+    <h3>어원 · 비교 포인트</h3>
+    <p id="sTip"></p>
+  </div>
+  <div class="sactions">
+    <button type="button" class="act" id="sMaster">외웠어요 ✓</button>
+    <button type="button" class="act book" id="sBook">북마크 ★</button>
+  </div>
+</section>
+
+<script>
+const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"그리스어 tēle(멀리) + phōnē(소리) = '먼 소리'. 5개국 모두 같은 틀의 말.","w":{"en":{"w":"telephone","p":"텔레폰","m":"전화"},"fr":{"w":"le téléphone","p":"르 텔레폰","m":"전화"},"de":{"w":"das Telefon","p":"다스 텔레폰","m":"전화"},"es":{"w":"el teléfono","p":"엘 텔레포노","m":"전화"},"pt":{"w":"o telefone","p":"우 텔레포니","m":"전화"}},"trap":[]},{"id":"problem","type":"cog","cat":"daily","ko":"문제","tip":"그리스어 problēma '앞에 던진 것' → '문제'. 스페인어·포르투갈어는 남성 관사 el/o를 씁니다.","w":{"en":{"w":"problem","p":"프라블럼","m":"문제"},"fr":{"w":"le problème","p":"르 프로블렘","m":"문제"},"de":{"w":"das Problem","p":"다스 프로블렘","m":"문제"},"es":{"w":"el problema","p":"엘 프로블레마","m":"문제"},"pt":{"w":"o problema","p":"우 프로블레마","m":"문제"}},"trap":[]},{"id":"difference","type":"cog","cat":"daily","ko":"차이","tip":"라틴어 differre '떼어 나르다' → '다름'. 독일어 일상어는 der Unterschied를 더 많이 씁니다.","w":{"en":{"w":"difference","p":"디프런스","m":"차이"},"fr":{"w":"la différence","p":"라 디페랑스","m":"차이"},"de":{"w":"die Differenz","p":"디 디페렌츠","m":"차이"},"es":{"w":"la diferencia","p":"라 디페렌시아","m":"차이"},"pt":{"w":"a diferença","p":"아 지페렌사","m":"차이"}},"trap":[]},{"id":"minute","type":"cog","cat":"daily","ko":"분","tip":"라틴어 minutus '작게 나눈' → '분'. 영어 minute는 '회의록'이란 뜻도 있습니다.","w":{"en":{"w":"minute","p":"미닛","m":"분"},"fr":{"w":"la minute","p":"라 미뉘트","m":"분"},"de":{"w":"die Minute","p":"디 미누테","m":"분"},"es":{"w":"el minuto","p":"엘 미누토","m":"분"},"pt":{"w":"o minuto","p":"우 미누투","m":"분"}},"trap":[]},{"id":"second","type":"cog","cat":"daily","ko":"초","tip":"라틴어 secundus '둘째' → '초'. '분 다음의 둘째 눈금'이라는 뜻.","w":{"en":{"w":"second","p":"세컨드","m":"초"},"fr":{"w":"la seconde","p":"라 스공드","m":"초"},"de":{"w":"die Sekunde","p":"디 제쿤데","m":"초"},"es":{"w":"el segundo","p":"엘 세군도","m":"초"},"pt":{"w":"o segundo","p":"우 세군두","m":"초"}},"trap":[]},{"id":"night","type":"cog","cat":"daily","ko":"밤","tip":"인도유럽어 *nokwt- '밤'. 5개국 단어가 모두 한 뿌리라 철자만 조금씩 다릅니다.","w":{"en":{"w":"night","p":"나이트","m":"밤"},"fr":{"w":"la nuit","p":"라 뉘이","m":"밤"},"de":{"w":"die Nacht","p":"디 나흐트","m":"밤"},"es":{"w":"la noche","p":"라 노체","m":"밤"},"pt":{"w":"a noite","p":"아 노이치","m":"밤"}},"trap":[]},{"id":"calendar","type":"cog","cat":"daily","ko":"달력","tip":"라틴어 calendae '초하루' → '달력'. 고대 로마가 달의 첫날을 알리던 데서 왔습니다.","w":{"en":{"w":"calendar","p":"캘린더","m":"달력"},"fr":{"w":"le calendrier","p":"르 깔랑드리에","m":"달력"},"de":{"w":"der Kalender","p":"데어 칼렌더","m":"달력"},"es":{"w":"el calendario","p":"엘 깔렌다리오","m":"달력"},"pt":{"w":"o calendário","p":"우 깔렌다리우","m":"달력"}},"trap":[]},{"id":"hour","type":"cog","cat":"daily","ko":"시간(60분)","tip":"라틴어 hora '시간'. 영어 hour·프랑스어 heure·스페인어 hora·포르투갈어 hora가 한 뿌리, 독일어는 die Stunde.","w":{"en":{"w":"hour","p":"아워","m":"시간(60분)"},"fr":{"w":"l'heure","p":"뢰르","m":"시간(60분)"},"de":{"w":"die Stunde","p":"디 슈툰데","m":"시간(60분)"},"es":{"w":"la hora","p":"라 오라","m":"시간(60분)"},"pt":{"w":"a hora","p":"아 오라","m":"시간(60분)"}},"trap":[]},{"id":"month","type":"cog","cat":"daily","ko":"달(개월)","tip":"인도유럽어 *mēns- '달(月)'. 5개국이 모두 한 뿌리에서 나왔습니다.","w":{"en":{"w":"month","p":"먼스","m":"달(개월)"},"fr":{"w":"le mois","p":"르 무아","m":"달(개월)"},"de":{"w":"der Monat","p":"데어 모나트","m":"달(개월)"},"es":{"w":"el mes","p":"엘 메스","m":"달(개월)"},"pt":{"w":"o mês","p":"우 메스","m":"달(개월)"}},"trap":[]},{"id":"year","type":"cog","cat":"daily","ko":"해(년)","tip":"인도유럽어 *yēr- '해'. 5개국 모두 한 뿌리지만 모양이 꽤 달라졌습니다. 프랑스어 année는 '한 해 동안'.","w":{"en":{"w":"year","p":"이어","m":"해(년)"},"fr":{"w":"l'année","p":"라네","m":"해(년)"},"de":{"w":"das Jahr","p":"다스 야어","m":"해(년)"},"es":{"w":"el año","p":"엘 아뇨","m":"해(년)"},"pt":{"w":"o ano","p":"우 아누","m":"해(년)"}},"trap":[]},{"id":"silence","type":"cog","cat":"daily","ko":"침묵","tip":"라틴어 silere '조용하다' → '침묵'. 영어·프랑스어·스페인어·포르투갈어가 한 뿌리, 독일어는 die Stille.","w":{"en":{"w":"silence","p":"사일런스","m":"침묵"},"fr":{"w":"le silence","p":"르 실랑스","m":"침묵"},"de":{"w":"die Stille","p":"디 슈틸레","m":"침묵"},"es":{"w":"el silencio","p":"엘 실렌시오","m":"침묵"},"pt":{"w":"o silêncio","p":"우 실렌시우","m":"침묵"}},"trap":[]},{"id":"beauty","type":"cog","cat":"daily","ko":"아름다움","tip":"라틴어 bellus '예쁜' → 프랑스어 beauté·스페인어 belleza·포르투갈어 beleza. 영어 beauty도 프랑스어에서 들어온 사촌입니다.","w":{"en":{"w":"beauty","p":"뷰티","m":"아름다움"},"fr":{"w":"la beauté","p":"라 보테","m":"아름다움"},"de":{"w":"die Schönheit","p":"디 셰인하이트","m":"아름다움"},"es":{"w":"la belleza","p":"라 베예사","m":"아름다움"},"pt":{"w":"a beleza","p":"아 벨레자","m":"아름다움"}},"trap":[]},{"id":"gift","type":"false","cat":"daily","ko":"선물","tip":"영어 gift는 '선물', 독일어 Gift는 '독(독약)'. 독일어로 선물은 das Geschenk입니다.","w":{"en":{"w":"gift","p":"기프트","m":"선물"},"fr":{"w":"le cadeau","p":"르 카도","m":"선물"},"de":{"w":"das Gift","p":"다스 기프트","m":"독"},"es":{"w":"el regalo","p":"엘 레갈로","m":"선물"},"pt":{"w":"o presente","p":"우 프레젠치","m":"선물"}},"trap":["de"]},{"id":"actual","type":"false","cat":"daily","ko":"실제의","tip":"영어 actual은 '실제의', 나머지 4개국은 '현재의·최신의'. '실제의'는 프랑스어 réel, 독일어 tatsächlich, 스페인어 real.","w":{"en":{"w":"actual","p":"액추얼","m":"실제의"},"fr":{"w":"actuel","p":"악퉈엘","m":"현재의"},"de":{"w":"aktuell","p":"악투엘","m":"현재의"},"es":{"w":"actual","p":"악투알","m":"현재의"},"pt":{"w":"atual","p":"아투아우","m":"현재의"}},"trap":["fr","de","es","pt"]},{"id":"eventually","type":"false","cat":"daily","ko":"결국","tip":"영어 eventually는 '결국', 나머지 4개국은 '어쩌면·혹시'. '결국'은 프랑스어 finalement, 독일어 schließlich.","w":{"en":{"w":"eventually","p":"이벤추얼리","m":"결국"},"fr":{"w":"éventuellement","p":"에방튀엘망","m":"어쩌면·혹시"},"de":{"w":"eventuell","p":"에벤투엘","m":"어쩌면·혹시"},"es":{"w":"eventualmente","p":"에벤투알멘테","m":"어쩌면·혹시"},"pt":{"w":"eventualmente","p":"에벤투아우멘치","m":"어쩌면·혹시"}},"trap":["fr","de","es","pt"]},{"id":"become","type":"false","cat":"daily","ko":"되다","tip":"영어 become은 '되다', 독일어 bekommen은 '받다·얻다'. 독일어 '되다'는 werden입니다.","w":{"en":{"w":"become","p":"비컴","m":"되다"},"fr":{"w":"devenir","p":"드브니르","m":"되다"},"de":{"w":"bekommen","p":"베콤멘","m":"받다·얻다"},"es":{"w":"convertirse","p":"꼼베르티르세","m":"되다"},"pt":{"w":"tornar-se","p":"토르나르시","m":"되다"}},"trap":["de"]},{"id":"push","type":"false","cat":"daily","ko":"밀다","tip":"영어 push는 '밀다', 포르투갈어 puxe는 '당기다'. 문에 적힌 명령형이라 더 헷갈립니다!","w":{"en":{"w":"push","p":"푸시","m":"밀다"},"fr":{"w":"pousser","p":"푸세","m":"밀다"},"de":{"w":"schieben","p":"시벤","m":"밀다"},"es":{"w":"empujar","p":"엠푸하르","m":"밀다"},"pt":{"w":"puxe","p":"푸시","m":"당기다"}},"trap":["pt"]},{"id":"pretend","type":"false","cat":"daily","ko":"~인 척하다","tip":"영어 pretend는 '~인 척하다'. 프랑스어 prétendre는 '주장하다', 스페인어·포르투갈어 pretender는 '의도하다'.","w":{"en":{"w":"pretend","p":"프리텐드","m":"~인 척하다"},"fr":{"w":"prétendre","p":"프레탕드르","m":"주장하다"},"de":{"w":"vorgeben","p":"포어게벤","m":"~인 척하다"},"es":{"w":"pretender","p":"프레텐데르","m":"의도하다"},"pt":{"w":"pretender","p":"프레텐데르","m":"~할 작정이다"}},"trap":["fr","es","pt"]},{"id":"coin","type":"false","cat":"daily","ko":"동전","tip":"영어 coin은 '동전', 프랑스어 le coin은 '모퉁이'. 프랑스어 동전은 la pièce.","w":{"en":{"w":"coin","p":"코인","m":"동전"},"fr":{"w":"le coin","p":"르 쿠앵","m":"모퉁이"},"de":{"w":"die Münze","p":"디 뮌체","m":"동전"},"es":{"w":"la moneda","p":"라 모네다","m":"동전"},"pt":{"w":"a moeda","p":"아 모에다","m":"동전"}},"trap":["fr"]},{"id":"handy","type":"false","cat":"daily","ko":"편리한","tip":"영어 handy는 '편리한', 독일어 das Handy는 '휴대폰'. 독일어 '휴대폰'은 일상에서 Handy를 씁니다.","w":{"en":{"w":"handy","p":"핸디","m":"편리한"},"fr":{"w":"pratique","p":"프라티크","m":"편리한"},"de":{"w":"das Handy","p":"다스 핸디","m":"휴대폰"},"es":{"w":"práctico","p":"프락티코","m":"편리한"},"pt":{"w":"prático","p":"프라치쿠","m":"편리한"}},"trap":["de"]},{"id":"house","type":"root","cat":"daily","ko":"집","tip":"영어 house·독일어 Haus는 게르만어 한 뿌리, 스페인어 casa·포르투갈어 casa도 한 뿌리. 프랑스어 maison은 따로.","w":{"en":{"w":"house","p":"하우스","m":"집"},"fr":{"w":"la maison","p":"라 메종","m":"집"},"de":{"w":"das Haus","p":"다스 하우스","m":"집"},"es":{"w":"la casa","p":"라 카사","m":"집"},"pt":{"w":"a casa","p":"아 카자","m":"집"}},"trap":[]},{"id":"window","type":"root","cat":"daily","ko":"창문","tip":"영어 window는 '바람(wind) + 눈'이라는 옛 발상. 프랑스어 fenêtre·독일어 Fenster는 라틴어 fenestra 한 뿌리.","w":{"en":{"w":"window","p":"윈도","m":"창문"},"fr":{"w":"la fenêtre","p":"라 프네트르","m":"창문"},"de":{"w":"das Fenster","p":"다스 펜스터","m":"창문"},"es":{"w":"la ventana","p":"라 벤타나","m":"창문"},"pt":{"w":"a janela","p":"아 자넬라","m":"창문"}},"trap":[]},{"id":"door","type":"root","cat":"daily","ko":"문","tip":"영어 door·독일어 Tür는 게르만어, 프랑스어 porte·스페인어 puerta·포르투갈어 porta는 라틴어 porta 한 뿌리.","w":{"en":{"w":"door","p":"도어","m":"문"},"fr":{"w":"la porte","p":"라 포르트","m":"문"},"de":{"w":"die Tür","p":"디 튀어","m":"문"},"es":{"w":"la puerta","p":"라 푸에르타","m":"문"},"pt":{"w":"a porta","p":"아 포르타","m":"문"}},"trap":[]},{"id":"key","type":"root","cat":"daily","ko":"열쇠","tip":"프랑스어 clé·스페인어 llave·포르투갈어 chave는 라틴어 clavis 한 뿌리. 영어 key·독일어 Schlüssel은 따로.","w":{"en":{"w":"key","p":"키","m":"열쇠"},"fr":{"w":"la clé","p":"라 클레","m":"열쇠"},"de":{"w":"der Schlüssel","p":"데어 슐뤼셀","m":"열쇠"},"es":{"w":"la llave","p":"라 야베","m":"열쇠"},"pt":{"w":"a chave","p":"아 샤비","m":"열쇠"}},"trap":[]},{"id":"clock","type":"root","cat":"daily","ko":"시계","tip":"영어 clock은 라틴어 clocca(종)에서. 프랑스어·스페인어·포르투갈어·독일어는 그리스어 hōra(시간) 계열.","w":{"en":{"w":"clock","p":"클락","m":"시계"},"fr":{"w":"l'horloge","p":"로를로주","m":"시계"},"de":{"w":"die Uhr","p":"디 우어","m":"시계"},"es":{"w":"el reloj","p":"엘 렐로","m":"시계"},"pt":{"w":"o relógio","p":"우 헬로지우","m":"시계"}},"trap":[]},{"id":"chair","type":"root","cat":"daily","ko":"의자","tip":"영어 chair·프랑스어 chaise는 라틴어 cathedra(의자)에서 나온 사촌. 스페인어 silla는 라틴어 sella.","w":{"en":{"w":"chair","p":"체어","m":"의자"},"fr":{"w":"la chaise","p":"라 셰즈","m":"의자"},"de":{"w":"der Stuhl","p":"데어 슈툴","m":"의자"},"es":{"w":"la silla","p":"라 시야","m":"의자"},"pt":{"w":"a cadeira","p":"아 카데이라","m":"의자"}},"trap":[]},{"id":"time","type":"root","cat":"daily","ko":"시간","tip":"영어 time·독일어 Zeit은 게르만어, 프랑스어 temps·스페인어 tiempo·포르투갈어 tempo는 라틴어 tempus 한 뿌리.","w":{"en":{"w":"time","p":"타임","m":"시간"},"fr":{"w":"le temps","p":"르 탕","m":"시간"},"de":{"w":"die Zeit","p":"디 차이트","m":"시간"},"es":{"w":"el tiempo","p":"엘 티엠포","m":"시간"},"pt":{"w":"o tempo","p":"우 템푸","m":"시간"}},"trap":[]},{"id":"morning","type":"root","cat":"daily","ko":"아침","tip":"영어 morning·독일어 Morgen은 한 뿌리, 프랑스어 matin·스페인어 mañana·포르투갈어 manhã도 라틴어 matutinus 계열. 사실 두 갈래!","w":{"en":{"w":"morning","p":"모닝","m":"아침"},"fr":{"w":"le matin","p":"르 마탱","m":"아침"},"de":{"w":"der Morgen","p":"데어 모르겐","m":"아침"},"es":{"w":"la mañana","p":"라 마냐나","m":"아침"},"pt":{"w":"a manhã","p":"아 마냥","m":"아침"}},"trap":[]},{"id":"day","type":"root","cat":"daily","ko":"날(하루)","tip":"게르만어(day, Tag)와 라틴어(dies → jour, día, dia) 두 갈래로 갈라진 기본 단어입니다.","w":{"en":{"w":"day","p":"데이","m":"날(하루)"},"fr":{"w":"le jour","p":"르 주르","m":"날(하루)"},"de":{"w":"der Tag","p":"데어 타크","m":"날(하루)"},"es":{"w":"el día","p":"엘 디아","m":"날(하루)"},"pt":{"w":"o dia","p":"우 지아","m":"날(하루)"}},"trap":[]},{"id":"truth","type":"root","cat":"daily","ko":"진실","tip":"영어 truth·독일어 Wahrheit는 '참된 것', 프랑스어 vérité·스페인어 verdad·포르투갈어 verdade는 라틴어 veritas 한 뿌리.","w":{"en":{"w":"truth","p":"트루스","m":"진실"},"fr":{"w":"la vérité","p":"라 베리테","m":"진실"},"de":{"w":"die Wahrheit","p":"디 바어하이트","m":"진실"},"es":{"w":"la verdad","p":"라 베르닫","m":"진실"},"pt":{"w":"a verdade","p":"아 베르다지","m":"진실"}},"trap":[]},{"id":"hotel","type":"cog","cat":"travel","ko":"호텔","tip":"프랑스어 hôtel '큰 저택' → '호텔'. 스페인어는 h를 읽지 않아 '오텔'처럼 들립니다.","w":{"en":{"w":"hotel","p":"호텔","m":"호텔"},"fr":{"w":"l'hôtel","p":"로텔","m":"호텔"},"de":{"w":"das Hotel","p":"다스 호텔","m":"호텔"},"es":{"w":"el hotel","p":"엘 오텔","m":"호텔"},"pt":{"w":"o hotel","p":"우 오텔","m":"호텔"}},"trap":[]},{"id":"airport","type":"cog","cat":"travel","ko":"공항","tip":"'air(공기) + port(항구)' = '공중 항구'. 독일어 Flughafen도 '비행 항구'라는 같은 발상.","w":{"en":{"w":"airport","p":"에어포트","m":"공항"},"fr":{"w":"l'aéroport","p":"라에로포르","m":"공항"},"de":{"w":"der Flughafen","p":"데어 플루크하펜","m":"공항"},"es":{"w":"el aeropuerto","p":"엘 아에로푸에르토","m":"공항"},"pt":{"w":"o aeroporto","p":"우 아에로포르투","m":"공항"}},"trap":[]},{"id":"passport","type":"cog","cat":"travel","ko":"여권","tip":"'port(항구)를 pass(통과)하는 문서' → '여권'. 독일어는 '여행 문서'라는 뜻의 Reisepass.","w":{"en":{"w":"passport","p":"패스포트","m":"여권"},"fr":{"w":"le passeport","p":"르 파스포르","m":"여권"},"de":{"w":"der Reisepass","p":"데어 라이제파스","m":"여권"},"es":{"w":"el pasaporte","p":"엘 파스포르테","m":"여권"},"pt":{"w":"o passaporte","p":"우 파스포르치","m":"여권"}},"trap":[]},{"id":"train","type":"cog","cat":"travel","ko":"기차","tip":"라틴어 trahere '끌다' → '기차'. 독일어 Zug도 '끌다'에서 나온 말입니다.","w":{"en":{"w":"train","p":"트레인","m":"기차"},"fr":{"w":"le train","p":"르 트랭","m":"기차"},"de":{"w":"der Zug","p":"데어 추크","m":"기차"},"es":{"w":"el tren","p":"엘 트렌","m":"기차"},"pt":{"w":"o trem","p":"우 트렝","m":"기차"}},"trap":[]},{"id":"taxi","type":"cog","cat":"travel","ko":"택시","tip":"독일어 Taximeter '요금계산기'의 앞부분 → '택시'. 5개국 철자가 거의 같습니다.","w":{"en":{"w":"taxi","p":"택시","m":"택시"},"fr":{"w":"le taxi","p":"르 탁시","m":"택시"},"de":{"w":"das Taxi","p":"다스 탁시","m":"택시"},"es":{"w":"el taxi","p":"엘 탁시","m":"택시"},"pt":{"w":"o táxi","p":"우 탁시","m":"택시"}},"trap":[]},{"id":"ticket","type":"cog","cat":"travel","ko":"표","tip":"프랑스어 estiquette '쪽지'에서 온 ticket. 프랑스어·스페인어·포르투갈어는 billet/billete/bilhete를 씁니다.","w":{"en":{"w":"ticket","p":"티켓","m":"표"},"fr":{"w":"le billet","p":"르 비예","m":"표"},"de":{"w":"das Ticket","p":"다스 티켓","m":"표"},"es":{"w":"el billete","p":"엘 비예테","m":"표"},"pt":{"w":"o bilhete","p":"우 비례치","m":"표"}},"trap":[]},{"id":"center","type":"cog","cat":"travel","ko":"중심","tip":"그리스어 kentron '바늘·중심점' → '중심'. 독일어 Zentrum도 같은 뿌리입니다.","w":{"en":{"w":"center","p":"센터","m":"중심"},"fr":{"w":"le centre","p":"르 상트르","m":"중심"},"de":{"w":"das Zentrum","p":"다스 첸트룸","m":"중심"},"es":{"w":"el centro","p":"엘 센트로","m":"중심"},"pt":{"w":"o centro","p":"우 센트루","m":"중심"}},"trap":[]},{"id":"bus","type":"cog","cat":"travel","ko":"버스","tip":"라틴어 omnibus '모두를 위한(차)'의 줄임말 → '버스'. 스페인어 autobús·포르투갈어 ônibus에는 'auto'가 붙어요.","w":{"en":{"w":"bus","p":"버스","m":"버스"},"fr":{"w":"le bus","p":"르 뷔스","m":"버스"},"de":{"w":"der Bus","p":"데어 부스","m":"버스"},"es":{"w":"el autobús","p":"엘 아우토부스","m":"버스"},"pt":{"w":"o ônibus","p":"우 오니부스","m":"버스"}},"trap":[]},{"id":"bicycle","type":"cog","cat":"travel","ko":"자전거","tip":"bi(둘) + cycle(바퀴) = '두 바퀴'. 독일어 Fahrrad는 '달리는 수레'라는 고유어입니다.","w":{"en":{"w":"bicycle","p":"바이시클","m":"자전거"},"fr":{"w":"la bicyclette","p":"라 비시클레트","m":"자전거"},"de":{"w":"das Fahrrad","p":"다스 파어라트","m":"자전거"},"es":{"w":"la bicicleta","p":"라 비시클레타","m":"자전거"},"pt":{"w":"a bicicleta","p":"아 비시클레타","m":"자전거"}},"trap":[]},{"id":"park","type":"cog","cat":"travel","ko":"공원","tip":"게르만어 '울타리 친 땅'에서 온 말. 5개국이 거의 같은 모양입니다.","w":{"en":{"w":"park","p":"파크","m":"공원"},"fr":{"w":"le parc","p":"르 파르크","m":"공원"},"de":{"w":"der Park","p":"데어 파르크","m":"공원"},"es":{"w":"el parque","p":"엘 파르케","m":"공원"},"pt":{"w":"o parque","p":"우 파르크","m":"공원"}},"trap":[]},{"id":"journey","type":"false","cat":"travel","ko":"여정","tip":"영어 journey는 '여정', 프랑스어 journée는 '하루(낮)'. 여정은 le voyage.","w":{"en":{"w":"journey","p":"저니","m":"여정"},"fr":{"w":"la journée","p":"라 주르네","m":"하루(낮)"},"de":{"w":"die Reise","p":"디 라이제","m":"여정"},"es":{"w":"el viaje","p":"엘 비아헤","m":"여정"},"pt":{"w":"a viagem","p":"아 비아젱","m":"여정"}},"trap":["fr"]},{"id":"location","type":"false","cat":"travel","ko":"위치","tip":"영어 location은 '위치', 프랑스어 location은 '임대·대여'. 위치는 le lieu.","w":{"en":{"w":"location","p":"로케이션","m":"위치"},"fr":{"w":"la location","p":"라 로카시옹","m":"임대·대여"},"de":{"w":"der Ort","p":"데어 오르트","m":"위치"},"es":{"w":"la ubicación","p":"라 우비카시온","m":"위치"},"pt":{"w":"a localização","p":"아 로칼리자상","m":"위치"}},"trap":["fr"]},{"id":"exit","type":"false","cat":"travel","ko":"출구","tip":"영어 exit는 '출구', 스페인어 éxito는 '성공'. 스페인어 출구는 la salida.","w":{"en":{"w":"exit","p":"엑시트","m":"출구"},"fr":{"w":"la sortie","p":"라 소르티","m":"출구"},"de":{"w":"der Ausgang","p":"데어 아우스강","m":"출구"},"es":{"w":"el éxito","p":"엘 엑시토","m":"성공"},"pt":{"w":"a saída","p":"아 사이다","m":"출구"}},"trap":["es"]},{"id":"car","type":"root","cat":"travel","ko":"자동차","tip":"영어 car는 라틴어 carrus(수레), 독일어 Auto는 그리스어 autos(스스로). 스페인어 coche·포르투갈어 carro도 따로 외워야 합니다.","w":{"en":{"w":"car","p":"카","m":"자동차"},"fr":{"w":"la voiture","p":"라 부아튀르","m":"자동차"},"de":{"w":"das Auto","p":"다스 아우토","m":"자동차"},"es":{"w":"el coche","p":"엘 코체","m":"자동차"},"pt":{"w":"o carro","p":"우 카루","m":"자동차"}},"trap":[]},{"id":"street","type":"root","cat":"travel","ko":"거리","tip":"영어 street·독일어 Straße는 라틴어 strata(깐 길) 한 뿌리, 프랑스어 rue·스페인어 calle·포르투갈어 rua도 라틴어 계열.","w":{"en":{"w":"street","p":"스트리트","m":"거리"},"fr":{"w":"la rue","p":"라 뤼","m":"거리"},"de":{"w":"die Straße","p":"디 슈트라세","m":"거리"},"es":{"w":"la calle","p":"라 카예","m":"거리"},"pt":{"w":"a rua","p":"아 루아","m":"거리"}},"trap":[]},{"id":"bridge","type":"root","cat":"travel","ko":"다리","tip":"영어 bridge·독일어 Brücke는 게르만어 한 뿌리, 프랑스어 pont·스페인어 puente·포르투갈어 ponte는 라틴어 pons 한 뿌리.","w":{"en":{"w":"bridge","p":"브리지","m":"다리"},"fr":{"w":"le pont","p":"르 퐁","m":"다리"},"de":{"w":"die Brücke","p":"디 브뤼케","m":"다리"},"es":{"w":"el puente","p":"엘 푸엔테","m":"다리"},"pt":{"w":"a ponte","p":"아 폰치","m":"다리"}},"trap":[]},{"id":"city","type":"root","cat":"travel","ko":"도시","tip":"영어 city·스페인어 ciudad·포르투갈어 cidade는 라틴어 civitas 한 뿌리. 프랑스어 ville은 villa(저택)에서.","w":{"en":{"w":"city","p":"시티","m":"도시"},"fr":{"w":"la ville","p":"라 빌","m":"도시"},"de":{"w":"die Stadt","p":"디 슈타트","m":"도시"},"es":{"w":"la ciudad","p":"라 시우닫","m":"도시"},"pt":{"w":"a cidade","p":"아 시다지","m":"도시"}},"trap":[]},{"id":"station","type":"root","cat":"travel","ko":"역","tip":"라틴어 statio '서 있는 곳' → '역'. 독일어 Bahnhof는 '기차가 머무는 뜰'이라는 고유어입니다.","w":{"en":{"w":"station","p":"스테이션","m":"역"},"fr":{"w":"la gare","p":"라 가르","m":"역"},"de":{"w":"der Bahnhof","p":"데어 반호프","m":"역"},"es":{"w":"la estación","p":"라 에스타시온","m":"역"},"pt":{"w":"a estação","p":"아 이스타상","m":"역"}},"trap":[]},{"id":"restaurant","type":"cog","cat":"food","ko":"식당","tip":"프랑스어 restaurer '원기를 회복시키다' → '기력을 채우는 곳'. 5개국 거의 같은 모양.","w":{"en":{"w":"restaurant","p":"레스토랑","m":"식당"},"fr":{"w":"le restaurant","p":"르 레스토랑","m":"식당"},"de":{"w":"das Restaurant","p":"다스 레스토랑","m":"식당"},"es":{"w":"el restaurante","p":"엘 레스토란테","m":"식당"},"pt":{"w":"o restaurante","p":"우 레스토란치","m":"식당"}},"trap":[]},{"id":"chocolate","type":"cog","cat":"food","ko":"초콜릿","tip":"나와틀어 chocolātl이 스페인을 거쳐 유럽 전역으로 퍼졌습니다.","w":{"en":{"w":"chocolate","p":"초콜릿","m":"초콜릿"},"fr":{"w":"le chocolat","p":"르 쇼콜라","m":"초콜릿"},"de":{"w":"die Schokolade","p":"디 쇼콜라데","m":"초콜릿"},"es":{"w":"el chocolate","p":"엘 초콜라테","m":"초콜릿"},"pt":{"w":"o chocolate","p":"우 쇼콜라치","m":"초콜릿"}},"trap":[]},{"id":"coffee","type":"cog","cat":"food","ko":"커피","tip":"아랍어 qahwa → 터키 kahve → 유럽어. 프랑스어·스페인어 café는 '카페'라는 뜻도 됩니다.","w":{"en":{"w":"coffee","p":"커피","m":"커피"},"fr":{"w":"le café","p":"르 카페","m":"커피"},"de":{"w":"der Kaffee","p":"데어 카페","m":"커피"},"es":{"w":"el café","p":"엘 카페","m":"커피"},"pt":{"w":"o café","p":"우 카페","m":"커피"}},"trap":[]},{"id":"tea","type":"cog","cat":"food","ko":"차","tip":"중국어 茶(차)에서 온 말. 육로로 간 곳은 '테', 바닷길로 간 포르투갈은 'chá'입니다.","w":{"en":{"w":"tea","p":"티","m":"차"},"fr":{"w":"le thé","p":"르 테","m":"차"},"de":{"w":"der Tee","p":"데어 테","m":"차"},"es":{"w":"el té","p":"엘 테","m":"차"},"pt":{"w":"o chá","p":"우 샤","m":"차"}},"trap":[]},{"id":"tomato","type":"cog","cat":"food","ko":"토마토","tip":"나와틀어 tomatl이 스페인을 거쳐 유럽어가 됐습니다. 5개국이 같은 뿌리.","w":{"en":{"w":"tomato","p":"토메이토","m":"토마토"},"fr":{"w":"la tomate","p":"라 토마트","m":"토마토"},"de":{"w":"die Tomate","p":"디 토마테","m":"토마토"},"es":{"w":"el tomate","p":"엘 토마테","m":"토마토"},"pt":{"w":"o tomate","p":"우 토마치","m":"토마토"}},"trap":[]},{"id":"sugar","type":"cog","cat":"food","ko":"설탕","tip":"산스크리트 śarkarā → 아랍어 sukkar → 유럽어 '설탕'. 5개국이 모두 한 뿌리입니다.","w":{"en":{"w":"sugar","p":"슈거","m":"설탕"},"fr":{"w":"le sucre","p":"르 슈크르","m":"설탕"},"de":{"w":"der Zucker","p":"데어 추커","m":"설탕"},"es":{"w":"el azúcar","p":"엘 아수카르","m":"설탕"},"pt":{"w":"o açúcar","p":"우 아수카르","m":"설탕"}},"trap":[]},{"id":"salt","type":"cog","cat":"food","ko":"소금","tip":"인도유럽어 *sal- '소금'. 5개국 모두 한 뿌리라 외우면 한꺼번에 5개가 남습니다.","w":{"en":{"w":"salt","p":"솔트","m":"소금"},"fr":{"w":"le sel","p":"르 셀","m":"소금"},"de":{"w":"das Salz","p":"다스 잘츠","m":"소금"},"es":{"w":"la sal","p":"라 살","m":"소금"},"pt":{"w":"o sal","p":"우 사우","m":"소금"}},"trap":[]},{"id":"salad","type":"cog","cat":"food","ko":"샐러드","tip":"라틴어 sal '소금' → '소금에 절인 채소' → '샐러드'. salt와 같은 뿌리!","w":{"en":{"w":"salad","p":"샐러드","m":"샐러드"},"fr":{"w":"la salade","p":"라 살라드","m":"샐러드"},"de":{"w":"der Salat","p":"데어 잘라트","m":"샐러드"},"es":{"w":"la ensalada","p":"라 엔살라다","m":"샐러드"},"pt":{"w":"a salada","p":"아 살라다","m":"샐러드"}},"trap":[]},{"id":"banana","type":"cog","cat":"food","ko":"바나나","tip":"아프리카·아시아에서 온 말이 유럽어로 퍼졌습니다. 스페인어는 plátano를 더 많이 씁니다.","w":{"en":{"w":"banana","p":"바나나","m":"바나나"},"fr":{"w":"la banane","p":"라 바난","m":"바나나"},"de":{"w":"die Banane","p":"디 바나네","m":"바나나"},"es":{"w":"el plátano","p":"엘 플라타노","m":"바나나"},"pt":{"w":"a banana","p":"아 바나나","m":"바나나"}},"trap":[]},{"id":"potato","type":"cog","cat":"food","ko":"감자","tip":"나와틀어 batata에서. 영어 potato·스페인어 patata·포르투갈어 batata가 한 뿌리, 프랑스어는 '땅의 사과', 독일어 Kartoffel은 '트러플'에서.","w":{"en":{"w":"potato","p":"포테이토","m":"감자"},"fr":{"w":"la pomme de terre","p":"라 폼 드 테르","m":"감자"},"de":{"w":"die Kartoffel","p":"디 카르토펠","m":"감자"},"es":{"w":"la patata","p":"라 파타타","m":"감자"},"pt":{"w":"a batata","p":"아 바타타","m":"감자"}},"trap":[]},{"id":"butter","type":"cog","cat":"food","ko":"버터","tip":"라틴어 butyrum → 영어 butter·프랑스어 beurre·독일어 Butter가 한 뿌리. 스페인어·포르투갈어는 mantequilla/manteiga.","w":{"en":{"w":"butter","p":"버터","m":"버터"},"fr":{"w":"le beurre","p":"르 뵈르","m":"버터"},"de":{"w":"die Butter","p":"디 부터","m":"버터"},"es":{"w":"la mantequilla","p":"라 만테키야","m":"버터"},"pt":{"w":"a manteiga","p":"아 만테이가","m":"버터"}},"trap":[]},{"id":"pizza","type":"cog","cat":"food","ko":"피자","tip":"이탈리아어 pizza → 5개국 모두 같은 철자. 독일어만 'ㅊ' 소리로 읽습니다.","w":{"en":{"w":"pizza","p":"피자","m":"피자"},"fr":{"w":"la pizza","p":"라 피자","m":"피자"},"de":{"w":"die Pizza","p":"디 피차","m":"피자"},"es":{"w":"la pizza","p":"라 피차","m":"피자"},"pt":{"w":"a pizza","p":"아 피자","m":"피자"}},"trap":[]},{"id":"soup","type":"cog","cat":"food","ko":"수프","tip":"고대 게르만어 suppa '빵을 적신 국물' → '수프'. 영어·프랑스어·독일어가 한 뿌리, 스페인어·포르투갈어 sopa도 같은 계열.","w":{"en":{"w":"soup","p":"수프","m":"수프"},"fr":{"w":"la soupe","p":"라 수프","m":"수프"},"de":{"w":"die Suppe","p":"디 주페","m":"수프"},"es":{"w":"la sopa","p":"라 소파","m":"수프"},"pt":{"w":"a sopa","p":"아 소파","m":"수프"}},"trap":[]},{"id":"chef","type":"false","cat":"food","ko":"요리사","tip":"영어·스페인어·포르투갈어 chef는 '요리사', 프랑스어·독일어 chef/Chef는 '우두머리·상사'.","w":{"en":{"w":"chef","p":"셰프","m":"요리사"},"fr":{"w":"le chef","p":"르 셰프","m":"우두머리·상사"},"de":{"w":"der Chef","p":"데어 셰프","m":"상사·사장"},"es":{"w":"el chef","p":"엘 셰프","m":"요리사"},"pt":{"w":"o chef","p":"우 셰프","m":"요리사"}},"trap":["fr","de"]},{"id":"preservative","type":"false","cat":"food","ko":"방부제","tip":"영어 preservative는 '방부제', 프랑스어 préservatif는 '콘돔'. 방부제는 le conservateur.","w":{"en":{"w":"preservative","p":"프리저버티브","m":"방부제"},"fr":{"w":"le préservatif","p":"르 프레제르바티프","m":"콘돔"},"de":{"w":"das Konservierungsmittel","p":"다스 콘제르비룽스미텔","m":"방부제"},"es":{"w":"el conservante","p":"엘 콘세르반테","m":"방부제"},"pt":{"w":"o conservante","p":"우 콘세르반치","m":"방부제"}},"trap":["fr"]},{"id":"pasta","type":"false","cat":"food","ko":"파스타","tip":"영어·스페인어 pasta는 '파스타', 브라질 포르투갈어 pasta는 '서류가방·폴더'. 파스타는 massa.","w":{"en":{"w":"pasta","p":"파스타","m":"파스타"},"fr":{"w":"les pâtes","p":"레 파트","m":"파스타"},"de":{"w":"die Nudeln","p":"디 누델른","m":"파스타"},"es":{"w":"la pasta","p":"라 파스타","m":"파스타"},"pt":{"w":"a pasta","p":"아 파스타","m":"서류가방·폴더"}},"trap":["pt"]},{"id":"apple","type":"root","cat":"food","ko":"사과","tip":"영어 apple과 독일어 Apfel은 한 뿌리. 프랑스어 pomme와 포르투갈어 maçã은 라틴어 계열, 스페인어 manzana는 지명에서.","w":{"en":{"w":"apple","p":"애플","m":"사과"},"fr":{"w":"la pomme","p":"라 폼","m":"사과"},"de":{"w":"der Apfel","p":"데어 아펠","m":"사과"},"es":{"w":"la manzana","p":"라 만사나","m":"사과"},"pt":{"w":"a maçã","p":"아 마상","m":"사과"}},"trap":[]},{"id":"bread","type":"root","cat":"food","ko":"빵","tip":"영어 bread·독일어 Brot은 게르만어, 프랑스어 pain·스페인어 pan·포르투갈어 pão은 라틴어 panis 한 뿌리.","w":{"en":{"w":"bread","p":"브레드","m":"빵"},"fr":{"w":"le pain","p":"르 팽","m":"빵"},"de":{"w":"das Brot","p":"다스 브로트","m":"빵"},"es":{"w":"el pan","p":"엘 판","m":"빵"},"pt":{"w":"o pão","p":"우 팡","m":"빵"}},"trap":[]},{"id":"cheese","type":"root","cat":"food","ko":"치즈","tip":"영어 cheese·독일어 Käse·스페인어 queso·포르투갈어 queijo는 라틴어 caseus 한 뿌리! 프랑스어 fromage만 따로.","w":{"en":{"w":"cheese","p":"치즈","m":"치즈"},"fr":{"w":"le fromage","p":"르 프로마주","m":"치즈"},"de":{"w":"der Käse","p":"데어 케제","m":"치즈"},"es":{"w":"el queso","p":"엘 케소","m":"치즈"},"pt":{"w":"o queijo","p":"우 케이주","m":"치즈"}},"trap":[]},{"id":"egg","type":"root","cat":"food","ko":"달걀","tip":"영어 egg·독일어 Ei는 게르만어, 프랑스어 œuf·스페인어 huevo·포르투갈어 ovo는 라틴어 ovum 한 뿌리.","w":{"en":{"w":"egg","p":"에그","m":"달걀"},"fr":{"w":"l'œuf","p":"룁프","m":"달걀"},"de":{"w":"das Ei","p":"다스 아이","m":"달걀"},"es":{"w":"el huevo","p":"엘 우에보","m":"달걀"},"pt":{"w":"o ovo","p":"우 오부","m":"달걀"}},"trap":[]},{"id":"meat","type":"root","cat":"food","ko":"고기","tip":"영어 meat는 원래 '먹을 것'이라는 뜻이었고, 스페인어 carne·포르투갈어 carne는 라틴어 caro 한 뿌리.","w":{"en":{"w":"meat","p":"미트","m":"고기"},"fr":{"w":"la viande","p":"라 비앙드","m":"고기"},"de":{"w":"das Fleisch","p":"다스 플라이시","m":"고기"},"es":{"w":"la carne","p":"라 카르네","m":"고기"},"pt":{"w":"a carne","p":"아 카르니","m":"고기"}},"trap":[]},{"id":"milk","type":"root","cat":"food","ko":"우유","tip":"영어 milk·독일어 Milch는 한 뿌리, 프랑스어 lait·스페인어 leche·포르투갈어 leite는 라틴어 lac 한 뿌리.","w":{"en":{"w":"milk","p":"밀크","m":"우유"},"fr":{"w":"le lait","p":"르 레","m":"우유"},"de":{"w":"die Milch","p":"디 밀히","m":"우유"},"es":{"w":"la leche","p":"라 레체","m":"우유"},"pt":{"w":"o leite","p":"우 레이치","m":"우유"}},"trap":[]},{"id":"water","type":"root","cat":"food","ko":"물","tip":"영어 water·독일어 Wasser는 게르만어 한 뿌리, 프랑스어 eau·스페인어 agua·포르투갈어 água는 라틴어 aqua 한 뿌리.","w":{"en":{"w":"water","p":"워터","m":"물"},"fr":{"w":"l'eau","p":"로","m":"물"},"de":{"w":"das Wasser","p":"다스 바서","m":"물"},"es":{"w":"el agua","p":"엘 아과","m":"물"},"pt":{"w":"a água","p":"아 아과","m":"물"}},"trap":[]},{"id":"food","type":"root","cat":"food","ko":"음식","tip":"영어 food, 독일어 Essen('먹다'의 명사형), 스페인어·포르투갈어 comida는 같은 뿌리, 프랑스어 nourriture는 '양육'에서.","w":{"en":{"w":"food","p":"푸드","m":"음식"},"fr":{"w":"la nourriture","p":"라 누리튀르","m":"음식"},"de":{"w":"das Essen","p":"다스 에센","m":"음식"},"es":{"w":"la comida","p":"라 코미다","m":"음식"},"pt":{"w":"a comida","p":"아 코미다","m":"음식"}},"trap":[]},{"id":"information","type":"cog","cat":"school","ko":"정보","tip":"라틴어 informatio '형태를 갖춤' → '정보'. 5개국 모두 -tion/-ción/-ção 꼴로 똑같이 변합니다.","w":{"en":{"w":"information","p":"인포메이션","m":"정보"},"fr":{"w":"l'information","p":"랭포르마시옹","m":"정보"},"de":{"w":"die Information","p":"디 인포마티온","m":"정보"},"es":{"w":"la información","p":"라 인포르마시온","m":"정보"},"pt":{"w":"a informação","p":"아 인포르마상","m":"정보"}},"trap":[]},{"id":"university","type":"cog","cat":"school","ko":"대학","tip":"라틴어 universitas '전체·공동체' → '대학'. 5개국이 모두 같은 라틴어에서 출발.","w":{"en":{"w":"university","p":"유니버시티","m":"대학"},"fr":{"w":"l'université","p":"뤼니베르시테","m":"대학"},"de":{"w":"die Universität","p":"디 우니베르지테트","m":"대학"},"es":{"w":"la universidad","p":"라 우니베르시닫","m":"대학"},"pt":{"w":"a universidade","p":"아 우니베르시다지","m":"대학"}},"trap":[]},{"id":"dictionary","type":"cog","cat":"school","ko":"사전","tip":"라틴어 dictio '말함' → '사전'. 독일어만 '낱말(Wörter) 책(Buch)'이라는 고유어를 씁니다.","w":{"en":{"w":"dictionary","p":"딕셔너리","m":"사전"},"fr":{"w":"le dictionnaire","p":"르 딕시오네르","m":"사전"},"de":{"w":"das Wörterbuch","p":"다스 뵈르터부흐","m":"사전"},"es":{"w":"el diccionario","p":"엘 딕시오나리오","m":"사전"},"pt":{"w":"o dicionário","p":"우 지시오나리우","m":"사전"}},"trap":[]},{"id":"history","type":"cog","cat":"school","ko":"역사","tip":"그리스어 historia '탐구' → '역사'. 독일어 일상어는 '일어난 일'이라는 뜻의 Geschichte.","w":{"en":{"w":"history","p":"히스토리","m":"역사"},"fr":{"w":"l'histoire","p":"리스투아르","m":"역사"},"de":{"w":"die Geschichte","p":"디 게슈히테","m":"역사"},"es":{"w":"la historia","p":"라 이스토리아","m":"역사"},"pt":{"w":"a história","p":"아 이스토리아","m":"역사"}},"trap":[]},{"id":"science","type":"cog","cat":"school","ko":"과학","tip":"라틴어 scientia '앎' → '과학'. 독일어는 '지식'이라는 뜻의 Wissenschaft를 씁니다.","w":{"en":{"w":"science","p":"사이언스","m":"과학"},"fr":{"w":"la science","p":"라 시앙스","m":"과학"},"de":{"w":"die Wissenschaft","p":"디 비센샤프트","m":"과학"},"es":{"w":"la ciencia","p":"라 시엔시아","m":"과학"},"pt":{"w":"a ciência","p":"아 시엔시아","m":"과학"}},"trap":[]},{"id":"mathematics","type":"cog","cat":"school","ko":"수학","tip":"그리스어 mathēma '배움' → '수학'. 영어는 줄여서 math, 영국은 maths라고 합니다.","w":{"en":{"w":"mathematics","p":"매서매틱스","m":"수학"},"fr":{"w":"les mathématiques","p":"레 마테마티크","m":"수학"},"de":{"w":"die Mathematik","p":"디 마테마틱","m":"수학"},"es":{"w":"las matemáticas","p":"라스 마테마티카스","m":"수학"},"pt":{"w":"a matemática","p":"아 마테마치카","m":"수학"}},"trap":[]},{"id":"biology","type":"cog","cat":"school","ko":"생물학","tip":"그리스어 bios(생명) + logia(연구) = '생명 연구'. 5개국 철자가 거의 같습니다.","w":{"en":{"w":"biology","p":"바이올로지","m":"생물학"},"fr":{"w":"la biologie","p":"라 비올로지","m":"생물학"},"de":{"w":"die Biologie","p":"디 비올로기","m":"생물학"},"es":{"w":"la biología","p":"라 비올로히아","m":"생물학"},"pt":{"w":"a biologia","p":"아 비올로지아","m":"생물학"}},"trap":[]},{"id":"literature","type":"cog","cat":"school","ko":"문학","tip":"라틴어 littera '글자' → '문학'. 5개국 모두 한 뿌리.","w":{"en":{"w":"literature","p":"리터러처","m":"문학"},"fr":{"w":"la littérature","p":"라 리테라튀르","m":"문학"},"de":{"w":"die Literatur","p":"디 리테라투어","m":"문학"},"es":{"w":"la literatura","p":"라 리테라투라","m":"문학"},"pt":{"w":"a literatura","p":"아 리테라투라","m":"문학"}},"trap":[]},{"id":"theory","type":"cog","cat":"school","ko":"이론","tip":"그리스어 theoria '관찰·바라봄' → '이론'. th 발음을 각 언어식으로 냅니다.","w":{"en":{"w":"theory","p":"씨어리","m":"이론"},"fr":{"w":"la théorie","p":"라 테오리","m":"이론"},"de":{"w":"die Theorie","p":"디 테오리","m":"이론"},"es":{"w":"la teoría","p":"라 테오리아","m":"이론"},"pt":{"w":"a teoria","p":"아 테오리아","m":"이론"}},"trap":[]},{"id":"method","type":"cog","cat":"school","ko":"방법","tip":"그리스어 meta(너머) + hodos(길) = '따라가는 길' → '방법'.","w":{"en":{"w":"method","p":"메서드","m":"방법"},"fr":{"w":"la méthode","p":"라 메토드","m":"방법"},"de":{"w":"die Methode","p":"디 메토데","m":"방법"},"es":{"w":"el método","p":"엘 메토도","m":"방법"},"pt":{"w":"o método","p":"우 메토두","m":"방법"}},"trap":[]},{"id":"logic","type":"cog","cat":"school","ko":"논리","tip":"그리스어 logos '말·이성' → '논리'. 5개국 모두 한 뿌리.","w":{"en":{"w":"logic","p":"라직","m":"논리"},"fr":{"w":"la logique","p":"라 로지크","m":"논리"},"de":{"w":"die Logik","p":"디 로기크","m":"논리"},"es":{"w":"la lógica","p":"라 로히카","m":"논리"},"pt":{"w":"a lógica","p":"아 로지카","m":"논리"}},"trap":[]},{"id":"paper","type":"cog","cat":"school","ko":"종이","tip":"그리스어 papyros '파피루스' → '종이'. 스페인어 papel은 '역할'이라는 뜻도 됩니다.","w":{"en":{"w":"paper","p":"페이퍼","m":"종이"},"fr":{"w":"le papier","p":"르 파피에","m":"종이"},"de":{"w":"das Papier","p":"다스 파피어","m":"종이"},"es":{"w":"el papel","p":"엘 파펠","m":"종이"},"pt":{"w":"o papel","p":"우 파펠","m":"종이"}},"trap":[]},{"id":"school","type":"cog","cat":"school","ko":"학교","tip":"그리스어 scholē '여가·강의' → 라틴어 schola → '학교'. 5개국 모두 한 뿌리!","w":{"en":{"w":"school","p":"스쿨","m":"학교"},"fr":{"w":"l'école","p":"레콜","m":"학교"},"de":{"w":"die Schule","p":"디 슐레","m":"학교"},"es":{"w":"la escuela","p":"라 에스쿠엘라","m":"학교"},"pt":{"w":"a escola","p":"아 이스콜라","m":"학교"}},"trap":[]},{"id":"geography","type":"cog","cat":"school","ko":"지리학","tip":"그리스어 gē(땅) + graphē(쓰다) = '땅을 적다' → '지리학'. 5개국 모두 한 뿌리.","w":{"en":{"w":"geography","p":"지오그래피","m":"지리학"},"fr":{"w":"la géographie","p":"라 제오그라피","m":"지리학"},"de":{"w":"die Geografie","p":"디 게오그라피","m":"지리학"},"es":{"w":"la geografía","p":"라 헤오그라피아","m":"지리학"},"pt":{"w":"a geografia","p":"아 제오그라피아","m":"지리학"}},"trap":[]},{"id":"physics","type":"cog","cat":"school","ko":"물리학","tip":"그리스어 physis '자연' → '물리학'. 5개국 모두 한 뿌리입니다.","w":{"en":{"w":"physics","p":"피직스","m":"물리학"},"fr":{"w":"la physique","p":"라 피지크","m":"물리학"},"de":{"w":"die Physik","p":"디 피지크","m":"물리학"},"es":{"w":"la física","p":"라 피시카","m":"물리학"},"pt":{"w":"a física","p":"아 피지카","m":"물리학"}},"trap":[]},{"id":"chemistry","type":"cog","cat":"school","ko":"화학","tip":"아랍어 al-kīmiyā(연금술) → '화학'. 프랑스어 chimie처럼 소리도 조금씩 다릅니다.","w":{"en":{"w":"chemistry","p":"케미스트리","m":"화학"},"fr":{"w":"la chimie","p":"라 시미","m":"화학"},"de":{"w":"die Chemie","p":"디 케미","m":"화학"},"es":{"w":"la química","p":"라 키미카","m":"화학"},"pt":{"w":"a química","p":"아 키미카","m":"화학"}},"trap":[]},{"id":"library","type":"false","cat":"school","ko":"도서관","tip":"영어 library는 '도서관', 프랑스어 librairie·스페인어 librería·포르투갈어 livraria는 '서점'. 도서관은 bibliothèque/biblioteca.","w":{"en":{"w":"library","p":"라이브러리","m":"도서관"},"fr":{"w":"la librairie","p":"라 리브레리","m":"서점"},"de":{"w":"die Bibliothek","p":"디 비블리오테크","m":"도서관"},"es":{"w":"la librería","p":"라 리브레리아","m":"서점"},"pt":{"w":"a livraria","p":"아 리브라리아","m":"서점"}},"trap":["fr","es","pt"]},{"id":"lecture","type":"false","cat":"school","ko":"강의","tip":"영어 lecture는 '강의', 프랑스어·스페인어·포르투갈어는 '읽기·독서'. 강의는 cours / conferencia / aula.","w":{"en":{"w":"lecture","p":"렉처","m":"강의"},"fr":{"w":"la lecture","p":"라 렉튀르","m":"읽기·독서"},"de":{"w":"die Vorlesung","p":"디 포어레줌","m":"강의"},"es":{"w":"la lectura","p":"라 렉투라","m":"독서"},"pt":{"w":"a leitura","p":"아 레이투라","m":"독서"}},"trap":["fr","es","pt"]},{"id":"attend","type":"false","cat":"school","ko":"참석하다","tip":"영어 attend는 '참석하다', 프랑스어 attendre는 '기다리다', 스페인어·포르투갈어 atender는 '응대하다'.","w":{"en":{"w":"attend","p":"어텐드","m":"참석하다"},"fr":{"w":"attendre","p":"아탕드르","m":"기다리다"},"de":{"w":"teilnehmen","p":"타일네멘","m":"참석하다"},"es":{"w":"atender","p":"아텐데르","m":"응대하다"},"pt":{"w":"atender","p":"아텐데르","m":"응대하다"}},"trap":["fr","es","pt"]},{"id":"college","type":"false","cat":"school","ko":"대학","tip":"영어 college는 '대학', 프랑스어 collège는 '중학교'. 프랑스의 대학은 l'université.","w":{"en":{"w":"college","p":"칼리지","m":"대학"},"fr":{"w":"le collège","p":"르 콜레주","m":"중학교"},"de":{"w":"die Hochschule","p":"디 호흐슐레","m":"대학"},"es":{"w":"la universidad","p":"라 우니베르시닫","m":"대학"},"pt":{"w":"a faculdade","p":"아 파쿨다지","m":"대학"}},"trap":["fr"]},{"id":"book","type":"root","cat":"school","ko":"책","tip":"영어 book·독일어 Buch는 너도밤나무(beech)에서, 프랑스어 livre·스페인어 libro·포르투갈어 livro는 라틴어 liber 한 뿌리.","w":{"en":{"w":"book","p":"북","m":"책"},"fr":{"w":"le livre","p":"르 리브르","m":"책"},"de":{"w":"das Buch","p":"다스 부흐","m":"책"},"es":{"w":"el libro","p":"엘 리브로","m":"책"},"pt":{"w":"o livro","p":"우 리브루","m":"책"}},"trap":[]},{"id":"teacher","type":"root","cat":"school","ko":"선생님","tip":"영어 teacher는 '가르치다'에서. 프랑스어·스페인어·포르투갈어 professeur/profesor/professor는 한 뿌리, 독일어 Lehrer는 '가르치다' 계열.","w":{"en":{"w":"teacher","p":"티처","m":"선생님"},"fr":{"w":"le professeur","p":"르 프로페세르","m":"선생님"},"de":{"w":"der Lehrer","p":"데어 레러","m":"선생님"},"es":{"w":"el profesor","p":"엘 프로페소르","m":"선생님"},"pt":{"w":"o professor","p":"우 프로페소르","m":"선생님"}},"trap":[]},{"id":"economy","type":"cog","cat":"work","ko":"경제","tip":"그리스어 oikos(집) + nomos(법·관리) = '집안 살림' → '경제'. 독일어 일상어는 die Wirtschaft.","w":{"en":{"w":"economy","p":"이코노미","m":"경제"},"fr":{"w":"l'économie","p":"레코노미","m":"경제"},"de":{"w":"die Ökonomie","p":"디 외코노미","m":"경제"},"es":{"w":"la economía","p":"라 에코노미아","m":"경제"},"pt":{"w":"a economia","p":"아 에코노미아","m":"경제"}},"trap":[]},{"id":"politics","type":"cog","cat":"work","ko":"정치","tip":"그리스어 polis '도시국가' → '정치'. 프랑스어 politique는 형용사 '정치적인'도 됩니다.","w":{"en":{"w":"politics","p":"팔리틱스","m":"정치"},"fr":{"w":"la politique","p":"라 폴리티크","m":"정치"},"de":{"w":"die Politik","p":"디 폴리틱","m":"정치"},"es":{"w":"la política","p":"라 폴리티카","m":"정치"},"pt":{"w":"a política","p":"아 폴리치카","m":"정치"}},"trap":[]},{"id":"democracy","type":"cog","cat":"work","ko":"민주주의","tip":"그리스어 dēmos(민중) + kratos(권력) = '민중의 권력' → '민주주의'.","w":{"en":{"w":"democracy","p":"디모크러시","m":"민주주의"},"fr":{"w":"la démocratie","p":"라 데모크라시","m":"민주주의"},"de":{"w":"die Demokratie","p":"디 데모크라티","m":"민주주의"},"es":{"w":"la democracia","p":"라 데모크라시아","m":"민주주의"},"pt":{"w":"a democracia","p":"아 데모크라시아","m":"민주주의"}},"trap":[]},{"id":"project","type":"cog","cat":"work","ko":"프로젝트","tip":"라틴어 proicere '앞으로 던지다' → '앞에 세운 계획'. 프랑스어 projet는 '계획'에 가깝습니다.","w":{"en":{"w":"project","p":"프로젝트","m":"프로젝트"},"fr":{"w":"le projet","p":"르 프로제","m":"프로젝트"},"de":{"w":"das Projekt","p":"다스 프로젝트","m":"프로젝트"},"es":{"w":"el proyecto","p":"엘 프로젝토","m":"프로젝트"},"pt":{"w":"o projeto","p":"우 프로제투","m":"프로젝트"}},"trap":[]},{"id":"system","type":"cog","cat":"work","ko":"시스템","tip":"그리스어 systēma '함께 세운 것' → '체계'. 독일어 z는 'ㅊ'에 가깝게 발음합니다.","w":{"en":{"w":"system","p":"시스템","m":"시스템"},"fr":{"w":"le système","p":"르 시스텀","m":"시스템"},"de":{"w":"das System","p":"다스 지스템","m":"시스템"},"es":{"w":"el sistema","p":"엘 시스테마","m":"시스템"},"pt":{"w":"o sistema","p":"우 시스테마","m":"시스템"}},"trap":[]},{"id":"plan","type":"cog","cat":"work","ko":"계획","tip":"라틴어 planus '평평한' → '평면도' → '계획'. 5개국이 모두 한 뿌리.","w":{"en":{"w":"plan","p":"플랜","m":"계획"},"fr":{"w":"le plan","p":"르 플랑","m":"계획"},"de":{"w":"der Plan","p":"데어 플란","m":"계획"},"es":{"w":"el plan","p":"엘 플란","m":"계획"},"pt":{"w":"o plano","p":"우 플라누","m":"계획"}},"trap":[]},{"id":"result","type":"cog","cat":"work","ko":"결과","tip":"라틴어 resultare '되튀다' → '결과'. 강세 위치만 나라마다 다릅니다.","w":{"en":{"w":"result","p":"리절트","m":"결과"},"fr":{"w":"le résultat","p":"르 레쥘타","m":"결과"},"de":{"w":"das Resultat","p":"다스 레줄타트","m":"결과"},"es":{"w":"el resultado","p":"엘 레술타도","m":"결과"},"pt":{"w":"o resultado","p":"우 레주우타두","m":"결과"}},"trap":[]},{"id":"contract","type":"cog","cat":"work","ko":"계약","tip":"라틴어 contrahere '함께 묶다' → '계약'. 독일어 일상어는 der Vertrag.","w":{"en":{"w":"contract","p":"컨트랙트","m":"계약"},"fr":{"w":"le contrat","p":"르 콩트라","m":"계약"},"de":{"w":"der Vertrag","p":"데어 페어트라크","m":"계약"},"es":{"w":"el contrato","p":"엘 콘트라토","m":"계약"},"pt":{"w":"o contrato","p":"우 콘트라투","m":"계약"}},"trap":[]},{"id":"bank","type":"cog","cat":"work","ko":"은행","tip":"이탈리아어 banca '긴 의자' → 돈을 세던 탁자 → '은행'. 스페인어 banco는 '의자'도 됩니다.","w":{"en":{"w":"bank","p":"뱅크","m":"은행"},"fr":{"w":"la banque","p":"라 방크","m":"은행"},"de":{"w":"die Bank","p":"디 방크","m":"은행"},"es":{"w":"el banco","p":"엘 방코","m":"은행"},"pt":{"w":"o banco","p":"우 방쿠","m":"은행"}},"trap":[]},{"id":"credit","type":"cog","cat":"work","ko":"신용","tip":"라틴어 credere '믿다' → '신용'. '믿고 빌려준다'는 뜻이 담겨 있습니다.","w":{"en":{"w":"credit","p":"크레딧","m":"신용"},"fr":{"w":"le crédit","p":"르 크레디","m":"신용"},"de":{"w":"der Kredit","p":"데어 크레디트","m":"신용"},"es":{"w":"el crédito","p":"엘 크레디토","m":"신용"},"pt":{"w":"o crédito","p":"우 크레지투","m":"신용"}},"trap":[]},{"id":"price","type":"cog","cat":"work","ko":"가격","tip":"라틴어 pretium '값' → '가격'. 프랑스어 prix는 '상'이라는 뜻도 됩니다.","w":{"en":{"w":"price","p":"프라이스","m":"가격"},"fr":{"w":"le prix","p":"르 프리","m":"가격"},"de":{"w":"der Preis","p":"데어 프라이스","m":"가격"},"es":{"w":"el precio","p":"엘 프레시오","m":"가격"},"pt":{"w":"o preço","p":"우 프레수","m":"가격"}},"trap":[]},{"id":"idea","type":"cog","cat":"work","ko":"아이디어","tip":"그리스어 idea '보이는 모습' → '머릿속에 그려진 생각'.","w":{"en":{"w":"idea","p":"아이디어","m":"아이디어"},"fr":{"w":"l'idée","p":"리데","m":"아이디어"},"de":{"w":"die Idee","p":"디 이데","m":"아이디어"},"es":{"w":"la idea","p":"라 이데아","m":"아이디어"},"pt":{"w":"a ideia","p":"아 이데이아","m":"아이디어"}},"trap":[]},{"id":"energy","type":"cog","cat":"work","ko":"에너지","tip":"그리스어 energeia '활동' → '에너지'. 5개국 모두 한 뿌리.","w":{"en":{"w":"energy","p":"에너지","m":"에너지"},"fr":{"w":"l'énergie","p":"레네르지","m":"에너지"},"de":{"w":"die Energie","p":"디 에네르기","m":"에너지"},"es":{"w":"la energía","p":"라 에네르히아","m":"에너지"},"pt":{"w":"a energia","p":"아 에네르지아","m":"에너지"}},"trap":[]},{"id":"card","type":"cog","cat":"work","ko":"카드","tip":"라틴어 charta '종이' → '카드'. 프랑스어 carte는 '지도'도 됩니다. 스페인어 tarjeta·포르투갈어 cartão도 같은 뿌리.","w":{"en":{"w":"card","p":"카드","m":"카드"},"fr":{"w":"la carte","p":"라 카르트","m":"카드"},"de":{"w":"die Karte","p":"디 카르테","m":"카드"},"es":{"w":"la tarjeta","p":"라 타르헤타","m":"카드"},"pt":{"w":"o cartão","p":"우 카르탕","m":"카드"}},"trap":[]},{"id":"account","type":"cog","cat":"work","ko":"계좌","tip":"라틴어 computus '셈' → '계산·계좌'. 프랑스어 compte·스페인어 cuenta·포르투갈어 conta가 한 뿌리, 독일어 Konto도 같은 계열.","w":{"en":{"w":"account","p":"어카운트","m":"계좌"},"fr":{"w":"le compte","p":"르 콩트","m":"계좌"},"de":{"w":"das Konto","p":"다스 콘토","m":"계좌"},"es":{"w":"la cuenta","p":"라 쿠엔타","m":"계좌"},"pt":{"w":"a conta","p":"아 콘타","m":"계좌"}},"trap":[]},{"id":"billion","type":"false","cat":"work","ko":"10억","tip":"영어 billion은 10억, 프랑스어·독일어·스페인어는 1조. 브라질 포르투갈어 bilhão는 영어와 같은 10억.","w":{"en":{"w":"billion","p":"빌리언","m":"10억"},"fr":{"w":"le billion","p":"르 빌리옹","m":"1조"},"de":{"w":"die Billion","p":"디 빌리온","m":"1조"},"es":{"w":"el billón","p":"엘 비욘","m":"1조"},"pt":{"w":"o bilhão","p":"우 비량","m":"10억"}},"trap":["fr","de","es"]},{"id":"demand","type":"false","cat":"work","ko":"요구하다","tip":"영어 demand는 '요구하다', 프랑스어 demander는 '묻다'. 프랑스어 '요구하다'는 exiger.","w":{"en":{"w":"demand","p":"디맨드","m":"요구하다"},"fr":{"w":"demander","p":"드망데","m":"묻다"},"de":{"w":"verlangen","p":"페어랑엔","m":"요구하다"},"es":{"w":"exigir","p":"엑시히르","m":"요구하다"},"pt":{"w":"exigir","p":"에지지르","m":"요구하다"}},"trap":["fr"]},{"id":"assist","type":"false","cat":"work","ko":"돕다","tip":"영어 assist는 '돕다', 프랑스어·스페인어·포르투갈어 assister/asistir는 '참석하다'.","w":{"en":{"w":"assist","p":"어시스트","m":"돕다"},"fr":{"w":"assister","p":"아시스테","m":"참석하다"},"de":{"w":"helfen","p":"헬펜","m":"돕다"},"es":{"w":"asistir","p":"아시스티르","m":"참석하다"},"pt":{"w":"assistir","p":"아시시르","m":"참석하다·시청하다"}},"trap":["fr","es","pt"]},{"id":"agenda","type":"false","cat":"work","ko":"의제·안건","tip":"영어 agenda는 '안건·의제', 프랑스어·스페인어 agenda는 '다이어리', 포르투갈어는 '일정표'.","w":{"en":{"w":"agenda","p":"어젠다","m":"의제·안건"},"fr":{"w":"l'agenda","p":"라장다","m":"다이어리"},"de":{"w":"die Tagesordnung","p":"디 타게스오르드눙","m":"의제·안건"},"es":{"w":"la agenda","p":"라 아헨다","m":"다이어리"},"pt":{"w":"a agenda","p":"아 아젠다","m":"일정표·다이어리"}},"trap":["fr","es","pt"]},{"id":"work","type":"root","cat":"work","ko":"일·노동","tip":"프랑스어 travail·스페인어 trabajo·포르투갈어 trabalho는 라틴어 tripalium(고문 틀)에서. 독일어 Arbeit는 따로.","w":{"en":{"w":"work","p":"워크","m":"일·노동"},"fr":{"w":"le travail","p":"르 트라바이","m":"일·노동"},"de":{"w":"die Arbeit","p":"디 아르바이트","m":"일·노동"},"es":{"w":"el trabajo","p":"엘 트라바호","m":"일·노동"},"pt":{"w":"o trabalho","p":"우 트라바유","m":"일·노동"}},"trap":[]},{"id":"money","type":"root","cat":"work","ko":"돈","tip":"영어 money·프랑스어 monnaie는 라틴어 moneta(주조소) 한 뿌리, 스페인어 dinero·포르투갈어 dinheiro는 라틴어 denarius.","w":{"en":{"w":"money","p":"머니","m":"돈"},"fr":{"w":"l'argent","p":"라르장","m":"돈"},"de":{"w":"das Geld","p":"다스 겔트","m":"돈"},"es":{"w":"el dinero","p":"엘 디네로","m":"돈"},"pt":{"w":"o dinheiro","p":"우 지녜이루","m":"돈"}},"trap":[]},{"id":"emotion","type":"cog","cat":"emotion","ko":"감정","tip":"라틴어 e(x) + movere '밖으로 흔들다' → '감정'. 5개국 모두 한 뿌리.","w":{"en":{"w":"emotion","p":"이모션","m":"감정"},"fr":{"w":"l'émotion","p":"레모시옹","m":"감정"},"de":{"w":"die Emotion","p":"디 에모티온","m":"감정"},"es":{"w":"la emoción","p":"라 에모시온","m":"감정"},"pt":{"w":"a emoção","p":"아 에모상","m":"감정"}},"trap":[]},{"id":"passion","type":"cog","cat":"emotion","ko":"열정","tip":"라틴어 pati '겪다·견디다' → '열정'. 독일어는 '괴로움을 견딤'이라는 뜻의 Leidenschaft.","w":{"en":{"w":"passion","p":"패션","m":"열정"},"fr":{"w":"la passion","p":"라 파시옹","m":"열정"},"de":{"w":"die Leidenschaft","p":"디 라이덴샤프트","m":"열정"},"es":{"w":"la pasión","p":"라 파시온","m":"열정"},"pt":{"w":"a paixão","p":"아 파이샹","m":"열정"}},"trap":[]},{"id":"patience","type":"cog","cat":"emotion","ko":"인내","tip":"라틴어 pati '견디다' → '인내'. passion(열정)과 같은 뿌리라 함께 외우면 좋습니다.","w":{"en":{"w":"patience","p":"페이션스","m":"인내"},"fr":{"w":"la patience","p":"라 파시앙스","m":"인내"},"de":{"w":"die Geduld","p":"디 게둘트","m":"인내"},"es":{"w":"la paciencia","p":"라 파시엔시아","m":"인내"},"pt":{"w":"a paciência","p":"아 파시엔시아","m":"인내"}},"trap":[]},{"id":"tolerance","type":"cog","cat":"emotion","ko":"관용","tip":"라틴어 tolerare '견디다' → '너그럽게 받아들임'.","w":{"en":{"w":"tolerance","p":"탈러런스","m":"관용"},"fr":{"w":"la tolérance","p":"라 톨레랑스","m":"관용"},"de":{"w":"die Toleranz","p":"디 톨레란츠","m":"관용"},"es":{"w":"la tolerancia","p":"라 톨레란시아","m":"관용"},"pt":{"w":"a tolerância","p":"아 톨레란시아","m":"관용"}},"trap":[]},{"id":"liberty","type":"cog","cat":"emotion","ko":"자유","tip":"라틴어 liber '자유로운' → '자유'. 독일어는 '자유로운 것'이라는 뜻의 Freiheit.","w":{"en":{"w":"liberty","p":"리버티","m":"자유"},"fr":{"w":"la liberté","p":"라 리베르테","m":"자유"},"de":{"w":"die Freiheit","p":"디 프라이하이트","m":"자유"},"es":{"w":"la libertad","p":"라 리베르타드","m":"자유"},"pt":{"w":"a liberdade","p":"아 리베르다지","m":"자유"}},"trap":[]},{"id":"justice","type":"cog","cat":"emotion","ko":"정의","tip":"라틴어 ius '법' → '정의'. 독일어 Justiz는 '사법(법원)'이라는 뜻이라 구별됩니다.","w":{"en":{"w":"justice","p":"저스티스","m":"정의"},"fr":{"w":"la justice","p":"라 쥐스티스","m":"정의"},"de":{"w":"die Gerechtigkeit","p":"디 게레히티히카이트","m":"정의"},"es":{"w":"la justicia","p":"라 후스티시아","m":"정의"},"pt":{"w":"a justiça","p":"아 주스티사","m":"정의"}},"trap":[]},{"id":"peace","type":"cog","cat":"emotion","ko":"평화","tip":"라틴어 pax '평화'. 영어·프랑스어·스페인어·포르투갈어가 같은 뿌리, 독일어만 Frieden.","w":{"en":{"w":"peace","p":"피스","m":"평화"},"fr":{"w":"la paix","p":"라 페","m":"평화"},"de":{"w":"der Frieden","p":"데어 프리덴","m":"평화"},"es":{"w":"la paz","p":"라 파스","m":"평화"},"pt":{"w":"a paz","p":"아 파스","m":"평화"}},"trap":[]},{"id":"memory","type":"cog","cat":"emotion","ko":"기억","tip":"라틴어 memoria '기억' → '기억'. 독일어 일상어는 das Gedächtnis.","w":{"en":{"w":"memory","p":"메모리","m":"기억"},"fr":{"w":"la mémoire","p":"라 메무아르","m":"기억"},"de":{"w":"das Gedächtnis","p":"다스 게데히트니스","m":"기억"},"es":{"w":"la memoria","p":"라 메모리아","m":"기억"},"pt":{"w":"a memória","p":"아 메모리아","m":"기억"}},"trap":[]},{"id":"future","type":"cog","cat":"emotion","ko":"미래","tip":"라틴어 futurus '될 것' → '미래'. 프랑스어 l'avenir는 '올 것', 독일어 Zukunft도 '다가올 것'.","w":{"en":{"w":"future","p":"퓨처","m":"미래"},"fr":{"w":"l'avenir","p":"라브니르","m":"미래"},"de":{"w":"die Zukunft","p":"디 추쿤프트","m":"미래"},"es":{"w":"el futuro","p":"엘 푸투로","m":"미래"},"pt":{"w":"o futuro","p":"우 푸투루","m":"미래"}},"trap":[]},{"id":"family","type":"cog","cat":"emotion","ko":"가족","tip":"라틴어 familia '집안' → '가족'. 5개국 모두 한 뿌리.","w":{"en":{"w":"family","p":"패밀리","m":"가족"},"fr":{"w":"la famille","p":"라 파미유","m":"가족"},"de":{"w":"die Familie","p":"디 파밀리에","m":"가족"},"es":{"w":"la familia","p":"라 파밀리아","m":"가족"},"pt":{"w":"a família","p":"아 파밀리아","m":"가족"}},"trap":[]},{"id":"sensible","type":"false","cat":"emotion","ko":"분별 있는","tip":"영어 sensible은 '분별 있는', 나머지 4개국은 '민감한'. '분별 있는'은 raisonnable / vernünftig / razonable.","w":{"en":{"w":"sensible","p":"센서블","m":"분별 있는"},"fr":{"w":"sensible","p":"상시블","m":"민감한"},"de":{"w":"sensibel","p":"젠지벨","m":"민감한"},"es":{"w":"sensible","p":"센시블레","m":"민감한"},"pt":{"w":"sensível","p":"센시베우","m":"민감한"}},"trap":["fr","de","es","pt"]},{"id":"embarrassed","type":"false","cat":"emotion","ko":"창피한","tip":"영어·프랑스어 embarrassé는 '창피한·당황한', 스페인어 embarazada는 '임신한'. 스페인어 '창피한'은 avergonzado.","w":{"en":{"w":"embarrassed","p":"임배러스트","m":"창피한"},"fr":{"w":"embarrassé","p":"앙바라세","m":"창피한"},"de":{"w":"verlegen","p":"페어레겐","m":"창피한"},"es":{"w":"embarazada","p":"엠바라사다","m":"임신한"},"pt":{"w":"envergonhado","p":"엔베르고냐두","m":"창피한"}},"trap":["es"]},{"id":"sympathetic","type":"false","cat":"emotion","ko":"동정적인","tip":"영어 sympathetic은 '동정적인', 나머지 4개국은 '호감 가는·친절한'. '동정적인'은 compatissant / mitfühlend.","w":{"en":{"w":"sympathetic","p":"심퍼세틱","m":"동정적인"},"fr":{"w":"sympathique","p":"샹파티크","m":"호감 가는·친절한"},"de":{"w":"sympathisch","p":"짐파티시","m":"호감 가는"},"es":{"w":"simpático","p":"심파티코","m":"호감 가는·친절한"},"pt":{"w":"simpático","p":"심파치쿠","m":"호감 가는·친절한"}},"trap":["fr","de","es","pt"]},{"id":"deception","type":"false","cat":"emotion","ko":"속임수","tip":"영어 deception은 '속임수', 프랑스어·스페인어·포르투갈어는 '실망'. 속임수는 tromperie / engaño.","w":{"en":{"w":"deception","p":"디셉션","m":"속임수"},"fr":{"w":"la déception","p":"라 데셉시옹","m":"실망"},"de":{"w":"die Täuschung","p":"디 토이숭","m":"속임수"},"es":{"w":"la decepción","p":"라 데셉시온","m":"실망"},"pt":{"w":"a decepção","p":"아 데셉상","m":"실망"}},"trap":["fr","es","pt"]},{"id":"brave","type":"false","cat":"emotion","ko":"용감한","tip":"영어 brave는 '용감한', 독일어 brav는 '말 잘 듣는·착한'. 독일어 '용감한'은 mutig.","w":{"en":{"w":"brave","p":"브레이브","m":"용감한"},"fr":{"w":"courageux","p":"쿠라주","m":"용감한"},"de":{"w":"brav","p":"브라프","m":"말 잘 듣는·착한"},"es":{"w":"valiente","p":"발리엔테","m":"용감한"},"pt":{"w":"corajoso","p":"코라조주","m":"용감한"}},"trap":["de"]},{"id":"parents","type":"false","cat":"emotion","ko":"부모","tip":"영어 parents는 '부모', 스페인어 parientes·포르투갈어 parentes는 '친척'. 프랑스어 parents는 친척까지 넓게 포함합니다.","w":{"en":{"w":"parents","p":"페어런츠","m":"부모"},"fr":{"w":"les parents","p":"레 파랑","m":"부모"},"de":{"w":"die Eltern","p":"디 엘턴","m":"부모"},"es":{"w":"los parientes","p":"로스 파리엔테스","m":"친척"},"pt":{"w":"os parentes","p":"우스 파렌치스","m":"친척"}},"trap":["es","pt"]},{"id":"friend","type":"root","cat":"emotion","ko":"친구","tip":"영어 friend·독일어 Freund는 '사랑하다' 계열, 프랑스어 ami·스페인어 amigo·포르투갈어 amigo는 라틴어 amicus 한 뿌리.","w":{"en":{"w":"friend","p":"프렌드","m":"친구"},"fr":{"w":"l'ami","p":"라미","m":"친구"},"de":{"w":"der Freund","p":"데어 프로인트","m":"친구"},"es":{"w":"el amigo","p":"엘 아미고","m":"친구"},"pt":{"w":"o amigo","p":"우 아미구","m":"친구"}},"trap":[]},{"id":"love","type":"root","cat":"emotion","ko":"사랑","tip":"프랑스어 amour·스페인어 amor·포르투갈어 amor는 라틴어 amor 한 뿌리, 독일어 Liebe는 '기쁨' 계열.","w":{"en":{"w":"love","p":"러브","m":"사랑"},"fr":{"w":"l'amour","p":"라무르","m":"사랑"},"de":{"w":"die Liebe","p":"디 리베","m":"사랑"},"es":{"w":"el amor","p":"엘 아모르","m":"사랑"},"pt":{"w":"o amor","p":"우 아모르","m":"사랑"}},"trap":[]},{"id":"mother","type":"root","cat":"emotion","ko":"어머니","tip":"영어 mother·독일어 Mutter는 게르만어 한 뿌리, 프랑스어 mère·스페인어 madre·포르투갈어 mãe는 라틴어 mater 한 뿌리.","w":{"en":{"w":"mother","p":"마더","m":"어머니"},"fr":{"w":"la mère","p":"라 메르","m":"어머니"},"de":{"w":"die Mutter","p":"디 무터","m":"어머니"},"es":{"w":"la madre","p":"라 마드레","m":"어머니"},"pt":{"w":"a mãe","p":"아 망이","m":"어머니"}},"trap":[]},{"id":"father","type":"root","cat":"emotion","ko":"아버지","tip":"영어 father·독일어 Vater는 게르만어 한 뿌리, 프랑스어 père·스페인어 padre·포르투갈어 pai는 라틴어 pater 한 뿌리.","w":{"en":{"w":"father","p":"파더","m":"아버지"},"fr":{"w":"le père","p":"르 페르","m":"아버지"},"de":{"w":"der Vater","p":"데어 파터","m":"아버지"},"es":{"w":"el padre","p":"엘 파드레","m":"아버지"},"pt":{"w":"o pai","p":"우 파이","m":"아버지"}},"trap":[]},{"id":"child","type":"root","cat":"emotion","ko":"아이","tip":"5개국 단어가 모두 제각각. 영어 child, 프랑스어 enfant, 독일어 Kind, 스페인어 niño, 포르투갈어 criança.","w":{"en":{"w":"child","p":"차일드","m":"아이"},"fr":{"w":"l'enfant","p":"랑팡","m":"아이"},"de":{"w":"das Kind","p":"다스 킨트","m":"아이"},"es":{"w":"el niño","p":"엘 니뇨","m":"아이"},"pt":{"w":"a criança","p":"아 크리안사","m":"아이"}},"trap":[]},{"id":"hospital","type":"cog","cat":"health","ko":"병원","tip":"라틴어 hospes '손님' → '손님을 맞는 곳' → '병원'. 독일어 Krankenhaus는 '병자 집'.","w":{"en":{"w":"hospital","p":"하스피털","m":"병원"},"fr":{"w":"l'hôpital","p":"로피탈","m":"병원"},"de":{"w":"das Krankenhaus","p":"다스 크란켄하우스","m":"병원"},"es":{"w":"el hospital","p":"엘 오스피탈","m":"병원"},"pt":{"w":"o hospital","p":"우 오스피타우","m":"병원"}},"trap":[]},{"id":"doctor","type":"cog","cat":"health","ko":"의사","tip":"라틴어 docere '가르치다' → '가르치는 사람' → '박사·의사'. 독일어 일상어는 der Arzt.","w":{"en":{"w":"doctor","p":"닥터","m":"의사"},"fr":{"w":"le docteur","p":"르 독퇴르","m":"의사"},"de":{"w":"der Doktor","p":"데어 독토어","m":"의사"},"es":{"w":"el doctor","p":"엘 독토르","m":"의사"},"pt":{"w":"o doutor","p":"우 도우토르","m":"의사"}},"trap":[]},{"id":"medicine","type":"cog","cat":"health","ko":"약·의학","tip":"라틴어 medicina '치료' → '의학·약'. 영어 medicine은 '약'이라는 뜻으로 더 자주 씁니다.","w":{"en":{"w":"medicine","p":"메디신","m":"약·의학"},"fr":{"w":"la médecine","p":"라 메드신","m":"약·의학"},"de":{"w":"die Medizin","p":"디 메디친","m":"약·의학"},"es":{"w":"la medicina","p":"라 메디시나","m":"약·의학"},"pt":{"w":"a medicina","p":"아 메지시나","m":"약·의학"}},"trap":[]},{"id":"vitamin","type":"cog","cat":"health","ko":"비타민","tip":"라틴어 vita(생명) + amine → '생명 아민' → '비타민'. 5개국 철자가 거의 같습니다.","w":{"en":{"w":"vitamin","p":"바이타민","m":"비타민"},"fr":{"w":"la vitamine","p":"라 비타민","m":"비타민"},"de":{"w":"das Vitamin","p":"다스 비타민","m":"비타민"},"es":{"w":"la vitamina","p":"라 비타미나","m":"비타민"},"pt":{"w":"a vitamina","p":"아 비타미나","m":"비타민"}},"trap":[]},{"id":"stress","type":"cog","cat":"health","ko":"스트레스","tip":"영어 stress '팽팽함' → '스트레스'. 5개국이 모두 영어에서 그대로 빌려 왔습니다.","w":{"en":{"w":"stress","p":"스트레스","m":"스트레스"},"fr":{"w":"le stress","p":"르 스트레스","m":"스트레스"},"de":{"w":"der Stress","p":"데어 슈트레스","m":"스트레스"},"es":{"w":"el estrés","p":"엘 에스트레스","m":"스트레스"},"pt":{"w":"o estresse","p":"우 이스트레시","m":"스트레스"}},"trap":[]},{"id":"temperature","type":"cog","cat":"health","ko":"체온·온도","tip":"라틴어 temperare '알맞게 섞다' → '온도'. 5개국 모두 한 뿌리.","w":{"en":{"w":"temperature","p":"템퍼러처","m":"체온·온도"},"fr":{"w":"la température","p":"라 탕페라튀르","m":"체온·온도"},"de":{"w":"die Temperatur","p":"디 템페라투어","m":"체온·온도"},"es":{"w":"la temperatura","p":"라 템페라투라","m":"체온·온도"},"pt":{"w":"a temperatura","p":"아 템페라투라","m":"체온·온도"}},"trap":[]},{"id":"allergy","type":"cog","cat":"health","ko":"알레르기","tip":"그리스어 allos(다른) + ergon(작용) = '다른 반응' → '알레르기'.","w":{"en":{"w":"allergy","p":"앨러지","m":"알레르기"},"fr":{"w":"l'allergie","p":"라레르지","m":"알레르기"},"de":{"w":"die Allergie","p":"디 알레르기","m":"알레르기"},"es":{"w":"la alergia","p":"라 알레르히아","m":"알레르기"},"pt":{"w":"a alergia","p":"아 알레르지아","m":"알레르기"}},"trap":[]},{"id":"muscle","type":"cog","cat":"health","ko":"근육","tip":"라틴어 musculus '작은 쥐' → 근육이 움직이는 모습이 쥐 같다 해서 '근육'.","w":{"en":{"w":"muscle","p":"머슬","m":"근육"},"fr":{"w":"le muscle","p":"르 뮈스클","m":"근육"},"de":{"w":"der Muskel","p":"데어 무스켈","m":"근육"},"es":{"w":"el músculo","p":"엘 무스쿨로","m":"근육"},"pt":{"w":"o músculo","p":"우 무스쿨루","m":"근육"}},"trap":[]},{"id":"infection","type":"cog","cat":"health","ko":"감염","tip":"라틴어 inficere '안에 넣다' → '감염'. 5개국 모두 -tion/-ción/-ção 꼴.","w":{"en":{"w":"infection","p":"인펙션","m":"감염"},"fr":{"w":"l'infection","p":"랭펙시옹","m":"감염"},"de":{"w":"die Infektion","p":"디 인펙티온","m":"감염"},"es":{"w":"la infección","p":"라 인펙시온","m":"감염"},"pt":{"w":"a infecção","p":"아 인펙상","m":"감염"}},"trap":[]},{"id":"head","type":"cog","cat":"health","ko":"머리","tip":"영어 head·독일어 Kopf는 게르만어, 프랑스어 tête는 라틴어 testa '항아리'에서. 스페인어·포르투갈어 cabeza/cabeça는 같은 뿌리.","w":{"en":{"w":"head","p":"헤드","m":"머리"},"fr":{"w":"la tête","p":"라 테트","m":"머리"},"de":{"w":"der Kopf","p":"데어 코프","m":"머리"},"es":{"w":"la cabeza","p":"라 카베사","m":"머리"},"pt":{"w":"a cabeça","p":"아 카베사","m":"머리"}},"trap":[]},{"id":"heart","type":"cog","cat":"health","ko":"심장·마음","tip":"인도유럽어 *kerd- '심장'. 영어 heart·독일어 Herz가 같은 뿌리, 스페인어·포르투갈어 corazón/coração도 한 뿌리.","w":{"en":{"w":"heart","p":"하트","m":"심장·마음"},"fr":{"w":"le cœur","p":"르 쾨르","m":"심장·마음"},"de":{"w":"das Herz","p":"다스 헤르츠","m":"심장·마음"},"es":{"w":"el corazón","p":"엘 코라손","m":"심장·마음"},"pt":{"w":"o coração","p":"우 코라상","m":"심장·마음"}},"trap":[]},{"id":"constipated","type":"false","cat":"health","ko":"변비인","tip":"영어 constipated는 '변비인', 스페인어·포르투갈어 constipado는 '감기 걸린'. 변비는 estreñido / preso do intestino.","w":{"en":{"w":"constipated","p":"칸스티페이티드","m":"변비인"},"fr":{"w":"constipé","p":"콩스티페","m":"변비인"},"de":{"w":"verstopft","p":"페어슈토프트","m":"변비인"},"es":{"w":"constipado","p":"콘스티파도","m":"감기 걸린"},"pt":{"w":"constipado","p":"콘스티파두","m":"감기 걸린"}},"trap":["es","pt"]},{"id":"pain","type":"false","cat":"health","ko":"통증","tip":"영어 pain은 '통증', 프랑스어 le pain은 '빵'. 프랑스어 통증은 la douleur.","w":{"en":{"w":"pain","p":"페인","m":"통증"},"fr":{"w":"le pain","p":"르 팽","m":"빵"},"de":{"w":"der Schmerz","p":"데어 슈메르츠","m":"통증"},"es":{"w":"el dolor","p":"엘 돌로르","m":"통증"},"pt":{"w":"a dor","p":"아 도르","m":"통증"}},"trap":["fr"]},{"id":"music","type":"cog","cat":"nature","ko":"음악","tip":"그리스어 mousikē '뮤즈의 예술' → '음악'. 5개국 모두 한 뿌리.","w":{"en":{"w":"music","p":"뮤직","m":"음악"},"fr":{"w":"la musique","p":"라 뮈지크","m":"음악"},"de":{"w":"die Musik","p":"디 무지크","m":"음악"},"es":{"w":"la música","p":"라 무시카","m":"음악"},"pt":{"w":"a música","p":"아 무지카","m":"음악"}},"trap":[]},{"id":"nature","type":"cog","cat":"nature","ko":"자연","tip":"라틴어 nasci '태어나다' → '태어난 그대로' → '자연'.","w":{"en":{"w":"nature","p":"네이처","m":"자연"},"fr":{"w":"la nature","p":"라 나튀르","m":"자연"},"de":{"w":"die Natur","p":"디 나투어","m":"자연"},"es":{"w":"la naturaleza","p":"라 나투랄레사","m":"자연"},"pt":{"w":"a natureza","p":"아 나투레자","m":"자연"}},"trap":[]},{"id":"culture","type":"cog","cat":"nature","ko":"문화","tip":"라틴어 colere '가꾸다' → '경작·교양' → '문화'. 5개국 모두 한 뿌리.","w":{"en":{"w":"culture","p":"컬처","m":"문화"},"fr":{"w":"la culture","p":"라 퀼튀르","m":"문화"},"de":{"w":"die Kultur","p":"디 쿨투어","m":"문화"},"es":{"w":"la cultura","p":"라 쿨투라","m":"문화"},"pt":{"w":"a cultura","p":"아 쿨투라","m":"문화"}},"trap":[]},{"id":"art","type":"cog","cat":"nature","ko":"예술","tip":"라틴어 ars '기술·솜씨' → '예술'. 독일어 Kunst는 '알다(können)'에서 나온 말.","w":{"en":{"w":"art","p":"아트","m":"예술"},"fr":{"w":"l'art","p":"라르","m":"예술"},"de":{"w":"die Kunst","p":"디 쿤스트","m":"예술"},"es":{"w":"el arte","p":"엘 아르테","m":"예술"},"pt":{"w":"a arte","p":"아 아르치","m":"예술"}},"trap":[]},{"id":"theater","type":"cog","cat":"nature","ko":"극장","tip":"그리스어 theatron '보는 곳' → '극장'. 5개국 모두 한 뿌리.","w":{"en":{"w":"theater","p":"씨어터","m":"극장"},"fr":{"w":"le théâtre","p":"르 테아트르","m":"극장"},"de":{"w":"das Theater","p":"다스 테아터","m":"극장"},"es":{"w":"el teatro","p":"엘 테아트로","m":"극장"},"pt":{"w":"o teatro","p":"우 치아트루","m":"극장"}},"trap":[]},{"id":"cinema","type":"cog","cat":"nature","ko":"영화관","tip":"그리스어 kinēma '움직임' → '영화'. 독일어 Kino도 같은 뿌리에서 줄어든 말.","w":{"en":{"w":"cinema","p":"시네마","m":"영화관"},"fr":{"w":"le cinéma","p":"르 시네마","m":"영화관"},"de":{"w":"das Kino","p":"다스 키노","m":"영화관"},"es":{"w":"el cine","p":"엘 시네","m":"영화관"},"pt":{"w":"o cinema","p":"우 시네마","m":"영화관"}},"trap":[]},{"id":"concert","type":"cog","cat":"nature","ko":"콘서트","tip":"이탈리아어 concerto '함께 맞춤' → '함께 연주' → '콘서트'.","w":{"en":{"w":"concert","p":"콘서트","m":"콘서트"},"fr":{"w":"le concert","p":"르 콩세르","m":"콘서트"},"de":{"w":"das Konzert","p":"다스 콘체르트","m":"콘서트"},"es":{"w":"el concierto","p":"엘 콘시에르토","m":"콘서트"},"pt":{"w":"o concerto","p":"우 콘세르투","m":"콘서트"}},"trap":[]},{"id":"animal","type":"cog","cat":"nature","ko":"동물","tip":"라틴어 anima '숨·영혼' → '숨 쉬는 것' → '동물'. 독일어는 das Tier.","w":{"en":{"w":"animal","p":"애니멀","m":"동물"},"fr":{"w":"l'animal","p":"라니말","m":"동물"},"de":{"w":"das Tier","p":"다스 티어","m":"동물"},"es":{"w":"el animal","p":"엘 아니말","m":"동물"},"pt":{"w":"o animal","p":"우 아니마우","m":"동물"}},"trap":[]},{"id":"photography","type":"cog","cat":"nature","ko":"사진","tip":"그리스어 phōs(빛) + graphē(그림) = '빛으로 그린 그림' → '사진'.","w":{"en":{"w":"photography","p":"포토그래피","m":"사진"},"fr":{"w":"la photographie","p":"라 포토그라피","m":"사진"},"de":{"w":"die Fotografie","p":"디 포토그라피","m":"사진"},"es":{"w":"la fotografía","p":"라 포토그라피아","m":"사진"},"pt":{"w":"a fotografia","p":"아 포토그라피아","m":"사진"}},"trap":[]},{"id":"nation","type":"cog","cat":"nature","ko":"국가·민족","tip":"라틴어 nasci '태어나다' → '같은 곳에서 태어난 사람들' → '민족·국가'. 모두 한 뿌리.","w":{"en":{"w":"nation","p":"네이션","m":"국가·민족"},"fr":{"w":"la nation","p":"라 나시옹","m":"국가·민족"},"de":{"w":"die Nation","p":"디 나티온","m":"국가·민족"},"es":{"w":"la nación","p":"라 나시온","m":"국가·민족"},"pt":{"w":"a nação","p":"아 나상","m":"국가·민족"}},"trap":[]},{"id":"ocean","type":"cog","cat":"nature","ko":"대양","tip":"그리스어 ōkeanos(세계를 감싸던 바다) → '대양'. 5개국 모두 한 뿌리.","w":{"en":{"w":"ocean","p":"오션","m":"대양"},"fr":{"w":"l'océan","p":"로세앙","m":"대양"},"de":{"w":"der Ozean","p":"데어 오체안","m":"대양"},"es":{"w":"el océano","p":"엘 오세아노","m":"대양"},"pt":{"w":"o oceano","p":"우 오세아누","m":"대양"}},"trap":[]},{"id":"mountain","type":"cog","cat":"nature","ko":"산","tip":"라틴어 mons '산' → '산'. 영어·프랑스어·스페인어·포르투갈어가 한 뿌리, 독일어는 der Berg.","w":{"en":{"w":"mountain","p":"마운틴","m":"산"},"fr":{"w":"la montagne","p":"라 몽타뉴","m":"산"},"de":{"w":"der Berg","p":"데어 베르크","m":"산"},"es":{"w":"la montaña","p":"라 몬타냐","m":"산"},"pt":{"w":"a montanha","p":"아 몬타냐","m":"산"}},"trap":[]},{"id":"desert","type":"cog","cat":"nature","ko":"사막","tip":"라틴어 deserere '버리다' → '버려진 땅' → '사막'. 독일어는 die Wüste.","w":{"en":{"w":"desert","p":"데저트","m":"사막"},"fr":{"w":"le désert","p":"르 데제르","m":"사막"},"de":{"w":"die Wüste","p":"디 뷔스테","m":"사막"},"es":{"w":"el desierto","p":"엘 데시에르토","m":"사막"},"pt":{"w":"o deserto","p":"우 데제르투","m":"사막"}},"trap":[]},{"id":"island","type":"cog","cat":"nature","ko":"섬","tip":"영어 island는 '물(īeg) + 땅(land)'. 프랑스어 île·독일어 Insel·스페인어 isla·포르투갈어 ilha는 라틴어 insula 한 뿌리.","w":{"en":{"w":"island","p":"아일랜드","m":"섬"},"fr":{"w":"l'île","p":"릴","m":"섬"},"de":{"w":"die Insel","p":"디 인젤","m":"섬"},"es":{"w":"la isla","p":"라 이슬라","m":"섬"},"pt":{"w":"a ilha","p":"아 일랴","m":"섬"}},"trap":[]},{"id":"lion","type":"cog","cat":"nature","ko":"사자","tip":"라틴어 leo '사자'. 영어·프랑스어·스페인어·포르투갈어가 한 뿌리, 독일어는 der Löwe.","w":{"en":{"w":"lion","p":"라이언","m":"사자"},"fr":{"w":"le lion","p":"르 리옹","m":"사자"},"de":{"w":"der Löwe","p":"데어 뢰베","m":"사자"},"es":{"w":"el león","p":"엘 레온","m":"사자"},"pt":{"w":"o leão","p":"우 리앙","m":"사자"}},"trap":[]},{"id":"tiger","type":"cog","cat":"nature","ko":"호랑이","tip":"그리스어 tigris '호랑이' → 5개국 모두 한 뿌리.","w":{"en":{"w":"tiger","p":"타이거","m":"호랑이"},"fr":{"w":"le tigre","p":"르 티그르","m":"호랑이"},"de":{"w":"der Tiger","p":"데어 티거","m":"호랑이"},"es":{"w":"el tigre","p":"엘 티그레","m":"호랑이"},"pt":{"w":"o tigre","p":"우 치그리","m":"호랑이"}},"trap":[]},{"id":"elephant","type":"cog","cat":"nature","ko":"코끼리","tip":"그리스어 elephas '코끼리' → 5개국 모두 한 뿌리.","w":{"en":{"w":"elephant","p":"엘리펀트","m":"코끼리"},"fr":{"w":"l'éléphant","p":"레레팡","m":"코끼리"},"de":{"w":"der Elefant","p":"데어 엘레판트","m":"코끼리"},"es":{"w":"el elefante","p":"엘 에레판테","m":"코끼리"},"pt":{"w":"o elefante","p":"우 엘레판치","m":"코끼리"}},"trap":[]},{"id":"guitar","type":"cog","cat":"nature","ko":"기타","tip":"아랍어 qīṯāra가 스페인어 guitarra를 거쳐 유럽 전역으로. 브라질 포르투갈어는 통기타를 violão(비올랑)이라고 합니다.","w":{"en":{"w":"guitar","p":"기타","m":"기타"},"fr":{"w":"la guitare","p":"라 기타르","m":"기타"},"de":{"w":"die Gitarre","p":"디 기타레","m":"기타"},"es":{"w":"la guitarra","p":"라 기타라","m":"기타"},"pt":{"w":"o violão","p":"우 비올랑","m":"기타"}},"trap":[]},{"id":"piano","type":"cog","cat":"nature","ko":"피아노","tip":"이탈리아어 piano '부드럽게'에서 온 말. 독일어 일상어는 das Klavier.","w":{"en":{"w":"piano","p":"피아노","m":"피아노"},"fr":{"w":"le piano","p":"르 피아노","m":"피아노"},"de":{"w":"das Klavier","p":"다스 클라비어","m":"피아노"},"es":{"w":"el piano","p":"엘 피아노","m":"피아노"},"pt":{"w":"o piano","p":"우 피아누","m":"피아노"}},"trap":[]},{"id":"sport","type":"cog","cat":"nature","ko":"스포츠","tip":"프랑스어 desport '여가' → '스포츠'. 스페인어 deporte도 같은 뿌리입니다.","w":{"en":{"w":"sport","p":"스포츠","m":"스포츠"},"fr":{"w":"le sport","p":"르 스포르","m":"스포츠"},"de":{"w":"der Sport","p":"데어 슈포르트","m":"스포츠"},"es":{"w":"el deporte","p":"엘 데포르테","m":"스포츠"},"pt":{"w":"o esporte","p":"우 이스포르치","m":"스포츠"}},"trap":[]},{"id":"tennis","type":"cog","cat":"nature","ko":"테니스","tip":"프랑스어 tenez '받으세요!'에서 나온 말. 5개국 철자가 거의 같습니다.","w":{"en":{"w":"tennis","p":"테니스","m":"테니스"},"fr":{"w":"le tennis","p":"르 테니스","m":"테니스"},"de":{"w":"das Tennis","p":"다스 테니스","m":"테니스"},"es":{"w":"el tenis","p":"엘 테니스","m":"테니스"},"pt":{"w":"o tênis","p":"우 테니스","m":"테니스"}},"trap":[]},{"id":"soccer","type":"cog","cat":"nature","ko":"축구","tip":"영어 soccer는 'association football'의 줄임말. 나머지 4개국은 football/fútbol/futebol을 씁니다.","w":{"en":{"w":"soccer","p":"사커","m":"축구"},"fr":{"w":"le football","p":"르 풋볼","m":"축구"},"de":{"w":"der Fußball","p":"데어 푸스발","m":"축구"},"es":{"w":"el fútbol","p":"엘 풋볼","m":"축구"},"pt":{"w":"o futebol","p":"우 푸테보우","m":"축구"}},"trap":[]},{"id":"architecture","type":"cog","cat":"nature","ko":"건축","tip":"라틴어 architectura(archi '으뜸' + tectura '짓기') → '건축'. 5개국 모두 한 뿌리.","w":{"en":{"w":"architecture","p":"아키텍처","m":"건축"},"fr":{"w":"l'architecture","p":"라르키텍튀르","m":"건축"},"de":{"w":"die Architektur","p":"디 아르히텍투어","m":"건축"},"es":{"w":"la arquitectura","p":"라 아르키텍투라","m":"건축"},"pt":{"w":"a arquitetura","p":"아 아르키테투라","m":"건축"}},"trap":[]},{"id":"butterfly","type":"root","cat":"nature","ko":"나비","tip":"5개국 모두 완전히 다름. 독일어 Schmetterling은 '크림(Schmetter)'에서 나온 옛 이름입니다.","w":{"en":{"w":"butterfly","p":"버터플라이","m":"나비"},"fr":{"w":"le papillon","p":"르 파피용","m":"나비"},"de":{"w":"der Schmetterling","p":"데어 슈메터링","m":"나비"},"es":{"w":"la mariposa","p":"라 마리포사","m":"나비"},"pt":{"w":"a borboleta","p":"아 보르볼레타","m":"나비"}},"trap":[]},{"id":"dog","type":"root","cat":"nature","ko":"개","tip":"영어 dog·독일어 Hund는 서로 다른 게르만어, 스페인어 perro·포르투갈어 cachorro도 따로.","w":{"en":{"w":"dog","p":"도그","m":"개"},"fr":{"w":"le chien","p":"르 시앙","m":"개"},"de":{"w":"der Hund","p":"데어 훈트","m":"개"},"es":{"w":"el perro","p":"엘 페로","m":"개"},"pt":{"w":"o cachorro","p":"우 카쇼후","m":"개"}},"trap":[]},{"id":"cat","type":"root","cat":"nature","ko":"고양이","tip":"영어 cat·독일어 Katze·프랑스어 chat은 한 뿌리, 스페인어 gato·포르투갈어 gato는 라틴어 cattus의 후대형.","w":{"en":{"w":"cat","p":"캣","m":"고양이"},"fr":{"w":"le chat","p":"르 샤","m":"고양이"},"de":{"w":"die Katze","p":"디 카체","m":"고양이"},"es":{"w":"el gato","p":"엘 가토","m":"고양이"},"pt":{"w":"o gato","p":"우 가투","m":"고양이"}},"trap":[]},{"id":"sun","type":"root","cat":"nature","ko":"해","tip":"영어 sun·독일어 Sonne는 게르만어 한 뿌리, 프랑스어 soleil·스페인어 sol·포르투갈어 sol은 라틴어 sol 한 뿌리.","w":{"en":{"w":"sun","p":"썬","m":"해"},"fr":{"w":"le soleil","p":"르 솔레이","m":"해"},"de":{"w":"die Sonne","p":"디 조네","m":"해"},"es":{"w":"el sol","p":"엘 솔","m":"해"},"pt":{"w":"o sol","p":"우 소우","m":"해"}},"trap":[]},{"id":"tree","type":"root","cat":"nature","ko":"나무","tip":"영어 tree는 원래 '재목'이라는 뜻. 프랑스어 arbre·스페인어 árbol·포르투갈어 árvore는 라틴어 arbor 한 뿌리.","w":{"en":{"w":"tree","p":"트리","m":"나무"},"fr":{"w":"l'arbre","p":"라르브르","m":"나무"},"de":{"w":"der Baum","p":"데어 바움","m":"나무"},"es":{"w":"el árbol","p":"엘 아르볼","m":"나무"},"pt":{"w":"a árvore","p":"아 아르보리","m":"나무"}},"trap":[]},{"id":"flower","type":"root","cat":"nature","ko":"꽃","tip":"영어 flower·프랑스어 fleur·스페인어 flor·포르투갈어 flor는 라틴어 flos 한 뿌리, 독일어 Blume는 '꽃피다' 계열.","w":{"en":{"w":"flower","p":"플라워","m":"꽃"},"fr":{"w":"la fleur","p":"라 플뢰르","m":"꽃"},"de":{"w":"die Blume","p":"디 블루메","m":"꽃"},"es":{"w":"la flor","p":"라 플로르","m":"꽃"},"pt":{"w":"a flor","p":"아 플로르","m":"꽃"}},"trap":[]},{"id":"rain","type":"root","cat":"nature","ko":"비","tip":"영어 rain·독일어 Regen은 게르만어 한 뿌리, 프랑스어 pluie·스페인어 lluvia·포르투갈어 chuva는 라틴어 pluvia 한 뿌리.","w":{"en":{"w":"rain","p":"레인","m":"비"},"fr":{"w":"la pluie","p":"라 플뤼","m":"비"},"de":{"w":"der Regen","p":"데어 레겐","m":"비"},"es":{"w":"la lluvia","p":"라 유비아","m":"비"},"pt":{"w":"a chuva","p":"아 슈바","m":"비"}},"trap":[]},{"id":"river","type":"root","cat":"nature","ko":"강","tip":"독일어 Fluss는 '흐름'에서. 프랑스어 rivière·스페인어 río·포르투갈어 rio는 라틴어 ripa(강둑) 계열.","w":{"en":{"w":"river","p":"리버","m":"강"},"fr":{"w":"la rivière","p":"라 리비에르","m":"강"},"de":{"w":"der Fluss","p":"데어 플루스","m":"강"},"es":{"w":"el río","p":"엘 리오","m":"강"},"pt":{"w":"o rio","p":"우 히우","m":"강"}},"trap":[]},{"id":"country","type":"root","cat":"nature","ko":"나라","tip":"프랑스어 pays·스페인어 país·포르투갈어 país는 라틴어 pagus(고을) 한 뿌리. 영어 country는 '마주 보는 땅'에서.","w":{"en":{"w":"country","p":"컨트리","m":"나라"},"fr":{"w":"le pays","p":"르 페이","m":"나라"},"de":{"w":"das Land","p":"다스 란트","m":"나라"},"es":{"w":"el país","p":"엘 파이스","m":"나라"},"pt":{"w":"o país","p":"우 파이스","m":"나라"}},"trap":[]}];
+</script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- constants ---------- */
+  var LANGS = ["en", "fr", "de", "es", "pt"];
+  var LANG_NAME = { en: "영어", fr: "프랑스어", de: "독일어", es: "스페인어", pt: "포르투갈어" };
+  var LANG_FLAG = { en: "🇬🇧", fr: "🇫🇷", de: "🇩🇪", es: "🇪🇸", pt: "🇧🇷" };
+  var LANG_CODE = { en: "en-US", fr: "fr-FR", de: "de-DE", es: "es-ES", pt: "pt-BR" };
+  var CATS = [
+    { k: "all", label: "전체" },
+    { k: "daily", label: "일상·인사" },
+    { k: "travel", label: "여행·교통" },
+    { k: "food", label: "식당·음식" },
+    { k: "school", label: "학교·학문" },
+    { k: "work", label: "회사·경제" },
+    { k: "emotion", label: "감정·관계" },
+    { k: "health", label: "건강·몸" },
+    { k: "nature", label: "자연·문화" }
+  ];
+  var CAT_LABEL = {};
+  CATS.forEach(function (c) { CAT_LABEL[c.k] = c.label; });
+  var TYPES = {
+    cog: { label: "동계어", icon: "✅", long: "동계어 · 1타 5피" },
+    false: { label: "거짓 친구", icon: "⚠️", long: "거짓 친구 · 함정 카드" },
+    root: { label: "다른 어근", icon: "🔄", long: "다른 어근 · 비교 암기" }
+  };
+  var MODES = {
+    ff: { icon: "⚠️", name: "거짓 친구 함정 탈출", desc: "철자는 비슷한데 뜻이 다른 함정 단어 5문제" },
+    cog: { icon: "✅", name: "동계어 뜻 맞히기", desc: "5개국 단어를 보고 공통 뜻을 고르는 5문제" },
+    country: { icon: "🧭", name: "어느 나라 말일까?", desc: "단어를 보고 5개 언어 중 어디 말인지 맞히는 5문제" },
+    mix: { icon: "🎲", name: "종합 퀴즈", desc: "세 가지 문제가 섞여 나오는 5문제" }
+  };
+  var LS_MASTER = "eu_mastered_v1", LS_BOOK = "eu_bookmarks_v1", LS_QUIZ = "eu_quiz_v1", LS_RATE = "eu_rate_v1";
+  var QUIZ_LEN = 5;
+
+  /* ---------- state ---------- */
+  var state = { tab: "learn", cat: "all", type: "all", q: "", mastered: {}, marks: {}, quiz: [], rate: 1, sheetId: null };
+  var quiz = null; // {mode, i, score, qs, order, results}
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pickN(arr, n) { return shuffle(arr.slice()).slice(0, n); }
+  function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim(); }
+
+  var BY_ID = {};
+  DATA.forEach(function (r) { BY_ID[r.id] = r; });
+  var TOTAL = DATA.length;
+
+  /* ---------- storage ---------- */
+  function readLS(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
+  function writeLS(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+  function loadState() {
+    var m = readLS(LS_MASTER, {}); state.mastered = (m && typeof m === "object") ? m : {};
+    var b = readLS(LS_BOOK, {}); state.marks = (b && typeof b === "object") ? b : {};
+    var q = readLS(LS_QUIZ, []); state.quiz = Array.isArray(q) ? q : [];
+    var rt = readLS(LS_RATE, 1); state.rate = Number(rt) === 0.75 ? 0.75 : 1;
+    // drop ids that no longer exist
+    Object.keys(state.mastered).forEach(function (k) { if (!BY_ID[k]) delete state.mastered[k]; });
+    Object.keys(state.marks).forEach(function (k) { if (!BY_ID[k]) delete state.marks[k]; });
+  }
+  function isMastered(id) { return !!state.mastered[id]; }
+  function isMarked(id) { return !!state.marks[id]; }
+  function toggleMastered(id) {
+    if (state.mastered[id]) delete state.mastered[id]; else state.mastered[id] = Date.now();
+    writeLS(LS_MASTER, state.mastered);
+  }
+  function toggleMarked(id) {
+    if (state.marks[id]) delete state.marks[id]; else state.marks[id] = Date.now();
+    writeLS(LS_BOOK, state.marks);
+  }
+  function countMastered() { return Object.keys(state.mastered).length; }
+  function countMarked() { return Object.keys(state.marks).length; }
+
+  /* ---------- speech ---------- */
+  var VOICES = [];
+  var currentBtn = null;
+  var speakTimer = null;
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+  function loadVoices() {
+    try { VOICES = (window.speechSynthesis && speechSynthesis.getVoices()) || []; } catch (e) { VOICES = []; }
+  }
+  function voiceNorm(v) { return String(v || "").replace(/_/g, "-").toLowerCase(); }
+  function pickVoice(code) {
+    var c = code.toLowerCase();
+    var base = c.split("-")[0];
+    var exact = VOICES.filter(function (v) { return voiceNorm(v.lang) === c; });
+    var any = VOICES.filter(function (v) { return voiceNorm(v.lang).split("-")[0] === base; });
+    var list = exact.length ? exact : any;
+    if (!list.length) return null;
+    for (var i = 0; i < list.length; i++) { if (list[i].localService) return list[i]; }
+    return list[0];
+  }
+  function stopSpeak() {
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    if (currentBtn) currentBtn.classList.remove("speaking");
+    currentBtn = null;
+    if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+  }
+  var UNSUPPORTED_MSG = "이 기기 브라우저는 해당 언어 음성을 지원하지 않아요";
+  function speak(lang, text, btn) {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { toast(UNSUPPORTED_MSG); return; }
+    if (btn && currentBtn === btn && btn.classList.contains("speaking")) { stopSpeak(); return; }
+    stopSpeak();
+    var code = LANG_CODE[lang];
+    loadVoices();
+    var v = pickVoice(code);
+    if (VOICES.length && !v) { toast(UNSUPPORTED_MSG); return; }
+    var u;
+    try { u = new SpeechSynthesisUtterance(titleCaseText(text)); } catch (e) { toast(UNSUPPORTED_MSG); return; }
+    u.lang = code;
+    u.rate = state.rate === 0.75 ? 0.75 : 1;
+    u.pitch = 1;
+    if (v) u.voice = v;
+    var started = false;
+    u.onstart = function () { started = true; if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; } if (btn) { btn.classList.add("speaking"); currentBtn = btn; } };
+    u.onend = function () { if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } };
+    u.onerror = function (ev) {
+      if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+      if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); }
+      var err = ev && ev.error;
+      if (!started && err !== "interrupted" && err !== "canceled") toast(UNSUPPORTED_MSG);
+    };
+    try { speechSynthesis.speak(u); } catch (e) { toast(UNSUPPORTED_MSG); return; }
+    speakTimer = setTimeout(function () {
+      if (!started) { stopSpeak(); toast(UNSUPPORTED_MSG); }
+    }, 1400);
+  }
+  function titleCaseText(t) { return String(t || ""); }
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+  }
+
+  /* ---------- rate toggle ---------- */
+  function paintRate() {
+    $("rate10").classList.toggle("on", state.rate !== 0.75);
+    $("rate075").classList.toggle("on", state.rate === 0.75);
+    $("rate10").setAttribute("aria-pressed", state.rate !== 0.75 ? "true" : "false");
+    $("rate075").setAttribute("aria-pressed", state.rate === 0.75 ? "true" : "false");
+  }
+  [$("rate10"), $("rate075")].forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = Number(b.dataset.rate) === 0.75 ? 0.75 : 1;
+      state.rate = v; writeLS(LS_RATE, v); paintRate();
+      toast(v === 0.75 ? "듣기 속도를 0.75x 천천히로 바꿨어요" : "듣기 속도를 1.0x 보통으로 바꿨어요");
+    });
+  });
+
+  /* ---------- tabs ---------- */
+  function setTab(tab) {
+    state.tab = tab;
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+      var on = b.dataset.tab === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("panel-learn").hidden = tab !== "learn";
+    $("panel-quiz").hidden = tab !== "quiz";
+    $("panel-stats").hidden = tab !== "stats";
+    if (tab === "stats") renderStats();
+    if (tab === "quiz" && !quiz) renderQuizHome();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.addEventListener("click", function () { setTab(b.dataset.tab); });
+  });
+
+  /* ---------- shared row renderer ---------- */
+  function rowsHTML(r, opts) {
+    opts = opts || {};
+    var html = "";
+    for (var i = 0; i < LANGS.length; i++) {
+      var lg = LANGS[i], e = r.w[lg];
+      var isTrap = r.trap.indexOf(lg) >= 0;
+      var diff = e.m !== r.ko;
+      var pill = "";
+      if (diff) pill = '<span class="rm' + (isTrap ? " trap" : "") + '">' + (isTrap ? "⚠️ " : "") + esc(e.m) + "</span>";
+      html += '<div class="row">' +
+        '<span class="lg lg-' + lg + '" aria-label="' + LANG_NAME[lg] + '">' + lg.toUpperCase() + "</span>" +
+        '<div class="rmain">' +
+          '<div class="rline"><span class="rword">' + esc(e.w) + "</span>" + pill + "</div>" +
+          (opts.pron === false ? "" : '<span class="rpron">' + esc(e.p) + "</span>") +
+        "</div>" +
+        '<button type="button" class="speak" data-speak="' + lg + '" data-text="' + esc(e.w) + '" aria-label="' + LANG_NAME[lg] + " " + esc(e.w) + ' 듣기" title="듣기">🔊</button>' +
+      "</div>";
+    }
+    return html;
+  }
+
+  /* ---------- learn: filters ---------- */
+  function matchesQuery(r, q) {
+    if (!q) return true;
+    var hay = [r.ko, r.w.en.w, r.w.fr.w, r.w.de.w, r.w.es.w, r.w.pt.w];
+    for (var i = 0; i < LANGS.length; i++) { hay.push(r.w[LANGS[i]].m); }
+    for (var j = 0; j < hay.length; j++) { if (norm(hay[j]).indexOf(q) >= 0) return true; }
+    return false;
+  }
+  function filtered() {
+    var q = norm(state.q);
+    return DATA.filter(function (r) {
+      if (state.cat !== "all" && r.cat !== state.cat) return false;
+      if (state.type === "book") { if (!isMarked(r.id)) return false; }
+      else if (state.type === "unlearned") { if (isMastered(r.id)) return false; }
+      else if (state.type !== "all") { if (r.type !== state.type) return false; }
+      return matchesQuery(r, q);
+    });
+  }
+
+  function renderChips() {
+    var catCount = {};
+    DATA.forEach(function (r) { catCount[r.cat] = (catCount[r.cat] || 0) + 1; });
+    $("catChips").innerHTML = CATS.map(function (c) {
+      var n = c.k === "all" ? TOTAL : (catCount[c.k] || 0);
+      return '<button type="button" class="chip' + (state.cat === c.k ? " on" : "") + '" data-cat="' + c.k + '">' + esc(c.label) + ' <span class="n">' + n + "</span></button>";
+    }).join("");
+
+    var tc = { cog: 0, false: 0, root: 0 };
+    DATA.forEach(function (r) { tc[r.type]++; });
+    var defs = [
+      { k: "all", cls: "", label: "전체", n: TOTAL },
+      { k: "cog", cls: "tcog", label: "✅ 동계어", n: tc.cog },
+      { k: "false", cls: "tfalse", label: "⚠️ 거짓 친구", n: tc.false },
+      { k: "root", cls: "troot", label: "🔄 다른 어근", n: tc.root },
+      { k: "book", cls: "", label: "★ 북마크", n: countMarked() },
+      { k: "unlearned", cls: "", label: "미학습", n: TOTAL - countMastered() }
+    ];
+    $("typeChips").innerHTML = defs.map(function (d) {
+      return '<button type="button" class="chip ' + d.cls + (state.type === d.k ? " on" : "") + '" data-type="' + d.k + '">' + d.label + ' <span class="n">' + d.n + "</span></button>";
+    }).join("");
+  }
+
+  function cardHTML(r) {
+    var t = TYPES[r.type];
+    var ms = isMastered(r.id), mk = isMarked(r.id);
+    return '<article class="card' + (ms ? " mastered" : "") + '" data-id="' + r.id + '" tabindex="0" role="button" aria-label="' + esc(r.w.en.w + " " + r.ko) + '자세히 보기">' +
+      '<div class="ctop">' +
+        '<span class="tbadge ' + r.type + '">' + t.icon + " " + t.label + "</span>" +
+        '<span class="catbadge">' + esc(CAT_LABEL[r.cat]) + "</span>" +
+        '<span class="ctrls">' +
+          '<button type="button" class="iconbtn ok' + (ms ? " on" : "") + '" data-act="master" data-id="' + r.id + '" aria-pressed="' + (ms ? "true" : "false") + '" aria-label="외웠어요" title="외웠어요">' + (ms ? "✓" : "○") + "</button>" +
+          '<button type="button" class="iconbtn' + (mk ? " on" : "") + '" data-act="book" data-id="' + r.id + '" aria-pressed="' + (mk ? "true" : "false") + '" aria-label="북마크" title="북마크">' + (mk ? "★" : "☆") + "</button>" +
+        "</span>" +
+      "</div>" +
+      '<h3 class="ctitle">' + esc(r.w.en.w) + "</h3>" +
+      '<p class="cko">' + esc(r.ko) + "</p>" +
+      '<div class="rows">' + rowsHTML(r) + "</div>" +
+      '<div class="tip-line"><b>💡</b> ' + esc(r.tip) + "</div>" +
+    "</article>";
+  }
+
+  function renderList() {
+    var list = filtered();
+    var cnt = { cog: 0, "false": 0, root: 0 };
+    list.forEach(function (r) { cnt[r.type]++; });
+    $("countLine").innerHTML = "<b>" + list.length + "</b>세트 · 5개국어 <b>" + (list.length * 5) + "</b>단어 &nbsp;·&nbsp; ✅ 동계어 " + cnt.cog + " · ⚠️ 거짓 친구 " + cnt["false"] + " · 🔄 다른 어근 " + cnt.root;
+    if (!list.length) {
+      $("cards").innerHTML = "";
+      var e = $("empty");
+      e.hidden = false;
+      e.textContent = state.type === "book" && !state.q && state.cat === "all" ? "아직 북마크한 세트가 없어요. 카드의 ☆를 눌러 모아 보세요." : "조건에 맞는 세트가 없어요. 검색어나 필터를 바꿔 보세요.";
+      return;
+    }
+    $("empty").hidden = true;
+    $("cards").innerHTML = list.map(cardHTML).join("");
+  }
+
+  $("q").addEventListener("input", function () {
+    state.q = this.value;
+    $("qClr").hidden = !this.value;
+    renderList();
+  });
+  $("qClr").addEventListener("click", function () {
+    $("q").value = ""; state.q = ""; $("qClr").hidden = true; renderList(); $("q").focus();
+  });
+  $("catChips").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-cat]"); if (!b) return;
+    state.cat = b.dataset.cat; renderChips(); renderList();
+  });
+  $("typeChips").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-type]"); if (!b) return;
+    state.type = b.dataset.type; renderChips(); renderList();
+  });
+
+  $("cards").addEventListener("click", function (ev) {
+    var ib = ev.target.closest(".iconbtn");
+    if (ib) {
+      ev.stopPropagation();
+      if (ib.dataset.act === "master") { toggleMastered(ib.dataset.id); toast(isMastered(ib.dataset.id) ? "외운 세트로 표시했어요 ✓" : "외운 표시를 풀었어요"); }
+      else { toggleMarked(ib.dataset.id); toast(isMarked(ib.dataset.id) ? "북마크에 담았어요 ★" : "북마크에서 뺐어요"); }
+      renderChips(); renderList();
+      return;
+    }
+    var card = ev.target.closest(".card");
+    if (card) openSheet(card.dataset.id);
+  });
+  $("cards").addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    var card = ev.target.closest(".card");
+    if (!card || ev.target !== card) return;
+    ev.preventDefault();
+    openSheet(card.dataset.id);
+  });
+
+  /* ---------- detail sheet ---------- */
+  var lastFocus = null;
+  function openSheet(id) {
+    var r = BY_ID[id]; if (!r) return;
+    state.sheetId = id;
+    lastFocus = document.activeElement;
+    paintSheet();
+    $("sheet").hidden = false;
+    $("sheetBack").hidden = false;
+    document.body.classList.add("lock");
+    $("sClose").focus();
+  }
+  function closeSheet() {
+    if ($("sheet").hidden) return;
+    stopSpeak();
+    $("sheet").hidden = true;
+    $("sheetBack").hidden = true;
+    document.body.classList.remove("lock");
+    state.sheetId = null;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+  function paintSheet() {
+    var r = BY_ID[state.sheetId]; if (!r) return;
+    var t = TYPES[r.type];
+    $("sBadges").innerHTML = '<span class="tbadge ' + r.type + '">' + t.icon + " " + t.long + '</span><span class="catbadge">' + esc(CAT_LABEL[r.cat]) + "</span>";
+    $("sTitle").textContent = r.w.en.w;
+    $("sKo").textContent = r.ko;
+    $("sRows").innerHTML = rowsHTML(r);
+    if (r.trap.length) {
+      var items = r.trap.map(function (lg) {
+        var e = r.w[lg];
+        return '<div class="trap-item"><span class="lg lg-' + lg + '">' + lg.toUpperCase() + "</span>" +
+          '<div class="trap-txt">' + LANG_NAME[lg] + ' <span class="rword">' + esc(e.w) + "</span> → <b>" + esc(e.m) + "</b></div>" +
+          '<button type="button" class="speak" data-speak="' + lg + '" data-text="' + esc(e.w) + '" aria-label="' + LANG_NAME[lg] + " " + esc(e.w) + ' 듣기">🔊</button></div>';
+      }).join("");
+      $("sTrap").innerHTML = '<h3>⚠️ 함정 포인트 — 이 언어에서는 뜻이 달라요</h3>' + items;
+      $("sTrap").hidden = false;
+    } else { $("sTrap").hidden = true; $("sTrap").innerHTML = ""; }
+    $("sTip").textContent = r.tip;
+    paintSheetActions();
+  }
+  function paintSheetActions() {
+    var r = BY_ID[state.sheetId]; if (!r) return;
+    var ms = isMastered(r.id), mk = isMarked(r.id);
+    var mb = $("sMaster"), bb = $("sBook");
+    mb.classList.toggle("on", ms);
+    mb.textContent = ms ? "외웠어요 ✓" : "외웠어요";
+    mb.setAttribute("aria-pressed", ms ? "true" : "false");
+    bb.classList.toggle("on", mk);
+    bb.textContent = mk ? "북마크 ★" : "북마크 ☆";
+    bb.setAttribute("aria-pressed", mk ? "true" : "false");
+  }
+  $("sClose").addEventListener("click", closeSheet);
+  $("sheetBack").addEventListener("click", closeSheet);
+  $("sMaster").addEventListener("click", function () {
+    var id = state.sheetId; if (!id) return;
+    toggleMastered(id);
+    toast(isMastered(id) ? "외운 세트로 표시했어요 ✓" : "외운 표시를 풀었어요");
+    paintSheetActions(); renderChips(); renderList();
+    if (state.tab === "stats") renderStats();
+  });
+  $("sBook").addEventListener("click", function () {
+    var id = state.sheetId; if (!id) return;
+    toggleMarked(id);
+    toast(isMarked(id) ? "북마크에 담았어요 ★" : "북마크에서 뺐어요");
+    paintSheetActions(); renderChips(); renderList();
+    if (state.tab === "stats") renderStats();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeSheet();
+  });
+
+  /* global listen button delegation (captures before card click) */
+  document.addEventListener("click", function (ev) {
+    var sp = ev.target.closest ? ev.target.closest("[data-speak]") : null;
+    if (!sp) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    speak(sp.dataset.speak, sp.dataset.text, sp);
+  }, true);
+
+  /* =====================================================================
+     QUIZ
+     ===================================================================== */
+  function hasBatchim(w) { var ch = String(w || "").slice(-1); if (!ch) return false; var c = ch.charCodeAt(0) - 0xAC00; return c >= 0 && c <= 11171 && (c % 28) !== 0; }
+  var coreWord = function (w) { return norm(String(w || "").replace(/^(le |la |les |l'|der |die |das |el |la |los |las |o |a |os |as )/i, "")); };
+  function similar(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    var n = Math.min(3, a.length, b.length);
+    if (n >= 2 && (a.slice(0, n) === b.slice(0, n))) return true;
+    if (a.length >= 3 && b.indexOf(a) === 0) return true;
+    if (b.length >= 3 && a.indexOf(b) === 0) return true;
+    return false;
+  }
+  // pairs (set, lang) whose word is unmistakably that language among the 5
+  var COUNTRY_PAIRS = [];
+  DATA.forEach(function (r) {
+    if (r.type === "cog") return; // cognates look alike by design
+    LANGS.forEach(function (lg) {
+      var w = coreWord(r.w[lg].w);
+      if (w.length < 3) return;
+      var clash = false;
+      for (var i = 0; i < LANGS.length; i++) {
+        if (LANGS[i] === lg) continue;
+        if (similar(w, coreWord(r.w[LANGS[i]].w))) { clash = true; break; }
+      }
+      if (!clash) COUNTRY_PAIRS.push({ id: r.id, lang: lg });
+    });
+  });
+
+  var ALL_MEANINGS = DATA.map(function (r) { return r.ko; });
+  var TRAP_MEANINGS = [];
+  DATA.forEach(function (r) { if (r.type === "false") r.trap.forEach(function (lg) { TRAP_MEANINGS.push(r.w[lg].m); }); });
+  function uniq(a) { var s = {}, out = []; a.forEach(function (x) { if (!s[x]) { s[x] = 1; out.push(x); } }); return out; }
+  function meaningClash(a, b) {
+    a = String(a || "").trim(); b = String(b || "").trim();
+    if (a === b) return true;
+    var sa = a.split("·")[0].trim(), sb = b.split("·")[0].trim();
+    if (sa && sa === sb) return true;
+    if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return true;
+    return false;
+  }
+
+  function distractors(correct, pool, n, alsoAvoid) {
+    var cand = uniq(pool).filter(function (x) {
+      if (meaningClash(x, correct)) return false;
+      if (alsoAvoid && alsoAvoid.some(function (a) { return meaningClash(x, a); })) return false;
+      return true;
+    });
+    return pickN(cand, n);
+  }
+  function makeMeaningQ(kind, r, correct, label, stemHTML, preferPool) {
+    var main = distractors(correct, preferPool && preferPool.length ? preferPool : ALL_MEANINGS, 3, []);
+    // fill from ALL_MEANINGS if short
+    if (main.length < 3) main = main.concat(distractors(correct, ALL_MEANINGS, 3 - main.length, main));
+    var opts = shuffle([correct].concat(main.slice(0, 3))).map(function (m) { return { text: m, ok: m === correct }; });
+    return { kind: kind, setId: r.id, lang: null, label: label, stem: stemHTML, options: opts, correct: correct, answerType: "meaning" };
+  }
+  function buildFF() {
+    var pool = DATA.filter(function (r) { return r.type === "false"; });
+    var picked = pickN(pool, QUIZ_LEN);
+    return picked.map(function (r) {
+      var lg = r.trap[Math.floor(Math.random() * r.trap.length)];
+      var e = r.w[lg];
+      var correct = e.m;
+      var others = pickN(uniq(r.trap.map(function (l) { return r.w[l].m; }).concat(TRAP_MEANINGS)), 20);
+      var opts = [correct, r.ko];
+      var cand = others.filter(function (x) { return !meaningClash(x, correct) && !meaningClash(x, r.ko); });
+      for (var i = 0; i < cand.length && opts.length < 4; i++) opts.push(cand[i]);
+      if (opts.length < 4) {
+        var safeLocal = function (x) { return opts.every(function (o) { return !meaningClash(x, o); }); };
+        var extra = pickN(uniq(ALL_MEANINGS).filter(safeLocal), 4 - opts.length);
+        opts = opts.concat(extra);
+      }
+      var label = '<span class="lg lg-' + lg + '">' + lg.toUpperCase() + "</span> " + LANG_NAME[lg] + ' <span class="hl">' + esc(e.w) + "</span>의 뜻은?";
+      var stem = '<div class="qbig">' + esc(e.w) + '</div><div class="qpron">' + esc(e.p) + "</div>";
+      return { kind: "ff", setId: r.id, lang: lg, label: label, stem: stem, options: shuffle(opts.slice(0, 4)).map(function (m) { return { text: m, ok: m === correct }; }), correct: correct, answerType: "meaning" };
+    });
+  }
+  function buildCog() {
+    var pool = DATA.filter(function (r) { return r.type === "cog"; });
+    var picked = pickN(pool, QUIZ_LEN);
+    return picked.map(function (r) {
+      var sameCat = DATA.filter(function (x) { return x.cat === r.cat; }).map(function (x) { return x.ko; });
+      var label = "다음 5개국어 단어의 공통 뜻은?";
+      var stem = '<div class="stem-words">' + LANGS.map(function (lg) {
+        return '<div class="sw"><span class="lg lg-' + lg + '">' + lg.toUpperCase() + "</span><span>" + esc(r.w[lg].w) + "</span></div>";
+      }).join("") + "</div>";
+      return makeMeaningQ("cog", r, r.ko, label, stem, sameCat);
+    });
+  }
+  function buildCountry() {
+    var pool = shuffle(COUNTRY_PAIRS.slice());
+    var picked = [], used = {};
+    for (var i = 0; i < pool.length && picked.length < QUIZ_LEN; i++) {
+      if (used[pool[i].id]) continue;
+      used[pool[i].id] = 1; picked.push(pool[i]);
+    }
+    return picked.map(function (p) {
+      var r = BY_ID[p.id], lg = p.lang, e = r.w[lg];
+      var others = shuffle(LANGS.filter(function (x) { return x !== lg; })).slice(0, 3);
+      var opts = shuffle([lg].concat(others)).map(function (code) {
+        return { text: LANG_NAME[code], code: code, ok: code === lg, html: '<span class="lg lg-' + code + '">' + code.toUpperCase() + "</span><span>" + LANG_NAME[code] + "</span>" };
+      });
+      var label = "‘" + esc(r.ko) + "’" + (hasBatchim(r.ko) ? "을" : "를") + " 뜻하는 이 단어는 어느 나라 말일까요?";
+      var stem = '<div class="qbig">' + esc(e.w) + "</div>";
+      return { kind: "country", setId: r.id, lang: lg, label: label, stem: stem, options: opts, correct: lg, answerType: "lang" };
+    });
+  }
+  function buildQuestions(mode) {
+    if (mode === "ff") return buildFF();
+    if (mode === "cog") return buildCog();
+    if (mode === "country") return buildCountry();
+    // mix: 2 ff, 2 cog, 1 country, shuffled (sets never repeat)
+    var ff = buildFF(), cg = buildCog(), ct = buildCountry();
+    var pool = ff.slice(0, 2).concat(cg.slice(0, 2), ct.slice(0, 1), ff.slice(2), cg.slice(2), ct.slice(1));
+    var seen = {}, out = [];
+    for (var i = 0; i < pool.length && out.length < QUIZ_LEN; i++) {
+      if (seen[pool[i].setId]) continue;
+      seen[pool[i].setId] = 1; out.push(pool[i]);
+    }
+    return shuffle(out);
+  }
+
+  function bestByMode(mode) {
+    var best = null;
+    state.quiz.forEach(function (q) { if (q && q.mode === mode && q.total === QUIZ_LEN) { if (best === null || q.score > best) best = q.score; } });
+    return best;
+  }
+  function renderQuizHome() {
+    $("quizHome").hidden = false; $("quizPlay").hidden = true; $("quizResult").hidden = true;
+    $("modeList").innerHTML = Object.keys(MODES).map(function (k) {
+      var m = MODES[k], b = bestByMode(k);
+      return '<button type="button" class="mode" data-mode="' + k + '">' +
+        '<span class="mode-ic" aria-hidden="true">' + m.icon + "</span>" +
+        '<span class="mode-body"><b>' + m.name + "</b><small>" + m.desc + "</small></span>" +
+        '<span class="mode-best">' + (b === null ? "도전 →" : "최고<b>" + b + " / " + QUIZ_LEN + "</b>") + "</span>" +
+      "</button>";
+    }).join("");
+  }
+  $("modeList").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".mode"); if (!b) return;
+    startQuiz(b.dataset.mode);
+  });
+
+  function startQuiz(mode) {
+    stopSpeak();
+    quiz = { mode: mode, i: 0, score: 0, qs: buildQuestions(mode), answered: false, results: [] };
+    $("quizHome").hidden = true; $("quizResult").hidden = true; $("quizPlay").hidden = false;
+    renderQuestion();
+    try { $("panel-quiz").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+  }
+
+  function renderQuestion() {
+    var q = quiz.qs[quiz.i];
+    quiz.answered = false;
+    $("qProg").textContent = (quiz.i + 1) + " / " + QUIZ_LEN;
+    $("qModeName").textContent = MODES[quiz.mode].icon + " " + MODES[quiz.mode].name;
+    $("qBar").style.width = Math.round((quiz.i / QUIZ_LEN) * 100) + "%";
+    var html = '<div class="qlabel">' + q.label + '</div><div class="qstem">' + q.stem + "</div>" +
+      '<div class="opts" role="group" aria-label="보기">' + q.options.map(function (o, idx) {
+        return '<button type="button" class="opt" data-idx="' + idx + '"><span class="onum">' + (idx + 1) + "</span>" + (o.html || ("<span>" + esc(o.text) + "</span>")) + "</button>";
+      }).join("") + "</div>";
+    $("qCard").innerHTML = html;
+    $("qFeed").hidden = true; $("qFeed").innerHTML = "";
+    $("qNext").hidden = true;
+  }
+
+  function answer(idx) {
+    if (!quiz || quiz.answered) return;
+    var q = quiz.qs[quiz.i];
+    var chosen = q.options[idx];
+    if (!chosen) return;
+    quiz.answered = true;
+    var ok = !!chosen.ok;
+    if (ok) quiz.score++;
+    quiz.results.push(ok ? 1 : 0);
+    var btns = $("qCard").querySelectorAll(".opt");
+    for (var i = 0; i < btns.length; i++) {
+      var o = q.options[i];
+      btns[i].disabled = true;
+      if (o.ok) btns[i].classList.add("right");
+      if (i === idx && !ok) btns[i].classList.add("wrong");
+    }
+    var r = BY_ID[q.setId];
+    var correctText = q.answerType === "lang" ? LANG_NAME[q.correct] : q.correct;
+    var head = ok
+      ? '<div class="fhead ok">정답! 🎉 <small>' + esc(correctText) + "</small></div>"
+      : '<div class="fhead ng">아쉬워요 <small>정답은 ' + esc(correctText) + "</small></div>";
+    var t = TYPES[r.type];
+    var exp = '<div class="explain">' +
+      '<div class="exp-head"><span class="tbadge ' + r.type + '">' + t.icon + " " + t.label + '</span><span class="catbadge">' + esc(CAT_LABEL[r.cat]) + "</span></div>" +
+      '<p class="exp-ko">' + esc(r.w.en.w) + " — " + esc(r.ko) + "</p>" +
+      '<div class="rows">' + rowsHTML(r) + "</div>" +
+      '<p class="exp-tip">💡 ' + esc(r.tip) + "</p>" +
+    "</div>";
+    $("qFeed").innerHTML = head + exp;
+    $("qFeed").hidden = false;
+    try { $("qFeed").scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+    var nx = $("qNext");
+    nx.textContent = quiz.i + 1 >= QUIZ_LEN ? "결과 보기 →" : "다음 문제 →";
+    nx.hidden = false;
+    $("qBar").style.width = Math.round(((quiz.i + 1) / QUIZ_LEN) * 100) + "%";
+  }
+  $("qCard").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".opt"); if (!b || b.disabled) return;
+    answer(Number(b.dataset.idx));
+  });
+  $("qNext").addEventListener("click", function () {
+    if (!quiz) return;
+    if (quiz.i + 1 >= QUIZ_LEN) { finishQuiz(); return; }
+    quiz.i++; renderQuestion();
+    try { $("qCard").scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+  });
+
+  function finishQuiz() {
+    stopSpeak();
+    var score = quiz.score;
+    var rec = { mode: quiz.mode, score: score, total: QUIZ_LEN, ts: Date.now(), results: quiz.results.slice() };
+    state.quiz.push(rec);
+    if (state.quiz.length > 30) state.quiz = state.quiz.slice(-30);
+    writeLS(LS_QUIZ, state.quiz);
+    $("quizPlay").hidden = true;
+    var msg, sub, cls;
+    if (score === 5) { msg = "완벽해요! 5개국어가 손안에"; sub = "오늘 배운 함정을 다 피했어요. 같은 모드로 한 번 더 도전해도 좋아요."; cls = "perfect"; }
+    else if (score === 4) { msg = "훌륭해요! 거의 다 잡았어요"; sub = "아쉬운 한 문제만 해설 카드로 다시 확인해 봐요."; cls = "good"; }
+    else if (score === 3) { msg = "좋아요. 한 번 더 다듬어요"; sub = "틀린 단어를 북마크해 두면 상황별 어휘에서 모아 볼 수 있어요."; cls = "good"; }
+    else { msg = "괜찮아요, 해설이 더 오래 남아요"; sub = "5개국어 비교 행을 소리로 들으며 한 번 더 보면 훨씬 잘 붙어요."; cls = "low"; }
+    var dots = quiz.results.map(function (v) { return v ? '<i class="ok">✓</i>' : '<i class="ng">✕</i>'; }).join("");
+    $("quizResult").innerHTML = '<div class="res">' +
+      '<div class="ring ' + cls + '"><b>' + score + "</b><span>/ " + QUIZ_LEN + "</span></div>" +
+      '<div class="rdots">' + dots + "</div>" +
+      "<h3>" + msg + "</h3><p>" + sub + "</p>" +
+      '<div class="res-actions"><button type="button" class="btn" id="rRetry">다시 풀기</button><button type="button" class="btn primary" id="rOther">다른 모드</button></div>' +
+    "</div>";
+    $("quizResult").hidden = false;
+    $("rRetry").addEventListener("click", function () { startQuiz(rec.mode); });
+    $("rOther").addEventListener("click", function () { quiz = null; renderQuizHome(); $("quizHome").scrollIntoView({ block: "nearest" }); });
+  }
+
+  /* =====================================================================
+     STATS
+     ===================================================================== */
+  function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+  function fmtDate(ts) {
+    var d = new Date(ts); var p = function (n) { return String(n).padStart(2, "0"); };
+    return p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function renderStats() {
+    var done = countMastered();
+    var types = { cog: { t: 0, d: 0 }, "false": { t: 0, d: 0 }, root: { t: 0, d: 0 } };
+    var cats = {};
+    DATA.forEach(function (r) {
+      types[r.type].t++; if (isMastered(r.id)) types[r.type].d++;
+      if (!cats[r.cat]) cats[r.cat] = { t: 0, d: 0 };
+      cats[r.cat].t++; if (isMastered(r.id)) cats[r.cat].d++;
+    });
+    var h = "";
+    h += '<div class="stat-card">' +
+      '<div class="stat-head"><span>전체 마스터</span><b>' + done + " / " + TOTAL + "</b></div>" +
+      '<div class="bar"><i style="width:' + pct(done, TOTAL) + '%"></i></div>' +
+      '<div class="stat-sub">' + pct(done, TOTAL) + "% 완료 · 5개국어 " + (TOTAL * 5) + "단어 중 " + (done * 5) + "단어" + (countMarked() ? " · 북마크 " + countMarked() + "세트" : "") + "</div>" +
+    "</div>";
+
+    var typeOrder = ["cog", "false", "root"];
+    var typeCls = { cog: "ok", "false": "warn", root: "info" };
+    h += '<div class="stat-card"><div class="stat-h3">3대 유형별 마스터율</div>';
+    typeOrder.forEach(function (k) {
+      var x = types[k], p = pct(x.d, x.t), T = TYPES[k];
+      h += '<div class="tr"><div class="tr-top"><span>' + T.icon + " " + T.long + ' <small>' + x.t + '세트</small></span><span>' + x.d + " / " + x.t + " · " + p + '%</span></div><div class="bar ' + typeCls[k] + '"><i style="width:' + p + '%"></i></div></div>';
+    });
+    h += "</div>";
+
+    h += '<div class="stat-card"><div class="stat-h3">상황별 마스터율</div><div class="catstats">';
+    CATS.forEach(function (c) {
+      if (c.k === "all") return;
+      var x = cats[c.k] || { t: 0, d: 0 }, p = pct(x.d, x.t);
+      h += '<div class="tr"><div class="tr-top"><span>' + esc(c.label) + ' <small>' + x.t + '세트</small></span><span>' + p + '%</span></div><div class="bar"><i style="width:' + p + '%"></i></div></div>';
+    });
+    h += "</div></div>";
+
+    // bookmarks
+    var bmIds = Object.keys(state.marks).sort(function (a, b) { return (state.marks[b] || 0) - (state.marks[a] || 0); });
+    h += '<div class="stat-card"><div class="stat-h3">북마크 모음 <span>' + bmIds.length + '세트</span></div>';
+    if (!bmIds.length) h += '<div class="nothing">아직 북마크한 세트가 없어요. 카드나 상세 화면의 ★를 눌러 모아 보세요.</div>';
+    else {
+      h += '<div class="bm-list">' + bmIds.map(function (id) {
+        var r = BY_ID[id]; if (!r) return "";
+        var T = TYPES[r.type];
+        return '<div class="bm" role="button" tabindex="0" data-open="' + id + '"><span class="tbadge ' + r.type + '">' + T.icon + "</span>" +
+          '<span class="bm-main"><b>' + esc(r.w.en.w) + "</b><small>" + esc(r.ko) + " · " + esc(CAT_LABEL[r.cat]) + "</small></span>" +
+          '<button type="button" class="bm-x" data-unbook="' + id + '" aria-label="북마크 해제">✕</button></div>';
+      }).join("") + "</div>";
+    }
+    h += "</div>";
+
+    // quiz history
+    var qh = state.quiz.slice(-8).reverse();
+    h += '<div class="stat-card"><div class="stat-h3">최근 퀴즈 점수 <span>최근 ' + qh.length + "판</span></div>";
+    if (!qh.length) h += '<div class="nothing">아직 푼 퀴즈가 없어요. 비교 퀴즈 탭에서 첫 판을 시작해 보세요.</div>';
+    else {
+      h += '<div class="quiz-list">' + qh.map(function (q) {
+        var m = MODES[q.mode] || { icon: "🎲", name: "퀴즈" };
+        var cls = q.score === q.total ? "s5" : (q.score <= 1 ? "s0" : "");
+        return '<div class="qrow"><span class="ql">' + fmtDate(q.ts) + " · " + m.icon + " " + m.name + '</span><span class="qs ' + cls + '">' + q.score + " / " + q.total + "</span></div>";
+      }).join("") + "</div>";
+    }
+    h += "</div>";
+
+    // reset
+    h += '<div class="stat-card"><div class="stat-h3">데이터 관리</div>' +
+      '<button type="button" class="danger" id="resetOpen">학습 데이터 초기화</button>' +
+      '<div class="confirm" id="resetConfirm" hidden><p>외운 기록·북마크·퀴즈 점수가 모두 지워져요. 되돌릴 수 없어요.</p>' +
+      '<div class="row2"><button type="button" class="btn" id="resetCancel">취소</button><button type="button" class="danger solid" id="resetDo">모두 지우기</button></div></div></div>';
+
+    $("statsBody").innerHTML = h;
+  }
+
+  $("statsBody").addEventListener("click", function (ev) {
+    var ro = ev.target.closest("#resetOpen");
+    if (ro) { $("resetOpen").hidden = true; $("resetConfirm").hidden = false; return; }
+    var rc = ev.target.closest("#resetCancel");
+    if (rc) { $("resetConfirm").hidden = true; $("resetOpen").hidden = false; return; }
+    var rd = ev.target.closest("#resetDo");
+    if (rd) {
+      state.mastered = {}; state.marks = {}; state.quiz = [];
+      try { localStorage.removeItem(LS_MASTER); localStorage.removeItem(LS_BOOK); localStorage.removeItem(LS_QUIZ); } catch (e) {}
+      renderStats(); renderChips(); renderList();
+      toast("학습 기록을 모두 지웠어요");
+      return;
+    }
+    var ub = ev.target.closest("[data-unbook]");
+    if (ub) {
+      ev.stopPropagation();
+      var id = ub.dataset.unbook;
+      if (state.marks[id]) { delete state.marks[id]; writeLS(LS_BOOK, state.marks); }
+      renderStats(); renderChips(); renderList();
+      toast("북마크에서 뺐어요");
+      return;
+    }
+    var op = ev.target.closest("[data-open]");
+    if (op) openSheet(op.dataset.open);
+  });
+  $("statsBody").addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    var op = ev.target.closest("[data-open]");
+    if (!op || ev.target !== op) return;
+    ev.preventDefault(); openSheet(op.dataset.open);
+  });
+
+  /* ---------- init ---------- */
+  loadState();
+  paintRate();
+  renderChips();
+  renderList();
+  renderQuizHome();
+})();
+</script>
+<script>
+(function () {
+  var el = document.getElementById("visitCounter");
+  if (!el) return;
+  var NS = "pepboy1-smart-tools";
+  var PAGE = "euword";
+  var BASE = "https://abacus.jasoncameron.dev";
+  var host = location.hostname;
+  var isLocal = location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "0.0.0.0";
+  var today;
+  try {
+    today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  } catch (e) {
+    today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  var TOTAL_KEY = PAGE + "-total";
+  var DAY_KEY = PAGE + "-" + today;
+  var flagKey = "vc_hit_" + PAGE + "_" + today;
+  var cacheKey = "vc_cache_" + PAGE;
+  var hitState = {};
+  try { hitState = JSON.parse(sessionStorage.getItem(flagKey) || "{}") || {}; } catch (e) {}
+  var cache = {};
+  try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}") || {}; } catch (e) {}
+
+  function count(method, key) {
+    return new Promise(function (resolve) {
+      if (typeof fetch !== "function" || typeof AbortController !== "function") return resolve(null);
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+      fetch(BASE + "/" + method + "/" + NS + "/" + key, { method: "GET", cache: "no-store", credentials: "omit", signal: ctrl.signal })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (j) { clearTimeout(timer); resolve(j && typeof j.value === "number" && isFinite(j.value) ? j.value : null); })
+        .catch(function () { clearTimeout(timer); resolve(null); });
+    });
+  }
+  function countOnce(part, key) {
+    var method = (!isLocal && !hitState[part]) ? "hit" : "get";
+    return count(method, key).then(function (v) {
+      if (v !== null) {
+        if (method === "hit") { hitState[part] = 1; try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {} }
+        return v;
+      }
+      return method === "hit" ? count("get", key).then(function (v2) {
+        if (v2 !== null) { hitState[part] = 1; try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {} }
+        return v2;
+      }) : null;
+    });
+  }
+  function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+  var todayEl = document.getElementById("vcToday");
+  var totalEl = document.getElementById("vcTotal");
+  Promise.all([countOnce("total", TOTAL_KEY), countOnce("day", DAY_KEY)]).then(function (r) {
+    var total = r[0], day = r[1];
+    if (total !== null) cache.total = total;
+    if (day !== null) cache.day = { date: today, value: day };
+    if (total !== null || day !== null) { try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (e) {} }
+    if (total === null && typeof cache.total === "number") total = cache.total;
+    if (day === null && cache.day && cache.day.date === today && typeof cache.day.value === "number") day = cache.day.value;
+    if (total === null && day === null) return;
+    if (todayEl) todayEl.textContent = day === null ? "–" : fmt(day);
+    if (totalEl) totalEl.textContent = total === null ? "–" : fmt(total);
+    el.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
