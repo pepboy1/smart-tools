@@ -499,32 +499,35 @@ const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"
   }
   var UNSUPPORTED_MSG = "이 기기 브라우저는 해당 언어 음성을 지원하지 않아요";
   function speak(lang, text, btn) {
-    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { toast(UNSUPPORTED_MSG); return; }
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { toast("이 브라우저에서는 음성 재생을 지원하지 않아요. 크롬 등으로 열어 보세요."); return; }
     if (btn && currentBtn === btn && btn.classList.contains("speaking")) { stopSpeak(); return; }
+    var wasSpeaking = false;
+    try { wasSpeaking = !!(speechSynthesis.speaking || speechSynthesis.pending); } catch (e) {}
     stopSpeak();
     var code = LANG_CODE[lang];
     loadVoices();
     var v = pickVoice(code);
-    if (VOICES.length && !v) { toast(UNSUPPORTED_MSG); return; }
     var u;
     try { u = new SpeechSynthesisUtterance(titleCaseText(text)); } catch (e) { toast(UNSUPPORTED_MSG); return; }
-    u.lang = code;
+    u.lang = v ? v.lang : code;
     u.rate = state.rate === 0.75 ? 0.75 : 1;
     u.pitch = 1;
     if (v) u.voice = v;
-    var started = false;
-    u.onstart = function () { started = true; if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; } if (btn) { btn.classList.add("speaking"); currentBtn = btn; } };
+    u.onstart = function () { if (btn) { btn.classList.add("speaking"); currentBtn = btn; } };
     u.onend = function () { if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } };
     u.onerror = function (ev) {
       if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
       if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); }
       var err = ev && ev.error;
-      if (!started && err !== "interrupted" && err !== "canceled") toast(UNSUPPORTED_MSG);
+      if (err !== "interrupted" && err !== "canceled") toast("이 기기 TTS에 해당 언어 음성이 없을 수 있어요. 크롬·구글 TTS 설정을 확인해 보세요.");
     };
-    try { speechSynthesis.speak(u); } catch (e) { toast(UNSUPPORTED_MSG); return; }
-    speakTimer = setTimeout(function () {
-      if (!started) { stopSpeak(); toast(UNSUPPORTED_MSG); }
-    }, 1400);
+    if (btn) { btn.classList.add("speaking"); currentBtn = btn; }
+    var runSpeak = function () {
+      try { if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } toast(UNSUPPORTED_MSG); return; }
+      speakTimer = setTimeout(function () { if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } }, 3500);
+    };
+    if (wasSpeaking) setTimeout(runSpeak, 50);
+    else runSpeak();
   }
   function titleCaseText(t) { return String(t || ""); }
   if ("speechSynthesis" in window) {

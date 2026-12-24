@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,500자 사전 | 스마트 도구</title>
-<meta name="description" content="상황별 단어를 한국·중국·일본 3개국 말로 비교하는 무료 한자 학습 웹앱. 동형동의·동형이의(함정)·이형동의로 나눠 보고, 1,500자 한자 사전·비교 퀴즈·따라쓰기까지. 소리 버튼으로 각국 독음을 들어 보세요.">
+<title>한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,501자 사전 | 스마트 도구</title>
+<meta name="description" content="상황별 단어를 한국·중국·일본 3개국 말로 비교하는 무료 한자 학습 웹앱. 동형동의·동형이의(함정)·이형동의로 나눠 보고, 1,501자 한자 사전·비교 퀴즈·따라쓰기까지. 소리 버튼으로 각국 독음을 들어 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="스마트 도구 · 한·중·일 한자 랩">
-<meta property="og:title" content="한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,500자 사전">
-<meta property="og:description" content="상황별 단어를 3개국 말로 비교하고, 같은 한자인데 뜻이 다른 함정 카드까지 골라 들어 보세요. 1,500자 사전·퀴즈·따라쓰기 포함.">
+<meta property="og:title" content="한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,501자 사전">
+<meta property="og:description" content="상황별 단어를 3개국 말로 비교하고, 같은 한자인데 뜻이 다른 함정 카드까지 골라 들어 보세요. 1,501자 사전·퀴즈·따라쓰기 포함.">
 <meta property="og:url" content="https://pepboy1.github.io/smart-tools/hanja-lab/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,500자 사전">
+<meta name="twitter:title" content="한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,501자 사전">
 <meta name="twitter:description" content="상황별 단어를 3개국 말로 비교하고, 동형이의 함정 카드까지 골라 들어 보세요.">
 <link rel="canonical" href="https://pepboy1.github.io/smart-tools/hanja-lab/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161d29'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='42' font-weight='700' fill='%23f4f1ea' font-family='serif'%3E漢%3C/text%3E%3C/svg%3E">
@@ -538,28 +538,36 @@ function clearSpeaking(){ var els=document.querySelectorAll('.spk.speaking'); fo
 function markSpeaking(btn){ clearSpeaking(); if(btn) btn.classList.add('speaking'); }
 function stopSpeech(){ speakSeq++; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } if(synth){ try{ synth.cancel(); }catch(e){} } clearSpeaking(); }
 function doSpeak(langKey, text, btn){
-  if(!synth || !text){ toast(FALLBACK_MSG); clearSpeaking(); return; }
+  if(!synth || !text){ toast('이 브라우저에서는 음성 재생을 지원하지 않아요. 크롬 등으로 열어 보세요.'); clearSpeaking(); return; }
   var seq=++speakSeq;
   if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; }
-  try{ synth.cancel(); }catch(e){}
+  var wasSpeaking=false;
+  try{ wasSpeaking=!!(synth.speaking || synth.pending); }catch(e){}
+  try{ if(wasSpeaking) synth.cancel(); }catch(e){}
   clearSpeaking();
-  var vs=refreshVoices();
   var voice=pickVoice(langKey);
-  if(!voice && vs.length){ toast(FALLBACK_MSG); return; }
   var u;
   try{ u=new window.SpeechSynthesisUtterance(text); }catch(e){ toast(FALLBACK_MSG); return; }
   u.lang=voice ? voice.lang : SPK_DEFAULT_LANG[langKey];
   if(voice) u.voice=voice;
   u.rate=rate; u.pitch=1; u.volume=1;
-  var started=false;
-  u.onstart=function(){ if(seq!==speakSeq) return; started=true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } markSpeaking(btn); };
-  u.onend=function(){ if(seq!==speakSeq) return; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } clearSpeaking(); };
-  u.onerror=function(ev){ if(seq!==speakSeq) return; var err=(ev && ev.error)||''; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } clearSpeaking(); if(err==='interrupted' || err==='canceled') return; toast(FALLBACK_MSG); };
+  u.onstart=function(){ if(seq!==speakSeq) return; markSpeaking(btn); };
+  u.onend=function(){ if(seq!==speakSeq) return; clearSpeaking(); };
+  u.onerror=function(ev){
+    if(seq!==speakSeq) return;
+    var err=(ev && ev.error)||'';
+    clearSpeaking();
+    if(err==='interrupted' || err==='canceled') return;
+    toast('이 기기 TTS에 해당 언어 음성이 없을 수 있어요. 크롬·구글 TTS 설정을 확인해 보세요.');
+  };
   markSpeaking(btn);
-  try{ synth.speak(u); }catch(e){ clearSpeaking(); toast(FALLBACK_MSG); return; }
-  if(!voice){
-    fallbackTimer=setTimeout(function(){ fallbackTimer=null; if(seq===speakSeq && !started){ try{ synth.cancel(); }catch(e){} clearSpeaking(); toast(FALLBACK_MSG); } }, 2000);
-  }
+  var runSpeak=function(){
+    if(seq!==speakSeq) return;
+    try{ if(synth.paused) synth.resume(); synth.speak(u); }catch(e){ clearSpeaking(); toast(FALLBACK_MSG); return; }
+    fallbackTimer=setTimeout(function(){ fallbackTimer=null; if(seq===speakSeq) clearSpeaking(); }, 3500);
+  };
+  if(wasSpeaking) setTimeout(runSpeak, 50);
+  else runSpeak();
 }
 function rateSegHTML(){ return '<button type="button" data-rate="1" class="'+(rate===1?'on':'')+'" aria-pressed="'+(rate===1?'true':'false')+'">보통 1.0x</button>'+'<button type="button" data-rate="0.75" class="'+(rate===0.75?'on':'')+'" aria-pressed="'+(rate===0.75?'true':'false')+'">천천히 0.75x</button>'; }
 function setRate(r, skipSave){
