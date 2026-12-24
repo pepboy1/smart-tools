@@ -536,10 +536,18 @@ function pickVoice(key){
 }
 function clearSpeaking(){ var els=document.querySelectorAll('.spk.speaking'); for(var i=0;i<els.length;i++) els[i].classList.remove('speaking'); }
 function markSpeaking(btn){ clearSpeaking(); if(btn) btn.classList.add('speaking'); }
-function stopSpeech(){ speakSeq++; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } if(synth){ try{ synth.cancel(); }catch(e){} } clearSpeaking(); }
-function doSpeak(langKey, text, btn){
+var curAudio=null, audioTimer=null;
+function stopAudio(){
+  if(audioTimer){ clearTimeout(audioTimer); audioTimer=null; }
+  if(curAudio){
+    var a=curAudio; curAudio=null;
+    try{ a.onplaying=a.onended=a.onerror=a.onloadedmetadata=null; a.pause(); }catch(e){}
+  }
+}
+function stopSpeech(){ speakSeq++; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } stopAudio(); if(synth){ try{ synth.cancel(); }catch(e){} } clearSpeaking(); }
+function speakSynth(langKey, text, btn, seq){
   if(!synth || !text){ toast('이 브라우저에서는 음성 재생을 지원하지 않아요. 크롬 등으로 열어 보세요.'); clearSpeaking(); return; }
-  var seq=++speakSeq;
+  if(seq==null) seq=++speakSeq;
   if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; }
   var wasSpeaking=false;
   try{ wasSpeaking=!!(synth.speaking || synth.pending); }catch(e){}
@@ -569,12 +577,58 @@ function doSpeak(langKey, text, btn){
   if(wasSpeaking) setTimeout(runSpeak, 50);
   else runSpeak();
 }
+/* MP3가 있는 버튼(data-audio)은 <audio> 재생을 최우선으로 시도하고,
+   로드·재생에 실패할 때만 기존 speechSynthesis로 폴백한다.
+   (한자 사전 시트 등 MP3가 없는 버튼은 data-audio가 없어 바로 speechSynthesis 사용) */
+function doSpeak(langKey, text, btn){
+  var src=(btn && btn.getAttribute) ? (btn.getAttribute('data-audio')||'') : '';
+  if(src){
+    var seq=++speakSeq;
+    if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; }
+    stopAudio();
+    if(synth){ try{ synth.cancel(); }catch(e){} }
+    clearSpeaking();
+    var a=null;
+    try{ a=new Audio(src); }catch(e){ a=null; }
+    if(a && typeof a.play==='function'){
+      var started=false, fellBack=false;
+      curAudio=a;
+      try{ a.defaultPlaybackRate=rate; a.playbackRate=rate; }catch(e){}
+      a.onloadedmetadata=function(){ if(seq!==speakSeq) return; try{ a.playbackRate=rate; }catch(e){} };
+      a.onplaying=function(){ if(seq!==speakSeq) return; started=true; if(audioTimer){ clearTimeout(audioTimer); audioTimer=null; } markSpeaking(btn); };
+      a.onended=function(){ if(seq!==speakSeq) return; stopAudio(); clearSpeaking(); };
+      a.onerror=function(){ if(seq!==speakSeq || fellBack) return; fellBack=true; stopAudio(); speakSynth(langKey, text, btn, seq); };
+      markSpeaking(btn);
+      audioTimer=setTimeout(function(){
+        audioTimer=null;
+        if(seq!==speakSeq || started || fellBack) return;
+        fellBack=true;
+        stopAudio(); clearSpeaking(); speakSynth(langKey, text, btn, seq);
+      }, 5000);
+      var pr;
+      try{ pr=a.play(); }catch(e){ if(fellBack) return; fellBack=true; stopAudio(); clearSpeaking(); speakSynth(langKey, text, btn, seq); return; }
+      if(pr && typeof pr.then==='function'){
+        pr.then(function(){ if(seq!==speakSeq) return; started=true; try{ a.playbackRate=rate; }catch(e){} markSpeaking(btn); })
+          .catch(function(err){
+            if(seq!==speakSeq || fellBack) return;
+            var nm=(err && err.name)||'';
+            if(nm==='AbortError') return;
+            fellBack=true;
+            stopAudio(); clearSpeaking(); speakSynth(langKey, text, btn, seq);
+          });
+      }
+      return;
+    }
+  }
+  speakSynth(langKey, text, btn, ++speakSeq);
+}
 function rateSegHTML(){ return '<button type="button" data-rate="1" class="'+(rate===1?'on':'')+'" aria-pressed="'+(rate===1?'true':'false')+'">보통 1.0x</button>'+'<button type="button" data-rate="0.75" class="'+(rate===0.75?'on':'')+'" aria-pressed="'+(rate===0.75?'true':'false')+'">천천히 0.75x</button>'; }
 function setRate(r, skipSave){
   rate=(parseFloat(r)===0.75)?0.75:1;
   if(!skipSave){ try{ LS.setItem('hl_rate',String(rate)); }catch(e){} }
   var bs=document.querySelectorAll('[data-rate]');
   for(var i=0;i<bs.length;i++){ var on=(parseFloat(bs[i].getAttribute('data-rate'))===rate); bs[i].classList.toggle('on',on); bs[i].setAttribute('aria-pressed',on?'true':'false'); }
+  if(curAudio){ try{ curAudio.playbackRate=rate; }catch(e){} }
 }
 if(synth){
   refreshVoices();
@@ -683,9 +737,9 @@ function wordCardHTML(s){
   h+='</div>';
   if(s.type!=='false') h+='<p class="wcommon">뜻 · <b>'+esc(s.ko[2])+'</b></p>';
   h+='<div class="wspk">'
-   +'<button class="spk mini ko" type="button" data-lang="ko" data-speak="'+esc(s.ko[1]||s.ko[0])+'" aria-label="한국어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.ko[1]||s.ko[0])+'</span></button>'
-   +'<button class="spk mini zh" type="button" data-lang="zh" data-speak="'+esc(s.zh[0])+'" aria-label="중국어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.zh[1])+'</span></button>'
-   +'<button class="spk mini ja" type="button" data-lang="ja" data-speak="'+esc(s.ja[1]||s.ja[0])+'" aria-label="일본어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.ja[1]||s.ja[0])+'</span></button>'
+   +'<button class="spk mini ko" type="button" data-lang="ko" data-speak="'+esc(s.ko[1]||s.ko[0])+'" data-audio="./audio/'+s.id+'_ko.mp3" aria-label="한국어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.ko[1]||s.ko[0])+'</span></button>'
+   +'<button class="spk mini zh" type="button" data-lang="zh" data-speak="'+esc(s.zh[0])+'" data-audio="./audio/'+s.id+'_zh.mp3" aria-label="중국어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.zh[1])+'</span></button>'
+   +'<button class="spk mini ja" type="button" data-lang="ja" data-speak="'+esc(s.ja[1]||s.ja[0])+'" data-audio="./audio/'+s.id+'_ja.mp3" aria-label="일본어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.ja[1]||s.ja[0])+'</span></button>'
    +'</div>';
   h+='<p class="wtip"><b>💡</b> '+esc(s.tip)+'</p>';
   if(s.chars.length) h+='<div class="wchars"><span class="wlbl">글자 사전</span>'+s.chars.map(function(c){ return '<button class="cchip han" type="button" data-char="'+c+'" aria-label="'+c+' 한자 사전에서 보기">'+c+'</button>'; }).join('')+'</div>';

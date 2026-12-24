@@ -491,19 +491,68 @@ const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"
     for (var i = 0; i < list.length; i++) { if (list[i].localService) return list[i]; }
     return list[0];
   }
+  var currentAudio = null;
+  var audioTimer = null;
+  var speakSeq = 0;
+  function stopAudio() {
+    if (audioTimer) { clearTimeout(audioTimer); audioTimer = null; }
+    if (currentAudio) { var a = currentAudio; currentAudio = null; try { a.onplaying = a.onended = a.onerror = a.onloadedmetadata = null; a.pause(); } catch (e) {} }
+  }
   function stopSpeak() {
+    speakSeq++;
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    stopAudio();
     if (currentBtn) currentBtn.classList.remove("speaking");
     currentBtn = null;
     if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
   }
   var UNSUPPORTED_MSG = "이 기기 브라우저는 해당 언어 음성을 지원하지 않아요";
-  function speak(lang, text, btn) {
-    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { toast("이 브라우저에서는 음성 재생을 지원하지 않아요. 크롬 등으로 열어 보세요."); return; }
+  /* 카드·상세 시트·퀴즈 해설의 🔊 버튼: ./audio/{id}_{lang}.mp3 를 <audio>로 최우선 재생.
+     MP3 로드·재생에 실패할 때만 기존 speechSynthesis로 폴백한다. */
+  function speak(lang, text, btn, audioId) {
     if (btn && currentBtn === btn && btn.classList.contains("speaking")) { stopSpeak(); return; }
+    if (audioId) {
+      var src = "./audio/" + audioId + ".mp3";
+      var a = null;
+      try { a = new Audio(src); } catch (e) { a = null; }
+      if (a && typeof a.play === "function") {
+        stopSpeak();
+        var seq = speakSeq;
+        var started = false;
+        var r = state.rate === 0.75 ? 0.75 : 1;
+        currentAudio = a;
+        if (btn) { btn.classList.add("speaking"); currentBtn = btn; }
+        try { a.defaultPlaybackRate = r; a.playbackRate = r; } catch (e) {}
+        a.onloadedmetadata = function () { if (seq !== speakSeq) return; try { a.playbackRate = state.rate === 0.75 ? 0.75 : 1; } catch (e) {} };
+        a.onplaying = function () { if (seq !== speakSeq) return; started = true; if (audioTimer) { clearTimeout(audioTimer); audioTimer = null; } if (btn) { btn.classList.add("speaking"); currentBtn = btn; } };
+        a.onended = function () { if (seq !== speakSeq) return; stopAudio(); if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } };
+        a.onerror = function () { if (seq !== speakSeq) return; stopAudio(); if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } speakSynth(lang, text, btn); };
+        audioTimer = setTimeout(function () {
+          audioTimer = null;
+          if (seq !== speakSeq || started) return;
+          stopAudio(); if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } speakSynth(lang, text, btn);
+        }, 5000);
+        var pr;
+        try { pr = a.play(); } catch (e) { stopAudio(); if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } speakSynth(lang, text, btn); return; }
+        if (pr && typeof pr.then === "function") {
+          pr.then(function () { if (seq !== speakSeq) return; started = true; try { a.playbackRate = state.rate === 0.75 ? 0.75 : 1; } catch (e) {} if (btn) { btn.classList.add("speaking"); currentBtn = btn; } })
+            .catch(function (err) {
+              if (seq !== speakSeq) return;
+              if (err && err.name === "AbortError") return;
+              stopAudio(); if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } speakSynth(lang, text, btn);
+            });
+        }
+        return;
+      }
+    }
+    speakSynth(lang, text, btn);
+  }
+  function speakSynth(lang, text, btn) {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { toast("이 브라우저에서는 음성 재생을 지원하지 않아요. 크롬 등으로 열어 보세요."); return; }
     var wasSpeaking = false;
     try { wasSpeaking = !!(speechSynthesis.speaking || speechSynthesis.pending); } catch (e) {}
     stopSpeak();
+    var seq = speakSeq;
     var code = LANG_CODE[lang];
     loadVoices();
     var v = pickVoice(code);
@@ -513,9 +562,10 @@ const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"
     u.rate = state.rate === 0.75 ? 0.75 : 1;
     u.pitch = 1;
     if (v) u.voice = v;
-    u.onstart = function () { if (btn) { btn.classList.add("speaking"); currentBtn = btn; } };
-    u.onend = function () { if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } };
+    u.onstart = function () { if (seq !== speakSeq) return; if (btn) { btn.classList.add("speaking"); currentBtn = btn; } };
+    u.onend = function () { if (seq !== speakSeq) return; if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } };
     u.onerror = function (ev) {
+      if (seq !== speakSeq) return;
       if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
       if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); }
       var err = ev && ev.error;
@@ -523,8 +573,9 @@ const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"
     };
     if (btn) { btn.classList.add("speaking"); currentBtn = btn; }
     var runSpeak = function () {
+      if (seq !== speakSeq) return;
       try { if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } toast(UNSUPPORTED_MSG); return; }
-      speakTimer = setTimeout(function () { if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } }, 3500);
+      speakTimer = setTimeout(function () { if (seq !== speakSeq) return; if (currentBtn === btn) { currentBtn = null; if (btn) btn.classList.remove("speaking"); } }, 3500);
     };
     if (wasSpeaking) setTimeout(runSpeak, 50);
     else runSpeak();
@@ -546,6 +597,7 @@ const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"
     b.addEventListener("click", function () {
       var v = Number(b.dataset.rate) === 0.75 ? 0.75 : 1;
       state.rate = v; writeLS(LS_RATE, v); paintRate();
+      if (currentAudio) { try { currentAudio.playbackRate = v; } catch (e) {} }
       toast(v === 0.75 ? "듣기 속도를 0.75x 천천히로 바꿨어요" : "듣기 속도를 1.0x 보통으로 바꿨어요");
     });
   });
@@ -584,7 +636,7 @@ const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"
           '<div class="rline"><span class="rword">' + esc(e.w) + "</span>" + pill + "</div>" +
           (opts.pron === false ? "" : '<span class="rpron">' + esc(e.p) + "</span>") +
         "</div>" +
-        '<button type="button" class="speak" data-speak="' + lg + '" data-text="' + esc(e.w) + '" aria-label="' + LANG_NAME[lg] + " " + esc(e.w) + ' 듣기" title="듣기">🔊</button>' +
+        '<button type="button" class="speak" data-speak="' + lg + '" data-text="' + esc(e.w) + '" data-audio="' + r.id + "_" + lg + '" aria-label="' + LANG_NAME[lg] + " " + esc(e.w) + ' 듣기" title="듣기">🔊</button>' +
       "</div>";
     }
     return html;
@@ -737,7 +789,7 @@ const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"
         var e = r.w[lg];
         return '<div class="trap-item"><span class="lg lg-' + lg + '">' + lg.toUpperCase() + "</span>" +
           '<div class="trap-txt">' + LANG_NAME[lg] + ' <span class="rword">' + esc(e.w) + "</span> → <b>" + esc(e.m) + "</b></div>" +
-          '<button type="button" class="speak" data-speak="' + lg + '" data-text="' + esc(e.w) + '" aria-label="' + LANG_NAME[lg] + " " + esc(e.w) + ' 듣기">🔊</button></div>';
+          '<button type="button" class="speak" data-speak="' + lg + '" data-text="' + esc(e.w) + '" data-audio="' + r.id + "_" + lg + '" aria-label="' + LANG_NAME[lg] + " " + esc(e.w) + ' 듣기">🔊</button></div>';
       }).join("");
       $("sTrap").innerHTML = '<h3>⚠️ 함정 포인트 — 이 언어에서는 뜻이 달라요</h3>' + items;
       $("sTrap").hidden = false;
@@ -782,7 +834,7 @@ const DATA = [{"id":"telephone","type":"cog","cat":"daily","ko":"전화","tip":"
     if (!sp) return;
     ev.preventDefault();
     ev.stopPropagation();
-    speak(sp.dataset.speak, sp.dataset.text, sp);
+    speak(sp.dataset.speak, sp.dataset.text, sp, sp.dataset.audio || "");
   }, true);
 
   /* =====================================================================
