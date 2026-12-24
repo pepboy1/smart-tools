@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>한·중·일 한자 랩 — 발음 듣기·간체자·신자체 비교 | 스마트 도구</title>
-<meta name="description" content="한 글자로 한국 훈음, 중국 간체·병음, 일본 신자체·음훈독을 비교하고 소리 버튼으로 각 독음을 들어 보는 무료 한자 학습 웹앱. 60자 비교 카드, 비교 퀴즈, 따라쓰기까지.">
+<title>한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,500자 사전 | 스마트 도구</title>
+<meta name="description" content="상황별 단어를 한국·중국·일본 3개국 말로 비교하는 무료 한자 학습 웹앱. 동형동의·동형이의(함정)·이형동의로 나눠 보고, 1,500자 한자 사전·비교 퀴즈·따라쓰기까지. 소리 버튼으로 각국 독음을 들어 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="스마트 도구 · 한·중·일 한자 랩">
-<meta property="og:title" content="한·중·일 한자 랩 — 발음 듣기·간체자·신자체 비교">
-<meta property="og:description" content="한 글자로 한국 훈음·중국 간체·병음·일본 신자체·음훈독을 비교하고, 소리 버튼으로 각 독음을 들어 보세요.">
+<meta property="og:title" content="한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,500자 사전">
+<meta property="og:description" content="상황별 단어를 3개국 말로 비교하고, 같은 한자인데 뜻이 다른 함정 카드까지 골라 들어 보세요. 1,500자 사전·퀴즈·따라쓰기 포함.">
 <meta property="og:url" content="https://pepboy1.github.io/smart-tools/hanja-lab/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="한·중·일 한자 랩 — 발음 듣기·간체자·신자체 비교">
-<meta name="twitter:description" content="한 글자로 한국 훈음·중국 간체·병음·일본 신자체·음훈독을 비교하고, 소리 버튼으로 각 독음을 들어 보세요.">
+<meta name="twitter:title" content="한·중·일 한자 랩 v2 — 상황별 3국 단어 비교 · 1,500자 사전">
+<meta name="twitter:description" content="상황별 단어를 3개국 말로 비교하고, 동형이의 함정 카드까지 골라 들어 보세요.">
 <link rel="canonical" href="https://pepboy1.github.io/smart-tools/hanja-lab/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161d29'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='42' font-weight='700' fill='%23f4f1ea' font-family='serif'%3E漢%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -25,8 +25,8 @@
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0e131b" media="(prefers-color-scheme:dark)">
 <style>
-:root{color-scheme:light dark;--bg:#f4f1ea;--bg2:#e9e5db;--card:#fffdf8;--ink:#161d29;--sub:#47536a;--faint:#737e90;--line:#d6d0c1;--line2:#e7e2d7;--k:#335c9c;--z:#c24b3a;--j:#2f7d6e;--kt:rgba(51,92,156,.10);--zt:rgba(194,75,58,.11);--jt:rgba(47,125,110,.11);--shadow:0 12px 28px -24px rgba(22,29,41,.5);--ok:#237a49;--bad:#b3372b;--okt:rgba(35,122,73,.12);--badt:rgba(179,55,43,.12)}
-@media (prefers-color-scheme:dark){:root{--bg:#0e131b;--bg2:#151c27;--card:#17212e;--ink:#eef1f6;--sub:#aab5c6;--faint:#7f8b9e;--line:#2c3a4c;--line2:#222d3d;--k:#8db0ec;--z:#f09685;--j:#76cbb9;--kt:rgba(141,176,236,.14);--zt:rgba(240,150,133,.14);--jt:rgba(118,203,185,.14);--shadow:0 12px 28px -24px rgba(0,0,0,.85);--ok:#6fcb92;--bad:#f29a8c;--okt:rgba(111,203,146,.15);--badt:rgba(242,154,140,.15)}}
+:root{color-scheme:light dark;--bg:#f4f1ea;--bg2:#e9e5db;--card:#fffdf8;--ink:#161d29;--sub:#47536a;--faint:#737e90;--line:#d6d0c1;--line2:#e7e2d7;--k:#335c9c;--z:#c24b3a;--j:#2f7d6e;--kt:rgba(51,92,156,.10);--zt:rgba(194,75,58,.11);--jt:rgba(47,125,110,.11);--shadow:0 12px 28px -24px rgba(22,29,41,.5);--ok:#237a49;--bad:#b3372b;--okt:rgba(35,122,73,.12);--badt:rgba(179,55,43,.12);--warn:#a35a00;--warnt:rgba(214,140,30,.16)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e131b;--bg2:#151c27;--card:#17212e;--ink:#eef1f6;--sub:#aab5c6;--faint:#7f8b9e;--line:#2c3a4c;--line2:#222d3d;--k:#8db0ec;--z:#f09685;--j:#76cbb9;--kt:rgba(141,176,236,.14);--zt:rgba(240,150,133,.14);--jt:rgba(118,203,185,.14);--shadow:0 12px 28px -24px rgba(0,0,0,.85);--ok:#6fcb92;--bad:#f29a8c;--okt:rgba(111,203,146,.15);--badt:rgba(242,154,140,.15);--warn:#f2b45e;--warnt:rgba(242,180,94,.14)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 [hidden]{display:none!important}
@@ -40,10 +40,10 @@ button{font:inherit;color:inherit}
 .wrap{max-width:480px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;min-width:0}
 .hd{display:flex;gap:12px;align-items:flex-start;padding:2px 2px 0}
 .mark{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:26px}
-h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;letter-spacing:-.02em}
+h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:24px;line-height:1.25;letter-spacing:-.02em}
 .lead{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--sub)}
-.tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 0;background:var(--bg)}
-.tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:13.5px;font-weight:700;min-height:44px;border-radius:12px;cursor:pointer;padding:0 2px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 0;background:var(--bg)}
+.tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:12px;font-weight:700;min-height:46px;border-radius:12px;cursor:pointer;padding:2px 1px;line-height:1.2;white-space:normal;word-break:keep-all;transition:background .15s,color .15s,border-color .15s}
 .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tab:active{transform:scale(.98)}
 .panel{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -52,9 +52,18 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
 .search input::placeholder{color:var(--faint)}
 .clr{appearance:none;border:0;background:var(--bg2);color:var(--sub);width:44px;height:44px;border-radius:999px;cursor:pointer;font-size:13px;flex:0 0 auto}
 .chips{display:flex;flex-wrap:wrap;gap:7px;padding:1px 1px 2px}
-.chip{appearance:none;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:13.5px;font-weight:600;min-height:44px;padding:0 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:5px}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{appearance:none;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:13px;font-weight:600;min-height:44px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .n{font-size:11.5px;font-weight:700;opacity:.7;margin-left:3px}
+.chip.ty.same.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.ty.false.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.chip.ty.diff.on{background:var(--k);border-color:var(--k);color:#fff}
 .count{margin:0;font-size:13px;color:var(--faint);padding:0 2px}
+.rowsel{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:0 2px}
+.rowsel label{font-size:13px;color:var(--sub);font-weight:700}
+.rowsel select{font:inherit;font-size:14px;font-weight:700;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
 .grid{display:flex;flex-direction:column;gap:10px}
 .card{display:block;width:100%;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:12px 12px 10px;box-shadow:var(--shadow);min-width:0}
 .card-main{appearance:none;display:block;width:100%;text-align:left;background:transparent;border:0;padding:0;color:inherit;cursor:pointer;min-width:0}
@@ -79,27 +88,63 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
 .z .bdg,.bdg.z{background:var(--z)}
 .j .bdg,.bdg.j{background:var(--j)}
 .tch{font-size:31px}
-.c-rd{display:flex;justify-content:flex-end;gap:12px;margin-top:7px;font-size:12.5px;color:var(--sub)}
 .empty{margin:8px 0;padding:22px 16px;text-align:center;font-size:14.5px;color:var(--sub);border:1px dashed var(--line);border-radius:16px}
 .ft{margin-top:6px;font-size:12.5px;color:var(--faint);text-align:center;line-height:1.6}
-/* quiz */
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mode{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;min-height:60px}
-.mode b{display:block;font-size:15px}
-.mode small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
-.mode.on{border-color:var(--ink);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--ink)}
+/* word cards */
+.wcard{display:flex;flex-direction:column;gap:8px;padding:12px}
+.wcard.flash{outline:3px solid var(--ink);outline-offset:1px}
+.wtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ty{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;line-height:1.4}
+.ty.same{background:var(--okt);color:var(--ok)}
+.ty.false{background:var(--badt);color:var(--bad)}
+.ty.diff{background:var(--kt);color:var(--k)}
+.wst{display:flex;gap:4px}
+.wst i{font-style:normal;font-size:12px;font-weight:800;padding:3px 7px;border-radius:999px}
+.warnbar{margin:0;font-size:12.5px;font-weight:700;color:var(--bad);background:var(--badt);border-radius:10px;padding:6px 9px;line-height:1.4}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wcol{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:13px;padding:7px 4px 8px;min-width:0;text-align:center}
+.wcol.k{background:var(--kt)}
+.wcol.z{background:var(--zt)}
+.wcol.j{background:var(--jt)}
+.ww{line-height:1.15;letter-spacing:-.01em}
+.ww.s1{font-size:26px}.ww.s2{font-size:22px}.ww.s3{font-size:18px}.ww.s4{font-size:15px}.ww.s5{font-size:13px}.ww.s6{font-size:11.5px}
+.wread{font-size:12.5px;color:var(--sub);line-height:1.3;min-height:16px}
+.wm{font-size:11.5px;color:var(--faint);line-height:1.35}
+.wm.emph{font-size:12px;font-weight:800;color:var(--ink);background:var(--card);border-radius:8px;padding:2px 5px;line-height:1.35}
+.wcommon{margin:0;text-align:center;font-size:13px;color:var(--sub)}
+.wcommon b{color:var(--ink);font-weight:800}
+.wspk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wtip{margin:0;font-size:13px;color:var(--sub);line-height:1.5;background:var(--bg2);border-radius:10px;padding:7px 9px}
+.wtip b{font-style:normal}
+.wchars{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wlbl{font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.04em}
+.cchip{appearance:none;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer;padding:0 8px;color:var(--ink)}
+.cchip:active{transform:scale(.97)}
+.wacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:48px;padding:0 14px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.btn.sm{min-height:44px;font-size:14px;padding:0 8px}
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:active{transform:scale(.985)}
 .btn[disabled]{opacity:.5}
+.btn.on{background:var(--okt);border-color:var(--ok);color:var(--ok)}
+.btn.star.on{background:var(--zt);border-color:var(--z);color:var(--z)}
+.more{width:100%}
+/* quiz */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;min-height:64px}
+.mode b{display:block;font-size:15px}
+.mode small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.mode.on{border-color:var(--ink);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--ink)}
 .qbox{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
 .q-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--faint)}
 .q-tag{font-weight:700;color:var(--sub);background:var(--bg2);border-radius:999px;padding:3px 10px}
 .q-label{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
-.q-big{font-size:74px;text-align:center;padding:2px 0 4px}
+.q-big{font-size:64px;text-align:center;padding:2px 0 4px}
+.q-big.word{font-size:52px}
 .q-text{margin:0;font-size:17px;font-weight:700;text-align:center;line-height:1.45}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:2px}
 .opt{appearance:none;border:1px solid var(--line);background:var(--bg);border-radius:14px;min-height:54px;padding:6px 12px;font-size:18px;font-weight:700;cursor:pointer;color:var(--ink);letter-spacing:.01em}
+.opt.txt{font-size:15.5px;text-align:left;line-height:1.4;min-height:50px;padding:8px 12px}
 .opt.hanopt{font-family:Hahmlet,"Noto Serif CJK KR","Noto Serif KR",Georgia,serif;font-size:30px;font-weight:700}
 .opt:active{transform:scale(.99)}
 .opt[disabled]{cursor:default;opacity:.72}
@@ -159,6 +204,7 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
 .bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--k);transition:width .3s}
 .bar i.z{background:var(--z)}
 .bar i.j{background:var(--j)}
+.bar i.ok{background:var(--ok)}
 .ssub{margin:0;font-size:12.5px;color:var(--faint)}
 .sh{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
 .sh b{font-size:14.5px;font-weight:700}
@@ -169,6 +215,7 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
 .bk .han{font-size:22px}
 .bk small{font-size:12px;color:var(--sub)}
 .bk.sm{min-height:44px;padding:3px 8px}
+.bk .han.w{font-size:16px}
 .ql{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .qtag{font-size:12.5px;font-weight:700;background:var(--bg2);border-radius:999px;padding:3px 10px;color:var(--sub)}
 .ql b{font-size:20px;font-family:Hahmlet,Georgia,serif}
@@ -200,8 +247,11 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
 .wl small{font-size:12.5px;color:var(--sub);font-weight:500}
 .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:sticky;bottom:-4px;padding-top:4px;background:var(--card)}
 .acts .btn{min-height:46px;font-size:14px;padding:0 6px}
-.acts .btn.on{background:var(--okt);border-color:var(--ok);color:var(--ok)}
-.acts .btn.on.star{background:var(--zt);border-color:var(--z);color:var(--z)}
+.sec-t{margin:4px 2px 0;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--sub)}
+.rel{display:flex;flex-direction:column;gap:6px}
+.relbtn{appearance:none;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 10px;cursor:pointer;min-height:44px;color:var(--ink)}
+.relbtn b{font-size:13.5px}
+.relbtn small{font-size:12px;color:var(--sub);line-height:1.4}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:18px;font-size:13.5px;font-weight:600;z-index:80;white-space:normal;text-align:center;line-height:1.45;max-width:calc(100vw - 32px)}
 /* pronunciation */
 .crumb{margin:0;padding:2px 2px 0;font-size:13px;line-height:1.4}
@@ -233,6 +283,7 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
 .visit-counter[hidden]{display:none}
 .visit-counter .vc-dot{width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--j);flex:0 0 auto}
 .visit-counter b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.loadbox{margin:16px 0;padding:20px 16px;text-align:center;font-size:14.5px;color:var(--sub);border:1px dashed var(--line);border-radius:16px;display:flex;flex-direction:column;gap:10px;align-items:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -243,51 +294,83 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
     <span class="mark han" aria-hidden="true">漢</span>
     <div>
       <h1>한·중·일 한자 랩</h1>
-      <p class="lead">한 글자로 한국 훈음 · 중국 간체·병음 · 일본 신자체·음훈독을 한눈에 비교해요.</p>
+      <p class="lead">상황별 단어를 3개국 말로 비교하고, 같은 한자인데 뜻이 다른 함정까지 골라 들어 보세요.</p>
     </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="한자 랩 메뉴">
-    <button class="tab on" id="tabExplore" type="button" role="tab" aria-selected="true">탐색</button>
-    <button class="tab" id="tabQuiz" type="button" role="tab" aria-selected="false">비교 퀴즈</button>
-    <button class="tab" id="tabWrite" type="button" role="tab" aria-selected="false">따라쓰기</button>
-    <button class="tab" id="tabStats" type="button" role="tab" aria-selected="false">학습 현황</button>
+    <button class="tab on" id="tabWords" type="button" role="tab" aria-selected="true">상황별<br>단어</button>
+    <button class="tab" id="tabDict" type="button" role="tab" aria-selected="false">한자<br>사전</button>
+    <button class="tab" id="tabQuiz" type="button" role="tab" aria-selected="false">비교<br>퀴즈</button>
+    <button class="tab" id="tabWrite" type="button" role="tab" aria-selected="false">따라<br>쓰기</button>
+    <button class="tab" id="tabStats" type="button" role="tab" aria-selected="false">학습<br>현황</button>
   </nav>
 
   <main>
-    <section class="panel" id="panelExplore" role="tabpanel">
+    <!-- ============ 1. 상황별 단어 ============ -->
+    <section class="panel" id="panelWords" role="tabpanel">
       <div class="spkbar">
-        <span class="spkbar-lab">🔊 독음 듣기 속도</span>
+        <span class="spkbar-lab">🔊 단어 듣기 속도</span>
         <div class="seg" role="group" aria-label="발음 속도" data-rate-group>
           <button type="button" data-rate="1" class="on" aria-pressed="true">보통 1.0x</button>
           <button type="button" data-rate="0.75" aria-pressed="false">천천히 0.75x</button>
         </div>
       </div>
+      <div class="chips scroll" id="catChips" role="tablist" aria-label="상황별 학습 코스"></div>
+      <div class="chips" id="typeChips" role="group" aria-label="비교 유형"></div>
+      <p class="count" id="wCount"></p>
+      <div class="grid" id="wGrid">
+        <div class="loadbox" id="wLoading">단어 데이터를 불러오는 중…</div>
+      </div>
+      <p class="empty" id="wEmpty" hidden>조건에 맞는 단어가 없어요. 다른 유형을 골라 보세요.</p>
+      <button class="btn more" id="wMore" type="button" hidden>더 보기</button>
+    </section>
+
+    <!-- ============ 2. 한자 사전 ============ -->
+    <section class="panel" id="panelDict" role="tabpanel" hidden>
       <div class="search">
         <input id="q" type="search" placeholder="한글 음·뜻, 한자, 병음, 가나 검색" autocomplete="off" enterkeyhint="search" aria-label="한자 검색">
         <button class="clr" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
       </div>
       <div class="chips" id="chips">
         <button class="chip on" type="button" data-f="all">전체</button>
-        <button class="chip" type="button" data-f="simp">형태 다름(간체)</button>
-        <button class="chip" type="button" data-f="ja">형태 다름(신자체)</button>
+        <button class="chip" type="button" data-f="simp">간체 다름</button>
+        <button class="chip" type="button" data-f="ja">신자체 다름</button>
         <button class="chip" type="button" data-f="tri">3국 다름</button>
         <button class="chip" type="button" data-f="un">미학습</button>
         <button class="chip" type="button" data-f="bk">북마크</button>
       </div>
+      <div class="rowsel">
+        <label for="dLv">급수</label>
+        <select id="dLv" aria-label="급수 선택">
+          <option value="all">전체 급수</option>
+          <option value="8급">8급</option>
+          <option value="7급Ⅱ">7급Ⅱ</option>
+          <option value="7급">7급</option>
+          <option value="6급Ⅱ">6급Ⅱ</option>
+          <option value="6급">6급</option>
+          <option value="5급Ⅱ">5급Ⅱ</option>
+          <option value="5급">5급</option>
+          <option value="4급Ⅱ">4급Ⅱ</option>
+          <option value="4급">4급</option>
+          <option value="3급Ⅱ">3급Ⅱ</option>
+        </select>
+      </div>
       <p class="count" id="count"></p>
       <div class="grid" id="grid"></div>
       <p class="empty" id="empty" hidden>조건에 맞는 글자가 없어요. 검색어나 필터를 바꿔 보세요.</p>
+      <button class="btn more" id="dMore" type="button" hidden>더 보기</button>
     </section>
 
+    <!-- ============ 3. 비교 퀴즈 ============ -->
     <section class="panel" id="panelQuiz" role="tabpanel" hidden>
       <div id="qSetup">
         <p class="q-label">비교 퀴즈 · 5문항 4지선다</p>
         <div class="modes" id="modes">
-          <button class="mode on" type="button" data-m="simp"><b>간체자 맞히기</b><small>한국 정자 → 중국 간체자</small></button>
-          <button class="mode" type="button" data-m="py"><b>중국어 병음</b><small>한자 → 성조 병음</small></button>
+          <button class="mode on" type="button" data-m="trap"><b>단어 함정 ⚠️</b><small>동형이의 — 나라마다 다른 뜻</small></button>
+          <button class="mode" type="button" data-m="simp"><b>간체자 맞히기</b><small>한국 정자 → 중국 간체자</small></button>
+          <button class="mode" type="button" data-m="py"><b>병음 맞히기</b><small>한자 → 중국어 성조 병음</small></button>
           <button class="mode" type="button" data-m="on"><b>일본어 음독</b><small>한자 → 카타카나 음독</small></button>
-          <button class="mode" type="button" data-m="mix"><b>뜻·훈음 혼합</b><small>뜻·훈음 또는 3국 단어 → 한자</small></button>
         </div>
         <button class="btn primary" id="quizStart" type="button" style="width:100%;margin-top:10px">5문항 시작</button>
       </div>
@@ -302,7 +385,12 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
       <div class="q-result" id="qResult" hidden></div>
     </section>
 
+    <!-- ============ 4. 따라쓰기 ============ -->
     <section class="panel" id="panelWrite" role="tabpanel" hidden>
+      <div class="rowsel">
+        <label for="wJump">글자 고르기</label>
+        <select id="wJump" aria-label="따라쓰기 글자 선택"></select>
+      </div>
       <div class="wstrip" id="wStrip" aria-label="글자 고르기"></div>
       <div class="whead"><b id="wTitle"></b><span id="wMeta"></span></div>
       <div class="wtabs" id="wTabs">
@@ -324,11 +412,17 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
       </div>
     </section>
 
+    <!-- ============ 5. 학습 현황 ============ -->
     <section class="panel" id="panelStats" role="tabpanel" hidden>
       <div class="sbox">
-        <div class="srow"><span>전체 60자 암기율</span><b id="stAllP">0%</b></div>
+        <div class="srow"><span>상황별 단어 마스터율</span><b id="stWordP">0%</b></div>
+        <div class="bar"><i class="ok" id="stWordB"></i></div>
+        <p class="ssub" id="stWordN"></p>
+      </div>
+      <div class="sbox">
+        <div class="srow"><span>한자 전체 암기율</span><b id="stAllP">0%</b></div>
         <div class="bar"><i id="stAllB"></i></div>
-        <p class="ssub" id="stAllN">0 / 60자</p>
+        <p class="ssub" id="stAllN"></p>
       </div>
       <div class="sbox">
         <div class="srow"><span>간체자 다름 마스터율</span><b id="stSdP">0%</b></div>
@@ -341,7 +435,11 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
         <p class="ssub" id="stJdN"></p>
       </div>
       <div class="sbox">
-        <div class="sh"><b>북마크 모음</b><small id="stBkN"></small></div>
+        <div class="sh"><b>북마크한 단어</b><small id="stWBkN"></small></div>
+        <div id="stWBk"></div>
+      </div>
+      <div class="sbox">
+        <div class="sh"><b>북마크한 한자</b><small id="stBkN"></small></div>
         <div id="stBk"></div>
       </div>
       <div class="sbox">
@@ -350,7 +448,7 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
       </div>
       <div class="rbox" id="resetBoxWrap">
         <p>학습 데이터 초기화</p>
-        <button class="btn" id="resetBtn" type="button" style="width:100%">배운 표시·북마크·퀴즈 기록 지우기</button>
+        <button class="btn" id="resetBtn" type="button" style="width:100%">단어·한자 표시, 북마크, 퀴즈 기록 지우기</button>
         <div id="resetChk" hidden>
           <p style="font-size:13.5px;font-weight:600;color:var(--sub)">정말 지울까요? 이 기기에 저장된 암기 표시, 북마크, 최근 퀴즈 기록이 모두 사라져요.</p>
           <div class="rbtns">
@@ -378,30 +476,26 @@ h1{margin:0;font-family:Hahmlet,Georgia,serif;font-size:25px;line-height:1.25;le
 <script>
 (function(){
 'use strict';
-var D=[["學","배울","학","子",16,"学","xué","学习 xuéxí|学校 xuéxiào","学","ガク","まな.ぶ","学校 がっこう|学ぶ まなぶ","학교(學校)|학문(學問)","한국 '학'과 일본 '가쿠'는 한 뿌리, 중국어 xué는 2성."],["國","나라","국","囗",11,"国","guó","中国 Zhōngguó|国家 guójiā","国","コク","くに","国 くに|外国 がいこく","국가(國家)|국민(國民)","'국'·'こく'·guó(2성)가 닮음. 일본어 国은 くに라 읽기도."],["體","몸","체","骨",22,"体","tǐ","身体 shēntǐ|体育 tǐyù","体","タイ","からだ","体 からだ|体育 たいいく","신체(身體)|체육(體育)","한국 '체'와 일본 タイ는 같은 계열, 중국 体 tǐ는 3성."],["廣","넓을","광","广",15,"广","guǎng","广场 guǎngchǎng|广告 guǎnggào","広","コウ","ひろ.い","広い ひろい|広場 ひろば","광장(廣場)|광고(廣告)","광=コウ, guǎng(3성). 广은 黃 부분을 뺀 간체."],["氣","기운","기","气",10,"气","qì","天气 tiānqì|空气 kōngqì","気","キ·ケ","いき","元気 げんき|天気 てんき","기분(氣分)|대기(大氣)","기=キ, qì(4성). 气(간체)와 気(일본 신자체)가 다르죠."],["樂","즐길","락·악","木",15,"乐","lè|yuè","音乐 yīnyuè|快乐 kuàilè","楽","ガク·ラク","たの.しい","音楽 おんがく|楽しい たのしい","음악(音樂)|낙관(樂觀)","악(음악)·락(즐길). 중국 lè(즐길)·yuè(음악), 일본 ガク·ラク."],["龍","용","룡","龍",16,"龙","lóng","龙 lóng|恐龙 kǒnglóng","竜","リュウ","たつ","竜 りゅう|恐竜 きょうりゅう","공룡(恐龍)|용궁(龍宮)","룡=リュウ, lóng(2성). 竜은 龍의 일본 신자체."],["實","열매","실","宀",14,"实","shí","其实 qíshí|真实 zhēnshí","実","ジツ","み","実 み|現実 げんじつ","사실(事實)|현실(現實)","실=ジツ, shí(2성). 実은 實의 일본 신자체."],["發","필","발","癶",12,"发","fā","发展 fāzhǎn|出发 chūfā","発","ハツ","た.つ","出発 しゅっぱつ|発表 はっぴょう","발전(發展)|출발(出發)","발=ハツ, fā(1성). 중국 发는 發·髮(머리카락) 둘 다."],["經","지날","경","糸",13,"经","jīng","经济 jīngjì|已经 yǐjīng","経","ケイ","へ.る","経済 けいざい|経験 けいけん","경제(經濟)|경험(經驗)","경=ケイ, jīng(1성). 糸가 간체 经에서는 纟로."],["會","모일","회","曰",13,"会","huì","会议 huìyì|机会 jīhuì","会","カイ","あ.う","会う あう|会社 かいしゃ","회의(會議)|기회(機會)","회=カイ, huì(4성). 会는 한·중·일 모두 같은 모양."],["來","올","래","人",8,"来","lái","来 lái|未来 wèilái","来","ライ","く.る","来る くる|未来 みらい","미래(未來)|왕래(往來)","래=ライ, lái(2성). 来는 중국·일본이 같은 모양."],["關","빗장","관","門",19,"关","guān","关系 guānxi|关心 guānxīn","関","カン","せき","関係 かんけい|関心 かんしん","관계(關係)|관심(關心)","관=カン, guān(1성). 関·关 모두 門 안을 줄인 모양."],["開","열","개","門",12,"开","kāi","开始 kāishǐ|打开 dǎkāi","開","カイ","ひら.く","開く ひらく|開始 かいし","개방(開放)|개발(開發)","개=カイ, kāi(1성). 간체 开는 門을 떼어 낸 모양."],["見","볼","견","見",7,"见","jiàn","看见 kànjiàn|意见 yìjiàn","見","ケン","み.る","見る みる|意見 いけん","의견(意見)|발견(發見)","견=ケン, jiàn(4성). 간체 见는 아래를 儿로 단순화."],["聽","들을","청","耳",22,"听","tīng","听 tīng|听说 tīngshuō","聴","チョウ","き.く","聴く きく|視聴 しちょう","청취(聽取)|경청(傾聽)","청=チョウ, tīng(1성). 聴·听 모두 귀로 듣는 모양."],["說","말씀","설","言",14,"说","shuō","说话 shuōhuà|说明 shuōmíng","説","セツ","と.く","説明 せつめい|小説 しょうせつ","설명(說明)|소설(小說)","설=セツ, shuō(1성). 説·说 — 言이 讠로 줄어요."],["讀","읽을","독","言",22,"读","dú","读书 dúshū|阅读 yuèdú","読","ドク","よ.む","読む よむ|読書 どくしょ","독서(讀書)|독자(讀者)","독=ドク, dú(2성). 読·读 — 言이 讠로 줄어요."],["寫","베낄","사","宀",15,"写","xiě","写 xiě|写字 xiězì","写","シャ","うつ.す","写真 しゃしん|写す うつす","사진(寫眞)|복사(複寫)","사=シャ, xiě(3성). 写는 宀 아래를 与로 줄인 모양."],["買","살","매","貝",12,"买","mǎi","买 mǎi|购买 gòumǎi","買","バイ","か.う","買う かう|買い物 かいもの","구매(購買)|매입(買入)","매=バイ, mǎi(3성). 간체 买는 貝 위를 乛로 줄였어요."],["賣","팔","매","貝",15,"卖","mài","卖 mài|买卖 mǎimai","売","バイ","う.る","売る うる|販売 はんばい","판매(販賣)|매매(賣買)","매=バイ, mài(4성). 买(사다) 위에 十이 있으면 卖(팔다)!"],["問","물을","문","口",11,"问","wèn","问 wèn|问题 wèntí","問","モン","と.う","問う とう|問題 もんだい","문제(問題)|질문(質問)","문=モン, wèn(4성). 간체 问은 门 안에 口."],["電","번개","전","雨",13,"电","diàn","电话 diànhuà|电脑 diànnǎo","電","デン","","電車 でんしゃ|電気 でんき","전화(電話)|전기(電氣)","전=デン, diàn(4성). 电는 雨를 떼고 꼬리만 남긴 모양."],["車","수레","차","車",7,"车","chē","车 chē|汽车 qìchē","車","シャ","くるま","車 くるま|電車 でんしゃ","기차(汽車)|주차(駐車)","차=シャ, chē(1성). 장기에서는 '거'로도 읽어요."],["馬","말","마","馬",10,"马","mǎ","马 mǎ|马上 mǎshàng","馬","バ","うま","馬 うま|競馬 けいば","경마(競馬)|마차(馬車)","마=バ, mǎ(3성). 马는 점 네 개를 가로획 하나로."],["鳥","새","조","鳥",11,"鸟","niǎo","鸟 niǎo|小鸟 xiǎoniǎo","鳥","チョウ","とり","鳥 とり|小鳥 ことり","조류(鳥類)|일석이조(一石二鳥)","조=チョウ, niǎo(3성). 鸟는 灬 대신 짧은 가로획 하나."],["魚","물고기","어","魚",11,"鱼","yú","鱼 yú|金鱼 jīnyú","魚","ギョ","さかな","魚 さかな|金魚 きんぎょ","어류(魚類)|어시장(魚市場)","어=ギョ, yú(2성). 鱼는 灬를 가로획 하나로 줄였어요."],["長","길","장","長",8,"长","cháng|zhǎng","长 cháng|长大 zhǎngdà","長","チョウ","なが.い","長い ながい|校長 こうちょう","장기(長期)|성장(成長)","장=チョウ. 중국 cháng(길)·zhǎng(어른)으로 갈려요."],["門","문","문","門",8,"门","mén","门 mén|门口 ménkǒu","門","モン","かど","門 もん|専門 せんもん","전문(專門)|출입문(出入門)","문=モン, mén(2성). 门은 문짝을 뗀 듯한 간체."],["風","바람","풍","風",9,"风","fēng","风 fēng|风景 fēngjǐng","風","フウ","かぜ","風 かぜ|台風 たいふう","풍경(風景)|태풍(颱風)","풍=フウ, fēng(1성). 风은 虫 자리를 乂로 바꾼 모양."],["雲","구름","운","雨",12,"云","yún","云 yún|白云 báiyún","雲","ウン","くも","雲 くも|雨雲 あまぐも","운해(雲海)|성운(星雲)","운=ウン, yún(2성). 云은 雨를 뺀 간체."],["雪","눈","설","雨",11,"雪","xuě","雪 xuě|下雪 xiàxuě","雪","セツ","ゆき","雪 ゆき|雪国 ゆきぐに","설경(雪景)|폭설(暴雪)","설=セツ, xuě(3성). 세 나라가 모두 같은 雪!"],["醫","의원","의","酉",18,"医","yī","医生 yīshēng|医院 yīyuàn","医","イ","い.やす","医者 いしゃ|医学 いがく","의사(醫師)|의학(醫學)","의=イ, yī(1성). 医는 殳·酉를 떼고 矢만 남긴 모양."],["藥","약","약","艹",19,"药","yào","药 yào|药店 yàodiàn","薬","ヤク","くすり","薬 くすり|薬局 やっきょく","약국(藥局)|의약품(醫藥品)","약=ヤク, yào(4성). 薬·药 — 艹 아래 모양이 달라요."],["戰","싸울","전","戈",16,"战","zhàn","战争 zhànzhēng|挑战 tiǎozhàn","戦","セン","たたか.う","戦争 せんそう|戦う たたかう","전쟁(戰爭)|도전(挑戰)","전=セン, zhàn(4성). 戦·战 — 오른쪽 單이 単·单으로."],["變","변할","변","言",23,"变","biàn","变化 biànhuà|变成 biànchéng","変","ヘン","か.わる","変わる かわる|変化 へんか","변화(變化)|변신(變身)","변=ヘン, biàn(4성). 変·变 — 아래 攵이 又로."],["邊","가","변","辶",18,"边","biān","边 biān|旁边 pángbiān","辺","ヘン","あた.り","辺り あたり|周辺 しゅうへん","주변(周邊)|변경(邊境)","변=ヘン, biān(1성). 辺·边 — 辶 안쪽이 달라요."],["傳","전할","전","人",13,"传","chuán","传统 chuántǒng|宣传 xuānchuán","伝","デン","つた.える","伝える つたえる|伝統 でんとう","전통(傳統)|선전(宣傳)","전=デン, chuán(1성). 伝·传 — 專 대신 云."],["轉","구를","전","車",18,"转","zhuǎn","转 zhuǎn|转换 zhuǎnhuàn","転","テン","ころ.がる","転ぶ ころぶ|運転 うんてん","전환(轉換)|운전(運轉)","전=テン, zhuǎn(3성). 転·转 — 車+云으로 간결하게."],["專","오로지","전","寸",11,"专","zhuān","专业 zhuānyè|专门 zhuānmén","専","セン","もっぱ.ら","専用 せんよう|専門 せんもん","전문(專門)|전용(專用)","전=セン, zhuān(1성). 専·专 — 寸을 남기고 단순화."],["業","업","업","木",13,"业","yè","业 yè|毕业 bìyè","業","ギョウ","わざ","業 わざ|授業 じゅぎょう","산업(産業)|작업(作業)","업=ギョウ, yè(4성). 간체 业은 세로획 둘+가로획."],["藝","재주","예","艹",18,"艺","yì","艺 yì|艺术 yìshù","芸","ゲイ","","芸術 げいじゅつ|芸能 げいのう","예술(藝術)|예능(藝能)","예=ゲイ, yì(4성). 芸·艺 — 복잡한 藝를 줄인 모양."],["萬","일만","만","艹",13,"万","wàn","万 wàn|万一 wànyī","万","マン","よろず","万 まん|万年筆 まんねんひつ","만세(萬世)|만능(萬能)","만=マン, wàn(4성). 万은 한·중·일 모두 3획!"],["與","더불","여","臼",14,"与","yǔ","与 yǔ|参与 cānyù","与","ヨ","あた.える","与える あたえる|関与 かんよ","참여(參與)|여당(與黨)","여=ヨ, yǔ(3성). 与는 臼와 가로획을 뺀 모양."],["爲","할","위","爪",12,"为","wéi|wèi","为了 wèile|认为 rènwéi","為","イ","ため","為 ため|行為 こうい","행위(行爲)|인위(人爲)","위=イ. 중국 wéi(~이다)·wèi(~을 위해)로 갈려요."],["應","응할","응","心",17,"应","yīng|yìng","应该 yīnggāi|反应 fǎnyìng","応","オウ","こた.える","応える こたえる|応答 おうとう","응답(應答)|반응(反應)","응=オウ, yīng·yìng. 応·应 — 心을 줄인 모양."],["觀","볼","관","見",25,"观","guān","观 guān|参观 cānguān","観","カン","み.る","観光 かんこう|観る みる","관광(觀光)|관점(觀點)","관=カン, guān(1성). 観·观 — 雚을 줄였어요."],["鐵","쇠","철","金",21,"铁","tiě","铁 tiě|地铁 dìtiě","鉄","テツ","くろがね","鉄 てつ|鉄道 てつどう","철도(鐵道)|지하철(地下鐵)","철=テツ, tiě(3성). 鉄·铁 — 金이 钅로 줄어요."],["數","셈","수","攵",15,"数","shù","数 shù|数学 shùxué","数","スウ","かず","数 かず|数学 すうがく","숫자(數字)|다수(多數)","수=スウ, shù(4성). 数는 중국·일본이 같은 모양."],["對","대할","대","寸",14,"对","duì","对 duì|对不起 duìbuqǐ","対","タイ","あいて","対話 たいわ|反対 はんたい","대화(對話)|반대(反對)","대=タイ, duì(4성). 対·对 — 寸 대신 又."],["覺","깨달을","각","見",20,"觉","jué|jiào","感觉 gǎnjué|睡觉 shuìjiào","覚","カク","おぼ.える","覚える おぼえる|感覚 かんかく","감각(感覺)|각성(覺醒)","각=カク. 중국 jué(깨닫다)·jiào(잠)으로 갈려요."],["斷","끊을","단","斤",18,"断","duàn","断 duàn|判断 pànduàn","断","ダン","た.つ","断る ことわる|判断 はんだん","단절(斷絶)|결단(決斷)","단=ダン, duàn(4성). 断은 중국·일본이 같은 모양."],["獨","홀로","독","犬",16,"独","dú","独 dú|独立 dúlì","独","ドク","ひと.り","独り ひとり|独立 どくりつ","독립(獨立)|독창(獨創)","독=ドク, dú(2성). 独은 중국·일본이 같은 모양."],["難","어려울","난","隹",19,"难","nán","难 nán|困难 kùnnan","難","ナン","むずか.しい","難しい むずかしい|困難 こんなん","난이도(難易度)|곤란(困難)","난=ナン, nán(2성). 간체 难은 又+隹."],["顏","얼굴","안","頁",18,"颜","yán","颜 yán|颜色 yánsè","顔","ガン","かお","顔 かお|顔色 かおいろ","안면(顔面)|안색(顔色)","안=ガン, yán(2성). 顔·颜 — 頁이 页로 줄어요."],["愛","사랑","애","心",13,"爱","ài","爱 ài|爱情 àiqíng","愛","アイ","いと.しい","愛 あい|愛情 あいじょう","애정(愛情)|애국(愛國)","애=アイ, ài(4성). 爱는 心 대신 友를 넣은 모양."],["東","동녘","동","木",8,"东","dōng","东 dōng|东西 dōngxi","東","トウ","ひがし","東 ひがし|東京 とうきょう","동양(東洋)|중동(中東)","동=トウ, dōng(1성). 东은 木에 가로획 하나."],["步","걸음","보","止",7,"步","bù","步 bù|散步 sànbù","歩","ホ","ある.く","歩く あるく|散歩 さんぽ","보행(步行)|진보(進步)","보=ホ, bù(4성). 歩는 步보다 점 하나 많은 일본 신자체."],["每","매양","매","毋",7,"每","měi","每 měi|每天 měitiān","毎","マイ","ごと","毎日 まいにち|毎朝 まいあさ","매일(每日)|매번(每番)","매=マイ, měi(3성). 毎는 每보다 점 하나 적은 일본 신자체."],["德","덕","덕","彳",15,"德","dé","德 dé|道德 dàodé","徳","トク","","徳 とく|道徳 どうとく","도덕(道德)|미덕(美德)","덕=トク, dé(2성). 徳은 德보다 가로획 하나 적어요."]];
 var $=function(id){return document.getElementById(id)};
 var LS=window.localStorage;
-var HANF='Hahmlet,"Noto Serif CJK KR","Noto Serif KR",Georgia,serif';
+var C=[], SETS=[], CHAR_SETS={};
+var DATA_OK=false;
 
-/* ---------- data ---------- */
-var C=D.map(function(r,i){
-  var zw=r[7].split('|').map(function(w){var k=w.lastIndexOf(' ');return [w.slice(0,k),w.slice(k+1)]});
-  var jw=r[11].split('|').map(function(w){var k=w.lastIndexOf(' ');return [w.slice(0,k),w.slice(k+1)]});
-  var kw=r[12].split('|').map(function(w){var k=w.indexOf('(');return [w.slice(0,k),w.slice(k+1,-1)]});
-  var o={i:i,c:r[0],hun:r[1],eum:r[2],bu:r[3],st:r[4],z:r[5],py:r[6].split('|'),zw:zw,j:r[8],
-    on:r[9].split('·').filter(Boolean),kun:r[10]?r[10].split('·'):[],jw:jw,kw:kw,tip:r[13]};
-  o.sd=o.z!==o.c; o.jd=o.j!==o.c; o.td=o.sd&&o.jd&&o.z!==o.j;
-  return o;
-});
-function nrm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u30a1-\u30f6]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-0x60)})}
-C.forEach(function(o){
-  o.hay=nrm([o.c,o.hun,o.eum,o.z,o.j,o.py.join(' '),o.on.join(' '),o.kun.join(' '),o.kun.join('').replace(/\./g,''),o.zw.map(function(x){return x.join(' ')}).join(' '),o.jw.map(function(x){return x.join(' ')}).join(' '),o.kw.map(function(x){return x.join('')}).join(' ')].join(' '));
-});
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function nrm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u30a1-\u30f6]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-0x60)})}
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var tT=null;
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(tT); tT=setTimeout(function(){t.hidden=true}, Math.max(1700, 700+String(msg).length*60)); }
+
+var CATS=[["daily","일상·인사","☀️"],["travel","여행·교통","✈️"],["food","식당·음식","🍚"],["school","학교·공부","📚"],["work","회사·경제","💼"],["emotion","감정·관계","💗"],["health","건강·병원","🏥"],["nature","자연·계절","🌿"]];
+var CATNAME={}; CATS.forEach(function(c){ CATNAME[c[0]]=c[1]; });
+var TYPE={same:['✅','동형동의','같은 한자 · 같은 뜻'],false:['⚠️','동형이의','같은 한자 · 다른 뜻'],diff:['🔄','이형동의','다른 한자 · 같은 뜻']};
 
 /* ---------- state ---------- */
-var learned={},marks={},quizLast=null;
+var learned={},marks={},wl={},wm={},quizLast=null,rate=1;
 function loadState(){
-  learned={}; marks={}; quizLast=null;
+  learned={}; marks={}; wl={}; wm={}; quizLast=null;
   try{
     rate=(parseFloat(LS.getItem('hl_rate'))===0.75)?0.75:1;
     for(var i=0;i<LS.length;i++){
@@ -409,29 +503,26 @@ function loadState(){
       if(!k) continue;
       if(k.indexOf('hl_learned_')===0) learned[k.slice(11)]=1;
       else if(k.indexOf('hl_mark_')===0) marks[k.slice(8)]=1;
+      else if(k.indexOf('hl_wlearn_')===0) wl[k.slice(10)]=1;
+      else if(k.indexOf('hl_wmark_')===0) wm[k.slice(9)]=1;
     }
     quizLast=JSON.parse(LS.getItem('hl_quiz_last')||'null');
   }catch(e){ quizLast=null; }
 }
-function setLearned(c,on){ try{ if(on){LS.setItem('hl_learned_'+c,'1'); learned[c]=1;} else {LS.removeItem('hl_learned_'+c); delete learned[c];} }catch(e){ if(on)learned[c]=1; else delete learned[c]; } }
-function setMark(c,on){ try{ if(on){LS.setItem('hl_mark_'+c,'1'); marks[c]=1;} else {LS.removeItem('hl_mark_'+c); delete marks[c];} }catch(e){ if(on)marks[c]=1; else delete marks[c]; } }
+function setFlag(kind,id,on){
+  var store=kind==='learn'?learned:kind==='mark'?marks:kind==='wlearn'?wl:wm;
+  var key=(kind==='learn'?'hl_learned_':kind==='mark'?'hl_mark_':kind==='wlearn'?'hl_wlearn_':'hl_wmark_')+id;
+  try{ if(on) LS.setItem(key,'1'); else LS.removeItem(key); }catch(e){}
+  if(on) store[id]=1; else delete store[id];
+}
 
-/* ---------- toast ---------- */
-var tT=null;
-function toast(msg){ var t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(tT); tT=setTimeout(function(){t.hidden=true}, Math.max(1700, 700+String(msg).length*60)); }
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-
-/* ---------- pronunciation (Web Speech API) ---------- */
+/* ---------- pronunciation ---------- */
 var FALLBACK_MSG='이 기기 브라우저는 해당 언어 음성을 지원하지 않아요';
 var SPK_PREFS={ko:['ko-kr','ko'],zh:['zh-cn','zh-hans','zh-sg','zh-tw'],ja:['ja-jp','ja']};
 var SPK_DEFAULT_LANG={ko:'ko-KR',zh:'zh-CN',ja:'ja-JP'};
 var synth=(('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance==='function')?window.speechSynthesis:null;
-var voices=[], rate=1, speakSeq=0, fallbackTimer=null;
-function refreshVoices(){
-  if(!synth) return voices;
-  try{ var v=synth.getVoices(); if(v && v.length) voices=v; }catch(e){}
-  return voices;
-}
+var voices=[], speakSeq=0, fallbackTimer=null;
+function refreshVoices(){ if(!synth) return voices; try{ var v=synth.getVoices(); if(v && v.length) voices=v; }catch(e){} return voices; }
 function normLang(l){ return String(l||'').toLowerCase().replace(/_/g,'-'); }
 function pickVoice(key){
   var vs=refreshVoices(); if(!vs || !vs.length) return null;
@@ -445,12 +536,7 @@ function pickVoice(key){
 }
 function clearSpeaking(){ var els=document.querySelectorAll('.spk.speaking'); for(var i=0;i<els.length;i++) els[i].classList.remove('speaking'); }
 function markSpeaking(btn){ clearSpeaking(); if(btn) btn.classList.add('speaking'); }
-function stopSpeech(){
-  speakSeq++;
-  if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; }
-  if(synth){ try{ synth.cancel(); }catch(e){} }
-  clearSpeaking();
-}
+function stopSpeech(){ speakSeq++; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } if(synth){ try{ synth.cancel(); }catch(e){} } clearSpeaking(); }
 function doSpeak(langKey, text, btn){
   if(!synth || !text){ toast(FALLBACK_MSG); clearSpeaking(); return; }
   var seq=++speakSeq;
@@ -466,44 +552,21 @@ function doSpeak(langKey, text, btn){
   if(voice) u.voice=voice;
   u.rate=rate; u.pitch=1; u.volume=1;
   var started=false;
-  u.onstart=function(){
-    if(seq!==speakSeq) return;
-    started=true;
-    if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; }
-    markSpeaking(btn);
-  };
+  u.onstart=function(){ if(seq!==speakSeq) return; started=true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } markSpeaking(btn); };
   u.onend=function(){ if(seq!==speakSeq) return; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } clearSpeaking(); };
-  u.onerror=function(ev){
-    if(seq!==speakSeq) return;
-    var err=(ev && ev.error)||'';
-    if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; }
-    clearSpeaking();
-    if(err==='interrupted' || err==='canceled') return;
-    toast(FALLBACK_MSG);
-  };
+  u.onerror=function(ev){ if(seq!==speakSeq) return; var err=(ev && ev.error)||''; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } clearSpeaking(); if(err==='interrupted' || err==='canceled') return; toast(FALLBACK_MSG); };
   markSpeaking(btn);
   try{ synth.speak(u); }catch(e){ clearSpeaking(); toast(FALLBACK_MSG); return; }
   if(!voice){
-    // 보이스 목록이 아직 비어 있을 때: 잠시 안에 재생이 시작되지 않으면 안내
-    fallbackTimer=setTimeout(function(){
-      fallbackTimer=null;
-      if(seq===speakSeq && !started){ try{ synth.cancel(); }catch(e){} clearSpeaking(); toast(FALLBACK_MSG); }
-    }, 2000);
+    fallbackTimer=setTimeout(function(){ fallbackTimer=null; if(seq===speakSeq && !started){ try{ synth.cancel(); }catch(e){} clearSpeaking(); toast(FALLBACK_MSG); } }, 2000);
   }
 }
-function rateSegHTML(){
-  return '<button type="button" data-rate="1" class="'+(rate===1?'on':'')+'" aria-pressed="'+(rate===1?'true':'false')+'">보통 1.0x</button>'
-   +'<button type="button" data-rate="0.75" class="'+(rate===0.75?'on':'')+'" aria-pressed="'+(rate===0.75?'true':'false')+'">천천히 0.75x</button>';
-}
+function rateSegHTML(){ return '<button type="button" data-rate="1" class="'+(rate===1?'on':'')+'" aria-pressed="'+(rate===1?'true':'false')+'">보통 1.0x</button>'+'<button type="button" data-rate="0.75" class="'+(rate===0.75?'on':'')+'" aria-pressed="'+(rate===0.75?'true':'false')+'">천천히 0.75x</button>'; }
 function setRate(r, skipSave){
   rate=(parseFloat(r)===0.75)?0.75:1;
   if(!skipSave){ try{ LS.setItem('hl_rate',String(rate)); }catch(e){} }
   var bs=document.querySelectorAll('[data-rate]');
-  for(var i=0;i<bs.length;i++){
-    var on=(parseFloat(bs[i].getAttribute('data-rate'))===rate);
-    bs[i].classList.toggle('on',on);
-    bs[i].setAttribute('aria-pressed',on?'true':'false');
-  }
+  for(var i=0;i<bs.length;i++){ var on=(parseFloat(bs[i].getAttribute('data-rate'))===rate); bs[i].classList.toggle('on',on); bs[i].setAttribute('aria-pressed',on?'true':'false'); }
 }
 if(synth){
   refreshVoices();
@@ -512,19 +575,16 @@ if(synth){
 }
 document.addEventListener('click',function(e){
   var t=e.target; if(!t || !t.closest) return;
-  var r=t.closest('[data-rate]');
-  if(r){ setRate(parseFloat(r.getAttribute('data-rate'))); return; }
-  var b=t.closest('[data-speak]');
-  if(b){ doSpeak(b.getAttribute('data-lang'), b.getAttribute('data-speak'), b); }
+  var r=t.closest('[data-rate]'); if(r){ setRate(parseFloat(r.getAttribute('data-rate'))); return; }
+  var b=t.closest('[data-speak]'); if(b){ doSpeak(b.getAttribute('data-lang'), b.getAttribute('data-speak'), b); }
 });
 document.addEventListener('visibilitychange',function(){ if(document.hidden) stopSpeech(); });
 
 /* ---------- tabs ---------- */
-var TABS={explore:['tabExplore','panelExplore'],quiz:['tabQuiz','panelQuiz'],write:['tabWrite','panelWrite'],stats:['tabStats','panelStats']};
-var curTab='explore';
+var TABS={words:['tabWords','panelWords'],dict:['tabDict','panelDict'],quiz:['tabQuiz','panelQuiz'],write:['tabWrite','panelWrite'],stats:['tabStats','panelStats']};
+var curTab='words';
 function showTab(t){
-  curTab=t;
-  stopSpeech();
+  curTab=t; stopSpeech();
   Object.keys(TABS).forEach(function(k){
     var on=(k===t);
     $(TABS[k][0]).classList.toggle('on',on);
@@ -538,123 +598,310 @@ function showTab(t){
 }
 Object.keys(TABS).forEach(function(k){ $(TABS[k][0]).addEventListener('click',function(){ showTab(k); }); });
 
-/* ---------- explore ---------- */
-var filt='all', q='';
-function passes(o){
-  if(filt==='simp'&&!o.sd) return false;
-  if(filt==='ja'&&!o.jd) return false;
-  if(filt==='tri'&&!o.td) return false;
-  if(filt==='un'&&learned[o.c]) return false;
-  if(filt==='bk'&&!marks[o.c]) return false;
-  if(q&&o.hay.indexOf(q)<0) return false;
+/* ================= DATA LOAD ================= */
+function dataError(msg){
+  var box=$('wLoading'); box.hidden=false;
+  box.innerHTML='<b>데이터를 불러오지 못했어요</b><span>'+esc(msg||'')+'</span><button class="btn" type="button" id="reloadBtn">다시 불러오기</button>';
+  var b=$('reloadBtn'); if(b) b.addEventListener('click',function(){ location.reload(); });
+}
+function init(H, W){
+  /* --- 한자 --- */
+  C=H.map(function(r,i){
+    var o={i:i,c:r[0],z:r[1],j:r[2],hun:r[3],eum:r[4],bu:r[5],st:r[6],py:r[7]||'',
+      on:r[8]?r[8].split('·'):[],kun:r[9]?r[9].split('·'):[],d:r[10]||'',lv:r[11],zw:r[12]||'',jw:r[13]||'',tip:r[14]||''};
+    o.sd=o.z!==o.c; o.jd=o.j!==o.c; o.td=o.sd&&o.jd&&o.z!==o.j;
+    o.tag=o.td?'3국 다름':(o.sd&&o.jd?'간체·신자체 다름':o.sd?'간체 다름':o.jd?'신자체 다름':'세 나라 같은 모양');
+    var sp=(o.zw||'').split(' '); o.zwW=sp.slice(0,-1).join(' '); o.zwR=sp.length>1?sp[sp.length-1]:'';
+    var jp=(o.jw||'').split(' '); o.jwW=jp.slice(0,-1).join(' '); o.jwR=jp.length>1?jp[jp.length-1]:'';
+    o.hay=nrm([o.c,o.hun,o.eum,o.z,o.j,o.py,o.on.join(' '),o.kun.join(' '),o.kun.join('').replace(/\./g,''),o.zw,o.jw,o.lv,o.zwW,o.jwW].join(' '));
+    return o;
+  });
+  BYCHAR={}; C.forEach(function(o){ BYCHAR[o.c]=o; });
+  /* --- 단어 --- */
+  SETS=W;
+  SETS.forEach(function(s,i){ s.idx=i; s.chars.forEach(function(c){ (CHAR_SETS[c]=CHAR_SETS[c]||[]).push(s); }); });
+  DATA_OK=true;
+  $('wLoading').hidden=true;
+  renderCatChips(); renderTypeChips(); renderWords(); 
+  renderDict(); buildWriteSelect(); renderWrite();
+  renderStats(); setRate(rate,true);
+}
+var BYCHAR={};
+function boot(){
+  loadState();
+  if(typeof fetch!=='function'){ dataError('이 브라우저는 데이터를 읽을 수 없어요.'); return; }
+  Promise.all([fetch('hanja_1000.json').then(function(r){ if(!r.ok) throw new Error('hanja_1000.json HTTP '+r.status); return r.json(); }),
+               fetch('words_groups.json').then(function(r){ if(!r.ok) throw new Error('words_groups.json HTTP '+r.status); return r.json(); })])
+   .then(function(res){ init(res[0], res[1]); })
+   .catch(function(){ dataError('인터넷 연결을 확인한 뒤 다시 불러와 주세요.'); });
+}
+
+/* ================= WORDS TAB ================= */
+var wCat='daily', wType='all', wLimit=12, wFlashId=null;
+function catSets(cat){ return SETS.filter(function(s){ return s.cat===cat; }); }
+function filteredSets(){
+  return SETS.filter(function(s){ return s.cat===wCat && (wType==='all'||s.type===wType); });
+}
+function renderCatChips(){
+  var html=CATS.map(function(c){
+    var n=catSets(c[0]).length, done=catSets(c[0]).filter(function(s){return wl[s.id]}).length;
+    return '<button class="chip'+(c[0]===wCat?' on':'')+'" type="button" role="tab" aria-selected="'+(c[0]===wCat?'true':'false')+'" data-cat="'+c[0]+'">'+c[2]+' '+c[1]+'<span class="n">'+done+'/'+n+'</span></button>';
+  }).join('');
+  $('catChips').innerHTML=html;
+  var on=$('catChips').querySelector('.chip.on'); if(on && on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'});
+}
+function renderTypeChips(){
+  var all=catSets(wCat), cc={same:0,false:0,diff:0};
+  all.forEach(function(s){ cc[s.type]++; });
+  var items=[['all','전체','전체 '+all.length],['same','✅ 동형동의',cc.same],['false','⚠️ 동형이의',cc.false],['diff','🔄 이형동의',cc.diff]];
+  $('typeChips').innerHTML=items.map(function(it){
+    var lab=it[0]==='all'?it[1]:(it[1]+'<span class="n">'+it[2]+'</span>');
+    return '<button class="chip ty '+it[0]+(wType===it[0]?' on':'')+'" type="button" data-type="'+it[0]+'" aria-pressed="'+(wType===it[0]?'true':'false')+'">'+lab+'</button>';
+  }).join('');
+}
+function wcls(w){ var n=String(w).length; return n<=2?'s1':n===3?'s2':n===4?'s3':n===5?'s4':n===6?'s5':'s6'; }
+function wordCardHTML(s){
+  var l=!!wl[s.id], m=!!wm[s.id];
+  var t=TYPE[s.type];
+  var h='<article class="card wcard'+(wFlashId===s.id?' flash':'')+'" data-sid="'+s.id+'" id="ws-'+s.id+'">';
+  h+='<div class="wtop"><span class="ty '+s.type+'">'+t[0]+' '+t[1]+'</span><span class="wst">'+(m?'<i class="mk">★</i>':'')+(l?'<i class="lk">✓</i>':'')+'</span></div>';
+  if(s.type==='false') h+='<p class="warnbar">⚠️ 같은 한자인데 나라마다 뜻이 달라요 — 함정 카드!</p>';
+  h+='<div class="w3">';
+  [['k','韓',s.ko],['z','中',s.zh],['j','日',s.ja]].forEach(function(c){
+    var k=c[0], lab=c[1], d=c[2];
+    var rd=(d[1]&&d[1]!==d[0])?d[1]:'';
+    h+='<div class="wcol '+k+'"><span class="bdg">'+lab+'</span><span class="ww han '+wcls(d[0])+'">'+esc(d[0])+'</span><span class="wread">'+esc(rd)+'</span>'+(s.type==='false'?'<span class="wm emph">'+esc(d[2])+'</span>':'')+'</div>';
+  });
+  h+='</div>';
+  if(s.type!=='false') h+='<p class="wcommon">뜻 · <b>'+esc(s.ko[2])+'</b></p>';
+  h+='<div class="wspk">'
+   +'<button class="spk mini ko" type="button" data-lang="ko" data-speak="'+esc(s.ko[1]||s.ko[0])+'" aria-label="한국어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.ko[1]||s.ko[0])+'</span></button>'
+   +'<button class="spk mini zh" type="button" data-lang="zh" data-speak="'+esc(s.zh[0])+'" aria-label="중국어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.zh[1])+'</span></button>'
+   +'<button class="spk mini ja" type="button" data-lang="ja" data-speak="'+esc(s.ja[1]||s.ja[0])+'" aria-label="일본어 듣기"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(s.ja[1]||s.ja[0])+'</span></button>'
+   +'</div>';
+  h+='<p class="wtip"><b>💡</b> '+esc(s.tip)+'</p>';
+  if(s.chars.length) h+='<div class="wchars"><span class="wlbl">글자 사전</span>'+s.chars.map(function(c){ return '<button class="cchip han" type="button" data-char="'+c+'" aria-label="'+c+' 한자 사전에서 보기">'+c+'</button>'; }).join('')+'</div>';
+  h+='<div class="wacts">'
+   +'<button class="btn sm'+(l?' on':'')+'" type="button" data-wact="learn" data-sid="'+s.id+'" aria-pressed="'+(l?'true':'false')+'">'+(l?'외웠어요 ✓':'외웠어요 ✓')+'</button>'
+   +'<button class="btn sm star'+(m?' on':'')+'" type="button" data-wact="mark" data-sid="'+s.id+'" aria-pressed="'+(m?'true':'false')+'">'+(m?'북마크됨 ★':'북마크 ★')+'</button>'
+   +'</div></article>';
+  return h;
+}
+function renderWords(resetLimit){
+  if(!DATA_OK) return;
+  if(resetLimit) { wLimit=12; wFlashId=null; }
+  var list=filteredSets();
+  $('wGrid').innerHTML=list.slice(0,wLimit).map(wordCardHTML).join('');
+  $('wEmpty').hidden=list.length>0;
+  var cc={same:0,false:0,diff:0}; list.forEach(function(s){ cc[s.type]++; });
+  $('wCount').textContent=CATNAME[wCat]+' · '+list.length+'세트 (동형동의 '+cc.same+' · 동형이의 '+cc.false+' · 이형동의 '+cc.diff+')';
+  $('wMore').hidden=(list.length<=wLimit);
+  $('wMore').textContent='더 보기 ('+Math.min(wLimit,list.length)+' / '+list.length+')';
+  if(wFlashId){ var el=document.getElementById('ws-'+wFlashId); if(el && el.scrollIntoView) el.scrollIntoView({block:'center'}); }
+}
+$('catChips').addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b) return;
+  wCat=b.getAttribute('data-cat'); wType='all';
+  renderCatChips(); renderTypeChips(); renderWords(true);
+});
+$('typeChips').addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b) return;
+  wType=b.getAttribute('data-type'); renderTypeChips(); renderWords(true);
+});
+$('wMore').addEventListener('click',function(){ wLimit+=12; renderWords(); });
+$('wGrid').addEventListener('click',function(e){
+  var cc=e.target.closest('[data-char]'); if(cc){ openSheet(cc.getAttribute('data-char')); return; }
+  var b=e.target.closest('[data-wact]'); if(!b) return;
+  var sid=b.getAttribute('data-sid'), act=b.getAttribute('data-wact'), s=SETS.find(function(x){return x.id===sid}); if(!s) return;
+  if(act==='learn'){ var on=!wl[sid]; setFlag('wlearn',sid,on); toast(on?'외웠어요 ✓':'학습 표시를 뺐어요'); }
+  else { var m=!wm[sid]; setFlag('wmark',sid,m); toast(m?'북마크에 담았어요 ★':'북마크에서 뺐어요'); }
+  renderWords(); renderCatChips(); renderStats();
+});
+function goWordSet(sid){
+  var s=SETS.find(function(x){return x.id===sid}); if(!s) return;
+  wCat=s.cat; wType='all'; wFlashId=sid;
+  var list=filteredSets(), pos=-1; for(var i=0;i<list.length;i++){ if(list[i].id===sid){ pos=i; break; } }
+  wLimit=Math.max(12, pos+1);
+  closeSheet(); showTab('words');
+  renderCatChips(); renderTypeChips(); renderWords();
+  var el=document.getElementById('ws-'+sid); if(el && el.scrollIntoView) el.scrollIntoView({block:'center'});
+  setTimeout(function(){ wFlashId=null; var el2=document.getElementById('ws-'+sid); if(el2) el2.classList.remove('flash'); }, 2200);
+}
+
+/* ================= DICT TAB ================= */
+var dFilt='all', dQ='', dLv='all', dLimit=40;
+function passesDict(o){
+  if(dFilt==='simp'&&!o.sd) return false;
+  if(dFilt==='ja'&&!o.jd) return false;
+  if(dFilt==='tri'&&!o.td) return false;
+  if(dFilt==='un'&&learned[o.c]) return false;
+  if(dFilt==='bk'&&!marks[o.c]) return false;
+  if(dLv!=='all'&&o.lv!==dLv) return false;
+  if(dQ&&o.hay.indexOf(dQ)<0) return false;
   return true;
 }
 function koSpeak(o){ return o.eum.split('·').join(', '); }
 function jaRead(v){ return v.replace(/\./g,''); }
 function jaCharSpeak(o){ var a=o.on.slice(); if(o.kun.length) a=a.concat(o.kun.map(jaRead)); return a.join('、'); }
-function cardHTML(o){
+function dcardHTML(o){
   var l=!!learned[o.c], m=!!marks[o.c];
-  var tag=o.td?'3국 다름':(o.sd&&o.jd?'간체·신자체 다름':o.sd?'간체 다름':o.jd?'신자체 다름':'세 나라 같은 모양');
   var st=(m?'<i class="mk" aria-label="북마크">★</i>':'')+(l?'<i class="lk" aria-label="외움">✓</i>':'');
   return '<div class="card" data-i="'+o.i+'">'
    +'<button class="card-main" type="button" data-i="'+o.i+'" aria-label="'+esc(o.hun)+' '+esc(o.eum)+' '+esc(o.c)+' 상세 비교">'
-   +'<span class="c-head"><span class="c-han han">'+o.c+'</span><span class="c-name"><b>'+o.hun+' '+o.eum+'</b><small>부수 '+o.bu+' · '+o.st+'획 · '+tag+'</small></span><span class="c-st">'+st+'</span></span>'
+   +'<span class="c-head"><span class="c-han han">'+o.c+'</span><span class="c-name"><b>'+esc(o.hun)+' '+esc(o.eum)+'</b><small>'+esc(o.lv)+' · 부수 '+esc(o.bu)+' · '+o.st+'획 · '+esc(o.tag)+'</small></span><span class="c-st">'+st+'</span></span>'
    +'<span class="tri"><span class="tc k"><span class="bdg">韓</span><span class="tch han">'+o.c+'</span></span><span class="tc z"><span class="bdg">中</span><span class="tch han zh">'+o.z+'</span></span><span class="tc j"><span class="bdg">日</span><span class="tch han jp">'+o.j+'</span></span></span>'
    +'</button>'
    +'<div class="card-spk">'
    +'<button class="spk mini ko" type="button" data-lang="ko" data-speak="'+esc(koSpeak(o))+'"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(o.eum)+'</span></button>'
-   +'<button class="spk mini zh" type="button" data-lang="zh" data-speak="'+esc(o.z)+'"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(o.py[0])+'</span></button>'
-   +'<button class="spk mini ja" type="button" data-lang="ja" data-speak="'+esc(jaCharSpeak(o))+'"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(o.on[0])+'</span></button>'
+   +'<button class="spk mini zh" type="button" data-lang="zh" data-speak="'+esc(o.z)+'"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(o.py)+'</span></button>'
+   +'<button class="spk mini ja" type="button" data-lang="ja" data-speak="'+esc(jaCharSpeak(o))+'"><span class="ico" aria-hidden="true">🔊</span><span>'+esc(o.on[0]||'')+'</span></button>'
    +'</div></div>';
 }
-function renderGrid(){
-  var list=C.filter(passes);
-  $('grid').innerHTML=list.map(cardHTML).join('');
+function renderDict(resetLimit){
+  if(!DATA_OK) return;
+  if(resetLimit) dLimit=40;
+  var list=C.filter(passesDict);
+  $('grid').innerHTML=list.slice(0,dLimit).map(dcardHTML).join('');
   $('empty').hidden=list.length>0;
-  var fname={all:'전체',simp:'형태 다름(간체)',ja:'형태 다름(신자체)',tri:'3국 다름',un:'미학습',bk:'북마크'}[filt];
-  $('count').textContent=list.length+' / '+C.length+'자 · '+fname+(q?' · "'+q+'" 검색':'');
+  var fname={all:'전체',simp:'간체 다름',ja:'신자체 다름',tri:'3국 다름',un:'미학습',bk:'북마크'}[dFilt];
+  $('count').textContent=list.length+' / '+C.length+'자 · '+fname+(dLv!=='all'?' · '+dLv:'')+(dQ?' · "'+dQ+'" 검색':'');
+  $('dMore').hidden=(list.length<=dLimit);
+  $('dMore').textContent='더 보기 ('+Math.min(dLimit,list.length)+' / '+list.length+')';
 }
-$('q').addEventListener('input',function(){ q=nrm(this.value.trim()); $('qClear').hidden=!this.value; renderGrid(); });
-$('qClear').addEventListener('click',function(){ $('q').value=''; q=''; this.hidden=true; renderGrid(); $('q').focus(); });
+$('q').addEventListener('input',function(){ dQ=nrm(this.value.trim()); $('qClear').hidden=!this.value; renderDict(true); });
+$('qClear').addEventListener('click',function(){ $('q').value=''; dQ=''; this.hidden=true; renderDict(true); $('q').focus(); });
 $('chips').addEventListener('click',function(e){
   var b=e.target.closest('.chip'); if(!b) return;
-  filt=b.getAttribute('data-f');
+  dFilt=b.getAttribute('data-f');
   Array.prototype.forEach.call($('chips').children,function(c){ c.classList.toggle('on',c===b); });
-  renderGrid();
+  renderDict(true);
 });
+$('dLv').addEventListener('change',function(){ dLv=this.value; renderDict(true); });
+$('dMore').addEventListener('click',function(){ dLimit+=40; renderDict(); });
 $('grid').addEventListener('click',function(e){
   var b=e.target.closest('.card-main'); if(!b) return;
-  openSheet(parseInt(b.getAttribute('data-i'),10));
+  openSheet(null, parseInt(b.getAttribute('data-i'),10));
 });
 
-/* ---------- detail sheet ---------- */
-var cur=0;
+/* ================= SHEET (char detail) ================= */
+var curChar='';
 function revHTML(o){
-  var rdC=o.py.join(' / ');
-  var rdJ=o.on.join(' · ')+(o.kun.length?'<br>'+o.kun.join(' · '):'');
+  var rdC=o.py||'—';
+  var rdJ=(o.on.join(' · ')||'—')+(o.kun.length?'<br>'+o.kun.join(' · '):'');
   return '<div class="rev">'
-   +'<div class="rev-top"><b>'+o.hun+' '+o.eum+'</b><span>부수 '+o.bu+' · '+o.st+'획</span></div>'
+   +'<div class="rev-top"><b>'+esc(o.hun)+' '+esc(o.eum)+'</b><span>'+esc(o.lv)+' · 부수 '+esc(o.bu)+' · '+o.st+'획</span></div>'
    +'<div class="cmp">'
-   +'<div class="cm k"><span class="bdg">韓 정자</span><span class="tch han">'+o.c+'</span><span class="rd">'+o.eum+'</span></div>'
-   +'<div class="cm z"><span class="bdg">中 간체</span><span class="tch han">'+o.z+'</span><span class="rd">'+rdC+'</span></div>'
-   +'<div class="cm j"><span class="bdg">日 신자체</span><span class="tch han">'+o.j+'</span><span class="rd">'+rdJ+'</span></div>'
+   +'<div class="cm k"><span class="bdg">韓 정자</span><span class="tch han">'+o.c+'</span><span class="rd">'+esc(o.eum)+'</span></div>'
+   +'<div class="cm z"><span class="bdg">中 간체</span><span class="tch han zh">'+o.z+'</span><span class="rd">'+esc(rdC)+'</span></div>'
+   +'<div class="cm j"><span class="bdg">日 신자체</span><span class="tch han jp">'+o.j+'</span><span class="rd">'+rdJ+'</span></div>'
    +'</div>'
-   +'<p class="rev-tip">'+o.tip+'</p>'
-   +'<p class="rev-w">韓 '+o.kw[0][0]+' · 中 '+o.zw[0][0]+' '+o.zw[0][1]+' · 日 '+o.jw[0][0]+' '+o.jw[0][1]+'</p>'
+   +'<p class="rev-tip">'+esc(o.tip)+'</p>'
+   +(o.zw?'<p class="rev-w">中 '+esc(o.zwW)+' '+esc(o.zwR)+'</p>':'')
    +'</div>';
 }
-function fillSheet(){
+function wordRevHTML(s){
+  var t=TYPE[s.type];
+  var h='<div class="rev">'
+   +'<div class="rev-top"><b>'+t[0]+' '+t[1]+'</b><span>'+esc(CATNAME[s.cat])+'</span></div>'
+   +'<div class="cmp">';
+  [['k','韓',s.ko,'ko'],['z','中',s.zh,'zh'],['j','日',s.ja,'ja']].forEach(function(c){
+    h+='<div class="cm '+c[0]+'"><span class="bdg">'+c[1]+'</span><span class="tch han" style="font-size:26px;margin:4px 0 2px">'+esc(c[2][0])+'</span><span class="rd">'+esc(c[2][1])+'</span><span class="rd" style="font-weight:700;color:var(--ink);margin-bottom:7px">'+esc(c[2][2])+'</span></div>';
+  });
+  h+='</div><p class="rev-tip">'+esc(s.tip)+'</p></div>';
+  return h;
+}
+function fillSheet(o){
   stopSpeech();
-  var o=C[cur], l=!!learned[o.c], m=!!marks[o.c];
-  var rdC=o.py.join(' / ');
-  var rdJ=o.on[0]+(o.kun.length?'<br>'+o.kun[0]:'');
+  var l=!!learned[o.c], m=!!marks[o.c];
   var kun=o.kun.length?o.kun.join(' · '):'';
-  var rows='<div class="wr"><span class="bdg k">韓</span><div class="wr-body">'+o.kw.map(function(w){return '<div class="wl"><b>'+w[0]+' <small>('+w[1]+')</small></b><button class="spk wr-btn" type="button" data-lang="ko" data-speak="'+esc(w[0])+'" aria-label="'+esc(w[0])+' 듣기"><span class="ico" aria-hidden="true">🔊</span></button></div>'}).join('')+'</div></div>'
-   +'<div class="wr"><span class="bdg z">中</span><div class="wr-body">'+o.zw.map(function(w){return '<div class="wl"><b>'+w[0]+' <small>'+w[1]+'</small></b><button class="spk wr-btn" type="button" data-lang="zh" data-speak="'+esc(w[0])+'" aria-label="'+esc(w[0])+' 듣기"><span class="ico" aria-hidden="true">🔊</span></button></div>'}).join('')+'</div></div>'
-   +'<div class="wr"><span class="bdg j">日</span><div class="wr-body">'+o.jw.map(function(w){return '<div class="wl"><b>'+w[0]+' <small>'+w[1]+'</small></b><button class="spk wr-btn" type="button" data-lang="ja" data-speak="'+esc(w[1])+'" aria-label="'+esc(w[1])+' 듣기"><span class="ico" aria-hidden="true">🔊</span></button></div>'}).join('')+'</div></div>';
-  $('shin').innerHTML='<div class="sheet-top"><div><span class="sheet-k">한·중·일 비교 카드</span><h2 class="sheet-t han">'+o.c+' <span style="font-family:Pretendard,sans-serif;font-size:17px;font-weight:700;margin-left:4px">'+o.hun+' '+o.eum+'</span></h2></div><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'
+  var rel=(CHAR_SETS[o.c]||[]);
+  var relHTML=rel.length?'<p class="sec-t">이 글자가 든 상황별 단어</p><div class="rel">'+rel.slice(0,6).map(function(s){
+    var t=TYPE[s.type];
+    return '<button class="relbtn" type="button" data-goset="'+s.id+'"><b>'+t[0]+' '+esc(s.ko[0]+' · '+s.ko[1])+' <small>'+esc(CATNAME[s.cat])+'</small></b><small>中 '+esc(s.zh[0]+' ('+s.zh[1]+')')+' · 日 '+esc(s.ja[0]+' ('+s.ja[1]+')')+'</small></button>';
+  }).join('')+'</div>':'';
+  $('shin').innerHTML='<div class="sheet-top"><div><span class="sheet-k">한·중·일 비교 카드</span><h2 class="sheet-t han">'+o.c+' <span style="font-family:Pretendard,sans-serif;font-size:17px;font-weight:700;margin-left:4px">'+esc(o.hun)+' '+esc(o.eum)+'</span></h2></div><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'
    +'<div class="spkspeed"><span class="spkspeed-lab">🔊 발음 속도</span><div class="seg" role="group" aria-label="발음 속도" data-rate-group>'+rateSegHTML()+'</div></div>'
    +'<div class="cmp">'
-   +'<div class="cm k"><span class="bdg">韓 정자</span><span class="tch han">'+o.c+'</span><span class="rd">'+o.hun+' '+o.eum+'</span><button class="spk cm-spk" type="button" data-lang="ko" data-speak="'+esc(koSpeak(o))+'" aria-label="한국어 독음 듣기"><span class="ico" aria-hidden="true">🔊</span> 듣기</button></div>'
-   +'<div class="cm z"><span class="bdg">中 간체</span><span class="tch han zh">'+o.z+'</span><span class="rd">'+rdC+'</span><button class="spk cm-spk" type="button" data-lang="zh" data-speak="'+esc(o.z)+'" aria-label="중국어 발음 듣기"><span class="ico" aria-hidden="true">🔊</span> 듣기</button></div>'
-   +'<div class="cm j"><span class="bdg">日 신자체</span><span class="tch han jp">'+o.j+'</span><span class="rd">'+rdJ+'</span><button class="spk cm-spk" type="button" data-lang="ja" data-speak="'+esc(jaCharSpeak(o))+'" aria-label="일본어 독음 듣기"><span class="ico" aria-hidden="true">🔊</span> 듣기</button></div>'
+   +'<div class="cm k"><span class="bdg">韓 정자</span><span class="tch han">'+o.c+'</span><span class="rd">'+esc(o.hun)+' '+esc(o.eum)+'</span><button class="spk cm-spk" type="button" data-lang="ko" data-speak="'+esc(koSpeak(o))+'" aria-label="한국어 독음 듣기"><span class="ico" aria-hidden="true">🔊</span> 듣기</button></div>'
+   +'<div class="cm z"><span class="bdg">中 간체</span><span class="tch han zh">'+o.z+'</span><span class="rd">'+esc(o.py||'—')+'</span><button class="spk cm-spk" type="button" data-lang="zh" data-speak="'+esc(o.z)+'" aria-label="중국어 발음 듣기"><span class="ico" aria-hidden="true">🔊</span> 듣기</button></div>'
+   +'<div class="cm j"><span class="bdg">日 신자체</span><span class="tch han jp">'+o.j+'</span><span class="rd">'+(o.on.join(' · ')||'—')+(o.kun.length?'<br>'+esc(o.kun.join(' · ')):'')+'</span><button class="spk cm-spk" type="button" data-lang="ja" data-speak="'+esc(jaCharSpeak(o))+'" aria-label="일본어 독음 듣기"><span class="ico" aria-hidden="true">🔊</span> 듣기</button></div>'
    +'</div>'
-   +'<div class="meta"><span class="mt">부수 '+o.bu+'</span><span class="mt">'+o.st+'획</span><span class="mt">중국어 병음 '+rdC+'</span><span class="mt">일본어 음독 '+o.on.join(' · ')+'</span>'+(kun?'<span class="mt">일본어 훈독 '+kun+'</span>':'')+'<span class="mt">'+(o.td?'3국 다름':(o.sd&&o.jd?'간체·신자체 다름':o.sd?'간체 다름':o.jd?'신자체 다름':'세 나라 같은 모양'))+'</span></div>'
-   +'<div class="tip"><b>발음 포인트</b><p>'+o.tip+'</p></div>'
-   +'<div class="wsec">'+rows+'</div>'
+   +'<div class="meta"><span class="mt">'+esc(o.lv)+'</span><span class="mt">부수 '+esc(o.bu)+'</span><span class="mt">'+o.st+'획</span><span class="mt">병음 '+esc(o.py||'—')+'</span><span class="mt">음독 '+(o.on.join(' · ')||'—')+'</span>'+(kun?'<span class="mt">훈독 '+esc(kun)+'</span>':'')+'<span class="mt">'+esc(o.tag)+'</span></div>'
+   +'<div class="tip"><b>발음 포인트</b><p>'+esc(o.tip)+'</p></div>'
+   +(o.zw||o.jw?'<div class="wsec">'
+     +(o.zw?'<div class="wr"><span class="bdg z">中</span><div class="wr-body"><div class="wl"><b>'+esc(o.zwW)+' <small>'+esc(o.zwR)+'</small></b><button class="spk wr-btn" type="button" data-lang="zh" data-speak="'+esc(o.zwW)+'" aria-label="대표 어휘 듣기"><span class="ico" aria-hidden="true">🔊</span></button></div></div></div>':'')
+     +(o.jw?'<div class="wr"><span class="bdg j">日</span><div class="wr-body"><div class="wl"><b>'+esc(o.jwW)+' <small>'+esc(o.jwR)+'</small></b><button class="spk wr-btn" type="button" data-lang="ja" data-speak="'+esc(o.jwR||o.jwW)+'" aria-label="대표 어휘 듣기"><span class="ico" aria-hidden="true">🔊</span></button></div></div></div>':'')
+     +'</div>':'')
+   +relHTML
    +'<div class="acts">'
    +'<button class="btn'+(l?' on':'')+'" type="button" data-act="learn" aria-pressed="'+(l?'true':'false')+'">'+(l?'외움 ✓':'외웠어요 ✓')+'</button>'
    +'<button class="btn star'+(m?' on':'')+'" type="button" data-act="mark" aria-pressed="'+(m?'true':'false')+'">'+(m?'북마크됨 ★':'북마크 ★')+'</button>'
    +'<button class="btn" type="button" data-act="write">따라쓰기</button>'
    +'</div>';
 }
-function openSheet(i){ cur=i; fillSheet(); $('sheet').hidden=false; document.body.classList.add('lock'); $('shin').scrollTop=0; }
+function openSheet(ch, idx){
+  var o=null;
+  if(ch) o=BYCHAR[ch];
+  if(!o && typeof idx==='number') o=C[idx];
+  if(!o){ toast('사전에 없는 글자예요'); return; }
+  curChar=o.c; fillSheet(o);
+  $('sheet').hidden=false; document.body.classList.add('lock'); $('shin').scrollTop=0;
+}
 function closeSheet(){ stopSpeech(); $('sheet').hidden=true; document.body.classList.remove('lock'); }
 $('sheet').addEventListener('click',function(e){ if(e.target===$('sheet')) closeSheet(); });
 $('shin').addEventListener('click',function(e){
+  var g=e.target.closest('[data-goset]'); if(g){ goWordSet(g.getAttribute('data-goset')); return; }
   var b=e.target.closest('[data-act]'); if(!b) return;
-  var a=b.getAttribute('data-act'), o=C[cur];
+  var a=b.getAttribute('data-act'), o=BYCHAR[curChar]; if(!o && a!=='close') return;
   if(a==='close') closeSheet();
-  else if(a==='learn'){ var on=!learned[o.c]; setLearned(o.c,on); fillSheet(); renderGrid(); renderStats(); toast(on?'외웠어요 ✓':'학습 표시를 뺐어요'); }
-  else if(a==='mark'){ var m2=!marks[o.c]; setMark(o.c,m2); fillSheet(); renderGrid(); renderStats(); toast(m2?'북마크에 담았어요 ★':'북마크에서 뺐어요'); }
-  else if(a==='write'){ closeSheet(); wi=cur; wc='c'; showTab('write'); renderWrite(); }
+  else if(a==='learn'){ var on=!learned[o.c]; setFlag('learn',o.c,on); fillSheet(o); if(curTab==='dict') renderDict(); renderStats(); toast(on?'외웠어요 ✓':'학습 표시를 뺐어요'); }
+  else if(a==='mark'){ var m2=!marks[o.c]; setFlag('mark',o.c,m2); fillSheet(o); if(curTab==='dict') renderDict(); renderStats(); toast(m2?'북마크에 담았어요 ★':'북마크에서 뺐어요'); }
+  else if(a==='write'){ closeSheet(); wi=o.i; wc='c'; showTab('write'); }
 });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('sheet').hidden) closeSheet(); });
 
-/* ---------- quiz ---------- */
-var MODES={simp:['간체자 맞히기','한국 정자 → 중국 간체자'],py:['중국어 병음','한자 → 성조 병음'],on:['일본어 음독','한자 → 카타카나 음독'],mix:['뜻·훈음 혼합','뜻·훈음 또는 3국 단어 → 한자']};
-var qMode='simp', qs=[], qi=0, qScore=0, qWrong=[], qAns=false;
-function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+/* ================= QUIZ ================= */
+var MODES={trap:['단어 함정','동형이의 — 나라마다 다른 뜻'],simp:['간체자 맞히기','한국 정자 → 중국 간체자'],py:['병음 맞히기','한자 → 중국어 성조 병음'],on:['일본어 음독','한자 → 카타카나 음독']};
+var CTRY={ko:'한국',zh:'중국',ja:'일본'};
+var qMode='trap', qs=[], qi=0, qScore=0, qWrong=[], qAns=false;
 function dists(ans, avoid, getter, n){
   var seen={}; seen[ans]=1; (avoid||[]).forEach(function(x){seen[x]=1});
-  var out=[];
-  shuffle(C.slice()).forEach(function(o){ if(out.length>=n) return; var v=getter(o); if(seen[v]) return; seen[v]=1; out.push(v); });
+  var out=[]; shuffle(C.slice()).forEach(function(o){ if(out.length>=n) return; var v=getter(o); if(!v||seen[v]) return; seen[v]=1; out.push(v); });
   return out;
 }
+function shortM(m){ return String(m).replace(/\s*\(.*\)\s*$/,'').trim(); }
+function trapGroups(s){
+  var ks=['ko','zh','ja'], groups={}, norm=function(k){ return shortM(s[k][2]).replace(/[\s·]/g,''); };
+  ks.forEach(function(k){ var n=norm(k); (groups[n]=groups[n]||{rep:shortM(s[k][2]),cs:[]}).cs.push(k); });
+  return Object.keys(groups).map(function(k){ return groups[k]; });
+}
+function makeTrap(used){
+  var pool=SETS.filter(function(s){ return s.type==='false' && !used['t'+s.id]; });
+  if(!pool.length) return null;
+  var s=pool[Math.floor(Math.random()*pool.length)];
+  var groups=trapGroups(s);
+  if(groups.length<2) return null;
+  var singles=groups.filter(function(g){ return g.cs.length===1; });
+  var target=(singles.length?singles:groups)[Math.floor(Math.random()*((singles.length?singles:groups).length))];
+  var ctry=target.cs[0], ans=target.rep;
+  var opts=[ans];
+  groups.forEach(function(g){ if(opts.indexOf(g.rep)<0) opts.push(g.rep); });
+  var guard=0;
+  while(opts.length<4 && guard<80){
+    guard++;
+    var o=SETS[Math.floor(Math.random()*SETS.length)];
+    if(o.type!=='false'||o.id===s.id) continue;
+    var g2=trapGroups(o), pick=g2[Math.floor(Math.random()*g2.length)].rep;
+    if(opts.indexOf(pick)<0) opts.push(pick);
+  }
+  return {mode:'trap',kind:'txt',s:s,big:s[ctry][0],label:'단어 함정 · '+CTRY[ctry],text:CTRY[ctry]+'에서 「'+s[ctry][0]+'」는 무슨 뜻일까요?',ans:ans,opts:shuffle(opts)};
+}
 function makeQ(mode, used){
-  var avail=C.filter(function(o){ return !used[o.i]; });
+  if(mode==='trap') return makeTrap(used);
+  var avail=C.filter(function(o){ return !used['c'+o.i]; });
   var pool=avail;
   if(mode==='simp') pool=avail.filter(function(o){return o.sd});
+  if(mode==='on') pool=avail.filter(function(o){return o.on.length});
   if(!pool.length) return null;
   var t=pool[Math.floor(Math.random()*pool.length)];
   if(mode==='simp'){
@@ -662,37 +909,36 @@ function makeQ(mode, used){
     return {mode:mode,t:t,kind:'han',label:'중국 간체자',big:t.c,text:'‘'+t.hun+' '+t.eum+'’ — 중국 간체자는?',ans:t.z,opts:shuffle([t.z].concat(d1))};
   }
   if(mode==='py'){
-    var d2=dists(t.py[0],t.py,function(o){return o.py[0]},3);
-    return {mode:mode,t:t,kind:'txt',label:'중국어 병음 (성조 포함)',big:t.c,text:'‘'+t.hun+' '+t.eum+'’ — 중국어 병음은?',ans:t.py[0],opts:shuffle([t.py[0]].concat(d2))};
+    var d2=dists(t.py,t.py.split('|'),function(o){return o.py},3);
+    return {mode:mode,t:t,kind:'txt',label:'중국어 병음 (성조 포함)',big:t.c,text:'‘'+t.hun+' '+t.eum+'’ — 중국어 병음은?',ans:t.py,opts:shuffle([t.py].concat(d2))};
   }
-  if(mode==='on'){
-    var d3=dists(t.on[0],t.on,function(o){return o.on[0]},3);
-    return {mode:mode,t:t,kind:'txt',label:'일본어 음독 (카타카나)',big:t.c,text:'‘'+t.hun+' '+t.eum+'’ — 일본어 음독은?',ans:t.on[0],opts:shuffle([t.on[0]].concat(d3))};
-  }
-  // mix
-  var sub=Math.random()<0.5?'han':'word';
-  var d4=dists(t.c,[],function(o){return o.c},3);
-  var text,label;
-  if(sub==='han'){ label='뜻·훈음 → 한자'; text='훈 ‘'+t.hun+'’, 음 ‘'+t.eum+'’ — 어느 한자?'; }
-  else { label='3국 단어 → 공통 한자'; text='韓 '+t.kw[0][0]+' · 中 '+t.zw[0][0]+' · 日 '+t.jw[0][0]+' — 공통 한자는?'; }
-  return {mode:'mix',sub:sub,t:t,kind:'han',label:label,big:sub==='han'?'？':'',text:text,ans:t.c,opts:shuffle([t.c].concat(d4))};
+  var d3=dists(t.on[0],t.on,function(o){return o.on[0]},3);
+  return {mode:mode,t:t,kind:'txt',label:'일본어 음독 (카타카나)',big:t.c,text:'‘'+t.hun+' '+t.eum+'’ — 일본어 음독은?',ans:t.on[0],opts:shuffle([t.on[0]].concat(d3))};
 }
 function startQuiz(mode){
   qMode=mode; qs=[]; qScore=0; qWrong=[]; qi=0; qAns=false;
   var used={}, guard=0;
-  while(qs.length<5&&guard<200){ guard++; var Q=makeQ(mode,used); if(!Q) continue; used[Q.t.i]=1; qs.push(Q); }
+  while(qs.length<5&&guard<300){
+    guard++;
+    var Q=makeQ(mode,used); if(!Q) continue;
+    used[(Q.mode==='trap'?'t':'c')+(Q.mode==='trap'?Q.s.id:Q.t.i)]=1;
+    qs.push(Q);
+  }
+  if(!qs.length){ toast('출제할 문제가 없어요'); return; }
   $('qSetup').hidden=true; $('qResult').hidden=true; $('qCard').hidden=false;
   renderQ();
 }
 function renderQ(){
   var Q=qs[qi]; qAns=false;
-  $('qProg').textContent='문제 '+(qi+1)+' / 5';
+  var total=qs.length;
+  $('qProg').textContent='문제 '+(qi+1)+' / '+total;
   $('qModeTag').textContent=MODES[Q.mode][0];
   $('qLabel').textContent=Q.label;
   $('qBig').textContent=Q.big||'';
+  $('qBig').className='q-big han'+(Q.mode==='trap'?' word':'');
   $('qBig').hidden=!Q.big;
   $('qText').textContent=Q.text;
-  $('qOpts').innerHTML=Q.opts.map(function(v){ return '<button class="opt'+(Q.kind==='han'?' hanopt':'')+'" type="button" data-v="'+v+'">'+v+'</button>'; }).join('');
+  $('qOpts').innerHTML=Q.opts.map(function(v){ return '<button class="opt'+(Q.kind==='han'?' hanopt':' txt')+'" type="button" data-v="'+esc(v)+'">'+esc(v)+'</button>'; }).join('');
   $('qFb').hidden=true; $('qFb').innerHTML='';
   $('qCard').scrollIntoView({block:'nearest'});
 }
@@ -706,41 +952,40 @@ $('qOpts').addEventListener('click',function(e){
   var b=e.target.closest('.opt'); if(!b||qAns) return;
   qAns=true;
   var Q=qs[qi], v=b.getAttribute('data-v'), ok=(v===Q.ans);
-  if(ok) qScore++; else qWrong.push(Q.t.i);
+  if(ok) qScore++; else qWrong.push(Q.mode==='trap'?{kind:'w',sid:Q.s.id}:{kind:'c',i:Q.t.i});
   Array.prototype.forEach.call($('qOpts').children,function(el){
     el.disabled=true;
     if(el.getAttribute('data-v')===Q.ans) el.classList.add('ok');
     else if(el===b) el.classList.add('bad');
   });
   var fb=$('qFb'); fb.hidden=false;
-  fb.innerHTML='<div class="fb-bar '+(ok?'ok':'bad')+'">'+(ok?'정답이에요! ✓':'아쉬워요 ✕ 정답은 '+Q.ans)+'</div>'+revHTML(Q.t)+'<button class="btn primary" type="button" id="qNext">'+(qi<4?'다음 문제':'결과 보기')+'</button>';
+  fb.innerHTML='<div class="fb-bar '+(ok?'ok':'bad')+'">'+(ok?'정답이에요! ✓':'아쉬워요 ✕ 정답은 '+esc(Q.ans))+'</div>'+(Q.mode==='trap'?wordRevHTML(Q.s):revHTML(Q.t))+'<button class="btn primary" type="button" id="qNext">'+(qi<qs.length-1?'다음 문제':'결과 보기')+'</button>';
   $('qNext').addEventListener('click',nextQ);
 });
-function nextQ(){
-  qi++;
-  if(qi>=5) finishQuiz(); else renderQ();
-}
+function nextQ(){ qi++; if(qi>=qs.length) finishQuiz(); else renderQ(); }
 function finishQuiz(){
-  var rec={m:qMode,s:qScore,t:5,w:qWrong.slice(),ts:Date.now()};
+  var total=qs.length;
+  var rec={m:qMode,s:qScore,t:total,w:qWrong.slice(),ts:Date.now()};
   quizLast=rec;
   try{ LS.setItem('hl_quiz_last',JSON.stringify(rec)); }catch(e){}
   $('qCard').hidden=true;
   var res=$('qResult'); res.hidden=false;
-  var msg=qScore===5?'완벽해요! 세 나라 글자를 다 통달했어요.':qScore===4?'훌륭해요! 거의 다 맞혔어요.':qScore===3?'좋아요! 틀린 글자만 복습하면 돼요.':'한 번 더 도전해 볼까요? 아래 복습 카드를 먼저 봐요.';
-  var wrongs=qWrong.map(function(i){ return revHTML(C[i]); }).join('');
-  res.innerHTML='<div class="q-score"><b>'+qScore+'</b><span>/ 5</span></div><p class="q-msg">'+msg+'</p>'
-   +(qWrong.length?'<p class="q-sub">틀린 글자 복습</p>'+wrongs:'<p class="q-sub" style="text-align:center;color:var(--ok)">틀린 문제가 없어요!</p>')
+  var msg=qScore===total?'완벽해요! 세 나라 말의 차이를 다 꿰고 있네요.':qScore===total-1?'훌륭해요! 거의 다 맞혔어요.':qScore>=total-2?'좋아요! 틀린 것만 복습하면 돼요.':'한 번 더 도전해 볼까요? 아래 복습 카드를 먼저 봐요.';
+  var wrongs=qWrong.map(function(w){ if(w.kind==='w'){ var s=SETS.find(function(x){return x.id===w.sid}); return s?wordRevHTML(s):''; } var o=C[w.i]; return o?revHTML(o):''; }).join('');
+  res.innerHTML='<div class="q-score"><b>'+qScore+'</b><span>/ '+total+'</span></div><p class="q-msg">'+msg+'</p>'
+   +(qWrong.length?'<p class="q-sub">틀린 문제 복습</p>'+wrongs:'<p class="q-sub" style="text-align:center;color:var(--ok)">틀린 문제가 없어요!</p>')
    +'<div class="acts2"><button class="btn primary" type="button" id="qAgain">같은 모드로 다시 풀기</button><button class="btn" type="button" id="qModeBtn">모드 바꾸기</button></div>';
   $('qAgain').addEventListener('click',function(){ startQuiz(qMode); });
-  $('qModeBtn').addEventListener('click',function(){ $('qResult').hidden=true; $('qSetup').hidden=false; window.scrollTo(0,0); });
+  $('qModeBtn').addEventListener('click',function(){ $('qResult').hidden=true; $('qSetup').hidden=false; qs=[]; window.scrollTo(0,0); });
   res.scrollIntoView({block:'start'});
   renderStats();
 }
-function renderQuizEntry(){
-  if(!qs.length){ $('qCard').hidden=true; $('qResult').hidden=true; $('qSetup').hidden=false; }
-}
+function renderQuizEntry(){ if(!qs.length && DATA_OK){ $('qCard').hidden=true; $('qResult').hidden=true; $('qSetup').hidden=false; } }
+$('panelQuiz').addEventListener('click',function(e){
+  var b=e.target.closest('[data-goset]'); if(b) goWordSet(b.getAttribute('data-goset'));
+});
 
-/* ---------- write ---------- */
+/* ================= WRITE ================= */
 var wi=0, wc='c', wGuideOn=true;
 var cv=$('wCanvas'), ctx=cv.getContext('2d');
 function wChar(){ var o=C[wi]; return wc==='c'?o.c:wc==='z'?o.z:o.j; }
@@ -753,28 +998,31 @@ function sizeCanvas(){
   ctx.lineCap='round'; ctx.lineJoin='round';
   clearCanvas();
 }
-function clearCanvas(){
-  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.restore();
-  ctx.lineCap='round'; ctx.lineJoin='round';
+function clearCanvas(){ ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.restore(); ctx.lineCap='round'; ctx.lineJoin='round'; }
+function buildWriteSelect(){
+  $('wJump').innerHTML=C.map(function(o){ return '<option value="'+o.i+'">'+esc(o.c+' ('+o.hun+' '+o.eum+')')+'</option>'; }).join('');
 }
 function renderStrip(){
-  $('wStrip').innerHTML=C.map(function(o){ return '<button class="ws han'+(o.i===wi?' on':'')+'" type="button" data-i="'+o.i+'" aria-label="'+o.hun+' '+o.eum+'">'+o.c+'</button>'; }).join('');
-  var a=$('wStrip').querySelector('.ws.on'); if(a&&a.scrollIntoView) a.scrollIntoView({inline:'center',block:'nearest'});
+  var a=Math.max(0,wi-16), b=Math.min(C.length, wi+17), html='';
+  for(var i=a;i<b;i++){ var o=C[i]; html+='<button class="ws han'+(i===wi?' on':'')+'" type="button" data-i="'+i+'" aria-label="'+esc(o.hun+' '+o.eum)+'">'+o.c+'</button>'; }
+  $('wStrip').innerHTML=html;
+  var on=$('wStrip').querySelector('.ws.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'});
+  $('wJump').value=String(wi);
 }
 function renderWrite(){
+  if(!DATA_OK) return;
   var o=C[wi], ch=wChar();
   $('wTitle').textContent=o.hun+' '+o.eum+' ('+o.c+')';
-  $('wMeta').textContent='부수 '+o.bu+' · '+o.st+'획';
+  $('wMeta').textContent=o.lv+' · 부수 '+o.bu+' · '+o.st+'획';
   $('wGuideChar').textContent=ch;
   $('wGuideChar').style.color=wColor();
   var rd;
   if(wc==='c') rd='韓 정자 · '+o.c+' — 한국 훈음 ‘'+o.hun+' '+o.eum+'’';
-  else if(wc==='z') rd='中 간체 · '+o.z+' — 중국어 병음 '+(o.py.length>1?o.py.join(' / '):o.py[0]);
-  else rd='日 신자체 · '+o.j+' — 음독 '+o.on.join(' · ')+(o.kun.length?' · 훈독 '+o.kun.join(' · '):'');
+  else if(wc==='z') rd='中 간체 · '+o.z+' — 중국어 병음 '+(o.py||'—');
+  else rd='日 신자체 · '+o.j+' — 음독 '+(o.on.join(' · ')||'—')+(o.kun.length?' · 훈독 '+o.kun.join(' · '):'');
   $('wRd').textContent=rd;
   Array.prototype.forEach.call($('wTabs').children,function(b){ b.classList.toggle('on',b.getAttribute('data-cc')===wc); });
-  Array.prototype.forEach.call($('wStrip').children,function(b){ b.classList.toggle('on',parseInt(b.getAttribute('data-i'),10)===wi); });
-  var wa=$('wStrip').querySelector('.ws.on'); if(wa&&wa.scrollIntoView) wa.scrollIntoView({inline:'center',block:'nearest'});
+  renderStrip();
   $('pad').classList.toggle('no-guide',!wGuideOn);
   clearCanvas();
 }
@@ -797,6 +1045,7 @@ $('wStrip').addEventListener('click',function(e){
   var b=e.target.closest('.ws'); if(!b) return;
   wi=parseInt(b.getAttribute('data-i'),10); renderWrite();
 });
+$('wJump').addEventListener('change',function(){ wi=parseInt(this.value,10)||0; renderWrite(); });
 $('wTabs').addEventListener('click',function(e){
   var b=e.target.closest('.wtab'); if(!b) return;
   wc=b.getAttribute('data-cc'); renderWrite();
@@ -807,53 +1056,61 @@ $('wGuide').addEventListener('click',function(){ wGuideOn=!wGuideOn; this.textCo
 $('wClear').addEventListener('click',clearCanvas);
 window.addEventListener('resize',function(){ if(curTab==='write') sizeCanvas(); });
 
-/* ---------- stats ---------- */
+/* ================= STATS ================= */
 function pct(a,b){ return b?Math.round(a*100/b):0; }
 function renderStats(){
+  if(!DATA_OK) return;
+  var wdone=SETS.filter(function(s){return wl[s.id]}).length;
+  $('stWordP').textContent=pct(wdone,SETS.length)+'%'; $('stWordB').style.width=pct(wdone,SETS.length)+'%';
+  var tc={same:0,false:0,diff:0}, td={same:0,false:0,diff:0};
+  SETS.forEach(function(s){ tc[s.type]++; if(wl[s.id]) td[s.type]++; });
+  $('stWordN').textContent=wdone+' / '+SETS.length+'세트 외움 · 동형동의 '+td.same+'/'+tc.same+' · 동형이의 '+td.false+'/'+tc.false+' · 이형동의 '+td.diff+'/'+tc.diff;
   var n=C.length, lc=C.filter(function(o){return learned[o.c]}).length;
   var sd=C.filter(function(o){return o.sd}), sdl=sd.filter(function(o){return learned[o.c]}).length;
   var jd=C.filter(function(o){return o.jd}), jdl=jd.filter(function(o){return learned[o.c]}).length;
   $('stAllP').textContent=pct(lc,n)+'%'; $('stAllB').style.width=pct(lc,n)+'%'; $('stAllN').textContent=lc+' / '+n+'자 외움';
   $('stSdP').textContent=pct(sdl,sd.length)+'%'; $('stSdB').style.width=pct(sdl,sd.length)+'%'; $('stSdN').textContent='간체가 다른 '+sd.length+'자 중 '+sdl+'자 외움';
   $('stJdP').textContent=pct(jdl,jd.length)+'%'; $('stJdB').style.width=pct(jdl,jd.length)+'%'; $('stJdN').textContent='신자체가 다른 '+jd.length+'자 중 '+jdl+'자 외움';
+  var wbk=SETS.filter(function(s){return wm[s.id]});
+  $('stWBkN').textContent=wbk.length?wbk.length+'세트':'';
+  $('stWBk').innerHTML=wbk.length?'<div class="bklist">'+wbk.map(function(s){ var t=TYPE[s.type]; return '<button class="bk" type="button" data-goset2="'+s.id+'" style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px"><b style="font-size:14px">'+t[0]+' '+esc(s.ko[0])+'</b><small>'+esc(s.ko[1]+' · '+CATNAME[s.cat])+'</small></button>'; }).join('')+'</div>':'<p class="none">아직 북마크한 단어가 없어요. 상황별 단어 카드에서 ★ 북마크를 눌러 보세요.</p>';
   var bk=C.filter(function(o){return marks[o.c]});
   $('stBkN').textContent=bk.length?bk.length+'자':'';
-  $('stBk').innerHTML=bk.length?'<div class="bklist">'+bk.map(function(o){ return '<button class="bk" type="button" data-i="'+o.i+'"><span class="han">'+o.c+'</span><small>'+o.hun+' '+o.eum+'</small></button>'; }).join('')+'</div>':'<p class="none">아직 북마크한 글자가 없어요. 카드를 열어 ★ 북마크를 눌러 보세요.</p>';
+  $('stBk').innerHTML=bk.length?'<div class="bklist">'+bk.map(function(o){ return '<button class="bk" type="button" data-i="'+o.i+'"><span class="han">'+o.c+'</span><small>'+esc(o.hun)+' '+esc(o.eum)+'</small></button>'; }).join('')+'</div>':'<p class="none">아직 북마크한 한자가 없어요. 사전 카드를 열어 ★ 북마크를 눌러 보세요.</p>';
   if(!quizLast){ $('stQuiz').innerHTML='<p class="none">아직 퀴즈 기록이 없어요. 비교 퀴즈 탭에서 5문항을 풀어 보세요.</p>'; return; }
   var w=quizLast.w||[], dt=new Date(quizLast.ts||0);
   var ds=(quizLast.ts&&!isNaN(dt.getTime()))?((dt.getMonth()+1)+'/'+dt.getDate()+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0')):'';
   var mname=MODES[quizLast.m]?MODES[quizLast.m][0]:'비교 퀴즈';
   var html='<div class="ql"><span class="qtag">'+mname+'</span><b>'+(quizLast.s||0)+' / '+(quizLast.t||5)+'</b><small>'+ds+'</small></div>';
   if(w.length){
-    html+='<div class="qwrong" style="margin-top:8px"><span>틀린 글자</span>'+w.map(function(i){ var o=C[i]; return o?'<button class="bk sm" type="button" data-i="'+i+'"><span class="han">'+o.c+'</span><small>'+o.hun+' '+o.eum+'</small></button>':''; }).join('')+'</div>';
+    html+='<div class="qwrong" style="margin-top:8px"><span>틀린 문제</span>'+w.map(function(item){
+      if(item.kind==='w'){ var s=SETS.find(function(x){return x.id===item.sid}); return s?'<button class="bk sm" type="button" data-goset2="'+s.id+'"><span class="han w">'+esc(s.ko[0])+'</span><small>'+esc(s.ko[1])+'</small></button>':''; }
+      var o=C[item.i]; return o?'<button class="bk sm" type="button" data-i="'+item.i+'"><span class="han">'+o.c+'</span><small>'+esc(o.hun)+' '+esc(o.eum)+'</small></button>':'';
+    }).join('')+'</div>';
   } else html+='<p class="none" style="margin-top:6px">틀린 문제 없이 모두 맞혔어요!</p>';
   $('stQuiz').innerHTML=html;
 }
 $('panelStats').addEventListener('click',function(e){
+  var g=e.target.closest('[data-goset2]'); if(g){ goWordSet(g.getAttribute('data-goset2')); return; }
   var b=e.target.closest('.bk'); if(!b) return;
-  openSheet(parseInt(b.getAttribute('data-i'),10));
+  var i=b.getAttribute('data-i'); if(i!=null) openSheet(null, parseInt(i,10));
 });
 $('resetBtn').addEventListener('click',function(){ $('resetChk').hidden=false; this.hidden=true; });
 $('resetNo').addEventListener('click',function(){ $('resetChk').hidden=true; $('resetBtn').hidden=false; });
 $('resetYes').addEventListener('click',function(){
-  try{
-    var ks=[]; for(var i=0;i<LS.length;i++){ var k=LS.key(i); if(k&&k.indexOf('hl_')===0) ks.push(k); }
-    ks.forEach(function(k){ LS.removeItem(k); });
-  }catch(e){}
-  loadState(); renderGrid(); renderStats(); renderStrip(); setRate(rate, true);
-  if(!$('sheet').hidden) fillSheet();
+  try{ var ks=[]; for(var i=0;i<LS.length;i++){ var k=LS.key(i); if(k&&k.indexOf('hl_')===0) ks.push(k); } ks.forEach(function(k){ LS.removeItem(k); }); }catch(e){}
+  loadState();
+  if(DATA_OK){ renderCatChips(); renderTypeChips(); renderWords(true); renderDict(true); renderWrite(); renderStats(); setRate(rate,true); }
+  if(!$('sheet').hidden && BYCHAR[curChar]) fillSheet(BYCHAR[curChar]);
   $('resetChk').hidden=true; $('resetBtn').hidden=false;
   toast('학습 기록을 모두 지웠어요');
 });
 
 /* ---------- init ---------- */
-loadState();
-renderGrid();
-renderStrip();
-renderWrite();
-renderStats();
-setRate(rate, true);
+setRate(1,true);
+boot();
 setTimeout(function(){ if(curTab==='write') sizeCanvas(); },60);
+window.__hl={get ready(){return DATA_OK}, get C(){return C}, get SETS(){return SETS}, openSheet:openSheet, goWordSet:goWordSet, showTab:showTab};
 })();
 </script>
 <script>
