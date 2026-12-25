@@ -3,31 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>주식 타점 복기 노트 — 종목 검색·시세 연동 | 스마트 도구</title>
-<meta name="description" content="국내·미국 주식과 코인을 이름·티커·초성으로 검색해 최신 시세를 불러오고 현재가·기준 시각을 자동 입력. -3~-10% / +5~+20% 원터치로 손익비(R:R)를 계산하고 거장 5인 점검·매매일지 복기 통계까지.">
+<title>주식 타점 지표 스캐너 · 복기 노트 — RSI·이평선·피벗 지지/저항 | 스마트 도구</title>
+<meta name="description" content="국내·미국 주식과 코인을 이름·티커·초성으로 검색해 지표·시세를 한 번에 스캔. TradingView 실측 RSI(14)·이동평균 배열(EMA20/SMA50/SMA200)·MACD·볼린저밴드·피벗 지지/저항(S1/P/R1)·52주 위치·거래량을 객관적 기술 지표 신호판으로 보여 주고, 피벗 S1·R1을 손절가·목표가로 보내 손익비(R:R) 계산·거장 5인 점검·매매일지 복기 통계까지. 투자 권유·리딩이 아닌 학습·복기 참고용 도구입니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="스마트 도구 · 주식 타점 복기 노트">
-<meta property="og:title" content="주식 타점 복기 노트 — 종목 검색·시세 연동">
-<meta property="og:description" content="종목을 검색해 최신 시세를 불러오고 손익비·근거·복기까지 남기는 무료 기록 도구.">
+<meta property="og:site_name" content="스마트 도구 · 주식 타점 지표 스캐너">
+<meta property="og:title" content="주식 타점 지표 스캐너 · 복기 노트 — RSI·이평선·피벗 지지/저항">
+<meta property="og:description" content="종목을 고르고 한 번 누르면 RSI·이평선 배열·MACD·볼린저밴드·피벗 지지/저항·52주 위치·거래량을 객관적 기술 지표 신호판으로. 피벗 S1·R1 원터치 손절·목표 적용과 손익비·복기 노트.">
 <meta property="og:url" content="https://pepboy1.github.io/smart-tools/stock-review/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="주식 타점 복기 노트 — 종목 검색·시세 연동">
-<meta name="twitter:description" content="종목을 검색해 최신 시세를 불러오고 손익비·근거·복기까지 남기는 무료 기록 도구.">
+<meta name="twitter:title" content="주식 타점 지표 스캐너 · 복기 노트 — RSI·이평선·피벗 지지/저항">
+<meta name="twitter:description" content="종목을 고르고 한 번 누르면 RSI·이평선 배열·MACD·볼린저밴드·피벗 지지/저항·52주 위치·거래량을 객관적 기술 지표 신호판으로. 피벗 S1·R1 원터치 손절·목표 적용과 손익비·복기 노트.">
 <link rel="canonical" href="https://pepboy1.github.io/smart-tools/stock-review/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314181F'/%3E%3Cpath d='M14 46l11-13 9 7 15-22' fill='none' stroke='%23FF857A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme:dark)">
-<style>:root{color-scheme:light dark;--ground:#F5F6F8;--card:#FFFFFF;--fill:#EEF0F4;--text:#11151C;--quiet:#596372;--faint:#8A93A1;--key:#14181F;--on-key:#FFFFFF;--line:#E1E5EB;--up:#C9322A;--up-t:rgba(201,50,42,.10);--down:#1B5BC8;--down-t:rgba(27,91,200,.10);--ok:#157A56;--ok-t:rgba(21,122,86,.11);--warn:#9A5605;--warn-t:rgba(154,86,5,.12);--danger:#BD3327;--danger-t:rgba(189,51,39,.10);--shadow:0 8px 24px rgba(17,21,28,.10)}@media (prefers-color-scheme:dark){:root{--ground:#0E1116;--card:#181C23;--fill:rgba(255,255,255,.075);--text:#F1F3F7;--quiet:#B2BAC6;--faint:#7C8593;--key:#F1F3F7;--on-key:#11151C;--line:#28303B;--up:#FF857A;--up-t:rgba(255,133,122,.15);--down:#7FA9FF;--down-t:rgba(127,169,255,.15);--ok:#6BD3A0;--ok-t:rgba(107,211,160,.15);--warn:#F0B45C;--warn-t:rgba(240,180,92,.15);--danger:#FF8E81;--danger-t:rgba(255,142,129,.15);--shadow:0 8px 24px rgba(0,0,0,.45)}}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0;max-width:100%}body{background:var(--ground);color:var(--text);font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;min-height:100vh;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!important}.wrap{max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;min-width:0}.hero{padding:2px 2px 0;display:flex;flex-direction:column;gap:2px}.hero h1{margin:0;font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.02em;text-wrap:balance}.lead{margin:0;font-size:12.5px;line-height:1.45;color:var(--quiet);font-weight:500}.lead b{color:var(--text);font-weight:700}.bar{position:sticky;top:0;z-index:30;background:var(--ground);margin:0 -14px;padding:8px 14px 6px;display:flex;flex-direction:column;gap:6px}.mkts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mkts[hidden]{display:none}.mkt{appearance:none;border:0;background:transparent;color:var(--quiet);height:44px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}.mkt.on{background:var(--card);color:var(--text);font-weight:800;box-shadow:var(--shadow)}.mkt:active{transform:scale(.97)}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tab{appearance:none;border:0;background:var(--fill);color:var(--quiet);height:44px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}.tab.on{background:var(--key);color:var(--on-key)}.tab:active{transform:scale(.97)}main{min-width:0}.panel{display:flex;flex-direction:column;gap:8px;min-width:0}.card{background:var(--card);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}.chd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}.chd h2,.chd h3{margin:0;font-size:14px;font-weight:800;letter-spacing:-.01em;flex:0 0 auto}.hint{font-size:12px;color:var(--quiet);font-weight:500;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hint.wrap{white-space:normal;overflow:visible;max-width:68%;line-height:1.35}.fld{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.fld>span{font-size:12px;color:var(--quiet);font-weight:600;display:flex;justify-content:space-between;gap:6px}.fld em{font-style:normal;color:var(--faint);font-weight:600}input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{appearance:none;-webkit-appearance:none;width:100%;min-width:0;background:var(--fill);border:0;border-radius:12px;height:44px;padding:0 12px;font-size:15px;font-weight:600;color:var(--text);outline:0}textarea{height:auto;min-height:62px;padding:10px 12px;line-height:1.45;resize:vertical;font-weight:500;font-size:14px}select{padding-right:30px}input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--key)}input::placeholder,textarea::placeholder{color:var(--faint);font-weight:500;font-size:13.5px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.selw{position:relative}.selw::after{content:"\25BE";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--quiet);pointer-events:none}.rr-main{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.rr-big{display:flex;flex-direction:column;gap:2px;min-width:0}.rr-big span{font-size:12px;color:var(--quiet);font-weight:600}.rr-big b{font-size:32px;line-height:1.08;letter-spacing:-.02em;font-weight:800}.rr-side{display:flex;flex-direction:column;gap:2px;text-align:right;font-size:12.5px;color:var(--quiet);font-weight:600;flex:0 0 auto}.rr-side b{color:var(--text);font-weight:800}.rrbar{display:flex;flex-direction:column;gap:3px}.rrbar-track{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--fill);gap:2px}.rr-stop{background:var(--down);border-radius:999px 0 0 999px}.rr-tgt{background:var(--up);border-radius:0 999px 999px 0}.rr-leg{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--quiet);font-weight:600}.warn,.tip{margin:0;font-size:12.5px;padding:7px 10px;border-radius:10px;font-weight:600;line-height:1.45}.warn{color:var(--warn);background:var(--warn-t)}.tip{color:var(--quiet);background:var(--fill)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{appearance:none;border:0;background:var(--fill);color:var(--quiet);min-height:44px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.chip.on{background:var(--key);color:var(--on-key)}.chip:active{transform:scale(.97)}.bb-head{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;font-weight:800;line-height:1.2}.bb-head .up{color:var(--up)}.bb-head .down{color:var(--down)}.bb-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.bb-row input{padding:0 10px;font-size:14px}.sum-big{display:flex;align-items:baseline;gap:6px}.sum-big b{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.sum-big span{font-size:13px;color:var(--quiet);font-weight:600}.sum-tags{display:flex;gap:6px;flex-wrap:wrap}.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}.pill.hold{background:var(--fill);color:var(--quiet)}.pill.fail{background:var(--danger-t);color:var(--danger)}.mbars{display:flex;flex-direction:column;gap:5px}.mbar{display:grid;grid-template-columns:58px 1fr 34px;align-items:center;gap:8px;font-size:12px;color:var(--quiet);font-weight:600}.mbar i{display:block;height:6px;border-radius:999px;background:var(--fill);position:relative;overflow:hidden}.mbar i b{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:999px}.mbar span:last-child{text-align:right}.mlist{display:flex;flex-direction:column;gap:8px}.mcard h3{font-size:15px;font-weight:800}.msub{font-size:12px;color:var(--quiet);font-weight:600;text-align:right}.mitem{display:flex;flex-direction:column;gap:6px}.mitem p{margin:0;font-size:14.5px;font-weight:600;line-height:1.4}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--fill);border-radius:12px;padding:3px}.seg.two{grid-template-columns:repeat(2,1fr)}.sbtn{appearance:none;border:0;background:transparent;min-height:44px;border-radius:10px;font-size:13px;font-weight:700;color:var(--quiet);cursor:pointer;padding:0 4px}.sbtn.on[data-v=pass],.sbtn.on[data-v=hold],.sbtn.on[data-fm],.sbtn.on[data-fd]{background:var(--key);color:var(--on-key)}.sbtn.on[data-v=pass]{background:var(--ok);color:#fff}.sbtn.on[data-v=fail]{background:var(--danger);color:#fff}.sbtn:active{transform:scale(.97)}.fine{margin:0;font-size:11.5px;color:var(--quiet);line-height:1.45;padding:0 2px}.st-meta{font-size:13px;color:var(--quiet);font-weight:600;line-height:1.45}.st-meta b{color:var(--text);font-weight:800;font-size:15px}.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.st-cell{background:var(--fill);border-radius:12px;padding:8px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}.st-cell span{font-size:11px;color:var(--quiet);font-weight:600;white-space:nowrap}.st-cell b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}.st-cell b small{font-size:11px;font-weight:700;color:var(--quiet);letter-spacing:0;margin-left:1px}.st-tag{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.45}.st-tag b{color:var(--warn)}.st-brk{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--quiet);font-weight:600}.st-brk div{display:flex;justify-content:space-between;gap:8px}.st-brk b{color:var(--text);font-weight:700;text-align:right}.btn{appearance:none;border:0;background:var(--fill);color:var(--text);min-height:48px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;padding:0 12px}.btn:active{transform:scale(.98)}.btn.key{background:var(--key);color:var(--on-key)}.btn.sm{min-height:44px;font-size:12.5px;border-radius:10px}.btn.dgr{background:var(--danger-t);color:var(--danger)}.jlist{display:flex;flex-direction:column;gap:8px}.jtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.mbadge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--fill);color:var(--quiet);flex:0 0 auto}.jsym{font-size:15px;font-weight:800;margin-right:auto;min-width:0}.jdir{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;flex:0 0 auto}.jdir.long{background:var(--up-t);color:var(--up)}.jdir.short{background:var(--down-t);color:var(--down)}.jr{font-size:14px;font-weight:800;flex:0 0 auto}.jr.pos{color:var(--up)}.jr.neg{color:var(--down)}.jsub{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.45}.jtag{align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--fill);color:var(--quiet)}.jtag.mis{background:var(--warn-t);color:var(--warn)}.jmemo{margin:0;font-size:13px;color:var(--text);line-height:1.5}.jacts{display:flex;justify-content:flex-end;gap:4px;margin-top:-4px}.lnk{appearance:none;border:0;background:transparent;color:var(--quiet);font-size:12.5px;font-weight:700;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer}.lnk.dgr{color:var(--danger)}.delbox{background:var(--danger-t);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.delbox p{margin:0;font-size:12.5px;font-weight:700;color:var(--danger);line-height:1.4}.empty{background:var(--card);border-radius:18px;padding:18px 16px;font-size:13px;color:var(--quiet);font-weight:600;text-align:center;line-height:1.5}.live{font-size:12.5px;font-weight:700;color:var(--quiet);background:var(--fill);border-radius:10px;padding:8px 10px;line-height:1.4}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(60px + env(safe-area-inset-bottom));background:var(--key);color:var(--on-key);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:88%;text-align:center}.notice{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ground);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;font-size:11.5px;font-weight:600;color:var(--quiet);line-height:1.35}.sugw{position:relative;min-width:0}.sugs{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:26;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:296px;overflow-y:auto;padding:4px;display:flex;flex-direction:column;gap:2px}.sugs[hidden]{display:none}.sug{appearance:none;border:0;background:transparent;color:var(--text);display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;border-radius:10px;cursor:pointer;text-align:left;width:100%;min-width:0}.sug:active,.sug:focus{background:var(--fill)}.sug b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}.sug span{font-size:11.5px;color:var(--quiet);font-weight:600;white-space:nowrap;flex:0 0 auto}.sug i{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--fill);color:var(--quiet);flex:0 0 auto}.sugn{font-style:normal;font-size:11.5px;color:var(--faint);font-weight:600;line-height:1.4}.sugempty{padding:10px;font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.45}.nowrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}.subttl{font-size:12px;color:var(--quiet);font-weight:600}.chip.now{background:var(--key);color:var(--on-key)}.pct{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px;min-width:0}.pcthd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}.pcthd span{font-size:12px;color:var(--quiet);font-weight:700;flex:0 0 auto}.pcthd em{font-style:normal;font-size:11.5px;color:var(--quiet);font-weight:600;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pctrow{display:flex;align-items:center;gap:6px;min-width:0}.pctlab{flex:0 0 28px;font-size:12px;font-weight:700;color:var(--quiet)}.pctrow .chips{flex:1 1 auto;flex-wrap:nowrap;gap:5px;min-width:0}.pctrow .chip{flex:1 1 0;min-width:0;padding:0 6px;font-size:12.5px;justify-content:center}.chip.dim{opacity:.5}.pkbtn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--key);color:var(--on-key);font-size:14px;font-weight:800;text-decoration:none;padding:0 12px;text-align:center;line-height:1.3}.pkbtn:active{transform:scale(.98)}.crumb{margin:0;font-size:12.5px;font-weight:700}.crumb a{color:var(--quiet);text-decoration:none;display:inline-flex;min-height:32px;align-items:center}.crumb a:hover{color:var(--text)}.qcard{display:flex;flex-direction:column;gap:7px;min-width:0}.qrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.qbtn{appearance:none;border:0;min-height:48px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.qbtn.key{background:var(--key);color:var(--on-key)}.qbtn.ghost{background:var(--fill);color:var(--text)}.qbtn:active{transform:scale(.98)}.qbtn[disabled]{opacity:.6}.qres{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;background:var(--fill);min-width:0}.qres.ok{background:var(--ok-t)}.qres.err{background:var(--warn-t)}.qtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}.qprice{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.qchg{font-size:13px;font-weight:800}.qchg.up{color:var(--up)}.qchg.down{color:var(--down)}.qchg.flat{color:var(--quiet)}.qhl{font-size:12px;color:var(--quiet);font-weight:600;line-height:1.45}.qmeta{font-size:11.5px;color:var(--quiet);font-weight:600;line-height:1.45}.qmeta b{color:var(--text);font-weight:700}.qmsg{margin:0;font-size:12.5px;font-weight:700;line-height:1.45}.qres.err .qmsg{color:var(--warn)}.qact{align-self:flex-start;appearance:none;background:var(--card);color:var(--text);min-height:44px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;border:1px solid var(--line)}.qact:active{transform:scale(.97)}.qlinks{display:flex;gap:6px;flex-wrap:wrap}.qlink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:999px;background:var(--fill);border:1px solid var(--line);color:var(--text);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}.qlink:active{transform:scale(.97)}.qlink::after{content:"↗";margin-left:4px;font-size:11px;color:var(--quiet)}.visit-counter{display:inline-flex;align-items:center;align-self:center;margin:6px 0 0;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:12px;font-weight:600;line-height:1.45}.visit-counter[hidden]{display:none}.visit-counter .vc-dot{width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--ok);flex:0 0 auto}.visit-counter b{color:var(--text);font-weight:700}@media (min-width:700px){.wrap{max-width:680px}}@media (prefers-color-scheme:dark){.sbtn.on[data-v=pass],.sbtn.on[data-v=fail]{color:#0E1116}}</style>
+<style>:root{color-scheme:light dark;--ground:#F5F6F8;--card:#FFFFFF;--fill:#EEF0F4;--text:#11151C;--quiet:#596372;--faint:#8A93A1;--key:#14181F;--on-key:#FFFFFF;--line:#E1E5EB;--up:#C9322A;--up-t:rgba(201,50,42,.10);--down:#1B5BC8;--down-t:rgba(27,91,200,.10);--ok:#157A56;--ok-t:rgba(21,122,86,.11);--warn:#9A5605;--warn-t:rgba(154,86,5,.12);--danger:#BD3327;--danger-t:rgba(189,51,39,.10);--shadow:0 8px 24px rgba(17,21,28,.10)}@media (prefers-color-scheme:dark){:root{--ground:#0E1116;--card:#181C23;--fill:rgba(255,255,255,.075);--text:#F1F3F7;--quiet:#B2BAC6;--faint:#7C8593;--key:#F1F3F7;--on-key:#11151C;--line:#28303B;--up:#FF857A;--up-t:rgba(255,133,122,.15);--down:#7FA9FF;--down-t:rgba(127,169,255,.15);--ok:#6BD3A0;--ok-t:rgba(107,211,160,.15);--warn:#F0B45C;--warn-t:rgba(240,180,92,.15);--danger:#FF8E81;--danger-t:rgba(255,142,129,.15);--shadow:0 8px 24px rgba(0,0,0,.45)}}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0;max-width:100%}body{background:var(--ground);color:var(--text);font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;min-height:100vh;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!important}.wrap{max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;min-width:0}.hero{padding:2px 2px 0;display:flex;flex-direction:column;gap:2px}.hero h1{margin:0;font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.02em;text-wrap:balance}.lead{margin:0;font-size:12.5px;line-height:1.45;color:var(--quiet);font-weight:500}.lead b{color:var(--text);font-weight:700}.bar{position:sticky;top:0;z-index:30;background:var(--ground);margin:0 -14px;padding:8px 14px 6px;display:flex;flex-direction:column;gap:6px}.mkts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mkts[hidden]{display:none}.mkt{appearance:none;border:0;background:transparent;color:var(--quiet);height:44px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}.mkt.on{background:var(--card);color:var(--text);font-weight:800;box-shadow:var(--shadow)}.mkt:active{transform:scale(.97)}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tab{appearance:none;border:0;background:var(--fill);color:var(--quiet);height:44px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}.tab.on{background:var(--key);color:var(--on-key)}.tab:active{transform:scale(.97)}main{min-width:0}.panel{display:flex;flex-direction:column;gap:8px;min-width:0}.card{background:var(--card);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}.chd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}.chd h2,.chd h3{margin:0;font-size:14px;font-weight:800;letter-spacing:-.01em;flex:0 0 auto}.hint{font-size:12px;color:var(--quiet);font-weight:500;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hint.wrap{white-space:normal;overflow:visible;max-width:68%;line-height:1.35}.fld{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.fld>span{font-size:12px;color:var(--quiet);font-weight:600;display:flex;justify-content:space-between;gap:6px}.fld em{font-style:normal;color:var(--faint);font-weight:600}input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{appearance:none;-webkit-appearance:none;width:100%;min-width:0;background:var(--fill);border:0;border-radius:12px;height:44px;padding:0 12px;font-size:15px;font-weight:600;color:var(--text);outline:0}textarea{height:auto;min-height:62px;padding:10px 12px;line-height:1.45;resize:vertical;font-weight:500;font-size:14px}select{padding-right:30px}input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--key)}input::placeholder,textarea::placeholder{color:var(--faint);font-weight:500;font-size:13.5px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.selw{position:relative}.selw::after{content:"\25BE";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--quiet);pointer-events:none}.rr-main{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.rr-big{display:flex;flex-direction:column;gap:2px;min-width:0}.rr-big span{font-size:12px;color:var(--quiet);font-weight:600}.rr-big b{font-size:32px;line-height:1.08;letter-spacing:-.02em;font-weight:800}.rr-side{display:flex;flex-direction:column;gap:2px;text-align:right;font-size:12.5px;color:var(--quiet);font-weight:600;flex:0 0 auto}.rr-side b{color:var(--text);font-weight:800}.rrbar{display:flex;flex-direction:column;gap:3px}.rrbar-track{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--fill);gap:2px}.rr-stop{background:var(--down);border-radius:999px 0 0 999px}.rr-tgt{background:var(--up);border-radius:0 999px 999px 0}.rr-leg{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--quiet);font-weight:600}.warn,.tip{margin:0;font-size:12.5px;padding:7px 10px;border-radius:10px;font-weight:600;line-height:1.45}.warn{color:var(--warn);background:var(--warn-t)}.tip{color:var(--quiet);background:var(--fill)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{appearance:none;border:0;background:var(--fill);color:var(--quiet);min-height:44px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.chip.on{background:var(--key);color:var(--on-key)}.chip:active{transform:scale(.97)}.bb-head{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;font-weight:800;line-height:1.2}.bb-head .up{color:var(--up)}.bb-head .down{color:var(--down)}.bb-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.bb-row input{padding:0 10px;font-size:14px}.sum-big{display:flex;align-items:baseline;gap:6px}.sum-big b{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.sum-big span{font-size:13px;color:var(--quiet);font-weight:600}.sum-tags{display:flex;gap:6px;flex-wrap:wrap}.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}.pill.hold{background:var(--fill);color:var(--quiet)}.pill.fail{background:var(--danger-t);color:var(--danger)}.mbars{display:flex;flex-direction:column;gap:5px}.mbar{display:grid;grid-template-columns:58px 1fr 34px;align-items:center;gap:8px;font-size:12px;color:var(--quiet);font-weight:600}.mbar i{display:block;height:6px;border-radius:999px;background:var(--fill);position:relative;overflow:hidden}.mbar i b{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:999px}.mbar span:last-child{text-align:right}.mlist{display:flex;flex-direction:column;gap:8px}.mcard h3{font-size:15px;font-weight:800}.msub{font-size:12px;color:var(--quiet);font-weight:600;text-align:right}.mitem{display:flex;flex-direction:column;gap:6px}.mitem p{margin:0;font-size:14.5px;font-weight:600;line-height:1.4}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--fill);border-radius:12px;padding:3px}.seg.two{grid-template-columns:repeat(2,1fr)}.sbtn{appearance:none;border:0;background:transparent;min-height:44px;border-radius:10px;font-size:13px;font-weight:700;color:var(--quiet);cursor:pointer;padding:0 4px}.sbtn.on[data-v=pass],.sbtn.on[data-v=hold],.sbtn.on[data-fm],.sbtn.on[data-fd]{background:var(--key);color:var(--on-key)}.sbtn.on[data-v=pass]{background:var(--ok);color:#fff}.sbtn.on[data-v=fail]{background:var(--danger);color:#fff}.sbtn:active{transform:scale(.97)}.fine{margin:0;font-size:11.5px;color:var(--quiet);line-height:1.45;padding:0 2px}.st-meta{font-size:13px;color:var(--quiet);font-weight:600;line-height:1.45}.st-meta b{color:var(--text);font-weight:800;font-size:15px}.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.st-cell{background:var(--fill);border-radius:12px;padding:8px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}.st-cell span{font-size:11px;color:var(--quiet);font-weight:600;white-space:nowrap}.st-cell b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}.st-cell b small{font-size:11px;font-weight:700;color:var(--quiet);letter-spacing:0;margin-left:1px}.st-tag{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.45}.st-tag b{color:var(--warn)}.st-brk{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--quiet);font-weight:600}.st-brk div{display:flex;justify-content:space-between;gap:8px}.st-brk b{color:var(--text);font-weight:700;text-align:right}.btn{appearance:none;border:0;background:var(--fill);color:var(--text);min-height:48px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;padding:0 12px}.btn:active{transform:scale(.98)}.btn.key{background:var(--key);color:var(--on-key)}.btn.sm{min-height:44px;font-size:12.5px;border-radius:10px}.btn.dgr{background:var(--danger-t);color:var(--danger)}.jlist{display:flex;flex-direction:column;gap:8px}.jtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.mbadge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--fill);color:var(--quiet);flex:0 0 auto}.jsym{font-size:15px;font-weight:800;margin-right:auto;min-width:0}.jdir{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;flex:0 0 auto}.jdir.long{background:var(--up-t);color:var(--up)}.jdir.short{background:var(--down-t);color:var(--down)}.jr{font-size:14px;font-weight:800;flex:0 0 auto}.jr.pos{color:var(--up)}.jr.neg{color:var(--down)}.jsub{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.45}.jtag{align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--fill);color:var(--quiet)}.jtag.mis{background:var(--warn-t);color:var(--warn)}.jmemo{margin:0;font-size:13px;color:var(--text);line-height:1.5}.jacts{display:flex;justify-content:flex-end;gap:4px;margin-top:-4px}.lnk{appearance:none;border:0;background:transparent;color:var(--quiet);font-size:12.5px;font-weight:700;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer}.lnk.dgr{color:var(--danger)}.delbox{background:var(--danger-t);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.delbox p{margin:0;font-size:12.5px;font-weight:700;color:var(--danger);line-height:1.4}.empty{background:var(--card);border-radius:18px;padding:18px 16px;font-size:13px;color:var(--quiet);font-weight:600;text-align:center;line-height:1.5}.live{font-size:12.5px;font-weight:700;color:var(--quiet);background:var(--fill);border-radius:10px;padding:8px 10px;line-height:1.4}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(60px + env(safe-area-inset-bottom));background:var(--key);color:var(--on-key);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:88%;text-align:center}.notice{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ground);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;font-size:11.5px;font-weight:600;color:var(--quiet);line-height:1.35}.sugw{position:relative;min-width:0}.sugs{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:26;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:296px;overflow-y:auto;padding:4px;display:flex;flex-direction:column;gap:2px}.sugs[hidden]{display:none}.sug{appearance:none;border:0;background:transparent;color:var(--text);display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;border-radius:10px;cursor:pointer;text-align:left;width:100%;min-width:0}.sug:active,.sug:focus{background:var(--fill)}.sug b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}.sug span{font-size:11.5px;color:var(--quiet);font-weight:600;white-space:nowrap;flex:0 0 auto}.sug i{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--fill);color:var(--quiet);flex:0 0 auto}.sugn{font-style:normal;font-size:11.5px;color:var(--faint);font-weight:600;line-height:1.4}.sugempty{padding:10px;font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.45}.nowrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}.subttl{font-size:12px;color:var(--quiet);font-weight:600}.chip.now{background:var(--key);color:var(--on-key)}.pct{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px;min-width:0}.pcthd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}.pcthd span{font-size:12px;color:var(--quiet);font-weight:700;flex:0 0 auto}.pcthd em{font-style:normal;font-size:11.5px;color:var(--quiet);font-weight:600;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pctrow{display:flex;align-items:center;gap:6px;min-width:0}.pctlab{flex:0 0 28px;font-size:12px;font-weight:700;color:var(--quiet)}.pctrow .chips{flex:1 1 auto;flex-wrap:nowrap;gap:5px;min-width:0}.pctrow .chip{flex:1 1 0;min-width:0;padding:0 6px;font-size:12.5px;justify-content:center}.chip.dim{opacity:.5}.pkbtn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--key);color:var(--on-key);font-size:14px;font-weight:800;text-decoration:none;padding:0 12px;text-align:center;line-height:1.3}.pkbtn:active{transform:scale(.98)}.crumb{margin:0;font-size:12.5px;font-weight:700}.crumb a{color:var(--quiet);text-decoration:none;display:inline-flex;min-height:32px;align-items:center}.crumb a:hover{color:var(--text)}.qcard{display:flex;flex-direction:column;gap:7px;min-width:0}.qrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.qbtn{appearance:none;border:0;min-height:48px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.qbtn.key{background:var(--key);color:var(--on-key)}.qbtn.ghost{background:var(--fill);color:var(--text)}.qbtn:active{transform:scale(.98)}.qbtn[disabled]{opacity:.6}.qres{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;background:var(--fill);min-width:0}.qres.ok{background:var(--ok-t)}.qres.err{background:var(--warn-t)}.qtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}.qprice{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.qchg{font-size:13px;font-weight:800}.qchg.up{color:var(--up)}.qchg.down{color:var(--down)}.qchg.flat{color:var(--quiet)}.qhl{font-size:12px;color:var(--quiet);font-weight:600;line-height:1.45}.qmeta{font-size:11.5px;color:var(--quiet);font-weight:600;line-height:1.45}.qmeta b{color:var(--text);font-weight:700}.qmsg{margin:0;font-size:12.5px;font-weight:700;line-height:1.45}.qres.err .qmsg{color:var(--warn)}.qact{align-self:flex-start;appearance:none;background:var(--card);color:var(--text);min-height:44px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;border:1px solid var(--line)}.qact:active{transform:scale(.97)}.qlinks{display:flex;gap:6px;flex-wrap:wrap}.qlink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:999px;background:var(--fill);border:1px solid var(--line);color:var(--text);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}.qlink:active{transform:scale(.97)}.qlink::after{content:"↗";margin-left:4px;font-size:11px;color:var(--quiet)}.visit-counter{display:inline-flex;align-items:center;align-self:center;margin:6px 0 0;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:12px;font-weight:600;line-height:1.45}.visit-counter[hidden]{display:none}.visit-counter .vc-dot{width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--ok);flex:0 0 auto}.visit-counter b{color:var(--text);font-weight:700}@media (min-width:700px){.wrap{max-width:680px}}@media (prefers-color-scheme:dark){.sbtn.on[data-v=pass],.sbtn.on[data-v=fail]{color:#0E1116}}
+/* ---- indicator scanner (지표 스캐너) ---- */
+.tabs{grid-template-columns:repeat(4,1fr)}.tab{font-size:12.5px;padding:0 2px}
+#scBoard{display:flex;flex-direction:column;gap:8px;min-width:0}
+.scanbtn{width:100%;min-height:52px;font-size:15px;border-radius:14px}
+.btn[disabled],.qbtn[disabled]{opacity:.55}
+.sc-head{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+.sc-price{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
+.sc-sub{font-size:11.5px;color:var(--quiet);font-weight:600;line-height:1.5}
+.sc-sub b{color:var(--text);font-weight:800}
+.sc-warn{margin:0;font-size:11.5px;color:var(--warn);font-weight:700;line-height:1.45}
+.temp{display:flex;flex-direction:column;gap:5px;min-width:0}
+.temp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.temp-label{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.temp-label.up{color:var(--up)}.temp-label.down{color:var(--down)}
+.temp-score{font-size:12px;color:var(--quiet);font-weight:700;flex:0 0 auto}
+.temp-score b{font-size:17px;color:var(--text);font-weight:800}
+.temp-bar{position:relative;padding:4px 0 2px}
+.temp-zones{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px}
+.temp-zones i{display:block;height:100%}
+.temp-zones .z1{width:28%;background:var(--down);opacity:.9}
+.temp-zones .z2{width:14%;background:var(--down);opacity:.4}
+.temp-zones .z3{width:16%;background:var(--line)}
+.temp-zones .z4{width:14%;background:var(--up);opacity:.4}
+.temp-zones .z5{width:28%;background:var(--up);opacity:.9}
+.temp-pin{position:absolute;top:0;width:6px;height:20px;border-radius:999px;background:var(--text);box-shadow:0 0 0 2px var(--card);transform:translateX(-50%);left:50%}
+.temp-scale{display:flex;font-size:10px;color:var(--faint);font-weight:600;line-height:1.25}
+.temp-scale span{display:block;text-align:center;white-space:nowrap;overflow:hidden}
+.temp-scale .s1{width:28%}.temp-scale .s2{width:14%}.temp-scale .s3{width:16%}.temp-scale .s4{width:14%}.temp-scale .s5{width:28%}
+.pill2{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;background:var(--fill);color:var(--text);font-size:12px;font-weight:800;white-space:nowrap}
+.pill2.up{background:var(--up-t);color:var(--up)}.pill2.down{background:var(--down-t);color:var(--down)}
+.ind-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+@media (min-width:560px){.ind-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ind-cell{background:var(--fill);border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ind-cell .icl{display:flex;align-items:baseline;justify-content:space-between;gap:2px 6px;flex-wrap:wrap;font-size:11px;color:var(--quiet);font-weight:700;line-height:1.3}
+.ind-cell .icl span:last-child{color:var(--faint);font-weight:600}
+.ind-cell .icv{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.ind-cell .icv.sm{font-size:14.5px;line-height:1.4}
+.ind-cell .ics{font-size:12px;font-weight:800;line-height:1.32;color:var(--text)}
+.ind-cell .ics.big{font-size:13.5px;line-height:1.3}
+.ind-cell .ics.up{color:var(--up)}.ind-cell .ics.down{color:var(--down)}
+.ind-cell .icr{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11px;color:var(--quiet);font-weight:600;line-height:1.35;min-width:0}
+.ind-cell .icr b{color:var(--text);font-weight:700;text-align:right;white-space:nowrap}
+.ind-cell .icr em,.plrow b em{font-style:normal;font-size:10.5px;color:var(--quiet);font-weight:700;margin-left:2px}
+.pvnear{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11px;color:var(--quiet);font-weight:700;line-height:1.3}
+.pvnear b{font-size:13px;color:var(--text);font-weight:800;white-space:nowrap}
+.pvnear b em{font-style:normal;font-size:10.5px;color:var(--quiet);font-weight:700;margin-left:2px}
+.pvsep{height:1px;background:var(--line);margin:1px 0}
+.bar2{position:relative;height:6px;border-radius:999px;background:var(--line);margin:3px 0 4px}
+.bar2 b{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--faint);opacity:.5}
+.bar2 i{position:absolute;top:-3px;width:4px;height:12px;border-radius:999px;background:var(--text);transform:translateX(-50%)}
+.plrows{display:flex;flex-direction:column;gap:6px;min-width:0}
+.plrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.35}
+.plrow b{color:var(--text);font-weight:800;font-size:14px;text-align:right}
+.plrow.rr{border-top:1px solid var(--line);padding-top:6px}
+.plrow.rr b{font-size:18px}
+.plnote{margin:0;font-size:11.5px;color:var(--quiet);font-weight:600;line-height:1.45}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
     <p class="crumb"><a href="../">← 스마트 도구</a></p>
-    <h1>주식 타점 복기 노트</h1>
-    <p class="lead">종목을 검색해 <b>최신 시세</b>를 불러오고, <b>손익비·근거·복기</b>까지 한곳에 남기는 기록장</p>
+    <h1>주식 타점 지표 스캐너</h1>
+    <p class="lead">종목을 고르고 <b>지표·시세 스캔</b> 한 번이면 <b>RSI·이평선·볼린저·피벗 지지/저항</b>을 불러와 <b>객관 지표 신호판</b>과 <b>복기 노트</b>까지 한곳에 보여 줘요.</p>
   </header>
 
   <div class="bar" id="bar">
@@ -37,14 +94,73 @@
       <button type="button" class="mkt" data-m="coin" id="mktCoin" role="tab">코인</button>
     </div>
     <nav class="tabs" role="tablist" aria-label="메뉴">
-      <button type="button" class="tab on" data-t="analyze" id="tabAnalyze" role="tab">종목 분석</button>
+      <button type="button" class="tab on" data-t="scan" id="tabScan" role="tab">지표 스캐너</button>
+      <button type="button" class="tab" data-t="analyze" id="tabAnalyze" role="tab">종목 분석</button>
       <button type="button" class="tab" data-t="master" id="tabMaster" role="tab">거장 5인</button>
       <button type="button" class="tab" data-t="journal" id="tabJournal" role="tab">매매일지</button>
     </nav>
   </div>
 
   <main>
-    <section id="pAnalyze" class="panel">
+    <section id="pScan" class="panel">
+      <div class="card">
+        <div class="chd"><h2>종목 선택</h2><span class="hint" id="scSaved"></span></div>
+        <div class="fld"><span>종목명 · 티커 검색</span>
+          <div class="sugw">
+            <input id="sSym" type="text" placeholder="예: 삼성전자, 005930, ㅅㅅㅈㅈ, NVDA" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugListS" aria-autocomplete="list">
+            <div class="sugs" id="sugListS" role="listbox" hidden></div>
+          </div>
+          <em class="sugn">50종목 프리셋에서 이름·티커·초성으로 찾거나, 6자리 코드(국내)·티커(미국·코인)를 직접 적어도 돼요.</em>
+        </div>
+        <div class="chips" id="unitBox2" hidden>
+          <button type="button" class="chip" data-unit="USDT">USDT로 표시</button>
+          <button type="button" class="chip" data-unit="KRW">원으로 표시</button>
+        </div>
+        <button type="button" class="btn key scanbtn" id="scanBtn">지표·시세 스캔</button>
+        <div class="qlinks" id="scLinks"></div>
+        <p class="fine">TradingView Scanner의 실제 기술 지표(RSI·MACD·이평선·볼린저밴드·피벗·52주 고저·거래량)를 불러와요. 국내·미국 주식은 약 15~20분 지연, 코인은 업비트 실시간 체결가에 TradingView 지표를 합쳐 보여 줘요.</p>
+      </div>
+
+      <div id="scEmpty" class="empty">종목을 고르고 <b>지표·시세 스캔</b>을 누르면 RSI·이평선·MACD·볼린저밴드·피벗 지지/저항·52주 위치를 한눈에 보여 드려요.</div>
+
+      <div id="scBoard" hidden>
+        <div class="card" id="scThermo">
+          <div class="chd"><h2>기술 지표 온도계</h2><span class="hint" id="scMeta"></span></div>
+          <div class="sc-head">
+            <b class="sc-price" id="scPrice">—</b>
+            <span id="scChg" class="qchg flat"></span>
+          </div>
+          <div class="sc-sub" id="scSub"></div>
+          <p class="sc-warn" id="scUnitNote" hidden></p>
+          <div class="temp">
+            <div class="temp-head"><span class="temp-label" id="scTempLabel">—</span><span class="temp-score"><b id="scScore">—</b> / 100</span></div>
+            <div class="temp-bar" id="scBar" role="img" aria-label="기술 지표 온도계">
+              <div class="temp-zones"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><i class="z5"></i></div>
+              <span class="temp-pin" id="scPin"></span>
+            </div>
+            <div class="temp-scale" aria-hidden="true"><span class="s1">과매도</span><span class="s2">하방 우위</span><span class="s3">중립</span><span class="s4">상방 우위</span><span class="s5">과열</span></div>
+          </div>
+          <div class="chips" id="scChips"></div>
+          <p class="fine">점수는 RSI·이평선 배열·MACD·볼린저 위치·피벗 위치·52주 위치·거래량(각 -1~+1) 합산을 0~100으로 환산한 값이에요. 과거 가격·거래량 기반의 객관적 기술 지표 집계이며, 매수·매도 권유가 아닙니다.</p>
+        </div>
+
+        <div class="card" id="scGridCard">
+          <div class="chd"><h2>세부 기술 지표</h2><span class="hint" id="scGridHint"></span></div>
+          <div class="ind-grid" id="scGrid"></div>
+        </div>
+
+        <div class="card" id="scPlan">
+          <div class="chd"><h2>복기 계획으로 보내기</h2><span class="hint" id="scPlanHint"></span></div>
+          <div class="plrows" id="scPlanRows"></div>
+          <p class="tip" id="scPlanMsg" hidden></p>
+          <button type="button" class="btn sm" id="scApply">피벗 S1을 손절가로 · R1을 목표가로 적용</button>
+          <button type="button" class="btn sm" id="scOpenAnalyze">종목 분석에서 ±% 원터치·손익비 보기 →</button>
+          <p class="plnote">진입가가 비어 있으면 현재가를 계획 진입가로 함께 채워요. 적용한 손절가·목표가는 ‘종목 분석’ 탭에서 직접 고치거나 ±% 원터치로 바꿀 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pAnalyze" class="panel" hidden>
       <div class="card">
         <div class="chd"><h2>종목 · 기준</h2><span class="hint" id="anSaved"></span></div>
         <div class="fld"><span>종목명 · 티커 검색</span>
@@ -211,7 +327,7 @@
 </div>
 
 <div class="toast" id="toast" hidden></div>
-<footer class="notice">투자 권유·리딩이 아닌 학습·복기·참고용 기록 도구입니다.</footer>
+<footer class="notice">투자 권유·리딩이 아닌 객관적 지표·학습·복기 참고용 도구입니다.</footer>
 
 <script>
 (function(){
@@ -229,7 +345,7 @@ function today(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+
 
 var MKTS={ kr:'국내주식', us:'미국주식', coin:'코인' };
 var BADGE={ kr:'국내', us:'미국', coin:'코인' };
-var TABS={ analyze:['tabAnalyze','pAnalyze'], master:['tabMaster','pMaster'], journal:['tabJournal','pJournal'] };
+var TABS={ scan:['tabScan','pScan'], analyze:['tabAnalyze','pAnalyze'], master:['tabMaster','pMaster'], journal:['tabJournal','pJournal'] };
 var LAB={ pass:'통과', hold:'보류', fail:'미충족' };
 var TAGS={
   target_hit:['성공','목표가 도달'], plan_in:['성공','계획대로 진입'], stop_ok:['성공','손절 원칙 준수'], partial:['성공','분할 청산'],
@@ -312,8 +428,8 @@ var UNI=[
   ['coin','테더','USDT','스테이블코인','tether']
 ];
 
-var market='kr', tab='analyze', jf='all';
-var AN={}, MA={}, J=[];
+var market='kr', tab='scan', jf='all';
+var AN={}, MA={}, J=[], SCAN={};
 var formMkt='kr', formDir='long', editId=null, delId=null, bkShown=false;
 var toastT=null, savedT=null;
 
@@ -353,6 +469,8 @@ function loadAll(){
     AN[m]=normAn(jget('an_'+m,{}));
     var mm=jget('ma_'+m,{});
     MA[m]=(mm&&typeof mm==='object'&&!Array.isArray(mm))?mm:{};
+    var sc=jget('scan_'+m,null);
+    SCAN[m]=(sc&&typeof sc==='object'&&sc.ind&&sc.ind.d)?sc:null;
   });
   J=loadJ();
 }
@@ -386,8 +504,10 @@ function sugRank(p,q){
   return 0;
 }
 function sugLabel(p){ return p[1]+' ('+p[2]+')'; }
+function curSymInput(){ return tab==='scan' ? $('sSym') : $('fSym'); }
+function curSugList(){ return tab==='scan' ? $('sugListS') : $('sugList'); }
 function renderSug(showAll){
-  var box=$('sugList'), inp=$('fSym');
+  var box=curSugList(), inp=curSymInput();
   var q=showAll?'':qn(inp.value), list=[], i;
   for(i=0;i<UNI.length;i++){
     var p=UNI[i];
@@ -396,37 +516,47 @@ function renderSug(showAll){
     if(r) list.push({p:p,i:i,r:r*10+(p[0]===market?0:4)});
   }
   list.sort(function(a,b){ return a.r-b.r || a.i-b.i; });
-  var h='';
-  if(!list.length){
-    h='<div class="sugempty">일치하는 프리셋이 없어요. 종목명·티커를 직접 적어도 그대로 저장돼요.</div>';
-  } else {
-    var max=list.length>30?30:list.length;
-    for(i=0;i<max;i++){
-      var it=list[i], p=it.p;
-      h+='<button type="button" class="sug" role="option" data-sg="'+it.i+'"><b>'+esc(p[1])+'</b><span>'+esc(p[2])+' · '+esc(p[3])+'</span>'+(p[0]===market?'':'<i>'+BADGE[p[0]]+'</i>')+'</button>';
-    }
-    if(list.length>max) h+='<div class="sugempty">'+(list.length-max)+'개 더 있음 — 검색어를 더 적어 주세요</div>';
+  if(!list.length){ box.hidden=true; box.innerHTML=''; inp.setAttribute('aria-expanded','false'); return; }
+  var h='', max=list.length>30?30:list.length;
+  for(i=0;i<max;i++){
+    var it=list[i], p=it.p;
+    h+='<button type="button" class="sug" role="option" data-sg="'+it.i+'"><b>'+esc(p[1])+'</b><span>'+esc(p[2])+' · '+esc(p[3])+'</span>'+(p[0]===market?'':'<i>'+BADGE[p[0]]+'</i>')+'</button>';
   }
+  if(list.length>max) h+='<div class="sugempty">'+(list.length-max)+'개 더 있음 — 검색어를 더 적어 주세요</div>';
   box.innerHTML=h; box.hidden=false; inp.setAttribute('aria-expanded','true');
 }
 function hideSug(){
-  var box=$('sugList'); if(!box.hidden){ box.hidden=true; box.innerHTML=''; }
+  ['sugList','sugListS'].forEach(function(id){ var box=$(id); if(box&&!box.hidden){ box.hidden=true; box.innerHTML=''; } });
   $('fSym').setAttribute('aria-expanded','false');
+  $('sSym').setAttribute('aria-expanded','false');
 }
+function planClearedOnSym(oldSym,newVal){
+  oldSym=String(oldSym||''); newVal=String(newVal||'');
+  if(!oldSym||oldSym===newVal) return false;
+  if(!newVal) return true;
+  return oldSym.indexOf(newVal)!==0;
+}
+function clearPlanFields(a){
+  if(!(a.cur||a.entry||a.stop||a.target)) return false;
+  a.cur=''; a.entry=''; a.stop=''; a.target='';
+  return true;
+}
+function clearPlanInputs(){ ['fCur','fEntry','fStop','fTarget'].forEach(function(id){ var el=$(id); if(el) el.value=''; }); }
 function chooseSug(i){
   var p=UNI[i]; if(!p) return;
-  var typed=qn($('fSym').value);
+  var typed=qn(curSymInput().value);
   if(p[0]!==market){
     var old=AN[market];
     if(qn(old.sym)===typed) old.sym='';
     lsSet('an_'+market, JSON.stringify(old));
     market=p[0]; syncMktBtns();
   }
-  var a=AN[market];
-  a.sym=sugLabel(p);
+  var a=AN[market], nl=sugLabel(p);
+  if(a.sym&&a.sym!==nl&&clearPlanFields(a)) clearPlanInputs();
+  a.sym=nl;
   hideSug();
   resetQuoteUi();
-  renderAnalyze(); renderMaster(); saveAn();
+  renderAnalyze(); renderMaster(); renderScan(); saveAn();
   toast(MKTS[market]+' · '+a.sym+' 선택');
 }
 
@@ -501,6 +631,7 @@ function renderExtLinks(t){
   var L=extLinks(t), h='';
   for(var i=0;i<L.length;i++) h+='<a class="qlink" href="'+esc(L[i][1])+'" target="_blank" rel="noopener">'+esc(L[i][0])+'</a>';
   $('qlinks').innerHTML=h;
+  var s=$('scLinks'); if(s) s.innerHTML=h;
 }
 function qfetch(url,ms,opt){
   if(typeof fetch!=='function') return Promise.resolve({ok:false});
@@ -535,8 +666,25 @@ function fetchTV(tvSym){
       delayShort:dl.short,delayLong:dl.long,tvSym:tvSym};
   });
 }
-function fetchTVScan(ticker){
-  var cols=['name','close','change','change_abs','open','high','low','volume','exchange','description','currency','update_mode'];
+/* ---------- TradingView Scanner: 실측 기술 지표 필드 ---------- */
+var IND_FIELDS='name,close,open,high,low,change,change_abs,volume,average_volume_10d_calc,RSI,RSI[1],MACD.macd,MACD.signal,EMA20,SMA50,SMA200,BB.upper,BB.lower,Pivot.M.Classic.S1,Pivot.M.Classic.Middle,Pivot.M.Classic.R1,price_52_week_high,price_52_week_low,update_mode,currency,description';
+var IND_KEYS=['close','open','high','low','change','change_abs','volume','average_volume_10d_calc','RSI','RSI[1]','MACD.macd','MACD.signal','EMA20','SMA50','SMA200','BB.upper','BB.lower','Pivot.M.Classic.S1','Pivot.M.Classic.Middle','Pivot.M.Classic.R1','price_52_week_high','price_52_week_low'];
+function num0(v){ return (typeof v==='number'&&isFinite(v))?v:null; }
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function pickD(o){ var d={}; IND_KEYS.forEach(function(k){ d[k]=num0(o?o[k]:null); }); return d; }
+function fetchTVFull(tvSym){
+  var u='https://scanner.tradingview.com/symbol?symbol='+encodeURIComponent(tvSym)+'&fields='+IND_FIELDS;
+  return qfetch(u,9000).then(function(r){
+    if(!r.ok||!r.json||typeof r.json!=='object') return null;
+    var j=r.json;
+    if(typeof j.close!=='number'||!isFinite(j.close)||j.close<=0) return null;
+    var dl=delayOf(j.update_mode);
+    var q={price:j.close,chg:num0(j.change),chgAbs:num0(j.change_abs),high:j.high,low:j.low,open:j.open,vol:j.volume,cur:j.currency||'',desc:j.description||'',src:'TradingView',key:'tv',delayShort:dl.short,delayLong:dl.long,tvSym:tvSym};
+    return {quote:q, ind:{tvSym:tvSym, d:pickD(j), mode:j.update_mode||'', currency:j.currency||'', desc:j.description||'', modeShort:dl.short, modeLong:dl.long}};
+  });
+}
+function scanAmericaFull(ticker){
+  var cols=['name','close','change','change_abs','open','high','low','volume','average_volume_10d_calc','RSI','RSI[1]','MACD.macd','MACD.signal','EMA20','SMA50','SMA200','BB.upper','BB.lower','Pivot.M.Classic.S1','Pivot.M.Classic.Middle','Pivot.M.Classic.R1','price_52_week_high','price_52_week_low','update_mode','exchange','description','currency'];
   var body=JSON.stringify({filter:[{left:'name',operation:'equal',right:ticker}],columns:cols,range:[0,8]});
   var u='https://scanner.tradingview.com/america/scan';
   return qfetch(u,9000,{method:'POST',headers:{'Content-Type':'text/plain'},body:body}).then(function(r){
@@ -544,13 +692,37 @@ function fetchTVScan(ticker){
     var row=null,i;
     for(i=0;i<r.json.data.length;i++){ if(/^(NASDAQ|NYSE|AMEX|NYSEARCA):/.test(r.json.data[i].s||'')){ row=r.json.data[i]; break; } }
     if(!row) row=r.json.data[0];
-    var d=row.d||[], price=d[1];
-    if(typeof price!=='number'||!isFinite(price)||price<=0) return null;
-    var dl=delayOf(d[11]);
-    return {price:price,chg:(typeof d[2]==='number'?d[2]:null),chgAbs:(typeof d[3]==='number'?d[3]:null),open:d[4],high:d[5],low:d[6],vol:d[7],
-      cur:d[10]||'USD',desc:d[9]||'',src:'TradingView',key:'tv',delayShort:dl.short,delayLong:dl.long,tvSym:row.s};
+    var arr=row.d||[], o={};
+    for(i=0;i<cols.length;i++) o[cols[i]]=arr[i];
+    if(typeof o.close!=='number'||!isFinite(o.close)||o.close<=0) return null;
+    var dl=delayOf(o.update_mode);
+    var q={price:o.close,chg:num0(o.change),chgAbs:num0(o.change_abs),high:o.high,low:o.low,open:o.open,vol:o.volume,cur:o.currency||'USD',desc:o.description||'',src:'TradingView',key:'tv',delayShort:dl.short,delayLong:dl.long,tvSym:row.s};
+    return {quote:q, ind:{tvSym:row.s, d:pickD(o), mode:o.update_mode||'', currency:o.currency||'USD', desc:o.description||'', modeShort:dl.short, modeLong:dl.long}};
   });
 }
+function fetchIndicators(m,t){
+  var chain=[];
+  function one(sym){ return function(){ return fetchTVFull(sym).then(function(r){ return r?r.ind:null; }); }; }
+  if(m==='kr') chain.push(one(t.tv));
+  else if(m==='us'){
+    if(t.tv) chain.push(one(t.tv));
+    else chain.push(function(){ return scanAmericaFull(t.ticker).then(function(r){ return r?r.ind:null; }); });
+  } else {
+    var T=t.ticker, unit=AN.coin.unit==='KRW'?'KRW':'USDT';
+    if(unit==='KRW'){ chain.push(one('UPBIT:'+T+'KRW')); chain.push(one('BINANCE:'+T+'USDT')); }
+    else { chain.push(one('UPBIT:'+T+'USDT')); chain.push(one('BINANCE:'+T+'USDT')); }
+  }
+  return runChain(chain);
+}
+function scanFetch(m,t){
+  if(m==='kr') return fetchTVFull(t.tv).then(function(r){ return r||{quote:null,ind:null}; });
+  if(m==='us'){
+    if(t.tv) return fetchTVFull(t.tv).then(function(r){ return r||{quote:null,ind:null}; });
+    return scanAmericaFull(t.ticker).then(function(r){ return r||{quote:null,ind:null}; });
+  }
+  return Promise.all([acquireQuote(m,t),fetchIndicators(m,t)]).then(function(a){ return {quote:a[0]||null, ind:a[1]||null}; });
+}
+function saveScan(m,rec){ SCAN[m]=rec; try{ lsSet('scan_'+m, JSON.stringify(rec)); }catch(e){} }
 function cgResolve(ticker){
   var u='https://api.coingecko.com/api/v3/search?query='+encodeURIComponent(ticker);
   return qfetch(u,9000).then(function(r){
@@ -601,7 +773,7 @@ function acquireQuote(m,t){
   if(m==='kr') return fetchTV(t.tv);
   if(m==='us'){
     if(t.tv) return fetchTV(t.tv);
-    return fetchTVScan(t.ticker);
+    return scanAmericaFull(t.ticker).then(function(r){ return r?r.quote:null; });
   }
   var unit=AN.coin.unit==='KRW'?'KRW':'USDT', T=t.ticker;
   if(T==='USDT'&&unit==='USDT'){
@@ -702,28 +874,272 @@ function applyQuote(m,t,q){
   renderQuote(); renderExtLinks(t);
   toast('시세를 불러왔어요 · 현재가와 기준 시각을 채웠어요');
 }
-function loadQuote(){
+/* ---------- indicator signals (실측 필드만 사용 · 없는 값은 —) ---------- */
+function fmtIV(v,cur){
+  if(v===null||v===undefined||!isFinite(v)) return '—';
+  var a=Math.abs(v), d;
+  if(cur==='KRW') d=a>=100?0:(a>=1?2:4);
+  else if(cur==='USD'||cur==='USDT') d=a>=100?2:(a>=1?2:(a>=0.01?4:6));
+  else d=a>=100?0:2;
+  try{ return v.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:0}); }catch(e){ return String(v); }
+}
+function signPct(v,d){ if(v===null||v===undefined||!isFinite(v)) return '—'; return (v>0?'+':'')+v.toFixed(d===undefined?2:d)+'%'; }
+function signNum(v,cur){ if(v===null||v===undefined||!isFinite(v)) return '—'; return (v>0?'+':'')+fmtIV(v,cur); }
+function unitName(cur){ return cur==='KRW'?'원':(cur==='USD'?'$':(cur||'')); }
+function indCount(o){ var n=0; ['rsi','macd','ma','bb','piv','wk','vol'].forEach(function(k){ if(o[k]) n++; }); return n; }
+function calSignals(rec){
+  var ind=rec&&rec.ind, d=(ind&&ind.d)||{}, cur=(ind&&ind.currency)||'';
+  var close=num0(d.close), o={ok:false, close:close, cur:cur};
+  if(close===null||close<=0) return o;
+  o.ok=true;
+  var sum=0, max=0;
+  function add(sc,w){ sum+=sc; max+=w; }
+  var rsi=num0(d.RSI), rp=num0(d['RSI[1]']);
+  if(rsi!==null){
+    var rs=rsi<30?-1:(rsi<40?-0.5:(rsi<=60?0:(rsi<=70?0.5:1)));
+    o.rsi={v:rsi, prev:rp, state:(rsi<30?'단기 과매도 구간':(rsi>70?'단기 과열(과매수) 구간':'중립 구간')),
+      tone:rsi<30?'down':(rsi>70?'up':''),
+      chip:'RSI '+(rsi<30?'과매도':(rsi>70?'과열':'중립'))+' '+rsi.toFixed(1), score:rs};
+    add(rs,1);
+  }
+  var mac=num0(d['MACD.macd']), sig=num0(d['MACD.signal']);
+  if(mac!==null&&sig!==null){
+    var eq=Math.abs(mac-sig)<1e-9, mup=mac>sig;
+    o.macd={v:mac, sig:sig, hist:mac-sig,
+      state:eq?'MACD 시그널선과 같음':(mup?'MACD 상향(시그널선 위)':'MACD 하향(시그널선 아래)'),
+      tone:eq?'':(mup?'up':'down'), score:eq?0:(mup?1:-1)};
+    add(o.macd.score,1);
+  }
+  var e20=num0(d.EMA20), s50=num0(d.SMA50), s200=num0(d.SMA200);
+  var maRows=[];
+  if(e20!==null&&e20>0) maRows.push({k:'EMA20', v:e20, gap:(close-e20)/e20*100});
+  if(s50!==null&&s50>0) maRows.push({k:'SMA50', v:s50, gap:(close-s50)/s50*100});
+  if(s200!==null&&s200>0) maRows.push({k:'SMA200', v:s200, gap:(close-s200)/s200*100});
+  if(maRows.length){
+    var alTone='', alLab='혼조', alChip=null, alScore=0;
+    if(e20!==null&&s50!==null&&s200!==null&&e20>0&&s50>0&&s200>0){
+      if(e20>s50&&s50>s200){ alLab='정배열(단기>중기>장기)'; alTone='up'; alScore=1; alChip='이평선 정배열'; }
+      else if(e20<s50&&s50<s200){ alLab='역배열(단기<중기<장기)'; alTone='down'; alScore=-1; alChip='이평선 역배열'; }
+      else { alLab='혼조'; alChip='이평선 혼조'; }
+      add(alScore,1);
+    } else { alLab='혼조(일부 이평선 값 없음)'; }
+    o.ma={rows:maRows, tone:alTone, label:alLab, chip:alChip, score:alScore};
+  }
+  var blo=num0(d['BB.lower']), bhi=num0(d['BB.upper']);
+  if(blo!==null&&bhi!==null&&bhi>blo){
+    var pct=(close-blo)/(bhi-blo)*100, pc=clamp(pct,0,100);
+    var bst=(pct<20)?['하단 근접(변동성 하방)','down',-1]:((pct>80)?['상단 근접(변동성 상방)','up',1]:['중심부','',(pct<40?-0.5:(pct<=60?0:0.5))]);
+    o.bb={lo:blo, hi:bhi, pos:pct, posC:pc, state:bst[0], tone:bst[1], score:bst[2]};
+    add(bst[2],1);
+  }
+  var s1=num0(d['Pivot.M.Classic.S1']), pv=num0(d['Pivot.M.Classic.Middle']), r1=num0(d['Pivot.M.Classic.R1']);
+  if(s1!==null||pv!==null||r1!==null){
+    var lv=[{k:'S1',v:s1},{k:'P',v:pv},{k:'R1',v:r1}].filter(function(x){ return x.v!==null&&x.v>0; });
+    var sup=null, res=null;
+    lv.forEach(function(x){ x.dist=(x.v-close)/close*100;
+      if(x.v<close&&(!sup||x.v>sup.v)) sup=x;
+      if(x.v>close&&(!res||x.v<res.v)) res=x; });
+    var ps=0;
+    if(s1!==null&&r1!==null&&r1>s1) ps=clamp((close-s1)/(r1-s1)*2-1,-1,1);
+    else if(pv!==null) ps=close>=pv?0.5:-0.5;
+    o.piv={levels:lv, sup:sup, res:res, S1:s1, P:pv, R1:r1, score:ps};
+    add(ps,1);
+  }
+  var hi=num0(d.price_52_week_high), lo=num0(d.price_52_week_low);
+  if(hi!==null&&lo!==null&&hi>lo){
+    var wp=clamp((close-lo)/(hi-lo)*100,0,100);
+    o.wk={hi:hi, lo:lo, pos:wp, fromHi:(close-hi)/hi*100, fromLo:(close-lo)/lo*100, score:(wp-50)/50};
+    add(o.wk.score,1);
+  }
+  var vol=num0(d.volume), av=num0(d.average_volume_10d_calc);
+  if(vol!==null&&av!==null&&av>0){
+    var ratio=vol/av, dchg=num0(d.change);
+    var vs=(ratio>=1.2)?((dchg!==null&&dchg<0)?-0.5:0.5):0;
+    o.vol={v:vol, av:av, ratio:ratio, chip:'거래량 '+ratio.toFixed(1)+'배', score:vs};
+    add(vs,0.5);
+  }
+  var sc=max>0?Math.round(50+(sum/max)*50):50;
+  o.score=clamp(sc,0,100);
+  o.label=o.score>=72?'지표상 과열':(o.score>=58?'상방 우위':(o.score>=42?'중립':(o.score>=28?'하방 우위':'과매도')));
+  o.tone=o.score>=58?'up':(o.score<42?'down':'');
+  return o;
+}
+
+function renderScanBoard(errMsg){
+  var m=market, a=AN[m], rec=SCAN[m], board=$('scBoard'), emp=$('scEmpty');
+  var ok=!!(rec&&rec.sym===a.sym&&rec.m===m&&rec.ind&&rec.ind.d&&(m!=='coin'||rec.unit===AN.coin.unit));
+  var o=ok?calSignals(rec):null;
+  if(!o||!o.ok){
+    board.hidden=true; emp.hidden=false;
+    emp.innerHTML = errMsg ? esc(errMsg) : '종목을 고르고 <b>지표·시세 스캔</b>을 누르면 RSI·이평선·MACD·볼린저밴드·피벗 지지/저항·52주 위치를 한눈에 보여 드려요.';
+    return;
+  }
+  board.hidden=false; emp.hidden=true;
+  var ind=rec.ind, cur=ind.currency||'', q=rec.q||null;
+  var price=(q&&typeof q.price==='number'&&isFinite(q.price))?q.price:o.close;
+  var qq=q||{price:o.close, cur:cur};
+  var chg=num0(q?q.chg:ind.d.change), chgAbs=num0(q?q.chgAbs:ind.d.change_abs);
+  var up=chg!==null&&chg>0, dn=chg!==null&&chg<0;
+  $('scPrice').textContent=qMoney(m,qq,price);
+  var ce=$('scChg'); ce.className='qchg '+(up?'up':(dn?'down':'flat'));
+  ce.textContent=chg!==null?((up?'▲ ':(dn?'▼ ':'– '))+Math.abs(chg).toFixed(2)+'%'+(chgAbs!==null?(' ('+(chgAbs>0?'+':(chgAbs<0?'-':''))+fmtIV(Math.abs(chgAbs),cur||(m==='us'?'USD':'KRW'))+')'):'')):'';
+  var ttl=rec.label||rec.sym||'';
+  if(ind.desc&&ttl.indexOf('(')<0&&ttl.toLowerCase()!==String(ind.desc).toLowerCase()) ttl=ttl+' — '+ind.desc;
+  var meta;
+  if(m==='coin'){
+    meta='현재가 '+(q&&q.src==='Upbit'?'Upbit 실시간 체결':((q&&q.src)||'시세 없음'))+' · 지표 TradingView '+esc(ind.tvSym)+' ('+esc(ind.modeShort||'지연 정보 없음')+')';
+  } else {
+    meta='TradingView · '+esc((q&&q.delayLong)||ind.modeLong||'지연 시세')+' · 지표 '+indCount(o)+'종';
+  }
+  var ts=rec.ts?esc(rec.ts.date+' '+rec.ts.time):'';
+  $('scSub').innerHTML='<b>'+esc(ttl)+'</b> · '+meta+'<br>스캔 '+ts+' (KST) · 단위 '+esc(unitName(cur)||'—');
+  var un=$('scUnitNote');
+  if(m==='coin'&&q&&q.cur&&cur&&q.cur!==cur){ un.hidden=false; un.textContent='기술 지표는 '+ind.tvSym+'('+cur+') 기준이라 지지·저항·이평선 등 가격대도 '+cur+' 기준이에요. 현재가는 '+q.cur+' 기준이에요.'; }
+  else un.hidden=true;
+  $('scMeta').textContent=rec.ts?(rec.ts.time+' 스캔'):'';
+  $('scTempLabel').textContent=o.label;
+  $('scTempLabel').className='temp-label'+(o.tone?' '+o.tone:'');
+  $('scScore').textContent=o.score;
+  $('scPin').style.left=o.score+'%';
+  $('scBar').setAttribute('aria-label','기술 지표 온도계 '+o.score+'/100 · '+o.label);
+  var chips=[];
+  if(o.rsi) chips.push('<span class="pill2'+(o.rsi.tone?' '+o.rsi.tone:'')+'">'+esc(o.rsi.chip)+'</span>');
+  if(o.ma&&o.ma.chip) chips.push('<span class="pill2'+(o.ma.tone?' '+o.ma.tone:'')+'">'+esc(o.ma.chip)+'</span>');
+  if(o.vol) chips.push('<span class="pill2">'+esc(o.vol.chip)+'</span>');
+  if(o.wk) chips.push('<span class="pill2">52주 위치 '+Math.round(o.wk.pos)+'%</span>');
+  $('scChips').innerHTML=chips.join('');
+
+  var g='';
+  g+='<div class="ind-cell"><div class="icl"><span>RSI(14)</span>'+(o.rsi&&o.rsi.prev!==null?'<span>직전 '+o.rsi.prev.toFixed(1)+'</span>':'')+'</div>';
+  if(o.rsi) g+='<div class="icv">'+o.rsi.v.toFixed(1)+'</div><div class="ics'+(o.rsi.tone?' '+o.rsi.tone:'')+'">'+esc(o.rsi.state)+'</div>';
+  else g+='<div class="icv">—</div><div class="ics">값 없음</div>';
+  g+='</div>';
+  g+='<div class="ind-cell"><div class="icl"><span>MACD</span><span>vs 시그널</span></div>';
+  if(o.macd){
+    var mv=fmtIV(o.macd.v,cur);
+    g+='<div class="icv'+(mv.length>9?' sm':'')+'">'+mv+'</div><div class="ics'+(o.macd.tone?' '+o.macd.tone:'')+'">'+esc(o.macd.state)+'</div>'+
+       '<div class="icr"><span>시그널</span><b>'+fmtIV(o.macd.sig,cur)+'</b></div>'+
+       '<div class="icr"><span>히스토그램</span><b>'+signNum(o.macd.hist,cur)+'</b></div>';
+  } else g+='<div class="icv">—</div><div class="ics">값 없음</div>';
+  g+='</div>';
+  g+='<div class="ind-cell"><div class="icl"><span>이평선 배열</span><span>EMA20·SMA50·SMA200</span></div>';
+  if(o.ma){
+    g+='<div class="ics big'+(o.ma.tone?' '+o.ma.tone:'')+'">'+esc(o.ma.label)+'</div>';
+    o.ma.rows.forEach(function(r){ g+='<div class="icr"><span>'+r.k+'</span><b>'+fmtIV(r.v,cur)+' <em>'+signPct(r.gap,2)+'</em></b></div>'; });
+  } else g+='<div class="icv">—</div><div class="ics">값 없음</div>';
+  g+='</div>';
+  g+='<div class="ind-cell"><div class="icl"><span>볼린저밴드</span>'+(o.bb?'<span>밴드 내 위치</span>':'')+'</div>';
+  if(o.bb){
+    g+='<div class="icv">'+Math.round(o.bb.pos)+'%</div><div class="ics'+(o.bb.tone?' '+o.bb.tone:'')+'">'+esc(o.bb.state)+'</div>'+
+       '<div class="bar2" aria-hidden="true"><b style="width:'+o.bb.posC.toFixed(1)+'%"></b><i style="left:'+o.bb.posC.toFixed(1)+'%"></i></div>'+
+       '<div class="icr"><span>하단</span><b>'+fmtIV(o.bb.lo,cur)+'</b></div>'+
+       '<div class="icr"><span>상단</span><b>'+fmtIV(o.bb.hi,cur)+'</b></div>';
+  } else g+='<div class="icv">—</div><div class="ics">값 없음</div>';
+  g+='</div>';
+  g+='<div class="ind-cell"><div class="icl"><span>피벗 지지/저항</span><span>현재가 대비</span></div>';
+  if(o.piv){
+    var pvx=o.piv;
+    g+='<div class="pvnear"><span>근접 지지</span><b>'+(pvx.sup?(fmtIV(pvx.sup.v,cur)+' <em>'+signPct(pvx.sup.dist,1)+'</em>'):'—')+'</b></div>'+
+       '<div class="pvnear"><span>근접 저항</span><b>'+(pvx.res?(fmtIV(pvx.res.v,cur)+' <em>'+signPct(pvx.res.dist,1)+'</em>'):'—')+'</b></div>'+
+       '<div class="pvsep"></div>'+
+       pvx.levels.map(function(x){ return '<div class="icr"><span>'+x.k+'</span><b>'+fmtIV(x.v,cur)+' <em>'+signPct(x.dist,1)+'</em></b></div>'; }).join('');
+  } else g+='<div class="icv">—</div><div class="ics">값 없음</div>';
+  g+='</div>';
+  g+='<div class="ind-cell"><div class="icl"><span>52주 고저 위치</span><span>0~100%</span></div>';
+  if(o.wk){
+    g+='<div class="icv">'+Math.round(o.wk.pos)+'%</div>'+
+       '<div class="bar2" aria-hidden="true"><b style="width:'+o.wk.pos.toFixed(1)+'%"></b><i style="left:'+o.wk.pos.toFixed(1)+'%"></i></div>'+
+       '<div class="icr"><span>고점 대비</span><b>'+signPct(o.wk.fromHi,1)+'</b></div>'+
+       '<div class="icr"><span>저점 대비</span><b>'+signPct(o.wk.fromLo,1)+'</b></div>'+
+       '<div class="icr"><span>52주 고점</span><b>'+fmtIV(o.wk.hi,cur)+'</b></div>'+
+       '<div class="icr"><span>52주 저점</span><b>'+fmtIV(o.wk.lo,cur)+'</b></div>';
+  } else g+='<div class="icv">—</div><div class="ics">값 없음</div>';
+  g+='</div>';
+  $('scGrid').innerHTML=g;
+  $('scGridHint').textContent='TradingView 실측'+(rec.ts?' · '+rec.ts.time+' 기준':'');
+
+  var e2=nf(a.entry), c2=nf(a.cur), s2=nf(a.stop), t2=nf(a.target);
+  if(c2===null||c2<=0) c2=price;
+  var basis=(e2!==null&&e2>0)?'entry':'cur';
+  var px=(basis==='entry')?e2:c2;
+  var pr=calcRR({entry:(px!==null&&px>0)?String(px):'', stop:a.stop, target:a.target});
+  var ph='';
+  ph+='<div class="plrow"><span>진입 기준'+(basis==='entry'?' (계획 진입가)':' (현재가)')+'</span><b>'+(px!==null&&px>0?fpx(m,px):'—')+'</b></div>';
+  ph+='<div class="plrow"><span>손절가</span><b>'+(s2!==null&&s2>0?fpx(m,s2)+' <em>'+(pr.stopPct!==null?('-'+pr.stopPct.toFixed(2)+'%'):'')+'</em>':'—')+'</b></div>';
+  ph+='<div class="plrow"><span>목표가</span><b>'+(t2!==null&&t2>0?fpx(m,t2)+' <em>'+(pr.tgtPct!==null?('+'+pr.tgtPct.toFixed(2)+'%'):'')+'</em>':'—')+'</b></div>';
+  ph+='<div class="plrow rr"><span>계획 손익비</span><b>'+(pr.rr!=null?('1 : '+pr.rr.toFixed(2)):'—')+'</b></div>';
+  $('scPlanRows').innerHTML=ph;
+  var pm=$('scPlanMsg');
+  if(pr.msg){ pm.hidden=false; pm.className=pr.hard?'warn':'tip'; pm.textContent=pr.msg; } else pm.hidden=true;
+  $('scPlanHint').textContent=(basis==='entry'&&c2!==null&&e2>0&&Math.abs(c2-e2)/c2>0.005)?'현재가와 계획 진입가가 달라요':'현재가 · 피벗 S1 · R1';
+  $('scApply').disabled=!(o.piv&&o.piv.S1!==null&&o.piv.R1!==null);
+}
+
+function applyPivots(){
+  var m=market, rec=SCAN[m];
+  if(!rec||rec.sym!==AN[m].sym){ toast('먼저 지표 스캔을 해 주세요'); return; }
+  var o=calSignals(rec);
+  if(!o.ok||!o.piv||o.piv.S1===null||o.piv.R1===null){ toast('피벗 S1·R1 값을 불러오지 못했어요'); return; }
+  var a=AN[m];
+  var q={cur:(rec.q&&rec.q.cur)?rec.q.cur:(rec.ind.currency||'')};
+  if(nf(a.entry)===null||nf(a.entry)<=0){
+    var px=(rec.q&&typeof rec.q.price==='number'&&isFinite(rec.q.price))?rec.q.price:o.close;
+    a.entry=pxOut(px,m,q);
+  }
+  a.stop=pxOut(o.piv.S1,m,q);
+  a.target=pxOut(o.piv.R1,m,q);
+  $('fEntry').value=a.entry; $('fStop').value=a.stop; $('fTarget').value=a.target;
+  saveAn(); renderRR();
+  renderScanBoard();
+  var r=calcRR(a);
+  toast(r.rr!=null?('피벗 S1 → 손절가 · R1 → 목표가 적용 · 손익비 1 : '+r.rr.toFixed(2)):'피벗 S1 → 손절가 · R1 → 목표가 적용');
+}
+
+function setScanBusy(on){
+  var b=$('scanBtn'), qb=$('quoteBtn');
+  if(b){ b.disabled=on; b.textContent=on?'지표 스캔 중…':'지표·시세 스캔'; }
+  if(qb){ qb.disabled=on; qb.textContent=on?'불러오는 중…':'시세 불러오기'; }
+}
+function runScan(){
   if(QST.busy) return;
   var m=market, t=parseTarget();
   if(!t){
     var raw=String(AN[m].sym||'').trim();
-    showQuoteErr(m, raw? ('종목을 찾지 못했어요. 목록에서 골라 주거나 '+(m==='kr'?'6자리 종목코드(예: 005930)를 직접 적어 주세요.':'티커(예: '+(m==='us'?'AAPL':'BTC')+')를 직접 적어 주세요.')) : '먼저 종목을 검색해 선택해 주세요.');
-    toast('종목을 먼저 선택해 주세요');
+    var em=raw? ('종목을 찾지 못했어요. 목록에서 골라 주거나 '+(m==='kr'?'6자리 종목코드(예: 005930)를 직접 적어 주세요.':'티커(예: '+(m==='us'?'AAPL':'BTC')+')를 직접 적어 주세요.')) : '먼저 종목을 검색해 선택해 주세요.';
+    showQuoteErr(m, em);
+    toast(raw?'종목을 찾지 못했어요 · 직접 적은 이름·티커를 확인해 주세요':'종목을 먼저 선택해 주세요');
+    renderScanBoard(em);
     return;
   }
   var symAtCall=AN[m].sym;
-  QST.busy=true;
-  var btn=$('quoteBtn'); btn.disabled=true; btn.textContent='시세 불러오는 중…';
-  function done(){ QST.busy=false; btn.disabled=false; btn.textContent='시세 불러오기'; }
-  acquireQuote(m,t).then(function(q){
+  QST.busy=true; setScanBusy(true);
+  function done(){ QST.busy=false; setScanBusy(false); }
+  scanFetch(m,t).then(function(res){
     done();
     if(market!==m||AN[m].sym!==symAtCall) return;
-    if(!q){ showQuoteErr(m,'시세를 불러오지 못했어요. 잠시 뒤 다시 시도하거나 아래 링크에서 바로 확인해 주세요.'); toast('시세를 불러오지 못했어요'); return; }
-    applyQuote(m,t,q);
+    var q=res&&res.quote, ind=res&&res.ind;
+    if(!q&&!ind){
+      showQuoteErr(m,'시세·지표를 불러오지 못했어요. 잠시 뒤 다시 시도하거나 아래 링크에서 바로 확인해 주세요.');
+      renderScanBoard('시세·지표를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      toast('시세·지표를 불러오지 못했어요');
+      return;
+    }
+    if(q) applyQuote(m,t,q);
+    if(ind){
+      var k=kstNow();
+      saveScan(m,{sym:AN[m].sym, label:t.label, m:m, unit:(m==='coin'?AN.coin.unit:''), ts:{date:k.date,time:k.time,sec:k.sec}, q:q||null, ind:ind});
+      renderScanBoard();
+      toast('지표·시세 스캔 완료 · '+t.label);
+    } else {
+      SCAN[m]=null; lsDel('scan_'+m);
+      renderScanBoard('시세는 불러왔지만 이 종목의 기술 지표를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      toast('기술 지표를 불러오지 못했어요');
+    }
   },function(){
     done();
     if(market!==m||AN[m].sym!==symAtCall) return;
-    showQuoteErr(m,'시세를 불러오지 못했어요. 잠시 뒤 다시 시도하거나 아래 링크에서 바로 확인해 주세요.');
+    showQuoteErr(m,'시세·지표를 불러오지 못했어요. 잠시 뒤 다시 시도하거나 아래 링크에서 바로 확인해 주세요.');
+    toast('시세·지표를 불러오지 못했어요');
   });
 }
 function copyCurToEntry(){
@@ -772,8 +1188,19 @@ function planRR(j){
 /* ---------- analyze render ---------- */
 function saveAn(){
   lsSet('an_'+market, JSON.stringify(AN[market]));
-  var el=$('anSaved'); el.textContent='자동 저장됨';
-  clearTimeout(savedT); savedT=setTimeout(function(){ el.textContent=''; },1400);
+  ['anSaved','scSaved'].forEach(function(id){ var el=$(id); if(el) el.textContent='자동 저장됨'; });
+  clearTimeout(savedT); savedT=setTimeout(function(){ ['anSaved','scSaved'].forEach(function(id){ var el=$(id); if(el) el.textContent=''; }); },1400);
+}
+/* ---------- scanner render ---------- */
+function renderScan(){
+  var a=AN[market];
+  $('sSym').value=a.sym||'';
+  $('scSaved').textContent='';
+  var ub=document.querySelectorAll('#unitBox2 .chip');
+  for(var i=0;i<ub.length;i++) ub[i].classList.toggle('on', ub[i].dataset.unit===a.unit);
+  $('unitBox2').hidden = market!=='coin';
+  renderExtLinks(parseTarget());
+  renderScanBoard();
 }
 function renderChecks(){
   var a=AN[market], n=0;
@@ -1104,13 +1531,14 @@ function syncMktBtns(){
 }
 function setTab(t){
   tab=t; renderTabs();
-  if(t==='analyze') renderAnalyze();
+  if(t==='scan') renderScan();
+  else if(t==='analyze') renderAnalyze();
   else if(t==='master') renderMaster();
   else renderJournal();
   try{ window.scrollTo(0,0); }catch(e){}
 }
 function setMarket(m){
-  market=m; syncMktBtns(); resetQuoteUi(); renderAnalyze(); renderMaster();
+  market=m; syncMktBtns(); resetQuoteUi(); renderAnalyze(); renderMaster(); renderScan();
 }
 
 /* ---------- events ---------- */
@@ -1118,13 +1546,16 @@ document.addEventListener('click', function(ev){
   var tg=ev.target;
   if(tg&&tg.closest&&!tg.closest('.sugw')) hideSug();
   if(tg&&tg.id==='fSym'){ renderSug(true); return; }
+  if(tg&&tg.id==='sSym'){ renderSug(true); return; }
   var el=tg&&tg.closest?tg.closest('button,select'):null;
   if(!el) return;
   var ds=el.dataset;
   if(ds.sg!==undefined){ chooseSug(+ds.sg); return; }
   if(el.id==='nowBtn'){ stampNow(); return; }
   if(el.id==='nowBtn2'){ stampNow(); return; }
-  if(el.id==='quoteBtn'){ loadQuote(); return; }
+  if(el.id==='quoteBtn'||el.id==='scanBtn'){ runScan(); return; }
+  if(el.id==='scApply'){ applyPivots(); return; }
+  if(el.id==='scOpenAnalyze'){ setTab('analyze'); return; }
   if(ds.cpycur!==undefined){ copyCurToEntry(); return; }
   if(el.id==='cpyEntry'){ copyEntry(); return; }
   if(ds.ps!==undefined){ applyPct('stop', +ds.ps); return; }
@@ -1135,7 +1566,9 @@ document.addEventListener('click', function(ev){
     var a=AN[market]; a.ck[ds.ck]=!a.ck[ds.ck]; saveAn(); renderChecks(); return;
   }
   if(ds.unit){
-    AN.coin.unit=ds.unit==='KRW'?'KRW':'USDT'; saveAn(); resetQuoteUi(); renderAnalyze(); return;
+    var nu=ds.unit==='KRW'?'KRW':'USDT';
+    if(AN.coin.unit!==nu){ AN.coin.unit=nu; if(clearPlanFields(AN.coin)) clearPlanInputs(); }
+    saveAn(); resetQuoteUi(); renderAnalyze(); renderScan(); return;
   }
   if(ds.mi){ setMaster(ds.mi, ds.v); return; }
   if(ds.f){ jf=ds.f; delId=null; renderJournal(); return; }
@@ -1161,23 +1594,44 @@ $('pAnalyze').addEventListener('input', function(ev){
   var a=AN[market];
   if(k.indexOf('bull')===0) a.bull[+k.slice(4)]=t.value;
   else if(k.indexOf('bear')===0) a.bear[+k.slice(4)]=t.value;
+  else if(k==='sym'){
+    var oldS=a.sym; a.sym=t.value;
+    if(planClearedOnSym(oldS,t.value)&&clearPlanFields(a)) clearPlanInputs();
+  }
   else a[k]=t.value;
   saveAn(); renderRR(); updateStale();
   if(k==='sym'){
     renderSug(false);
     if(QST.last){ QST.last=null; var qb=$('qres'); qb.hidden=true; qb.innerHTML=''; qb.className='qres'; $('pxHint').textContent='직접 입력 · 시세 불러오기로 자동 입력'; }
     renderExtLinks(parseTarget());
+    if($('sSym').value!==a.sym) $('sSym').value=a.sym;
   }
 });
-$('fSym').addEventListener('focus', function(){ renderSug(true); });
-$('fSym').addEventListener('keydown', function(ev){
+$('sSym').addEventListener('input', function(){
+  var a=AN[market], oldS=a.sym; a.sym=this.value;
+  if(planClearedOnSym(oldS,this.value)&&clearPlanFields(a)) clearPlanInputs();
+  saveAn(); renderSug(false); renderRR();
+  if($('fSym').value!==a.sym) $('fSym').value=a.sym;
+  if(QST.last){ QST.last=null; var qb=$('qres'); qb.hidden=true; qb.innerHTML=''; qb.className='qres'; $('pxHint').textContent='직접 입력 · 시세 불러오기로 자동 입력'; }
+  renderExtLinks(parseTarget());
+  renderScanBoard();
+});
+function sugKey(ev){
   if(ev.isComposing) return;
   if(ev.key==='Escape'){ hideSug(); return; }
-  if(ev.key==='Enter'&&!$('sugList').hidden){
-    var b=document.querySelector('#sugList .sug');
-    if(b){ ev.preventDefault(); chooseSug(+b.dataset.sg); }
+  if(ev.key==='Enter'){
+    if(!curSugList().hidden){
+      var b=curSugList().querySelector('.sug');
+      if(b){ ev.preventDefault(); chooseSug(+b.dataset.sg); }
+    } else if(ev.target&&ev.target.id==='sSym'){
+      ev.preventDefault(); hideSug(); runScan();
+    }
   }
-});
+}
+$('fSym').addEventListener('focus', function(){ renderSug(true); });
+$('fSym').addEventListener('keydown', sugKey);
+$('sSym').addEventListener('focus', function(){ renderSug(true); });
+$('sSym').addEventListener('keydown', sugKey);
 $('jForm').addEventListener('input', updateLive);
 
 /* ---------- init (no writes) ---------- */
@@ -1185,6 +1639,7 @@ loadAll();
 buildTagSelect();
 renderTabs();
 syncMktBtns();
+renderScan();
 renderAnalyze();
 renderMaster();
 renderJournal();
