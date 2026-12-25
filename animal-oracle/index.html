@@ -123,7 +123,7 @@ h1 em { font-style: normal; color: var(--gold-deep); }
 }
 .tab:active { background: var(--paper2); }
 .tab[aria-selected="true"] { background: var(--forest); border-color: var(--forest); color: #fbf5e6; }
-.tab:focus-visible, .btn:focus-visible, .btn-ghost:focus-visible, .pill:focus-visible, .slot:focus-visible, .mitem:focus-visible, .mclose:focus-visible, .spread-card:focus-visible { outline: 2.5px solid var(--gold); outline-offset: 3px; }
+.tab:focus-visible, .btn:focus-visible, .btn-ghost:focus-visible, .pill:focus-visible, .spread-card:focus-visible { outline: 2.5px solid var(--gold); outline-offset: 3px; }
 
 .panel { display: flex; flex-direction: column; gap: 16px; }
 
@@ -189,7 +189,7 @@ h1 em { font-style: normal; color: var(--gold-deep); }
 .card-front.reveal { animation: cardIn 0.26s ease-out both; }
 #singleSheet:not([hidden]), #pairResult:not([hidden]) { animation: fadeIn 0.26s ease-out both; }
 
-.sym svg, .mini-sym svg, .mi-sym svg, .slot-sym svg { width: 100%; height: 100%; display: block; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sym svg, .mini-sym svg, .slot-sym svg { width: 100%; height: 100%; display: block; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 svg .f { fill: currentColor; stroke: none; }
 .cf-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .elbadge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; background: var(--elbg); color: var(--elt); font-size: 13px; font-weight: 800; letter-spacing: 0.01em; }
@@ -281,22 +281,22 @@ svg .f { fill: currentColor; stroke: none; }
 .slots { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 6px; align-items: stretch; }
 .slot-x { align-self: center; text-align: center; font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--gold-deep); }
 .slot {
-  appearance: none; min-width: 0; width: 100%; min-height: 158px; padding: 12px 8px 10px; border-radius: 20px;
+  min-width: 0; width: 100%; min-height: 158px; padding: 12px 8px 10px; border-radius: 20px;
   border: 1.5px dashed var(--line-strong); background: var(--paper2);
-  color: var(--ink2); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-  text-align: center; transition: border-color 0.14s ease, background-color 0.14s ease;
+  color: var(--ink2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  text-align: center;
 }
-.slot:active { background: var(--ground); }
 .slot.filled { border-style: solid; border-color: var(--el); background: #fffdf7; }
 .slot-who { font-size: 12.5px; font-weight: 800; color: var(--ink2); letter-spacing: 0.02em; }
-.slot-plus { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; color: var(--gold-deep); line-height: 1; }
+.slot-q { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--gold-deep); line-height: 1; }
 .slot-empty { font-size: 13.5px; font-weight: 700; color: var(--ink2); line-height: 1.45; }
 .slot-sym { width: 56px; height: 56px; color: var(--el); }
 .slot-name { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.2; }
 .slot-sub { padding: 3px 9px; border-radius: 999px; background: var(--elbg); color: var(--elt); font-size: 12px; font-weight: 800; }
 .pair-hint { font-size: 14.5px; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.5; letter-spacing: -0.01em; padding: 2px 0 0; }
-.pa-actions { display: grid; grid-template-columns: 1fr; gap: 9px; }
-.pa-actions .btn { width: 100%; }
+.pair-pick { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.pair-pick .btn { width: 100%; }
+#btnRedrawPair { width: 100%; }
 
 /* ── 궁합 결과 ── */
 .result { display: flex; flex-direction: column; gap: 12px; }
@@ -337,30 +337,6 @@ svg .f { fill: currentColor; stroke: none; }
 .mfrom { font-size: 12.5px; font-weight: 800; color: #d8c48d; letter-spacing: 0.01em; }
 .mtext { font-family: var(--serif); font-size: 16.5px; font-weight: 600; line-height: 1.55; color: #fbf3dd; letter-spacing: -0.01em; }
 
-/* ── 카드 고르기 시트 ── */
-.modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgba(16, 24, 20, 0.56); }
-.msheet {
-  width: 100%; max-width: 560px; max-height: 86vh; background: var(--ground);
-  border-radius: 26px 26px 0 0; box-shadow: 0 -10px 24px -14px rgba(0, 0, 0, 0.45);
-  display: flex; flex-direction: column; gap: 8px;
-  padding: 14px 14px calc(12px + env(safe-area-inset-bottom));
-}
-.mhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; }
-.mtitle { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); }
-.mclose { appearance: none; width: 44px; height: 44px; flex: 0 0 auto; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); font-size: 20px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.mhint { padding: 0 2px 2px; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
-.mgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; overflow-y: auto; padding: 2px 2px 8px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-.mitem {
-  appearance: none; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 56px;
-  padding: 7px 9px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--paper);
-  color: var(--ink); font-size: 14.5px; font-weight: 700; text-align: left; cursor: pointer;
-  transition: border-color 0.14s ease;
-}
-.mitem:active { border-color: var(--gold); background: var(--paper2); }
-.mi-sym { width: 34px; height: 34px; flex: 0 0 auto; color: var(--el); }
-.mi-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -0.01em; }
-.mi-n { flex: 0 0 auto; padding: 2px 6px; border-radius: 999px; background: var(--elbg); color: var(--elt); font-size: 11.5px; font-weight: 800; }
-
 /* ── 토스트 ── */
 .toast {
   position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px);
@@ -387,10 +363,9 @@ footer a:hover { color: var(--ink); }
   .spread-card { height: 100px; }
   .sym { width: 138px; height: 138px; }
   .effort { display: grid; grid-template-columns: 1fr 1fr; }
-  .mgrid { grid-template-columns: 1fr 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tab, .btn, .btn-ghost, .pill, .slot, .mitem, .spread-card { transition: none; }
+  .tab, .btn, .btn-ghost, .pill, .slot, .spread-card { transition: none; }
   .spread-card:active, .spread-card.picked { transform: none; }
   .card-front.reveal, #singleSheet:not([hidden]), #pairResult:not([hidden]) { animation: none; }
 }
@@ -440,17 +415,17 @@ footer a:hover { color: var(--ink); }
           <div class="pills" id="relPills" role="radiogroup" aria-label="관계 유형"></div>
           <p class="label">나와 상대방의 카드</p>
           <div class="slots">
-            <button type="button" class="slot" id="slotA"></button>
+            <div class="slot" id="slotA" role="img"></div>
             <span class="slot-x" aria-hidden="true">×</span>
-            <button type="button" class="slot" id="slotB"></button>
+            <div class="slot" id="slotB" role="img"></div>
           </div>
           <p class="pair-hint" id="pairHint" aria-live="polite">1번째: 나의 카드를 골라 주세요</p>
-          <div class="spread" id="pairSpread" role="group" aria-label="뒤집힌 카드 25장"></div>
-          <button type="button" class="btn-ghost" id="btnShufflePair">다시 섞고 고르기</button>
-          <div class="pa-actions">
-            <button type="button" class="btn primary" id="btnRandomPair">랜덤으로 두 장 뽑기</button>
-            <button type="button" class="btn" id="btnSeePair" disabled>고른 두 장으로 궁합 보기</button>
+          <div class="pair-pick" id="pairPick">
+            <div class="spread" id="pairSpread" role="group" aria-label="뒤집힌 카드 25장"></div>
+            <button type="button" class="btn-ghost" id="btnShufflePair">카드 다시 섞기</button>
+            <button type="button" class="btn" id="btnRandomPair">랜덤으로 두 장 바로 뽑기</button>
           </div>
+          <button type="button" class="btn" id="btnRedrawPair" hidden>다시 뽑기</button>
         </div>
         <section class="result" id="pairResult" hidden aria-live="polite"></section>
       </section>
@@ -466,17 +441,6 @@ footer a:hover { color: var(--ink); }
       <a class="hubbottom" href="../">← 스마트 도구 전체 보기</a>
     </footer>
 
-  </div>
-
-  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
-    <div class="msheet">
-      <div class="mhead">
-        <h2 class="mtitle" id="mtitle">카드 고르기</h2>
-        <button type="button" class="mclose" id="mclose" aria-label="닫기">×</button>
-      </div>
-      <p class="mhint">앞면이 보이는 25장 중에서 직접 골라요. 다시 눌러 바꿀 수 있어요.</p>
-      <div class="mgrid" id="mgrid"></div>
-    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -517,7 +481,7 @@ var DATA={"el":{"earth":{"name":"흙","en":"Earth"},"water":{"name":"물","en":"
     rel: "love",
     single: null, drawn: false, singleOrder: shuffled(),
     pairOrder: shuffled(), a: null, b: null,
-    picker: null, pairOn: false
+    pairOn: false
   };
 
   /* ── 토스트 · 복사 ── */
@@ -726,15 +690,14 @@ var DATA={"el":{"earth":{"name":"흙","en":"Earth"},"water":{"name":"물","en":"
       var el = $(d[1]), idx = st[d[0]], c = idx == null ? null : CARDS[idx];
       if (!c) {
         el.className = "slot";
-        el.innerHTML = '<span class="slot-who">' + d[2] + '</span><span class="slot-plus" aria-hidden="true">+</span><span class="slot-empty">눌러서 카드 고르기</span>';
-        el.setAttribute("aria-label", d[2] + " 카드 고르기");
+        el.innerHTML = '<span class="slot-who">' + d[2] + '</span><span class="slot-q" aria-hidden="true">?</span><span class="slot-empty">빈 자리</span>';
+        el.setAttribute("aria-label", d[2] + ": 아직 카드를 고르지 않은 빈 자리");
       } else {
         el.className = "slot filled e-" + c.e;
         el.innerHTML = '<span class="slot-who">' + d[2] + '</span><span class="slot-sym">' + svgMark(c) + '</span><span class="slot-name">' + esc(c.ko) + '</span><span class="slot-sub">' + EL[c.e].name + " · " + c.n + "번</span>";
-        el.setAttribute("aria-label", d[2] + ": " + c.ko + " 카드 — 눌러서 다시 고르기");
+        el.setAttribute("aria-label", d[2] + ": " + c.ko + " 카드");
       }
     });
-    $("btnSeePair").disabled = !(st.a != null && st.b != null);
   }
 
   function renderPairSpread() {
@@ -761,6 +724,8 @@ var DATA={"el":{"earth":{"name":"흙","en":"Earth"},"water":{"name":"물","en":"
     st.pairOn = false;
     $("pairResult").hidden = true;
     $("pairResult").innerHTML = "";
+    $("pairPick").hidden = false;
+    $("btnRedrawPair").hidden = true;
     renderSlots();
     renderPairSpread();
     updatePairHint();
@@ -789,42 +754,11 @@ var DATA={"el":{"earth":{"name":"흙","en":"Earth"},"water":{"name":"물","en":"
     }
   });
   $("btnShufflePair").addEventListener("click", function () { resetPair(true); });
-
-  function buildPicker() {
-    var h = "";
-    CARDS.forEach(function (c, i) {
-      h += '<button type="button" class="mitem e-' + c.e + '" data-i="' + i + '"><span class="mi-sym">' + svgMark(c) + '</span><span class="mi-name">' + esc(c.ko) + '</span><span class="mi-n">' + EL[c.e].name + " " + c.n + "</span></button>";
-    });
-    $("mgrid").innerHTML = h;
-  }
-  function openPicker(which) {
-    st.picker = which;
-    $("mtitle").textContent = (which === "a" ? "나의 카드" : "상대방의 카드") + " 고르기";
-    $("modal").hidden = false;
-    $("mgrid").scrollTop = 0;
-  }
-  function closePicker() { $("modal").hidden = true; st.picker = null; }
-  $("slotA").addEventListener("click", function () { openPicker("a"); });
-  $("slotB").addEventListener("click", function () { openPicker("b"); });
-  $("mclose").addEventListener("click", closePicker);
-  $("modal").addEventListener("click", function (ev) { if (ev.target === this) closePicker(); });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !$("modal").hidden) closePicker(); });
-  $("mgrid").addEventListener("click", function (ev) {
-    var t = ev.target;
-    while (t && t !== this && !t.getAttribute("data-i")) t = t.parentNode;
-    if (!t || t === this) return;
-    st[st.picker] = parseInt(t.getAttribute("data-i"), 10);
-    renderSlots();
-    renderPairSpread();
-    updatePairHint();
-    closePicker();
-    if (st.pairOn && st.a != null && st.b != null) showPair(null);
-  });
+  $("btnRedrawPair").addEventListener("click", function () { resetPair(true); });
 
   function randomPair(ev) {
     var i = Math.floor(Math.random() * N), j;
     do { j = Math.floor(Math.random() * N); } while (j === i);
-    if (N > 1 && st.a === i && st.b === j) { j = (j + 1) % N; if (j === i) j = (j + 1) % N; }
     st.a = i; st.b = j;
     renderSlots();
     renderPairSpread();
@@ -832,7 +766,6 @@ var DATA={"el":{"earth":{"name":"흙","en":"Earth"},"water":{"name":"물","en":"
     showPair(ev);
   }
   $("btnRandomPair").addEventListener("click", function (ev) { randomPair(ev); });
-  $("btnSeePair").addEventListener("click", function (ev) { showPair(ev); });
 
   function miniHtml(who, c) {
     return (
@@ -907,6 +840,8 @@ var DATA={"el":{"earth":{"name":"흙","en":"Earth"},"water":{"name":"물","en":"
     res.innerHTML = html;
     res.hidden = false;
     st.pairOn = true;
+    $("pairPick").hidden = true;
+    $("btnRedrawPair").hidden = false;
     $("pairPreview").value = pairText(a, b, p, rel, score, g, summary, same);
     if (ev && ev.isTrusted) scrollToEl(res);
   }
@@ -917,7 +852,6 @@ var DATA={"el":{"earth":{"name":"흙","en":"Earth"},"water":{"name":"물","en":"
   });
 
   /* ── 초기화 ── */
-  buildPicker();
   renderSingleSpread();
   renderSlots();
   renderPairSpread();
