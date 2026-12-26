@@ -15,6 +15,12 @@
 <meta name="twitter:title" content="코코트 — 코스트코·트레이더스 이번 주 할인 & 쿠팡 비교">
 <meta name="twitter:description" content="코스트코·트레이더스 이번 주 할인 &amp; 쿠팡 단가 비교. 이번 주 행사 상품을 카테고리별로 바로 보고, + 장바구니로 담아 3곳 단가 비교까지.">
 <link rel="canonical" href="https://pepboy1.github.io/smart-tools/coco-cart/">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="코코트">
+<meta name="application-name" content="코코트">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B57C2'/%3E%3Cpath d='M15 19h6l4.5 21h18.5l4-14H24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='48' r='3.5' fill='%23fff'/%3E%3Ccircle cx='43' cy='48' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -717,7 +723,7 @@
     <footer>
       <p><b>코코트</b> — 코스트코·트레이더스 이번 주 할인 &amp; 쿠팡 단가 비교. 장바구니·관심상품·메모는 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요. 할인 가격은 2026.12.26 공개 자료 기준이라 매장·지점·재고에 따라 달라질 수 있어요.</p>
       <p class="visit-counter" id="visitCounter" hidden><span class="vc-dot" aria-hidden="true"></span>방문 오늘 <b id="vcToday">–</b>명 · 누적 <b id="vcTotal">–</b>명</p>
-      <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a></p>
+      <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a> · <a href="privacy.html" id="privacyLink">개인정보처리방침</a></p>
       <a class="hub-link" href="../">← 스마트 도구 전체 보기</a>
     </footer>
   </div>
@@ -2891,6 +2897,15 @@
     if (totalEl) totalEl.textContent = total === null ? "–" : fmt(total);
     el.hidden = false;
   });
+})();
+</script>
+<script>
+/* PWA 서비스워커 등록 (셸 캐시 + deals.json network-first) */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  } catch (e) {}
 })();
 </script>
 </body>
