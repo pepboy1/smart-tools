@@ -593,6 +593,7 @@
           <div class="selw sortw">
             <select id="dealSort" aria-label="정렬">
               <option value="discount">할인 큰 순</option>
+              <option value="rate_desc">할인율 높은순</option>
               <option value="ending">종료 임박순</option>
               <option value="price">낮은 가격순</option>
             </select>
@@ -2082,6 +2083,23 @@
     if (d.pct != null) return d.pct;
     return null;
   }
+  /* 할인율 높은순 정렬용 실제 할인율(%). 정가·할인가가 있으면 계산값, 없으면 sale_rate→pct, 그것도 없으면 null */
+  function dealRate(d) {
+    if (d.regular != null && d.sale != null && d.regular > 0) return (d.regular - d.sale) / d.regular * 100;
+    if (d.sale_rate != null) return Number(d.sale_rate);
+    if (d.pct != null) return Number(d.pct);
+    return null;
+  }
+  /* 동일 할인율일 때 보조 정렬: 할인액 큰순 → 종료 임박순(기간 미상은 맨 뒤) */
+  function dealRateTie(a, b) {
+    var da = dealDiscount(a), db = dealDiscount(b);
+    if ((da || 0) !== (db || 0)) return (db || 0) - (da || 0);
+    var la = dealDaysLeft(a), lb = dealDaysLeft(b);
+    if (la == null && lb == null) return 0;
+    if (la == null) return 1;
+    if (lb == null) return -1;
+    return la - lb;
+  }
   function dealIsEnding(d) { var n = dealDaysLeft(d); return n != null && n >= 0 && n <= 3; }
   function fmtMd(iso) {
     if (!iso) return '';
@@ -2120,6 +2138,16 @@
         if (db == null) return -1;
         if (da !== db) return da - db;
         return (dealDiscount(b) || 0) - (dealDiscount(a) || 0);
+      });
+    } else if (dealF.sort === 'rate_desc') {
+      arr.sort(function (a, b) {
+        var ra = dealRate(a), rb = dealRate(b);
+        if (ra == null && rb == null) return dealRateTie(a, b);
+        if (ra == null) return 1;
+        if (rb == null) return -1;
+        var ka = Math.round(ra), kb = Math.round(rb);   // 카드에 표시되는 정수 % 기준으로 동일 할인율 묶음
+        if (ka !== kb) return kb - ka;
+        return dealRateTie(a, b);
       });
     } else if (dealF.sort === 'price') {
       arr.sort(function (a, b) {
