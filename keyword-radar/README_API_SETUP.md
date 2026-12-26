@@ -1,0 +1,128 @@
+# 빈집 키워드 레이더 — 네이버 무료 API 연결 가이드 (약 5분)
+
+`keyword-radar/index.html`은 **지금도 바로 동작**합니다. 다만 API를 연결하기 전까지는 목록에 **`예시 데이터 · API 연결 전`** 배지가 붙고, 가상의 예시 수치가 보입니다.
+아래 무료 키 5개를 GitHub Secrets에 한 번만 넣어 두면, GitHub Actions가 **실제 월 검색량·발행 문서수**로 `keyword-radar/keywords.json`을 갱신하고 사이트 배지가 **`실측 데이터 · 네이버 API`**로 바뀝니다.
+
+> 🔒 **API 키는 절대 `index.html`이나 저장소 파일에 적지 않습니다.** 키는 GitHub Actions의 **Secrets**(암호화 저장소)에만 보관되고, Actions 실행 중에만 환경변수로 쓰입니다. 정적 사이트(GitHub Pages)는 키를 볼 수 없습니다.
+
+---
+
+## 1. 무엇을 쓰나요? (둘 다 무료)
+
+| 값 | 어디서 | 무엇에 쓰나요 |
+| --- | --- | --- |
+| `NAVER_AD_API_KEY` | 네이버 검색광고 — **엑세스라이선스** | `keywordstool` 월 검색량 조회 |
+| `NAVER_AD_SECRET_KEY` | 네이버 검색광고 — **비밀키** | 요청 서명(HMAC-SHA256) 생성 |
+| `NAVER_AD_CUSTOMER_ID` | 네이버 검색광고 — **CUSTOMER_ID**(광고주 번호) | `X-Customer` 헤더 |
+| `NAVER_CLIENT_ID` | 네이버 개발자센터 — 애플리케이션 **Client ID** | 블로그 검색 OpenAPI |
+| `NAVER_CLIENT_SECRET` | 네이버 개발자센터 — **Client Secret** | 블로그 검색 OpenAPI |
+
+(짧은 이름 `API_KEY`, `SECRET_KEY`, `CUSTOMER_ID`, `CLIENT_ID`, `CLIENT_SECRET`으로 넣어도 스크립트·워크플로가 똑같이 인식합니다.)
+
+---
+
+## 2. 네이버 검색광고 키 3개 받기
+
+1. https://searchad.naver.com 에 네이버 아이디로 로그인합니다(광고를 집행하지 않아도 계정만 있으면 됩니다).
+2. 광고 관리 화면(https://manage.searchad.naver.com)에서 **도구(Tools) → API 사용 관리(API Manager)** 로 들어갑니다.
+3. **액세스 라이선스 발급**을 눌러 나온 값을 `NAVER_AD_API_KEY`로 적어 둡니다.
+4. 같은 화면의 **비밀키** 값을 `NAVER_AD_SECRET_KEY`로 적어 둡니다.
+5. **CUSTOMER_ID**(광고주 번호, 숫자)를 `NAVER_AD_CUSTOMER_ID`로 적어 둡니다.
+
+> 화면 메뉴 이름은 시기에 따라 조금 다를 수 있습니다(예: 'API 사용 관리', 'API Manager').
+> 비밀키는 요청 헤더로 나가지 않고 서명 계산에만 쓰입니다.
+
+---
+
+## 3. 네이버 개발자센터 키 2개 받기
+
+1. https://developers.naver.com 에 로그인합니다.
+2. **Application → 애플리케이션 등록**을 누릅니다.
+3. 애플리케이션 이름(예: `빈집 키워드 레이더`), 사용 API에서 **검색**을 선택합니다.
+4. 환경은 **WEB**으로 설정하고 웹 서비스 URL에 `https://pepboy1.github.io/smart-tools/`를 적습니다.
+5. 등록 후 **Client ID** → `NAVER_CLIENT_ID`, **Client Secret** → `NAVER_CLIENT_SECRET` 로 적어 둡니다.
+
+---
+
+## 4. GitHub Secrets에 넣기
+
+1. https://github.com/pepboy1/smart-tools → **Settings → Secrets and variables → Actions** 로 갑니다.
+2. **New repository secret**을 눌러 아래 5개를 하나씩 추가합니다.
+
+   | Name | Value |
+   | --- | --- |
+   | `NAVER_AD_API_KEY` | 2번에서 받은 액세스라이선스 |
+   | `NAVER_AD_SECRET_KEY` | 2번에서 받은 비밀키 |
+   | `NAVER_AD_CUSTOMER_ID` | 2번에서 받은 CUSTOMER_ID |
+   | `NAVER_CLIENT_ID` | 3번에서 받은 Client ID |
+   | `NAVER_CLIENT_SECRET` | 3번에서 받은 Client Secret |
+
+   *(짧은 이름 5개로 넣어도 됩니다: `API_KEY`, `SECRET_KEY`, `CUSTOMER_ID`, `CLIENT_ID`, `CLIENT_SECRET`.)*
+
+---
+
+## 5. 워크플로 파일을 저장소에 올리기 (처음 한 번 · GitHub 웹에서 1분)
+
+> ⚠️ 피클의 GitHub 연결에는 `workflows` 권한이 없어 `.github/workflows/` 파일을 자동으로 푸시하지 못했습니다. 그래서 워크플로 원본을 이 저장소의 **`keyword-radar/github-actions/keyword-radar-update.yml`** 에 "복사용 원본"으로 두었습니다. 아래처럼 GitHub 웹에서 한 번만 복사해 올려 주세요.
+
+1. https://github.com/pepboy1/smart-tools → **Add file → Create new file**
+2. 파일 이름 칸에 `.github/workflows/keyword-radar-update.yml` 입력
+3. `keyword-radar/github-actions/keyword-radar-update.yml` 내용을 전부 복사해 붙여넣기
+4. **Commit changes** (Commit directly to the `main` branch)
+
+이러면 **Actions** 탭 왼쪽 목록에 **빈집 키워드 레이더 데이터 갱신**이 나타납니다.
+
+---
+
+## 6. 처음 한 번 수동 실행하기
+
+1. https://github.com/pepboy1/smart-tools → **Actions** 탭 → 왼쪽에서 **빈집 키워드 레이더 데이터 갱신** 선택.
+2. **Run workflow** → Branch `main` → 초록색 **Run workflow** 버튼.
+3. 1~2분 뒤 초록 체크가 뜨면 `keyword-radar/keywords.json`이 커밋되고, 사이트(https://pepboy1.github.io/smart-tools/keyword-radar/)가 새로고침하면 배지가 **`실측 데이터 · 네이버 API … 갱신`**으로 바뀝니다. (Pages 반영에 몇 분 더 걸릴 수 있어요.)
+
+### 키가 아직 없을 때도 실패하지 않습니다
+워크플로에는 **Secrets 확인 가드**가 있습니다. 5개 중 하나라도 비어 있으면 수집을 건너뛰고 정상 종료(초록 체크)하므로 실패 메일이 오지 않습니다.
+`collect_keywords.py`도 키가 없으면 `[건너뜀] …`만 출력하고 exit 0으로 끝납니다.
+
+---
+
+## 7. 매일 자동 갱신으로 바꾸기 (선택)
+
+키 연결과 수동 실행이 확인되면 `.github/workflows/keyword-radar-update.yml`에서 아래 주석을 풀고 커밋하면 매일 오전 9시(KST)에 자동으로 갱신됩니다.
+
+```yaml
+  schedule:
+    - cron: "0 0 * * *"   # 09:00 KST (UTC 00:00)
+```
+
+- 수집 범위는 `keyword-radar/seed_keywords.json`의 씨앗 키워드(카테고리별 6개)와 그 연관 키워드입니다. 씨앗을 고치거나 추가하면 다음 실행부터 반영됩니다.
+- 한 번 실행에 검색광고 API 약 8회(5개씩 묶음) · 블로그 검색 최대 80회(기본)를 호출합니다. 무료 일일 한도(25,000회) 안에서 여유롭게 돌고, 호출 사이에 짧은 간격을 둡니다.
+- 워크플로의 `max_keywords`·`min_volume`은 `.github/workflows/keyword-radar-update.yml`의 실행 명령에 인자로 바꿀 수 있습니다(예: `--max-keywords 40`).
+
+---
+
+## 8. 내 PC에서 미리 시험하기 (선택)
+
+```bash
+export NAVER_AD_API_KEY="..."
+export NAVER_AD_SECRET_KEY="..."
+export NAVER_AD_CUSTOMER_ID="..."
+export NAVER_CLIENT_ID="..."
+export NAVER_CLIENT_SECRET="..."
+
+python3 keyword-radar/collect_keywords.py --max-keywords 5 --out /tmp/keywords_test.json
+```
+
+`/tmp/keywords_test.json`을 열어 항목이 나오면 정상입니다.
+
+---
+
+## 9. 계산 방식과 주의할 점
+
+- **월 검색량** = 검색광고 키워드도구의 `monthlyPcQcCnt + monthlyMobileQcCnt`. 10 미만은 API가 `"< 10"` 문자열을 주므로 보수적으로 5로 계산합니다.
+- **발행 문서수** = 네이버 검색 OpenAPI 블로그 검색의 `total`.
+- **경쟁률** = 발행 문서수 ÷ 월 검색량. 낮을수록 빈집.
+- **등급**: `S+` 0.02 미만 · `S` 0.10 미만 · `A` 0.25 미만 · `B` 0.60 미만 · `C` 그 이상.
+- 검색광고 API는 공백을 지워 집계하므로 씨앗 키워드는 공백을 지워 보내고, 표시는 원래 띄어쓰기로 합니다. 연관 키워드는 API가 돌려준 형태(공백 없음) 그대로 표시됩니다.
+- 네이버 블로그 `total`은 띄어쓰기·시점·필터에 따라 달라질 수 있습니다. 빈집 판정 전에 사이트의 **네이버 검색 확인** 버튼으로 실제 문서를 한 번 확인하세요.
+- 수집 데이터는 참고용이며, 네이버 각 서비스 이용약관·API 호출 정책을 지켜 사용하세요. 과도한 호출이나 재판매는 하지 않습니다.

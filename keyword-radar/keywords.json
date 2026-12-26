@@ -1,0 +1,16 @@
+{
+ "generated_at": null,
+ "source": "sample",
+ "note": "아직 네이버 무료 API 키가 연결되지 않아 실측 데이터가 없습니다. 사이트는 예시 데이터로 동작합니다. README_API_SETUP.md를 따라 GitHub Secrets에 키를 넣고 Actions의 '빈집 키워드 레이더 데이터 갱신'을 실행하면 이 파일이 실측 데이터로 바뀝니다.",
+ "counts": {
+  "total": 0,
+  "by_grade": {
+   "S+": 0,
+   "S": 0,
+   "A": 0,
+   "B": 0,
+   "C": 0
+  }
+ },
+ "items": []
+}

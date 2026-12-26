@@ -1,0 +1,78 @@
+name: 빈집 키워드 레이더 데이터 갱신
+
+# ⚠️ 이 파일은 "복사용 원본"입니다. GitHub 웹에서 아래 경로로 한 번 복사해 올려 주세요.
+#   저장소 → Add file → Create new file → 파일 이름: .github/workflows/keyword-radar-update.yml
+#   → 이 파일 내용을 전부 붙여넣고 Commit changes (main)
+# (피클의 GitHub 연결에는 workflows 권한이 없어 .github/workflows/ 파일을 자동 푸시할 수 없었습니다.)
+#
+# 지금은 수동 실행(workflow_dispatch)만 켜 둔다.
+# 무료 API 키 5개를 GitHub Secrets에 넣고 수동 실행이 성공하면,
+# 아래 schedule 주석을 풀어 매일 09:00(KST) 자동 갱신으로 바꿀 수 있다.
+# (키가 없을 때는 가드가 있어 실패 없이 건너뛰므로 실패 메일이 가지 않는다.)
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 0 * * *"   # 09:00 KST (UTC 00:00)
+
+permissions:
+  contents: write
+
+jobs:
+  update-keywords:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: 파이썬 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Secrets 확인 (미등록이면 실패 없이 건너뜀)
+        id: guard
+        env:
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY || secrets.API_KEY }}
+          NAVER_AD_SECRET_KEY: ${{ secrets.NAVER_AD_SECRET_KEY || secrets.SECRET_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID || secrets.CUSTOMER_ID }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID || secrets.CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET || secrets.CLIENT_SECRET }}
+        run: |
+          missing=0
+          for name in NAVER_AD_API_KEY NAVER_AD_SECRET_KEY NAVER_AD_CUSTOMER_ID NAVER_CLIENT_ID NAVER_CLIENT_SECRET; do
+            if [ -z "${!name}" ]; then
+              echo "::notice::$name 시크릿이 아직 없습니다."
+              missing=1
+            fi
+          done
+          if [ "$missing" = "1" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "무료 API 키 시크릿이 아직 없어 이번 실행은 건너뜁니다. keyword-radar/README_API_SETUP.md를 참고하세요."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "시크릿 5개 확인 완료 — 키워드 수집을 시작합니다."
+          fi
+
+      - name: 키워드 수집 (네이버 검색광고 키워드도구 + 블로그 검색 OpenAPI)
+        if: steps.guard.outputs.skip == 'false'
+        env:
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY || secrets.API_KEY }}
+          NAVER_AD_SECRET_KEY: ${{ secrets.NAVER_AD_SECRET_KEY || secrets.SECRET_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID || secrets.CUSTOMER_ID }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID || secrets.CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET || secrets.CLIENT_SECRET }}
+        run: |
+          python3 keyword-radar/collect_keywords.py --out keyword-radar/keywords.json
+
+      - name: 변경 시 커밋·푸시
+        if: steps.guard.outputs.skip == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add keyword-radar/keywords.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋하지 않습니다."
+          else
+            git commit -m "keyword-radar: 네이버 API 실측 데이터 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+            git push
+          fi

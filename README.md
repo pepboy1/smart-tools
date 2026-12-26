@@ -17,6 +17,8 @@
 | `/unit-price/` | 단가 계산기 | 생수·물티슈·화장지·세탁세제·샴푸·커피·라면·건전지 단가 비교 |
 | `/supplement-price/` | 영양제 단가 계산기 | 오메가3·마그네슘·비타민D·유산균 1일치·함량당 단가 비교 |
 | `/price-radar/` | 가격 레이더 | 30일 가격 추이·목표가 알림 UI (현재 샘플 데이터) |
+| `/coco-cart/` | 코코트 | 코스트코·트레이더스 이번 주 할인 카탈로그 — `deals.json`(현재) + `deals_history.json`(날짜별 스냅샷, `scripts/deals_history.py`로 append/diff/validate) |
+| `/keyword-radar/` | 빈집 키워드 레이더 | 경쟁률(발행 문서수 ÷ 월 검색량)로 S+·S·A 빈집 키워드 찾기 — 예시 데이터(API 연결 전)·직접 계산기·CSV/JSON 가져오기·제목 아이디어 복사. 실측 자동 갱신은 `collect_keywords.py` + `.github/workflows/keyword-radar-update.yml`(네이버 무료 API 키를 GitHub Secrets에 등록, `keyword-radar/README_API_SETUP.md`) |
 
 ## 공용 만세력 엔진
 
