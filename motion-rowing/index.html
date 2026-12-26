@@ -81,6 +81,66 @@
     box-shadow:0 1px 4px rgba(0,0,0,.45);left:0;}
   .lb-rem{width:44px;flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums;}
 
+  /* ---------- family multi mode (2인/3인) ---------- */
+  .mode-guide{flex:1 1 260px;display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:12px;background:rgba(91,200,255,.10);border:1px solid rgba(91,200,255,.38);
+    font-size:clamp(11.5px,1.1vw,13.5px);font-weight:800;color:#D8F1FF;line-height:1.4;}
+  .mode-seg button{min-width:0;padding:7px 12px;font-size:clamp(11.5px,1.15vw,13.5px);white-space:nowrap;}
+  .mode-seg button[data-mode="2"].on{background:linear-gradient(180deg,#FF9A93,#FF6B6B);color:#2B0707;}
+  .mode-seg button[data-mode="3"].on{background:linear-gradient(180deg,#9BE2FF,#5BC8FF);color:#04202E;}
+  .perf-note{margin:-4px 0 0;font-size:clamp(11px,1vw,12.5px);font-weight:700;color:var(--faint);}
+  .hud-multi{display:flex;flex-direction:column;gap:6px;}
+  .hm-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .hm-time{display:flex;align-items:baseline;gap:8px;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:4px 12px 5px;flex:0 0 auto;}
+  .hm-time .lbl{font-size:clamp(9.5px,1vw,12px);font-weight:700;color:var(--quiet);white-space:nowrap;}
+  .hm-time b{font-size:clamp(20px,2.5vw,34px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--yellow);line-height:1.05;}
+  .hm-course{font-size:clamp(10.5px,1.05vw,13.5px);font-weight:800;color:var(--quiet);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:5px 11px;white-space:nowrap;}
+  .hm-skip{margin-left:auto;pointer-events:auto;border:none;border-radius:99px;padding:8px 14px;font-size:clamp(11.5px,1.1vw,14px);font-weight:900;cursor:pointer;
+    background:linear-gradient(180deg,#FFE27A,#FFC42E);color:#2A1A00;box-shadow:0 6px 18px -6px rgba(255,170,0,.6);white-space:nowrap;}
+  .hm-skip:active{transform:scale(.96);}
+  .hm-cards{display:flex;gap:6px;}
+  .hm-card{flex:1 1 0;min-width:0;background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--c,#FFC42E);border-radius:12px;padding:4px 8px 6px;display:flex;flex-direction:column;gap:1px;}
+  .hm-card.lead{box-shadow:0 0 0 1px var(--c) inset;}
+  .hm-card.done .hm-dist b{color:var(--green);}
+  .hm-head{display:flex;align-items:center;gap:4px;font-size:clamp(10px,1.05vw,13px);font-weight:900;color:var(--c);line-height:1.25;white-space:nowrap;}
+  .hm-crown{font-size:.95em;line-height:1;}
+  .hm-name{flex:1;overflow:hidden;text-overflow:ellipsis;}
+  .hm-rank{font-size:.86em;font-weight:800;color:var(--quiet);}
+  .hm-dist{display:flex;align-items:baseline;gap:3px;line-height:1.02;white-space:nowrap;}
+  .hm-dist b{font-size:clamp(19px,2.5vw,34px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#fff;}
+  .hm-dist i{font-style:normal;font-size:clamp(9.5px,1vw,13px);font-weight:700;color:var(--quiet);}
+  .hm-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:clamp(9.5px,.95vw,12px);font-weight:700;color:var(--quiet);white-space:nowrap;}
+  .hm-meta b{color:#fff;font-variant-numeric:tabular-nums;}
+  .pip.multi{width:clamp(180px,24vw,340px);border-color:rgba(255,255,255,.6);}
+  .cam-stage{position:absolute;z-index:44;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,calc((100vh - 110px) * 4 / 3));aspect-ratio:4/3;border-radius:20px;overflow:hidden;
+    border:2px solid rgba(255,255,255,.55);box-shadow:0 24px 60px rgba(0,0,0,.55);background:#06121c;}
+  .cam-stage canvas{width:100%;height:100%;display:block;}
+  .stage-cap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:clamp(11px,1.1vw,14px);font-weight:800;padding:4px 12px;border-radius:99px;white-space:nowrap;}
+  .res-board{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);}
+  .rb-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 10px;padding:7px 9px 8px;border-radius:12px;background:rgba(255,255,255,.05);}
+  .rb-row.win{background:linear-gradient(90deg, rgba(255,210,63,.20), rgba(255,210,63,.05));border:1px solid rgba(255,210,63,.45);}
+  .rb-medal{font-size:clamp(20px,2.2vw,28px);line-height:1;flex:0 0 auto;}
+  .rb-main{display:flex;align-items:center;gap:7px;min-width:0;}
+  .rb-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.25);}
+  .rb-name{font-size:clamp(15px,1.6vw,20px);font-weight:900;white-space:nowrap;}
+  .rb-time{font-size:clamp(16px,1.9vw,24px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;text-align:right;}
+  .rb-row.win .rb-time{color:var(--yellow);}
+  .rb-stats{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:clamp(10.5px,1.05vw,13px);font-weight:700;color:var(--quiet);}
+  .rb-stats b{color:#fff;font-variant-numeric:tabular-nums;}
+
+  @media (max-width:760px){
+    .hm-card{padding:3px 6px 5px;border-left-width:3px;border-radius:10px;}
+    .hm-dist b{font-size:20px;}
+    .hm-meta{gap:5px;}
+    .hm-skip{margin-left:0;}
+  }
+  @media (max-width:560px){
+    .mode-seg button{padding:7px 7px;font-size:11px;}
+    .mode-guide{flex-basis:100%;}
+  }
+  @media (max-width:799px){
+    .pip.multi{bottom:calc(112px + env(safe-area-inset-bottom));width:clamp(118px,32vw,160px);}
+  }
+
   @media (max-width:760px){
     .hud-main{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
     .cell{padding:4px 8px 5px;border-radius:11px;}
@@ -113,14 +173,24 @@
   }
 
   /* ---------- pull button (touch / keyboard experience mode) ---------- */
-  .pullBtn{position:absolute;z-index:35;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  .pull-row{position:absolute;z-index:35;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    display:flex;align-items:flex-end;justify-content:center;gap:10px;pointer-events:none;max-width:calc(100vw - 16px);}
+  .pull-row .pullBtn{position:relative;left:auto;bottom:auto;transform:none;pointer-events:auto;touch-action:none;flex:0 0 auto;}
+  .pullBtn{
     width:clamp(104px,16vmin,132px);height:clamp(104px,16vmin,132px);border-radius:50%;border:none;cursor:pointer;padding:0;
     background:radial-gradient(circle at 35% 28%, #FFE98C 0%, #FFC42E 52%, #E08A00 100%);color:#2A1A00;font-weight:900;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
     box-shadow:0 12px 30px -6px rgba(255,170,0,.55), inset 0 -5px 0 rgba(0,0,0,.16);transition:transform .07s ease-out;}
   .pullBtn b{font-size:clamp(18px,2.5vmin,24px);letter-spacing:-.02em;line-height:1.1;}
   .pullBtn small{font-size:10.5px;font-weight:800;opacity:.68;letter-spacing:.02em;}
-  .pullBtn:active,.pullBtn.hit{transform:translateX(-50%) scale(.92);}
+  .pullBtn .pull-key{font-size:10px;font-weight:800;opacity:.65;letter-spacing:.03em;line-height:1.15;}
+  .pullBtn.sm{width:clamp(82px,13vmin,112px);height:clamp(82px,13vmin,112px);}
+  .pullBtn.sm b{font-size:clamp(14px,2.1vmin,19px);}
+  .pullBtn.p2{background:radial-gradient(circle at 35% 28%, #FFB4AE 0%, #FF6B6B 55%, #C93A3A 100%);color:#2B0707;
+    box-shadow:0 12px 30px -6px rgba(255,107,107,.55), inset 0 -5px 0 rgba(0,0,0,.16);}
+  .pullBtn.p3{background:radial-gradient(circle at 35% 28%, #B8ECFF 0%, #5BC8FF 55%, #1E86C4 100%);color:#04202E;
+    box-shadow:0 12px 30px -6px rgba(91,200,255,.55), inset 0 -5px 0 rgba(0,0,0,.16);}
+  .pullBtn:active,.pullBtn.hit{transform:scale(.92);}
   .pullBtn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
 
   /* ---------- PIP camera ---------- */
@@ -271,12 +341,20 @@
   </header>
 
   <div id="hud" class="hud" hidden>
-    <div class="hud-main">
+    <div class="hud-main" id="hudMain">
       <div class="cell dist"><span class="lbl">남은 거리</span><span class="val"><b id="hudDist">200</b><i>m</i></span></div>
       <div class="cell"><span class="lbl">시간</span><span class="val"><b id="hudTime">00:00.0</b></span></div>
       <div class="cell"><span class="lbl">SPM</span><span class="val"><b id="hudSpm">0</b></span></div>
       <div class="cell"><span class="lbl">추정 칼로리</span><span class="val"><b id="hudKcal">0.0</b><i>kcal</i></span></div>
       <div class="cell rank"><span class="lbl">순위</span><span class="val"><b id="hudRank">1위</b><i id="hudRankOf">/ 3</i></span></div>
+    </div>
+    <div class="hud-multi" id="hudMulti" hidden>
+      <div class="hm-top">
+        <div class="hm-time"><span class="lbl">경과 시간</span><b id="hmTime">00:00.0</b></div>
+        <div class="hm-course" id="hmCourse">200m 스프린트</div>
+        <button type="button" class="hm-skip" id="skipBtn" hidden>바로 결과 보기 →</button>
+      </div>
+      <div class="hm-cards" id="hmCards"></div>
     </div>
     <div class="lanebar" id="laneBar" aria-hidden="true"></div>
   </div>
@@ -296,13 +374,20 @@
 
   <div class="pip" id="pip" hidden>
     <canvas id="pipCanvas" width="320" height="240" aria-label="내 카메라 미리보기(거울 모드)와 관절 스켈레톤"></canvas>
-    <span class="pip-tag">내 카메라 · 기기 안에서만 처리</span>
+    <span class="pip-tag" id="pipTag">내 카메라 · 기기 안에서만 처리</span>
     <button type="button" class="pip-toggle" id="pipToggle" aria-label="카메라 창 위치 옮기기" title="카메라 창 위치 옮기기">⇄</button>
   </div>
 
-  <button type="button" id="pullBtn" class="pullBtn" hidden aria-label="당기기 버튼">
-    <b>당기기!</b><small>SPACE · ← →</small>
-  </button>
+  <div class="cam-stage" id="camStage" hidden aria-label="전체 카메라 프리뷰 자리 안내">
+    <canvas id="stageCanvas" width="640" height="480"></canvas>
+    <span class="stage-cap">점선 구역 안에 나란히 서 주세요 · 초록 점 = 인식됨</span>
+  </div>
+
+  <div class="pull-row" id="pullRow" hidden>
+    <button type="button" id="pullBtn" class="pullBtn" data-player="0" aria-label="당기기 버튼">
+      <b>당기기!</b><small>SPACE · ← →</small>
+    </button>
+  </div>
 
   <div id="countdownOverlay" class="cd-layer" hidden aria-live="assertive">
     <div id="cdNum" class="cd-num pop">3</div>
@@ -323,6 +408,19 @@
         </div>
       </div>
 
+      <div class="opt-row">
+        <div class="opt-cell">
+          <span class="opt-label">인원</span>
+          <div class="seg mode-seg" id="modeOpts" role="group" aria-label="인원 선택">
+            <button type="button" data-mode="1" class="on">1인 (vs AI)</button>
+            <button type="button" data-mode="2">2인 (가족 대결)</button>
+            <button type="button" data-mode="3">3인 (온 가족 대결)</button>
+          </div>
+        </div>
+        <div class="mode-guide" id="modeGuide">📏 카메라 1~2m 앞 · 상반신이 화면에 보이게</div>
+      </div>
+      <p class="perf-note" id="perfNote" hidden>⚡ 3인 모드는 구형 기기에서 살짝 느려질 수 있어요</p>
+
       <div class="section-label">코스 선택</div>
       <div class="course-grid" id="courseOpts" role="group" aria-label="코스 선택">
         <button type="button" class="opt-card on" data-course="200">
@@ -338,13 +436,17 @@
       </div>
 
       <div class="opt-row">
-        <div class="opt-cell">
+        <div class="opt-cell" id="rivalCell">
           <span class="opt-label">AI 라이벌</span>
           <div class="seg" id="rivalOpts" role="group" aria-label="AI 라이벌 수">
             <button type="button" data-rival="0">혼자</button>
             <button type="button" data-rival="1">1대</button>
             <button type="button" data-rival="2" class="on">2대</button>
           </div>
+        </div>
+        <div class="opt-cell" id="rivalNone" hidden>
+          <span class="opt-label">AI 라이벌</span>
+          <span class="opt-label" style="color:var(--sky)">없음 · 3인 풀 레인</span>
         </div>
         <div class="opt-cell">
           <span class="opt-label">체중 <i>(칼로리 추정용)</i></span>
@@ -364,13 +466,13 @@
           <span class="btn-s">노트북·PC 웹캠 또는 TV에 미러링한 폰 카메라로 모션 인식</span>
         </button>
         <button type="button" id="startTouchBtn" class="btn ghost">
-          <span class="btn-t">🎮 체험 모드로 시작 (스페이스·터치)</span>
-          <span class="btn-s">카메라 없이도 똑같이 완주! 스페이스 · 큰 ‘당기기!’ 버튼 · ←/→ 교대</span>
+          <span class="btn-t" id="startTouchT">🎮 체험 모드로 시작 (스페이스·터치)</span>
+          <span class="btn-s" id="startTouchS">카메라 없이도 똑같이 완주! 스페이스 · 큰 ‘당기기!’ 버튼 · ←/→ 교대</span>
         </button>
       </div>
 
       <div class="howto">
-        <div><span>1</span> 카메라 1~2m 앞, 상반신이 화면에 보이게</div>
+        <div><span>1</span> <b id="howtoDist" style="font-weight:700">카메라 1~2m 앞, 상반신이 화면에 보이게</b></div>
         <div><span>2</span> 양팔을 앞으로 쭉 뻗고</div>
         <div><span>3</span> 팔꿈치를 접으며 가슴으로 당기면 한 스트로크!</div>
       </div>
@@ -412,16 +514,17 @@
         </div>
         <span class="newbest" id="resNewBest" hidden>🎉 신기록!</span>
       </div>
-      <div class="res-time-wrap">
+      <div class="res-time-wrap" id="resTimeWrap">
         <span class="rt-label">완주 시간</span>
         <b class="res-time" id="resTime">00:00.0</b>
       </div>
-      <div class="res-stats">
+      <div class="res-stats" id="resStats">
         <div><span>순위</span><b id="resRank">1위</b></div>
         <div><span>총 스트로크</span><b id="resStrokes">0타</b></div>
         <div><span>평균 SPM</span><b id="resSpm">0 SPM</b></div>
         <div><span>추정 칼로리</span><b id="resKcal">0.0 kcal</b></div>
       </div>
+      <div class="res-board" id="resBoard" hidden></div>
       <div class="res-rivals" id="resRivals"></div>
       <div class="res-best" id="resBest">🏆 최고 기록 —</div>
       <div class="res-actions">
@@ -489,7 +592,7 @@ var SHARE_URL = 'https://pepboy1.github.io/smart-tools/motion-rowing/';
    저장소 (localStorage: motionRowing.v1)
 ============================================================ */
 var STORE_KEY = 'motionRowing.v1';
-function defaultStore(){ return { best:{}, muted:false, weight:70, rival:2, course:'200', corner:'br' }; }
+function defaultStore(){ return { best:{}, muted:false, weight:70, rival:2, rival2:0, mode:1, course:'200', corner:'br' }; }
 function loadStore(){
   try{
     var o = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
@@ -499,6 +602,8 @@ function loadStore(){
       out.muted = !!o.muted;
       out.weight = [50,60,70,80,90].indexOf(o.weight) >= 0 ? o.weight : 70;
       out.rival = (o.rival === 0 || o.rival === 1 || o.rival === 2) ? o.rival : 2;
+      out.rival2 = (o.rival2 === 0 || o.rival2 === 1) ? o.rival2 : 0;
+      out.mode = (o.mode === 2 || o.mode === 3) ? o.mode : 1;
       out.course = o.course === '500' ? '500' : '200';
       out.corner = o.corner === 'bl' ? 'bl' : 'br';
       return out;
@@ -614,16 +719,21 @@ var Sfx = (function(){
 var els = {
   app: $('app'), scene: $('scene'),
   soundBtn: $('soundBtn'), fsBtn: $('fsBtn'),
-  hud: $('hud'), hudDist: $('hudDist'), hudTime: $('hudTime'), hudSpm: $('hudSpm'), hudKcal: $('hudKcal'), hudRank: $('hudRank'), hudRankOf: $('hudRankOf'),
+  hud: $('hud'), hudMain: $('hudMain'), hudMulti: $('hudMulti'), hmTime: $('hmTime'), hmCourse: $('hmCourse'), hmCards: $('hmCards'), skipBtn: $('skipBtn'),
+  hudDist: $('hudDist'), hudTime: $('hudTime'), hudSpm: $('hudSpm'), hudKcal: $('hudKcal'), hudRank: $('hudRank'), hudRankOf: $('hudRankOf'),
   laneBar: $('laneBar'),
   gauge: $('gauge'), gaugeInner: $('gaugeInner'), sgLabel: $('sgLabel'), sgZone: $('sgZone'), sgFill: $('sgFill'), powerPop: $('powerPop'),
-  pip: $('pip'), pipCanvas: $('pipCanvas'), pipToggle: $('pipToggle'),
-  pullBtn: $('pullBtn'),
+  pip: $('pip'), pipCanvas: $('pipCanvas'), pipToggle: $('pipToggle'), pipTag: $('pipTag'),
+  camStage: $('camStage'), stageCanvas: $('stageCanvas'),
+  pullRow: $('pullRow'),
   countdownOverlay: $('countdownOverlay'), cdNum: $('cdNum'), cdSub: $('cdSub'),
-  startOverlay: $('startOverlay'), courseOpts: $('courseOpts'), rivalOpts: $('rivalOpts'), weightOpts: $('weightOpts'),
-  startCamBtn: $('startCamBtn'), startTouchBtn: $('startTouchBtn'), startBest200: $('startBest200'), startBest500: $('startBest500'), tipsBox: $('tipsBox'),
+  startOverlay: $('startOverlay'), modeOpts: $('modeOpts'), modeGuide: $('modeGuide'), perfNote: $('perfNote'),
+  courseOpts: $('courseOpts'), rivalOpts: $('rivalOpts'), rivalCell: $('rivalCell'), rivalNone: $('rivalNone'), weightOpts: $('weightOpts'),
+  startCamBtn: $('startCamBtn'), startTouchBtn: $('startTouchBtn'), startTouchT: $('startTouchT'), startTouchS: $('startTouchS'),
+  startBest200: $('startBest200'), startBest500: $('startBest500'), tipsBox: $('tipsBox'), howtoDist: $('howtoDist'),
   loadOverlay: $('loadOverlay'), loadText: $('loadText'), loadTouchBtn: $('loadTouchBtn'), loadCancelBtn: $('loadCancelBtn'),
   resultOverlay: $('resultOverlay'), resEmoji: $('resEmoji'), resTitle: $('resTitle'), resSub: $('resSub'), resTime: $('resTime'), resNewBest: $('resNewBest'),
+  resTimeWrap: $('resTimeWrap'), resStats: $('resStats'), resBoard: $('resBoard'),
   resRank: $('resRank'), resStrokes: $('resStrokes'), resSpm: $('resSpm'), resKcal: $('resKcal'), resRivals: $('resRivals'), resBest: $('resBest'),
   resWeight: $('resWeight'), againBtn: $('againBtn'), changeBtn: $('changeBtn'), copyBtn: $('copyBtn'),
   banner: $('banner'), toast: $('toast')
@@ -656,7 +766,8 @@ function layoutLanes(){
   var order = state.drawOrder || [];
   var n = order.length || 1;
   var top = view.waterTop + (view.portrait ? 10 : 16);
-  var bottom = view.h - (view.portrait ? 168 : 80);
+  var multi = state.mode > 1;
+  var bottom = view.h - (view.portrait ? (multi ? 200 : 168) : (multi ? 112 : 80));
   var span = Math.max(90, bottom - top);
   for(var i = 0; i < order.length; i++){
     var b = order[i];
@@ -675,23 +786,34 @@ var CFG = {
   impulse: 4.8, drag: 0.7, vMax: 8.8,
   minInterval: 0.55, optMin: 0.78, optMax: 1.65,
   metBase: 4.8, metSpan: 4.7,
+  graceMax: 15,
   rivals: {
     200: { 1:[4.6], 2:[4.9, 5.5] },
     500: { 1:[4.1], 2:[4.5, 4.95] }
   },
   rivalNames: ['로봇A', '로봇B'],
-  rivalColors: ['#FF6B6B', '#5AA9FF']
+  rivalColors: ['#FF6B6B', '#5AA9FF'],
+  rivalColorsMulti: ['#B48CFF', '#4CD97B']
 };
+
+/* 가족 동시 플레이 인원 색상 (1P 골드 / 2P 코랄·레드 / 3P 스카이블루) */
+var PLAYERS = [
+  { key:'1P', color:'#FFC42E', jersey:'#FF8A3D', dark:'#3B2500', rgb:'255,196,46' },
+  { key:'2P', color:'#FF6B6B', jersey:'#FF5A5A', dark:'#2B0707', rgb:'255,107,107' },
+  { key:'3P', color:'#5BC8FF', jersey:'#2EA8F0', dark:'#04202E', rgb:'91,200,255' }
+];
 
 var state = {
   phase: 'menu',
+  mode: 1,
   course: 200, rivalCount: 2, weight: 70, inputMode: 'touch',
   countdownT: 0, countdownStep: -1,
   t: 0, boats: [], drawOrder: [],
   strokes: 0, strokeTimes: [], lastStrokeT: -99, lastKeyDir: null,
   powerAvg: 0, lastPower: 0, bestSpeed: 0, spm: 0, kcal: 0, rank: 1,
   finished: false, result: null, flash: null, pop: null,
-  _laneRows: []
+  graceActive: false, graceT: 0, graceMax: 15, lowFpsWarned: false,
+  _laneRows: [], _hmCards: []
 };
 
 var fx = { parts: [], flow: [] };
@@ -708,16 +830,23 @@ function initFlow(){
    · 당기기(pull): 팔꿈치가 접히며 손목이 몸(가슴) 쪽으로 돌아옴
    · 당기는 속도·진폭 → 스트로크 파워 → 보트 속도 + SPM + 칼로리
 ============================================================ */
-var Motion = {
-  REACH_ON: 0.80, PULL_OFF: 0.52, COOLDOWN: 0.55,
-  smooth: null, prev: null, peak: 0, peakT: 0, descT: null, reached: false, reachedT: -9,
-  lastStrokeT: -99, lastEvent: null, strokeCount: 0, lastPoseAt: -99,
-  onStroke: null,
-  reset: function(){
-    this.smooth = null; this.prev = null; this.peak = 0; this.peakT = 0; this.descT = null;
-    this.reached = false; this.reachedT = -9; this.lastStrokeT = -99; this.lastEvent = null; this.strokeCount = 0; this.lastPoseAt = -99;
-  },
-  measure: function(lm){
+function createMotion(pIdx){
+  var m = {
+    idx: pIdx,
+    REACH_ON: 0.80, PULL_OFF: 0.52, COOLDOWN: 0.55,
+    /* 플레이어별 독립 상태 (phase, reachX, peakX, lastStrokeMs, strokes, powerSum, dist, vel, kcal, spm) */
+    phase: 'idle', reachX: 0, peakX: 0, lastStrokeMs: 0,
+    strokes: 0, powerSum: 0, dist: 0, vel: 0, kcal: 0, spm: 0,
+    smooth: null, prev: null, peak: 0, peakT: 0, descT: null, reached: false, reachedT: -9,
+    lastStrokeT: -99, lastEvent: null, strokeCount: 0, lastPoseAt: -99,
+    onStroke: null,
+    reset: function(){
+      this.phase = 'idle'; this.reachX = 0; this.peakX = 0; this.lastStrokeMs = 0;
+      this.strokes = 0; this.powerSum = 0; this.dist = 0; this.vel = 0; this.kcal = 0; this.spm = 0;
+      this.smooth = null; this.prev = null; this.peak = 0; this.peakT = 0; this.descT = null;
+      this.reached = false; this.reachedT = -9; this.lastStrokeT = -99; this.lastEvent = null; this.strokeCount = 0; this.lastPoseAt = -99;
+    },
+    measure: function(lm){
     if(!lm || lm.length < 25) return null;
     var S = [lm[11], lm[12]], E = [lm[13], lm[14]], W = [lm[15], lm[16]];
     for(var k = 0; k < 2; k++){
@@ -741,44 +870,55 @@ var Motion = {
     var ang = angSum / 2, depth = depthSum / 2;
     var angN = clamp((ang - 80) / (168 - 80), 0, 1);
     var depthN = clamp(depth / 0.75, 0, 1);
-    return { X: clamp(0.62 * angN + 0.38 * depthN, 0, 1), ang: ang, depth: depth };
-  },
-  feed: function(lm, tSec){
-    if(tSec === undefined) tSec = realSec();
-    var m = this.measure(lm);
-    if(!m) return null;
-    this.lastPoseAt = tSec;
-    this.smooth = (this.smooth === null) ? m.X : this.smooth + (m.X - this.smooth) * 0.62;
-    var X = this.smooth, prev = this.prev;
-    if(X > this.peak){ this.peak = X; this.peakT = tSec; this.descT = null; }
-    var descending = (prev !== null && X < prev - 0.0005);
-    if(descending && this.descT === null && prev >= this.peak - 0.06) this.descT = tSec;
-    if(!descending && this.descT !== null && X > prev) this.descT = null;
-    if(X >= this.REACH_ON){ this.reached = true; this.reachedT = tSec; }
-    var evt = null;
-    if(this.reached && X <= this.PULL_OFF){
-      var amp = this.peak - X;
-      var dT = Math.max(0.06, tSec - (this.descT !== null ? this.descT : this.peakT));
-      var speed = amp / dT;
-      if(amp >= 0.26 && tSec - this.lastStrokeT >= this.COOLDOWN){
-        this.lastStrokeT = tSec;
-        var speedN = clamp((speed - 0.55) / 1.7, 0, 1);
-        var ampN = clamp((amp - 0.26) / 0.55, 0, 1);
-        var power = clamp(0.38 + 0.34 * speedN + 0.32 * ampN, 0.35, 1.05);
-        evt = { power: power, amp: amp, speed: speed, t: tSec };
-        this.lastEvent = evt;
-        this.strokeCount++;
-        if(typeof this.onStroke === 'function') this.onStroke(power, evt);
+      return { X: clamp(0.62 * angN + 0.38 * depthN, 0, 1), ang: ang, depth: depth };
+    },
+    feed: function(lm, tSec){
+      if(tSec === undefined) tSec = realSec();
+      var m = this.measure(lm);
+      if(!m) return null;
+      this.lastPoseAt = tSec;
+      this.smooth = (this.smooth === null) ? m.X : this.smooth + (m.X - this.smooth) * 0.62;
+      var X = this.smooth, prev = this.prev;
+      this.reachX = X;
+      if(X > this.peak){ this.peak = X; this.peakT = tSec; this.descT = null; }
+      this.peakX = this.peak;
+      var descending = (prev !== null && X < prev - 0.0005);
+      if(descending && this.descT === null && prev >= this.peak - 0.06) this.descT = tSec;
+      if(!descending && this.descT !== null && X > prev) this.descT = null;
+      if(X >= this.REACH_ON){ this.reached = true; this.reachedT = tSec; }
+      if(this.reached) this.phase = descending ? 'pull' : 'reach';
+      else this.phase = (X <= this.PULL_OFF) ? 'idle' : 'middle';
+      var evt = null;
+      if(this.reached && X <= this.PULL_OFF){
+        var amp = this.peak - X;
+        var dT = Math.max(0.06, tSec - (this.descT !== null ? this.descT : this.peakT));
+        var speed = amp / dT;
+        if(amp >= 0.26 && tSec - this.lastStrokeT >= this.COOLDOWN){
+          this.lastStrokeT = tSec;
+          var speedN = clamp((speed - 0.55) / 1.7, 0, 1);
+          var ampN = clamp((amp - 0.26) / 0.55, 0, 1);
+          var power = clamp(0.38 + 0.34 * speedN + 0.32 * ampN, 0.35, 1.05);
+          evt = { power: power, amp: amp, speed: speed, t: tSec };
+          this.lastEvent = evt;
+          this.strokeCount++;
+          this.phase = 'pull';
+          if(typeof this.onStroke === 'function') this.onStroke(power, evt);
+        }
+        this.reached = false; this.peak = X; this.peakT = tSec; this.descT = null;
+        this.phase = 'idle';
       }
-      this.reached = false; this.peak = X; this.peakT = tSec; this.descT = null;
+      this.prev = X;
+      return m;
     }
-    this.prev = X;
-    return m;
-  }
-};
-Motion.onStroke = function(power, evt){
-  if(state.phase === 'racing' && state.inputMode === 'camera'){ applyStroke(power, 'motion'); }
-};
+  };
+  m.onStroke = function(power, evt){
+    m.lastStrokeMs = performance.now();
+    if(state.phase === 'racing' && state.inputMode === 'camera'){ applyStroke(power, 'motion', pIdx); }
+  };
+  return m;
+}
+var motions = [createMotion(0), createMotion(1), createMotion(2)];
+var Motion = motions[0];   /* 1P(1인 모드) 레거시 참조 */
 
 /* ============================================================
    카메라 + MediaPipe Pose Landmarker (온디바이스)
@@ -808,17 +948,32 @@ function reasonText(err){
 var Camera = {
   ready: false, starting: null, token: 0, stream: null, video: null, landmarker: null,
   lastVideoTime: -1, landmarks: null, lastPoseAtMs: 0, hasPose: false,
+  numPoses: 1, opts: null, poseSlots: [null,null,null], poseSlotAt: [-1e9,-1e9,-1e9], debugHold: false,
+  setNumPoses: function(n){
+    n = clamp(n | 0, 1, 3);
+    var self = this;
+    if(self.numPoses === n) return Promise.resolve(true);
+    self.numPoses = n;
+    if(!self.landmarker || typeof self.landmarker.setOptions !== 'function' || !self.opts) return Promise.resolve(false);
+    var opts = Object.assign({}, self.opts, { numPoses: n });
+    return Promise.resolve().then(function(){ return self.landmarker.setOptions(opts); }).then(function(){ self.opts = opts; return true; }, function(){ return false; });
+  },
   start: function(onStatus){
     var self = this;
     if(self.ready) return Promise.resolve(true);
     if(self.starting) return self.starting;
     function status(s){ if(onStatus){ try{ onStatus(s); }catch(e){} } }
     var myToken = ++self.token;
+    var wantPoses = clamp(state.mode | 0, 1, 3);
+    self.numPoses = wantPoses;
     self.starting = new Promise(function(resolve, reject){
       function alive(){ if(myToken !== self.token) throw mkErr('cancelled'); }
       status('카메라 권한을 기다리는 중…');
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ reject(mkErr('unsupported')); return; }
-      navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:'user', width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:30} } })
+      var vc = wantPoses > 1
+        ? { facingMode:'user', width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:30} }
+        : { facingMode:'user', width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:30} };
+      navigator.mediaDevices.getUserMedia({ audio:false, video: vc })
       .then(function(stream){
         alive();
         self.stream = stream;
@@ -838,17 +993,18 @@ var Camera = {
         status('모션 AI 모델을 준비하는 중…');
         return withTimeout(mod.FilesetResolver.forVisionTasks(MP_WASM), 20000, 'modload').then(function(vision){
           alive();
-          var gpuOpts = { baseOptions:{ modelAssetPath: POSE_MODEL, delegate:'GPU' }, runningMode:'VIDEO', numPoses:1, minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5 };
-          return withTimeout(mod.PoseLandmarker.createFromOptions(vision, gpuOpts), 25000, 'modload').catch(function(){
+          var gpuOpts = { baseOptions:{ modelAssetPath: POSE_MODEL, delegate:'GPU' }, runningMode:'VIDEO', numPoses: wantPoses, minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5 };
+          return withTimeout(mod.PoseLandmarker.createFromOptions(vision, gpuOpts), 25000, 'modload').then(function(lm){ self.opts = gpuOpts; return lm; }).catch(function(){
             alive();
-            var cpuOpts = { baseOptions:{ modelAssetPath: POSE_MODEL, delegate:'CPU' }, runningMode:'VIDEO', numPoses:1, minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5 };
-            return withTimeout(mod.PoseLandmarker.createFromOptions(vision, cpuOpts), 25000, 'modload');
+            var cpuOpts = { baseOptions:{ modelAssetPath: POSE_MODEL, delegate:'CPU' }, runningMode:'VIDEO', numPoses: wantPoses, minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5 };
+            return withTimeout(mod.PoseLandmarker.createFromOptions(vision, cpuOpts), 25000, 'modload').then(function(lm){ self.opts = cpuOpts; return lm; });
           });
         });
       })
       .then(function(lm){
         alive();
         self.landmarker = lm; self.lastVideoTime = -1; self.landmarks = null; self.lastPoseAtMs = 0;
+        self.poseSlots = [null, null, null]; self.poseSlotAt = [-1e9, -1e9, -1e9]; self.debugHold = false;
         status('거의 다 됐어요…');
         self.ready = true;
         resolve(true);
@@ -873,32 +1029,197 @@ var Camera = {
     try{ if(this.video){ this.video.pause(); this.video.srcObject = null; } }catch(e){}
     this.stream = null; this.landmarker = null; this.video = null; this.mod = null;
     this.ready = false; this.starting = null; this.landmarks = null; this.hasPose = false; this.lastVideoTime = -1; this.lastPoseAtMs = 0;
+    this.poseSlots = [null, null, null]; this.poseSlotAt = [-1e9, -1e9, -1e9]; this.debugHold = false; this.opts = null;
     try{ var pc = els.pipCanvas; var c = pc.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0, 0, pc.width, pc.height); }catch(e){}
+    try{ var sc2 = els.stageCanvas; var c2 = sc2.getContext('2d'); c2.setTransform(1,0,0,1,0,0); c2.clearRect(0, 0, sc2.width, sc2.height); }catch(e){}
   }
 };
+
+function hexRgb(hex){
+  if(!hex || hex.charAt(0) !== '#') return '255,255,255';
+  var h = hex.slice(1);
+  if(h.length === 3) h = h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+  var n = parseInt(h, 16);
+  return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
+}
+
+/* ============================================================
+   다중 포즈 → 슬롯 매핑 (거울 모드 화면 기준 좌→우: 1P / 2P / 3P)
+   · 어깨 중심 X 좌표를 거울 반전(1-x)해 좌→우 정렬 배정
+   · 감지 인원이 슬롯보다 적으면 구역(zone) 기준 배정
+============================================================ */
+function shoulderCenterMirrorX(lm){
+  if(!lm || lm.length < 13) return null;
+  var a = lm[11], b = lm[12];
+  if(!a || !b) return null;
+  var va = a.visibility === undefined ? 1 : a.visibility;
+  var vb = b.visibility === undefined ? 1 : b.visibility;
+  if(va < 0.15 && vb < 0.15) return null;
+  var cx = (a.x + b.x) / 2;
+  if(va < 0.15) cx = b.x; else if(vb < 0.15) cx = a.x;
+  return 1 - cx;   // 거울 반전된 화면 좌표 (0=왼쪽, 1=오른쪽)
+}
+function slotFresh(i){
+  if(!Camera.poseSlots || !Camera.poseSlots[i]) return false;
+  var at = Camera.poseSlotAt ? Camera.poseSlotAt[i] : -1e9;
+  return (performance.now() - at) < 1600;
+}
+function mapPosesToSlots(poses, n){
+  var slots = [null, null, null];
+  if(!poses || !poses.length || !n) return slots;
+  var items = [];
+  for(var i = 0; i < poses.length; i++){
+    var mx = shoulderCenterMirrorX(poses[i]);
+    if(mx === null) mx = 0.5;
+    items.push({ lm: poses[i], mx: mx });
+  }
+  if(items.length >= n){
+    items.sort(function(a, b){ return a.mx - b.mx; });
+    for(i = 0; i < n; i++) slots[i] = items[i].lm;
+  } else {
+    var best = {};
+    for(i = 0; i < items.length; i++){
+      var z = clamp(Math.floor(items[i].mx * n), 0, n - 1);
+      var zc = (z + 0.5) / n;
+      var cur = best[z];
+      if(!cur || Math.abs(items[i].mx - zc) < Math.abs(cur.mx - zc)) best[z] = items[i];
+    }
+    for(var k in best){ if(best.hasOwnProperty(k)) slots[+k] = best[k].lm; }
+  }
+  return slots;
+}
+function processPoses(poses, nowMs, tSec){
+  var now = (nowMs === undefined) ? performance.now() : nowMs;
+  if(tSec === undefined) tSec = now / 1000;
+  var n = clamp(state.mode | 0, 1, 3);
+  var slots = mapPosesToSlots(poses || [], n);
+  Camera.poseSlots = slots;
+  var at = [-1e9, -1e9, -1e9];
+  for(var i = 0; i < n; i++) if(slots[i]) at[i] = now;
+  Camera.poseSlotAt = at;
+  Camera.landmarks = slots[0] || null;
+  Camera.hasPose = !!slots[0];
+  if(slots[0]) Camera.lastPoseAtMs = now;
+  if(state.inputMode === 'camera' && (state.phase === 'racing' || state.phase === 'countdown')){
+    for(i = 0; i < n; i++){
+      if(slots[i] && motions[i]) motions[i].feed(slots[i], tSec);
+    }
+  }
+  return slots;
+}
 
 function detectTick(){
   requestAnimationFrame(detectTick);
   if(!Camera.ready || !Camera.video) return;
+  if(Camera.debugHold){ drawCamViews(); return; }
   var v = Camera.video;
   if(v.readyState < 2) return;
   if(v.currentTime === Camera.lastVideoTime) return;
   Camera.lastVideoTime = v.currentTime;
+  var nowMs = performance.now();
   var res = null;
-  try{ res = Camera.landmarker.detectForVideo(v, performance.now()); }catch(e){ res = null; }
-  var lm = (res && res.landmarks && res.landmarks.length) ? res.landmarks[0] : null;
-  Camera.landmarks = lm;
-  if(lm){ Camera.lastPoseAtMs = performance.now(); Camera.hasPose = true; } else { Camera.hasPose = false; }
-  if(lm && state.inputMode === 'camera' && (state.phase === 'racing' || state.phase === 'countdown')){
-    Motion.feed(lm, realSec());
+  try{ res = Camera.landmarker.detectForVideo(v, nowMs); }catch(e){ res = null; }
+  var poses = (res && res.landmarks) ? res.landmarks : [];
+  processPoses(poses, nowMs);
+  /* FPS 모니터 — 3인 모드 저사양 안내 */
+  var fp = Camera._fps || (Camera._fps = { last:0, ema:0 });
+  if(fp.last){
+    var dtF = (nowMs - fp.last) / 1000;
+    if(dtF > 0 && dtF < 2){ var inst = 1 / dtF; fp.ema = fp.ema ? fp.ema + (inst - fp.ema) * 0.08 : inst; }
   }
-  drawPip();
+  fp.last = nowMs;
+  if(state.mode === 3 && state.inputMode === 'camera' && state.phase === 'racing' && fp.ema > 0 && fp.ema < 18 && !state.lowFpsWarned){
+    state.lowFpsWarned = true;
+    showBanner('⚡ 3인 모드는 구형 기기에서 살짝 느려질 수 있어요', 5000);
+  }
+  drawCamViews();
 }
 
-function drawPip(){
-  var pc = els.pipCanvas; if(!pc) return;
-  var c = pc.getContext('2d');
-  var W = pc.width, H = pc.height;
+function skeletonColorFor(i){
+  if(state.mode === 1){
+    var m0 = motions[0];
+    var X = m0.smooth === null ? 0 : m0.smooth;
+    return X >= m0.REACH_ON ? '#4CD97B' : (X <= m0.PULL_OFF ? '#FFD23F' : '#5BC8FF');
+  }
+  return (PLAYERS[i] && PLAYERS[i].color) || '#FFFFFF';
+}
+function drawSkeleton(c, lm, W, H, col, small){
+  if(!lm) return;
+  var pts = [11, 12, 13, 14, 15, 16, 23, 24];
+  var P = {};
+  for(var i = 0; i < pts.length; i++){
+    var p = lm[pts[i]];
+    if(p) P[pts[i]] = [ (1 - p.x) * W, p.y * H ];
+  }
+  var bones = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24]];
+  var k = small ? 1 : 1.6;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 7 * k;
+  for(i = 0; i < bones.length; i++){
+    var a = P[bones[i][0]], b = P[bones[i][1]];
+    if(a && b){ c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  }
+  c.strokeStyle = col; c.lineWidth = 3.5 * k;
+  for(i = 0; i < bones.length; i++){
+    var a2 = P[bones[i][0]], b2 = P[bones[i][1]];
+    if(a2 && b2){ c.beginPath(); c.moveTo(a2[0], a2[1]); c.lineTo(b2[0], b2[1]); c.stroke(); }
+  }
+  var jr = [13, 14, 15, 16];
+  for(i = 0; i < jr.length; i++){
+    var q = P[jr[i]];
+    if(q){
+      var wrist = jr[i] >= 15;
+      c.beginPath(); c.arc(q[0], q[1], (wrist ? 7.5 : 4.5) * k, 0, Math.PI * 2);
+      c.fillStyle = wrist ? col : '#ffffff'; c.fill();
+      c.lineWidth = 2 * k; c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke();
+    }
+  }
+}
+/* 2인/3인 자리 가이드: 세로 점선 분할선 + 상단 1P/2P/3P 라벨 + 인식 상태 점 */
+function drawSlotGuides(c, W, H, n, small){
+  var zoneW = W / n;
+  var topPad = small ? 4 : 6;
+  var pillH = small ? 18 : 26;
+  var fs = small ? 11 : 16;
+  for(var i = 0; i < n; i++){
+    var P = PLAYERS[i];
+    if(slotFresh(i)){ c.fillStyle = 'rgba(' + hexRgb(P.color) + ',.10)'; c.fillRect(zoneW * i, 0, zoneW, H); }
+  }
+  c.save();
+  c.setLineDash(small ? [5, 4] : [8, 6]);
+  c.strokeStyle = 'rgba(255,255,255,.82)';
+  c.lineWidth = small ? 1.5 : 2.5;
+  for(i = 1; i < n; i++){
+    var x = zoneW * i;
+    c.beginPath(); c.moveTo(x, pillH + topPad + 4); c.lineTo(x, H - 4); c.stroke();
+  }
+  c.restore();
+  for(i = 0; i < n; i++){
+    var pl = PLAYERS[i];
+    var cx = zoneW * (i + 0.5);
+    c.font = '900 ' + fs + 'px Pretendard, sans-serif';
+    var tw = c.measureText(pl.key).width;
+    var pw = tw + (small ? 12 : 20);
+    var gap = small ? 4 : 6;
+    var r = small ? 4.5 : 6.5;
+    var px = cx - (pw + gap + r * 2) / 2;
+    var py = topPad;
+    rr(c, px, py, pw, pillH, pillH / 2);
+    c.fillStyle = 'rgba(4,18,28,.80)'; c.fill();
+    c.strokeStyle = pl.color; c.lineWidth = small ? 1.5 : 2; c.stroke();
+    c.fillStyle = pl.color; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(pl.key, px + pw / 2, py + pillH / 2 + 0.5);
+    var dx = px + pw + gap + r;
+    var dy = py + pillH / 2;
+    c.beginPath(); c.arc(dx, dy, r, 0, Math.PI * 2);
+    c.fillStyle = slotFresh(i) ? '#4CD97B' : '#7E8C96'; c.fill();
+    c.lineWidth = 1.5; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+  }
+}
+function drawCameraCanvas(canvas, small, showHint){
+  if(!canvas) return;
+  var c = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.clearRect(0, 0, W, H);
   var v = Camera.video;
@@ -913,70 +1234,80 @@ function drawPip(){
   } else {
     c.fillStyle = '#0a2233'; c.fillRect(0, 0, W, H);
   }
-  var lm = Camera.landmarks;
-  if(lm){
-    var X = Motion.smooth === null ? 0 : Motion.smooth;
-    var col = X >= Motion.REACH_ON ? '#4CD97B' : (X <= Motion.PULL_OFF ? '#FFD23F' : '#5BC8FF');
-    var pts = [11, 12, 13, 14, 15, 16, 23, 24];
-    var P = {};
-    for(var i = 0; i < pts.length; i++){
-      var p = lm[pts[i]];
-      if(p) P[pts[i]] = [ (1 - p.x) * W, p.y * H ];
+  var n = clamp(state.mode | 0, 1, 3);
+  var slots = Camera.poseSlots || [null, null, null];
+  if(n > 1) drawSlotGuides(c, W, H, n, small);
+  var anyPose = false;
+  if(n === 1){
+    var lm0 = slots[0] || Camera.landmarks;
+    if(lm0){ anyPose = true; drawSkeleton(c, lm0, W, H, skeletonColorFor(0), small); }
+  } else {
+    for(var i = 0; i < n; i++){
+      if(slots[i]){ anyPose = true; drawSkeleton(c, slots[i], W, H, PLAYERS[i].color, small); }
     }
-    var bones = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24]];
-    c.lineCap = 'round'; c.lineJoin = 'round';
-    c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 7;
-    for(i = 0; i < bones.length; i++){
-      var a = P[bones[i][0]], b = P[bones[i][1]];
-      if(a && b){ c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
-    }
-    c.strokeStyle = col; c.lineWidth = 3.5;
-    for(i = 0; i < bones.length; i++){
-      var a2 = P[bones[i][0]], b2 = P[bones[i][1]];
-      if(a2 && b2){ c.beginPath(); c.moveTo(a2[0], a2[1]); c.lineTo(b2[0], b2[1]); c.stroke(); }
-    }
-    var jr = [13, 14, 15, 16];
-    for(i = 0; i < jr.length; i++){
-      var q = P[jr[i]];
-      if(q){
-        var wrist = jr[i] >= 15;
-        c.beginPath(); c.arc(q[0], q[1], wrist ? 7.5 : 4.5, 0, Math.PI * 2);
-        c.fillStyle = wrist ? col : '#ffffff'; c.fill();
-        c.lineWidth = 2; c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke();
-      }
-    }
-  } else if(Camera.ready){
-    c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(0, 0, W, 30);
-    c.fillStyle = '#fff'; c.font = 'bold 13px "Pretendard Variable", Pretendard, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText('상반신이 보이게 1~2m 앞에 서 주세요', W / 2, 15);
+  }
+  if(showHint && Camera.ready && !anyPose){
+    var msg = n === 1 ? '상반신이 보이게 1~2m 앞에 서 주세요'
+      : (n === 2 ? '점선 좌/우 구역에 두 명이 나란히 서 주세요' : '점선 좌/중/우 구역에 세 명이 나란히 서 주세요');
+    var hh = small ? 28 : 36;
+    var fs = small ? 12 : 18;
+    var yy = n === 1 ? 0 : (H - hh);
+    c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(0, yy, W, hh);
+    c.fillStyle = '#fff'; c.font = 'bold ' + fs + 'px "Pretendard Variable", Pretendard, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(msg, W / 2, yy + hh / 2);
   }
 }
+function drawPip(){ drawCameraCanvas(els.pipCanvas, true, true); }
+function drawStage(){ if(els.camStage && !els.camStage.hidden) drawCameraCanvas(els.stageCanvas, false, false); }
+function drawCamViews(){ drawPip(); drawStage(); }
 
 /* ============================================================
    레이스 로직
 ============================================================ */
+function makeHumanBoat(i){
+  var P = PLAYERS[i];
+  var single = state.mode === 1;
+  return {
+    id: 'p' + i, pIdx: i, isHuman: true, isPlayer: true,
+    name: single ? '나' : P.key, label: P.key,
+    color: P.color, jersey: P.jersey, dark: P.dark, rgb: P.rgb,
+    dist: 0, v: 0, animT: 9, seed: i * 1.7, laneScale: 1, laneY: 0, wakeAcc: 0,
+    finished: false, finishTime: null, rank: 1,
+    motion: motions[i],
+    st: { strokes:0, strokeTimes:[], lastStrokeT:-99, lastKeyDir:null, powerAvg:0, lastPower:0, spm:0, kcal:0, rank:1, bestSpeed:0 }
+  };
+}
+
 function prepareRace(){
   var course = state.course;
-  var player = { id:'me', name:'나', color:'#FFC42E', jersey:'#FF8A3D', isPlayer:true, dist:0, v:0, animT:9, seed:0, laneScale:1, laneY:0, wakeAcc:0, finished:false, finishTime:null, strokes:0 };
+  var n = clamp(state.mode | 0, 1, 3);
+  var humans = [];
+  for(var h = 0; h < n; h++) humans.push(makeHumanBoat(h));
   var rivals = [];
   var speeds = (CFG.rivals[course] && CFG.rivals[course][state.rivalCount]) || [];
+  var rc = (n > 1) ? CFG.rivalColorsMulti : CFG.rivalColors;
   for(var i = 0; i < state.rivalCount && i < speeds.length; i++){
     rivals.push({
-      id:'r' + i, name: CFG.rivalNames[i], color: CFG.rivalColors[i], jersey: CFG.rivalColors[i], isPlayer:false,
-      dist:0, v:0, animT:9, seed: i * 2.3 + 1.7, laneScale:0.9, laneY:0, wakeAcc:0, finished:false, finishTime:null,
+      id:'r' + i, pIdx:-1, isHuman:false, isPlayer:false, name: CFG.rivalNames[i], label: CFG.rivalNames[i],
+      color: rc[i], jersey: rc[i], dark:'#0A1622', rgb: hexRgb(rc[i]),
+      dist:0, v:0, animT:9, seed: i * 2.3 + 1.7, laneScale:0.9, laneY:0, wakeAcc:0, finished:false, finishTime:null, rank:1,
       base: speeds[i], phase: i * 1.9 + 0.6, strokeInt: 1.16 - i * 0.06, strokeClock: 0.7 - i * 0.15
     });
   }
-  state.boats = [player].concat(rivals);
-  state.drawOrder = rivals.slice().reverse().concat([player]);   // 먼 레인 → 가까운 레인(나)
+  state.boats = humans.concat(rivals);
+  state.drawOrder = rivals.slice().reverse().concat(humans);   // 먼 레인 → 가까운 레인 (1P/2P/3P 순)
   state.t = 0; state.strokes = 0; state.strokeTimes = []; state.lastStrokeT = -99; state.lastKeyDir = null;
   state.powerAvg = 0; state.lastPower = 0; state.bestSpeed = 0; state.spm = 0; state.kcal = 0; state.rank = 1;
   state.finished = false; state.result = null; state.flash = null; state.pop = null;
+  state.graceActive = false; state.graceT = 0; state.graceMax = CFG.graceMax; state.lowFpsWarned = false;
   state.countdownT = 0; state.countdownStep = -1;
   fx.parts.length = 0;
-  Motion.reset();
+  for(i = 0; i < 3; i++) if(motions[i]) motions[i].reset();
+  if(Camera._fps){ Camera._fps.last = 0; Camera._fps.ema = 0; }
   layoutLanes();
   syncLaneRows();
+  syncHudCards();
 }
 
 function syncLaneRows(){
@@ -986,8 +1317,10 @@ function syncLaneRows(){
   for(var i = 0; i < state.drawOrder.length; i++){
     var b = state.drawOrder[i];
     var row = document.createElement('div');
-    row.className = 'lb-row' + (b.isPlayer ? ' me' : '');
-    var name = document.createElement('span'); name.className = 'lb-name'; name.textContent = b.isPlayer ? '나' : b.name;
+    row.className = 'lb-row' + (b.isHuman ? ' me' : '');
+    var name = document.createElement('span'); name.className = 'lb-name';
+    name.textContent = b.isHuman ? (state.mode === 1 ? '나' : b.label) : b.name;
+    if(b.isHuman) name.style.color = b.color;
     var rail = document.createElement('div'); rail.className = 'lb-rail';
     var fill = document.createElement('i'); fill.className = 'lb-fill'; fill.style.background = b.color;
     var dot = document.createElement('i'); dot.className = 'lb-dot'; dot.style.background = b.color;
@@ -996,6 +1329,40 @@ function syncLaneRows(){
     row.appendChild(name); row.appendChild(rail); row.appendChild(rem);
     bar.appendChild(row);
     state._laneRows.push({ boat: b, fill: fill, dot: dot, rem: rem, _t: '' });
+  }
+}
+
+/* 2인/3인 상단 미니 카드 (남은 m · SPM · kcal · 선두 왕관) */
+function syncHudCards(){
+  var box = els.hmCards; if(!box) return;
+  box.innerHTML = '';
+  state._hmCards = [];
+  for(var i = 0; i < state.boats.length; i++){
+    var b = state.boats[i];
+    var card = document.createElement('div');
+    card.className = 'hm-card' + (b.isHuman ? '' : ' rival');
+    card.style.setProperty('--c', b.color);
+    var head = document.createElement('div'); head.className = 'hm-head';
+    var crown = document.createElement('span'); crown.className = 'hm-crown'; crown.textContent = '👑'; crown.style.visibility = 'hidden';
+    var nm = document.createElement('span'); nm.className = 'hm-name'; nm.textContent = b.isHuman ? (state.mode === 1 ? '나' : b.label) : b.name;
+    var rk = document.createElement('span'); rk.className = 'hm-rank'; rk.textContent = '';
+    head.appendChild(crown); head.appendChild(nm); head.appendChild(rk);
+    var dist = document.createElement('div'); dist.className = 'hm-dist';
+    var db = document.createElement('b'); db.textContent = String(state.course);
+    var di = document.createElement('i'); di.textContent = 'm 남음';
+    dist.appendChild(db); dist.appendChild(di);
+    var meta = document.createElement('div'); meta.className = 'hm-meta';
+    var spmB = null, kcalB = null;
+    if(b.isHuman){
+      var s1 = document.createElement('span'); s1.appendChild(document.createTextNode('SPM ')); spmB = document.createElement('b'); spmB.textContent = '0'; s1.appendChild(spmB);
+      var s2 = document.createElement('span'); kcalB = document.createElement('b'); kcalB.textContent = '0.0'; s2.appendChild(kcalB); s2.appendChild(document.createTextNode(' kcal'));
+      meta.appendChild(s1); meta.appendChild(s2);
+    } else {
+      var s3 = document.createElement('span'); s3.textContent = 'AI 라이벌'; meta.appendChild(s3);
+    }
+    card.appendChild(head); card.appendChild(dist); card.appendChild(meta);
+    box.appendChild(card);
+    state._hmCards.push({ boat: b, card: card, crown: crown, rank: rk, db: db, di: di, spmB: spmB, kcalB: kcalB, _rem: -99, _ft: '', _spm: -1, _kcal: '', _rk: '', _di: '' });
   }
 }
 
@@ -1012,61 +1379,93 @@ function updateLaneRows(){
   }
 }
 
-function pulsePull(){
-  var b = els.pullBtn;
-  if(!b || b.hidden) return;
+function pulsePull(pIdx){
+  pIdx = pIdx || 0;
+  var b = els.pullRow ? els.pullRow.querySelector('button[data-player="' + pIdx + '"]') : null;
+  if(!b || els.pullRow.hidden) return;
   b.classList.add('hit');
-  clearTimeout(pulsePull._t);
-  pulsePull._t = setTimeout(function(){ b.classList.remove('hit'); }, 110);
+  clearTimeout(pulsePull._t[pIdx]);
+  pulsePull._t[pIdx] = setTimeout(function(){ b.classList.remove('hit'); }, 110);
 }
+pulsePull._t = {};
 
-function applyStroke(power, source){
+function applyStroke(power, source, pIdx){
+  pIdx = pIdx || 0;
   if(state.phase !== 'racing') return false;
+  var boat = state.boats[pIdx];
+  if(!boat || !boat.isHuman) return false;
+  var st = boat.st;
   var now = state.t;
-  var dtS = state.lastStrokeT > -90 ? now - state.lastStrokeT : 99;
+  var dtS = st.lastStrokeT > -90 ? now - st.lastStrokeT : 99;
   if(dtS < CFG.minInterval){
-    state.flash = { msg: '조금만 천천히! 박자에 맞춰요', at: realSec() };
+    if(pIdx === 0 && state.mode === 1) state.flash = { msg: '조금만 천천히! 박자에 맞춰요', at: realSec() };
     return false;
   }
   var p = clamp(power, 0.2, 1.08);
   if(dtS < CFG.optMin) p = Math.min(p, 0.5);       // 너무 빠르면 힘이 빠진다
-  var boat = state.boats[0];
   boat.v = Math.min(CFG.vMax, boat.v + CFG.impulse * p);
   boat.animT = 0;
-  boat.strokes = (boat.strokes || 0) + 1;
-  state.lastStrokeT = now;
-  state.lastPower = p;
-  state.strokes++;
-  state.strokeTimes.push(now);
-  state.powerAvg += (p - state.powerAvg) * 0.45;
-  state.pop = { text: '+' + (Math.round(CFG.impulse * p * 10) / 10) + ' 가속 · 파워 ' + Math.round(p * 100) + '%', at: realSec() };
+  st.strokes++;
+  st.lastStrokeT = now;
+  st.lastPower = p;
+  st.strokeTimes.push(now);
+  st.powerAvg += (p - st.powerAvg) * 0.45;
+  if(boat.motion){
+    boat.motion.lastStrokeMs = performance.now();
+    boat.motion.strokes = st.strokes;
+    boat.motion.powerSum = st.powerAvg;
+    boat.motion.lastStrokeT = now;
+  }
+  if(pIdx === 0){
+    state.lastStrokeT = now;
+    state.lastPower = p;
+    state.strokes = st.strokes;
+    state.strokeTimes = st.strokeTimes;
+    state.powerAvg = st.powerAvg;
+    state.pop = { text: '+' + (Math.round(CFG.impulse * p * 10) / 10) + ' 가속 · 파워 ' + Math.round(p * 100) + '%', at: realSec() };
+  }
   Sfx.stroke(p);
   spawnSplash(boat, p);
-  pulsePull();
+  pulsePull(pIdx);
   if(source === 'btn' && navigator.vibrate){ try{ navigator.vibrate(15); }catch(e){} }
   return true;
 }
 
-function touchStroke(source, dir){
-  if(state.phase === 'countdown'){ state.flash = { msg: '출발 신호를 기다려요!', at: realSec() }; return false; }
+function touchStroke(source, dir, pIdx){
+  pIdx = pIdx || 0;
+  if(pIdx >= state.mode) return false;
+  var boat = state.boats[pIdx];
+  if(!boat || !boat.isHuman) return false;
+  var st = boat.st;
+  var single = state.mode === 1;
+  if(state.phase === 'countdown'){
+    if(single) state.flash = { msg: '출발 신호를 기다려요!', at: realSec() };
+    return false;
+  }
   if(state.phase !== 'racing') return false;
   var now = state.t;
-  var dtS = state.lastStrokeT > -90 ? now - state.lastStrokeT : 99;
-  if(dtS < CFG.minInterval){ state.flash = { msg: '조금만 천천히! 박자에 맞춰요', at: realSec() }; return false; }
+  var dtS = st.lastStrokeT > -90 ? now - st.lastStrokeT : 99;
+  if(dtS < CFG.minInterval){
+    if(single) state.flash = { msg: '조금만 천천히! 박자에 맞춰요', at: realSec() };
+    return false;
+  }
   var power, msg = null;
   if(dtS < CFG.optMin){ power = 0.5; msg = '너무 빨라요 — 조금 기다렸다 당기면 더 셉니다'; }
   else if(dtS <= CFG.optMax){ power = 1.0; msg = '리듬 최고! 🔥'; }
   else if(dtS <= 2.4){ power = 0.82; }
   else { power = 0.66; msg = '너무 늦었어요 — 배가 멈추려 해요!'; }
   if(source === 'alt'){
-    if(state.lastKeyDir === dir){ power *= 0.7; msg = '← → 번갈아 눌러 주세요!'; }
+    if(st.lastKeyDir === dir){ power *= 0.7; msg = '← → 번갈아 눌러 주세요!'; }
     else { power = Math.min(1.06, power * 1.05); }
-    state.lastKeyDir = dir;
+    st.lastKeyDir = dir;
   } else {
-    state.lastKeyDir = null;
+    st.lastKeyDir = null;
   }
-  var ok = applyStroke(power, source);
-  if(ok && msg) state.flash = { msg: msg, at: realSec() };
+  var ok = applyStroke(power, source, pIdx);
+  if(single){
+    state.lastKeyDir = st.lastKeyDir;
+    if(ok && msg) state.flash = { msg: msg, at: realSec() };
+  }
   return ok;
 }
 
@@ -1091,14 +1490,29 @@ function updateRace(dt, now){
 
   state.t += dt;
   var L = state.course;
-  var p = state.boats[0];
-  p.v = p.v * Math.exp(-CFG.drag * dt);
-  if(p.v < 0.02) p.v = 0;
-  p.dist += p.v * dt;
-  p.animT += dt;
-  if(p.v > state.bestSpeed) state.bestSpeed = p.v;
+  var n = clamp(state.mode | 0, 1, 3);
+  var humans = state.boats.slice(0, n);
 
-  for(var r_i = 1; r_i < state.boats.length; r_i++){
+  // 플레이어 보트(1P..3P) 독립 주행
+  for(var h = 0; h < humans.length; h++){
+    var hb = humans[h];
+    if(hb.finished){ hb.animT += dt; continue; }
+    hb.v = hb.v * Math.exp(-CFG.drag * dt);
+    if(hb.v < 0.02) hb.v = 0;
+    hb.dist += hb.v * dt;
+    hb.animT += dt;
+    if(hb.v > hb.st.bestSpeed) hb.st.bestSpeed = hb.v;
+    if(hb.dist >= L){
+      var over = hb.dist - L;
+      hb.finished = true;
+      hb.finishTime = state.t - over / Math.max(0.01, hb.v);
+      hb.dist = L; hb.v = 0;
+      if(state.mode > 1) spawnSplash(hb, 0.9);
+    }
+  }
+
+  // AI 라이벌
+  for(var r_i = n; r_i < state.boats.length; r_i++){
     var r = state.boats[r_i];
     r.animT += dt;
     if(r.finished) continue;
@@ -1118,33 +1532,74 @@ function updateRace(dt, now){
     }
   }
 
-  if(p.dist >= L){ p.dist = L; finishRace(); return; }
-
-  // SPM (최근 6초 스트로크)
+  // 플레이어별 SPM(최근 6초) · 파워 평균 · 추정 칼로리 + Motion 상태 동기화
   var cut = state.t - 6;
-  while(state.strokeTimes.length && state.strokeTimes[0] < cut) state.strokeTimes.shift();
   var win = Math.min(6, state.t);
-  state.spm = win > 0.7 ? Math.round(state.strokeTimes.length * 60 / win) : 0;
-
-  // 파워 평균 감쇠 + 추정 칼로리 (실내 로잉 MET 4.8~9.5 · 체중 기반 추정)
-  state.powerAvg *= Math.exp(-dt / 6.0);
-  var met = CFG.metBase + CFG.metSpan * clamp(state.powerAvg * 1.08, 0, 1);
-  state.kcal = met * 3.5 * state.weight / 200 * (state.t / 60);
-
-  // 순위
-  var ahead = 0;
-  for(r_i = 1; r_i < state.boats.length; r_i++){
-    var rb = state.boats[r_i];
-    if(rb.finished || rb.dist > p.dist + 0.4) ahead++;
+  for(h = 0; h < humans.length; h++){
+    var hb2 = humans[h], st = hb2.st;
+    while(st.strokeTimes.length && st.strokeTimes[0] < cut) st.strokeTimes.shift();
+    if(!hb2.finished) st.spm = win > 0.7 ? Math.round(st.strokeTimes.length * 60 / win) : 0;
+    st.powerAvg *= Math.exp(-dt / 6.0);
+    var met = CFG.metBase + CFG.metSpan * clamp(st.powerAvg * 1.08, 0, 1);
+    st.kcal = met * 3.5 * state.weight / 200 * (state.t / 60);
+    var mo = hb2.motion || motions[h];
+    if(mo){
+      mo.dist = hb2.dist; mo.vel = hb2.v; mo.strokes = st.strokes; mo.powerSum = st.powerAvg;
+      mo.kcal = st.kcal; mo.spm = st.spm;
+    }
+    if(h === 0){
+      state.strokes = st.strokes; state.spm = st.spm; state.kcal = st.kcal; state.bestSpeed = st.bestSpeed;
+      state.powerAvg = st.powerAvg; state.lastPower = st.lastPower; state.lastStrokeT = st.lastStrokeT;
+      state.lastKeyDir = st.lastKeyDir;
+    }
   }
-  state.rank = 1 + ahead;
+
+  computeRanks();
+
+  // 종료 판정: 1인은 기존 그대로, 2·3인은 전원 완주 또는 1위 완주 후 유예
+  if(state.mode === 1){
+    if(humans[0].finished){ finishRace(); return; }
+  } else {
+    var allDone = true;
+    for(h = 0; h < humans.length; h++){ if(!humans[h].finished){ allDone = false; break; } }
+    if(allDone){ finishRace(); return; }
+    var anyFinished = false;
+    for(var b_i = 0; b_i < state.boats.length; b_i++){ if(state.boats[b_i].finished){ anyFinished = true; break; } }
+    if(anyFinished && !state.graceActive){
+      state.graceActive = true; state.graceT = 0;
+      showBanner('🏁 1위 완주! 남은 선수는 계속 달려요 · ‘바로 결과 보기’ 또는 최대 ' + state.graceMax + '초 후 자동 결과', 4500);
+      syncModeUI();
+    }
+    if(state.graceActive){
+      state.graceT += dt;
+      if(state.graceT >= state.graceMax){ finishRace(); return; }
+    }
+  }
 
   emitWakes(dt);
   // 빠를 때 앞머리 물보라
-  if(p.v > 5 && Math.random() < dt * 22){
-    var px = worldToX(p.dist), py = p.laneY, pL = view.baseLen * p.laneScale;
-    fx.parts.push({ type:'drop', x: px + pL * 0.5, y: py + rand(-3, 4), vx: rand(20, 70), vy: rand(-70, -18), g: 420, life:0, maxLife: rand(0.25, 0.45), size: rand(1.4, 2.8), color:'255,255,255' });
+  for(h = 0; h < humans.length; h++){
+    var pb = humans[h];
+    if(pb.v > 5 && Math.random() < dt * 22){
+      var px = worldToX(pb.dist), py = pb.laneY, pL = view.baseLen * pb.laneScale;
+      var sprayCol = (state.mode > 1) ? pb.rgb : '255,255,255';
+      fx.parts.push({ type:'drop', x: px + pL * 0.5, y: py + rand(-3, 4), vx: rand(20, 70), vy: rand(-70, -18), g: 420, life:0, maxLife: rand(0.25, 0.45), size: rand(1.4, 2.8), color: sprayCol });
+    }
   }
+}
+
+function computeRanks(){
+  var arr = state.boats.slice().sort(function(a, b){
+    if(a.finished && b.finished) return a.finishTime - b.finishTime;
+    if(a.finished) return -1;
+    if(b.finished) return 1;
+    return b.dist - a.dist;
+  });
+  for(var i = 0; i < arr.length; i++){
+    arr[i].rank = i + 1;
+    if(arr[i].isHuman) arr[i].st.rank = i + 1;
+  }
+  state.rank = state.boats[0] ? state.boats[0].rank : 1;
 }
 
 function onCountdownStep(step){
@@ -1168,67 +1623,146 @@ function startGo(){
   state.phase = 'racing';
   state.t = 0;
   onCountdownStep(3);
+  syncModeUI();
 }
 
 function finishRace(){
-  var p = state.boats[0];
+  if(state.phase !== 'racing') return;
+  var n = clamp(state.mode | 0, 1, 3);
+  var multi = n > 1;
   var t = state.t;
-  var rivals = state.boats.slice(1);
-  var ahead = 0;
-  for(var i = 0; i < rivals.length; i++) if(rivals[i].finished && rivals[i].finishTime <= t) ahead++;
-  var rank = 1 + ahead;
-  var total = 1 + rivals.length;
-  var avgSpm = t > 0 ? Math.round(state.strokes * 60 / t) : 0;
-  var kcal = state.kcal;
-  var key = String(state.course);
-  var prev = store.best[key] || null;
-  var isBest = !prev || t < prev.time;
-  if(isBest){
-    store.best[key] = { time: Math.round(t * 100) / 100, strokes: state.strokes, kcal: Math.round(kcal * 10) / 10, rank: rank, date: todayStr() };
+  var p0 = state.boats[0];
+  computeRanks();
+  if(!multi){
+    var rivals = state.boats.slice(1);
+    var ahead = 0;
+    for(var i = 0; i < rivals.length; i++) if(rivals[i].finished && rivals[i].finishTime <= t) ahead++;
+    var rank = 1 + ahead;
+    var total = 1 + rivals.length;
+    var strokes = p0.st.strokes;
+    var avgSpm = t > 0 ? Math.round(strokes * 60 / t) : 0;
+    var kcal = p0.st.kcal;
+    var key = String(state.course);
+    var prev = store.best[key] || null;
+    var isBest = !prev || t < prev.time;
+    if(isBest){
+      store.best[key] = { time: Math.round(t * 100) / 100, strokes: strokes, kcal: Math.round(kcal * 10) / 10, rank: rank, date: todayStr() };
+    }
+    store.weight = state.weight; store.course = key; store.rival = state.rivalCount; store.mode = 1; store.muted = Sfx.isMuted();
+    saveStore();
+    state.result = {
+      mode: 1, time: t, rank: rank, total: total, strokes: strokes, avgSpm: avgSpm, kcal: kcal, isBest: isBest, prev: prev, course: state.course,
+      rivals: rivals.map(function(r){ return { name: r.name, color: r.color, finished: r.finished, finishTime: r.finishTime, remaining: Math.max(0, state.course - r.dist) }; })
+    };
+    state.phase = 'result'; state.finished = true; state.graceActive = false;
+    Sfx.ambientOff();
+    Sfx.finish(rank);
+    if(rank === 1 && total > 1) spawnConfetti();
+    syncModeUI();
+    showResult();
+    return;
   }
-  store.weight = state.weight; store.course = key; store.rival = state.rivalCount; store.muted = Sfx.isMuted();
-  saveStore();
+
+  /* 가족 동시 모드: 최종 순위표 (완주자 시간순 → 미완주자 진행거리순) */
+  var orderBoats = state.boats.slice().sort(function(a, b){
+    if(a.finished && b.finished) return a.finishTime - b.finishTime;
+    if(a.finished) return -1;
+    if(b.finished) return 1;
+    return b.dist - a.dist;
+  });
+  var order = [];
+  for(var k = 0; k < orderBoats.length; k++){
+    var b = orderBoats[k];
+    var isH = !!b.isHuman;
+    var st = isH ? b.st : null;
+    var bt = b.finished ? b.finishTime : 0;
+    order.push({
+      rank: k + 1, isHuman: isH, name: isH ? b.label : b.name, color: b.color,
+      finished: !!b.finished, finishTime: b.finished ? b.finishTime : null,
+      remaining: Math.max(0, state.course - b.dist),
+      strokes: st ? st.strokes : null,
+      avgSpm: st ? Math.round(st.strokes * 60 / Math.max(0.1, b.finished ? bt : t)) : null,
+      kcal: st ? st.kcal : null
+    });
+  }
   state.result = {
-    time: t, rank: rank, total: total, strokes: state.strokes, avgSpm: avgSpm, kcal: kcal, isBest: isBest, prev: prev, course: state.course,
-    rivals: rivals.map(function(r){ return { name: r.name, color: r.color, finished: r.finished, finishTime: r.finishTime, remaining: Math.max(0, state.course - r.dist) }; })
+    mode: n, course: state.course, total: order.length, rivalCount: state.rivalCount,
+    winner: order[0], order: order, isBest: false,
+    rank: p0.rank, strokes: p0.st.strokes, avgSpm: order[0].avgSpm || 0, kcal: p0.st.kcal, time: order[0].finished ? order[0].finishTime : t
   };
-  state.phase = 'result';
-  state.finished = true;
+  store.weight = state.weight; store.course = String(state.course); store.mode = n;
+  if(n === 2) store.rival2 = state.rivalCount;
+  store.muted = Sfx.isMuted();
+  saveStore();
+  state.phase = 'result'; state.finished = true; state.graceActive = false;
   Sfx.ambientOff();
-  Sfx.finish(rank);
-  if(rank === 1 && total > 1) spawnConfetti();
+  Sfx.finish(order[0].isHuman ? 1 : 2);
+  spawnConfetti();
   syncModeUI();
   showResult();
 }
 
 function showResult(){
   var R = state.result; if(!R) return;
-  var medal = '🥉', title = '3위!';
-  if(R.total === 1){ medal = '🏁'; title = '완주!'; }
-  else if(R.rank === 1){ medal = '🥇'; title = '우승!'; }
-  else if(R.rank === 2){ medal = '🥈'; title = '준우승!'; }
-  els.resEmoji.textContent = medal;
-  els.resTitle.textContent = title;
-  els.resSub.textContent = R.course + 'm ' + (R.course === 200 ? '스프린트' : '챌린지') + (R.total > 1 ? ' · AI 라이벌 ' + (R.total - 1) + '대' : ' · 혼자 기록 도전');
-  els.resTime.textContent = fmtTime(R.time);
-  els.resNewBest.hidden = !R.isBest;
-  els.resRank.textContent = R.total > 1 ? (R.rank + '위 / ' + R.total) : '완주';
-  els.resStrokes.textContent = R.strokes + '타';
-  els.resSpm.textContent = R.avgSpm + ' SPM';
-  els.resKcal.textContent = R.kcal.toFixed(1) + ' kcal';
-  els.resWeight.textContent = state.weight;
-  var rv = '<div class="rv-row me"><i style="background:#FFC42E"></i><span class="rv-name">나</span><b>' + fmtTime(R.time) + '</b></div>';
-  for(var i = 0; i < R.rivals.length; i++){
-    var r = R.rivals[i];
-    rv += '<div class="rv-row"><i style="background:' + r.color + '"></i><span class="rv-name">' + r.name + '</span><b>' +
-          (r.finished ? fmtTime(r.finishTime) : '골인 ' + r.remaining.toFixed(1) + 'm 전') + '</b></div>';
-  }
-  els.resRivals.innerHTML = rv;
   var b200 = store.best['200'], b500 = store.best['500'];
-  els.resBest.textContent = '🏆 최고 기록 — 200m ' + (b200 ? fmtTime(b200.time) : '—') + ' · 500m ' + (b500 ? fmtTime(b500.time) : '—');
+  var bestTxt = '🏆 최고 기록 — 200m ' + (b200 ? fmtTime(b200.time) : '—') + ' · 500m ' + (b500 ? fmtTime(b500.time) : '—');
+  if(R.mode > 1){
+    var ms = ['🥇','🥈','🥉','4️⃣','5️⃣'];
+    els.resEmoji.textContent = '🏆';
+    els.resTitle.textContent = R.order[0].name + ' 우승!';
+    els.resSub.textContent = R.course + 'm ' + (R.course === 200 ? '스프린트' : '챌린지') + ' · ' + R.mode + '인 가족 대결' + (R.rivalCount ? ' · AI 라이벌 ' + R.rivalCount + '대' : '');
+    els.resNewBest.hidden = true;
+    els.resTimeWrap.hidden = true; els.resStats.hidden = true; els.resRivals.hidden = true;
+    els.resBoard.hidden = false;
+    var html = '';
+    for(var i = 0; i < R.order.length; i++){
+      var o = R.order[i];
+      var tstr = o.finished ? fmtTime(o.finishTime) : ('미완주 · ' + Math.ceil(o.remaining) + 'm 남음');
+      var stats = o.isHuman
+        ? ('<span>총 <b>' + o.strokes + '타</b></span><span>평균 <b>' + o.avgSpm + ' SPM</b></span><span>추정 <b>' + o.kcal.toFixed(1) + ' kcal</b></span>')
+        : '<span>AI 라이벌</span>';
+      html += '<div class="rb-row' + (i === 0 ? ' win' : '') + '">'
+        + '<span class="rb-medal">' + (ms[i] || ((i + 1) + '위')) + '</span>'
+        + '<div class="rb-main"><i class="rb-dot" style="background:' + o.color + '"></i><span class="rb-name">' + o.name + '</span></div>'
+        + '<span class="rb-time">' + tstr + '</span>'
+        + '<div class="rb-stats">' + stats + '</div></div>';
+    }
+    els.resBoard.innerHTML = html;
+    els.resBest.textContent = bestTxt + ' (1인 기록)';
+    els.resWeight.textContent = state.weight;
+    var ct = els.changeBtn.querySelector('.btn-t'); if(ct) ct.textContent = '🔄 인원/코스 바꾸기';
+  } else {
+    var medal = '🥉', title = '3위!';
+    if(R.total === 1){ medal = '🏁'; title = '완주!'; }
+    else if(R.rank === 1){ medal = '🥇'; title = '우승!'; }
+    else if(R.rank === 2){ medal = '🥈'; title = '준우승!'; }
+    els.resEmoji.textContent = medal;
+    els.resTitle.textContent = title;
+    els.resSub.textContent = R.course + 'm ' + (R.course === 200 ? '스프린트' : '챌린지') + (R.total > 1 ? ' · AI 라이벌 ' + (R.total - 1) + '대' : ' · 혼자 기록 도전');
+    els.resTime.textContent = fmtTime(R.time);
+    els.resNewBest.hidden = !R.isBest;
+    els.resRank.textContent = R.total > 1 ? (R.rank + '위 / ' + R.total) : '완주';
+    els.resStrokes.textContent = R.strokes + '타';
+    els.resSpm.textContent = R.avgSpm + ' SPM';
+    els.resKcal.textContent = R.kcal.toFixed(1) + ' kcal';
+    els.resWeight.textContent = state.weight;
+    var rv = '<div class="rv-row me"><i style="background:#FFC42E"></i><span class="rv-name">나</span><b>' + fmtTime(R.time) + '</b></div>';
+    for(i = 0; i < R.rivals.length; i++){
+      var r = R.rivals[i];
+      rv += '<div class="rv-row"><i style="background:' + r.color + '"></i><span class="rv-name">' + r.name + '</span><b>' +
+            (r.finished ? fmtTime(r.finishTime) : '골인 ' + r.remaining.toFixed(1) + 'm 전') + '</b></div>';
+    }
+    els.resRivals.innerHTML = rv;
+    els.resBest.textContent = bestTxt;
+    els.resBoard.hidden = true; els.resTimeWrap.hidden = false; els.resStats.hidden = false; els.resRivals.hidden = false;
+    var ct2 = els.changeBtn.querySelector('.btn-t'); if(ct2) ct2.textContent = '🎯 코스 바꾸기';
+  }
   els.resultOverlay.hidden = false;
   els.hud.hidden = true;
   els.gauge.hidden = true;
+  els.camStage.hidden = true;
+  els.banner.hidden = true;
+  syncModeUI();
   updateStartRecords();
 }
 
@@ -1246,10 +1780,10 @@ function spawnSplash(boat, power){
       type:'drop', x: x + L * rand(0.10, 0.34), y: y + L * rand(0.02, 0.10),
       vx: rand(-40, 60) * (0.5 + power), vy: rand(-160, -45) * (0.6 + power * 0.6), g: 520,
       life: 0, maxLife: rand(0.35, 0.75), size: rand(1.6, 3.6) * (0.8 + boat.laneScale * 0.3),
-      color: boat.isPlayer ? '255,250,235' : '255,255,255'
+      color: (state.mode > 1 && boat.rgb) ? boat.rgb : (boat.isPlayer ? '255,250,235' : '255,255,255')
     });
   }
-  fx.parts.push({ type:'ring', x: x + L * 0.22, y: y + L * 0.03, vx:0, vy:0, g:0, life:0, maxLife:0.55, size: L * 0.10, grow: L * 0.9, color:'255,255,255' });
+  fx.parts.push({ type:'ring', x: x + L * 0.22, y: y + L * 0.03, vx:0, vy:0, g:0, life:0, maxLife:0.55, size: L * 0.10, grow: L * 0.9, color:(state.mode > 1 && boat.rgb) ? boat.rgb : '255,255,255' });
 }
 
 function spawnConfetti(){
@@ -1274,7 +1808,7 @@ function emitWakes(dt){
       fx.parts.push({
         type:'foam', x: x - L * 0.40 + rand(-L * 0.05, L * 0.04), y: b.laneY + rand(-0.06, 0.06) * L,
         vx: -b.v * view.pxPerM * 0.18 - rand(6, 20), vy: rand(-6, 6), g: 0,
-        life: 0, maxLife: rand(0.5, 1.0), size: rand(1.6, 3.2) + b.v * 0.22, color:'255,255,255'
+        life: 0, maxLife: rand(0.5, 1.0), size: rand(1.6, 3.2) + b.v * 0.22, color:(state.mode > 1 && b.rgb) ? b.rgb : '255,255,255'
       });
     }
   }
@@ -1489,20 +2023,20 @@ function strokeAnim(s){
 }
 
 function drawNameTag(ctx, b, x, y, L){
-  var fs = Math.round((view.portrait ? 11 : 14) * (b.isPlayer ? 1.08 : 0.92) * (0.85 + 0.15 * b.laneScale));
+  var fs = Math.round((view.portrait ? 11 : 14) * (b.isHuman ? 1.08 : 0.92) * (0.85 + 0.15 * b.laneScale));
   ctx.font = '800 ' + fs + 'px Pretendard, sans-serif';
-  var label = b.isPlayer ? '나' : b.name;
+  var label = b.isHuman ? (state.mode === 1 ? '나' : b.label) : b.name;
   var tw = ctx.measureText(label).width;
   var padX = 8, h = fs + 8, w = tw + padX * 2;
   var ty = y - L * 0.13 - L * 0.44 - h;
-  ctx.fillStyle = b.isPlayer ? 'rgba(255,196,46,.96)' : 'rgba(6,26,40,.78)';
+  ctx.fillStyle = b.isHuman ? b.color : 'rgba(6,26,40,.78)';
   rr(ctx, x - w / 2, ty, w, h, h / 2); ctx.fill();
-  if(!b.isPlayer){ ctx.strokeStyle = b.color; ctx.lineWidth = 1.6; ctx.stroke(); }
-  ctx.fillStyle = b.isPlayer ? '#3B2500' : '#fff';
+  if(!b.isHuman){ ctx.strokeStyle = b.color; ctx.lineWidth = 1.6; ctx.stroke(); }
+  ctx.fillStyle = b.isHuman ? (b.dark || '#3B2500') : '#fff';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(label, x, ty + h / 2 + 0.5);
-  if(b.isPlayer){
-    ctx.fillStyle = 'rgba(255,196,46,.96)';
+  if(b.isHuman){
+    ctx.fillStyle = b.color;
     ctx.beginPath(); ctx.moveTo(x - 6, ty + h); ctx.lineTo(x + 6, ty + h); ctx.lineTo(x, ty + h + 7); ctx.closePath(); ctx.fill();
   }
 }
@@ -1574,7 +2108,7 @@ function drawBoats(ctx, now){
   for(var i = 0; i < order.length; i++){
     var b = order[i];
     var x = worldToX(b.dist);
-    if(x < -170 || x > view.w + 170){ if(!b.isPlayer) continue; }
+    if(x < -170 || x > view.w + 170){ if(!b.isHuman) continue; }
     var L = view.baseLen * b.laneScale;
     var a = strokeAnim(b.animT);
     drawBoat(ctx, b, x, b.laneY, L, a, now);
@@ -1614,13 +2148,19 @@ function drawForeground(ctx, now){
   var g2 = ctx.createLinearGradient(0, 0, 0, 70);
   g2.addColorStop(0, 'rgba(3,18,30,.45)'); g2.addColorStop(1, 'rgba(3,18,30,0)');
   ctx.fillStyle = g2; ctx.fillRect(0, 0, w, 70);
-  var p = state.boats[0];
-  if(state.phase === 'racing' && p && p.v > 5.2){
-    var k = clamp((p.v - 5.2) / 2.6, 0, 1);
+  var fp = state.boats[0];
+  if(state.mode > 1){
+    for(var li = 0; li < state.boats.length; li++){
+      var lb = state.boats[li];
+      if(lb.isHuman && (!fp || lb.dist > fp.dist)) fp = lb;
+    }
+  }
+  if(state.phase === 'racing' && fp && fp.v > 5.2){
+    var k = clamp((fp.v - 5.2) / 2.6, 0, 1);
     ctx.strokeStyle = 'rgba(255,255,255,' + (0.10 + 0.22 * k).toFixed(3) + ')';
     ctx.lineWidth = 2;
     for(var i = 0; i < 7; i++){
-      var yy = p.laneY + Math.sin(i * 2.1 + now * 0.7) * 18;
+      var yy = fp.laneY + Math.sin(i * 2.1 + now * 0.7) * 18;
       var xx = w + 100 - ((i * 173 + now * 700 * (0.5 + k)) % (w + 200));
       ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx - 46 - 40 * k, yy); ctx.stroke();
     }
@@ -1628,8 +2168,21 @@ function drawForeground(ctx, now){
 }
 
 function computeCam(){
-  var p = state.boats[0] || { dist: 0 };
   if(state.phase === 'menu' || state.phase === 'countdown'){ view.camDist = -8; return; }
+  if(state.mode > 1){
+    var maxD = -1e9, minD = 1e9;
+    for(var mi = 0; mi < state.boats.length; mi++){
+      var mb = state.boats[mi];
+      if(mb.finished) continue;          // 아직 달리는 배를 중심으로 추적
+      if(mb.dist > maxD) maxD = mb.dist;
+      if(mb.dist < minD) minD = mb.dist;
+    }
+    var spanM = view.w / view.pxPerM;
+    if(maxD === -1e9){ view.camDist = state.course - 0.52 * spanM; return; }
+    view.camDist = Math.max(minD - 0.32 * spanM, maxD - 0.58 * spanM);
+    return;
+  }
+  var p = state.boats[0] || { dist: 0 };
   var leader = p.dist;
   for(var i = 1; i < state.boats.length; i++) if(state.boats[i].dist > leader) leader = state.boats[i].dist;
   var shift = clamp((leader - p.dist) * 0.5, 0, 40);
@@ -1695,23 +2248,60 @@ function updateGauge(now){
   if(state.pop && (now - state.pop.at) < 1.1) hudCache.popOn = true;
 }
 
-function updateHudDom(now){
+function updateHudMulti(now){
   var L = state.course;
-  var p = state.boats[0] || { dist: 0 };
-  var rem = Math.max(0, L - p.dist);
-  setText(els.hudDist, 'dist', String(Math.ceil(rem - 0.001)));
-  setText(els.hudTime, 'time', fmtTime(state.phase === 'countdown' ? 0 : state.t));
-  setText(els.hudSpm, 'spm', String(state.spm));
-  setText(els.hudKcal, 'kcal', state.kcal.toFixed(1));
-  var rankTxt, rankOf;
-  if(state.rivalCount === 0){ rankTxt = '혼자'; rankOf = ''; }
-  else { rankTxt = state.rank + '위'; rankOf = '/ ' + (state.rivalCount + 1); }
-  setText(els.hudRank, 'rank', rankTxt);
-  setText(els.hudRankOf, 'rankOf', rankOf);
-  var firstCls = (state.rank === 1 && state.rivalCount > 0);
-  if(hudCache.first !== firstCls){ hudCache.first = firstCls; els.hudRank.classList.toggle('first', firstCls); }
+  setText(els.hmTime, 'hmTime', fmtTime(state.phase === 'countdown' ? 0 : state.t));
+  var courseTxt = L + 'm ' + (L === 200 ? '스프린트' : '챌린지') + (state.rivalCount ? ' · AI ' + state.rivalCount + '대' : '');
+  if(state.graceActive && state.phase === 'racing'){
+    courseTxt += ' · 자동 결과까지 ' + Math.max(0, Math.ceil(state.graceMax - state.graceT)) + '초';
+  }
+  setText(els.hmCourse, 'hmCourse', courseTxt);
+  var cards = state._hmCards || [];
+  for(var i = 0; i < cards.length; i++){
+    var c = cards[i], b = c.boat, st = b.st;
+    if(b.finished){
+      var ftxt = fmtTime(b.finishTime || state.t);
+      if(c._rem !== -2 || c._ft !== ftxt){ c._rem = -2; c._ft = ftxt; c.db.textContent = ftxt; c.di.textContent = '완주'; }
+    } else {
+      var rem = Math.max(0, Math.ceil(L - b.dist - 0.001));
+      if(c._rem !== rem){ c._rem = rem; c.db.textContent = String(rem); c.di.textContent = 'm 남음'; }
+    }
+    if(b.isHuman && st){
+      var spm = st.spm;
+      if(c._spm !== spm){ c._spm = spm; c.spmB.textContent = String(spm); }
+      var kt = st.kcal.toFixed(1);
+      if(c._kcal !== kt){ c._kcal = kt; c.kcalB.textContent = kt; }
+    }
+    var rk = b.rank + '위';
+    if(c._rk !== rk){ c._rk = rk; c.rank.textContent = rk; }
+    var crownVis = (b.rank === 1) ? 'visible' : 'hidden';
+    if(c.crown.style.visibility !== crownVis) c.crown.style.visibility = crownVis;
+    c.card.classList.toggle('lead', b.rank === 1);
+    c.card.classList.toggle('done', !!b.finished);
+  }
+}
+
+function updateHudDom(now){
+  if(state.mode === 1){
+    var L = state.course;
+    var p = state.boats[0] || { dist: 0 };
+    var rem = Math.max(0, L - p.dist);
+    setText(els.hudDist, 'dist', String(Math.ceil(rem - 0.001)));
+    setText(els.hudTime, 'time', fmtTime(state.phase === 'countdown' ? 0 : state.t));
+    setText(els.hudSpm, 'spm', String(state.spm));
+    setText(els.hudKcal, 'kcal', state.kcal.toFixed(1));
+    var rankTxt, rankOf;
+    if(state.rivalCount === 0){ rankTxt = '혼자'; rankOf = ''; }
+    else { rankTxt = state.rank + '위'; rankOf = '/ ' + (state.rivalCount + 1); }
+    setText(els.hudRank, 'rank', rankTxt);
+    setText(els.hudRankOf, 'rankOf', rankOf);
+    var firstCls = (state.rank === 1 && state.rivalCount > 0);
+    if(hudCache.first !== firstCls){ hudCache.first = firstCls; els.hudRank.classList.toggle('first', firstCls); }
+    updateGauge(now);
+  } else {
+    updateHudMulti(now);
+  }
   updateLaneRows();
-  updateGauge(now);
   var pipOn = Camera.ready && state.inputMode === 'camera' && (state.phase === 'countdown' || state.phase === 'racing');
   if(els.pip.hidden === pipOn) els.pip.hidden = !pipOn;
 }
@@ -1719,8 +2309,16 @@ function updateHudDom(now){
 function syncModeUI(){
   var touch = state.inputMode !== 'camera';
   var active = (state.phase === 'countdown' || state.phase === 'racing');
-  els.pullBtn.hidden = !(touch && active);
+  var multi = state.mode > 1;
+  els.app.classList.toggle('multi', multi);
+  els.pullRow.hidden = !(touch && active);
   els.pip.hidden = !(Camera.ready && !touch && active);
+  els.pip.classList.toggle('multi', multi);
+  els.camStage.hidden = !(Camera.ready && !touch && active && multi && state.phase === 'countdown');
+  els.hudMain.hidden = state.mode !== 1;
+  els.hudMulti.hidden = state.mode === 1;
+  els.gauge.hidden = !(active && state.mode === 1);
+  els.skipBtn.hidden = !(multi && state.graceActive && state.phase === 'racing');
   els.app.classList.toggle('input-camera', !touch);
   els.app.classList.toggle('input-touch', touch);
   els.app.classList.toggle('pip-left', store.corner === 'bl');
@@ -1730,9 +2328,69 @@ function syncModeUI(){
 /* ============================================================
    화면 전환 / UI
 ============================================================ */
+function applyModeUI(){
+  var m = state.mode;
+  var guide = m === 1 ? '📏 카메라 1~2m 앞 · 상반신이 화면에 보이게'
+    : m === 2 ? '📏 카메라 2~2.5m 뒤 · 좌/우 나란히 (왼쪽=1P · 오른쪽=2P)'
+    : '📏 카메라 2.5~3m 뒤 · 초광각(0.5x) 권장 · 좌/중/우 나란히 (왼쪽=1P · 가운데=2P · 오른쪽=3P)';
+  els.modeGuide.textContent = guide;
+  els.perfNote.hidden = m !== 3;
+  els.howtoDist.textContent = m === 1 ? '카메라 1~2m 앞, 상반신이 화면에 보이게'
+    : m === 2 ? '카메라 2~2.5m 뒤 · 좌/우 나란히'
+    : '카메라 2.5~3m 뒤 · 초광각(0.5x) 권장 · 좌/중/우 나란히';
+  els.rivalCell.hidden = m === 3;
+  els.rivalNone.hidden = m !== 3;
+  var rbtns = els.rivalOpts.querySelectorAll('button[data-rival]');
+  for(var i = 0; i < rbtns.length; i++){
+    var rv = +rbtns[i].dataset.rival;
+    rbtns[i].hidden = (m === 2 && rv === 2);
+    rbtns[i].textContent = (rv === 0) ? (m === 1 ? '혼자' : '없음') : (rv + '대');
+  }
+  if(m === 1){
+    els.startTouchT.textContent = '🎮 체험 모드로 시작 (스페이스·터치)';
+    els.startTouchS.textContent = '카메라 없이도 똑같이 완주! 스페이스 · 큰 ‘당기기!’ 버튼 · ←/→ 교대';
+  } else if(m === 2){
+    els.startTouchT.textContent = '🎮 체험 모드로 시작 (1P A/D · 2P ←/→)';
+    els.startTouchS.textContent = '카메라 없이 두 명이 동시에! 1P = A/D(또는 W) · 2P = ←/→(또는 ↑) · 화면 버튼 2개';
+  } else {
+    els.startTouchT.textContent = '🎮 체험 모드로 시작 (Q/W · G/H · ←/→)';
+    els.startTouchS.textContent = '카메라 없이 세 명이 동시에! 1P = Q/W · 2P = G/H · 3P = ←/→ · 화면 버튼 3개';
+  }
+  els.pipTag.textContent = m === 1 ? '내 카메라 · 기기 안에서만 처리' : '가족 카메라 · 거울 모드';
+  buildPullButtons();
+}
+
+var activePointers = [null, null, null];
+function buildPullButtons(){
+  var m = state.mode, row = els.pullRow;
+  if(!row) return;
+  var defs;
+  if(m === 1) defs = [{ b:'당기기!', s:'SPACE · ← →', key:'', cls:'' }];
+  else if(m === 2) defs = [{ b:'1P 당기기!', s:'', key:'A / D', cls:'p1' }, { b:'2P 당기기!', s:'', key:'← / →', cls:'p2' }];
+  else defs = [{ b:'1P', s:'당기기!', key:'Q / W', cls:'p1' }, { b:'2P', s:'당기기!', key:'G / H', cls:'p2' }, { b:'3P', s:'당기기!', key:'← / →', cls:'p3' }];
+  row.innerHTML = '';
+  for(var i = 0; i < defs.length; i++){
+    var d = defs[i];
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pullBtn ' + d.cls + (m > 1 ? ' sm' : '');
+    btn.id = m === 1 ? 'pullBtn' : ('pullBtn' + i);
+    btn.dataset.player = String(i);
+    btn.setAttribute('aria-label', (m > 1 ? (i + 1) + 'P ' : '') + '당기기 버튼');
+    var b = document.createElement('b'); b.textContent = d.b; btn.appendChild(b);
+    if(d.s){ var s = document.createElement('small'); s.textContent = d.s; btn.appendChild(s); }
+    if(d.key){ var k = document.createElement('span'); k.className = 'pull-key'; k.textContent = d.key; btn.appendChild(k); }
+    row.appendChild(btn);
+  }
+  activePointers = [null, null, null];
+}
+
 function syncStartUI(){
   var btns = els.courseOpts.querySelectorAll('button[data-course]');
   for(var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', +btns[i].dataset.course === state.course);
+  var mbtns = els.modeOpts.querySelectorAll('button[data-mode]');
+  for(i = 0; i < mbtns.length; i++) mbtns[i].classList.toggle('on', +mbtns[i].dataset.mode === state.mode);
+  applyModeUI();
   var rbtns = els.rivalOpts.querySelectorAll('button[data-rival]');
   for(i = 0; i < rbtns.length; i++) rbtns[i].classList.toggle('on', +rbtns[i].dataset.rival === state.rivalCount);
   var wbtns = els.weightOpts.querySelectorAll('button[data-weight]');
@@ -1752,13 +2410,14 @@ function beginCountdown(){
   prepareRace();
   state.phase = 'countdown';
   els.hud.hidden = false;
-  els.gauge.hidden = false;
   hudCache = {};
   els.countdownOverlay.hidden = false;
   els.cdNum.style.color = '';
   els.cdNum.textContent = '준비';
   els.cdNum.classList.remove('pop'); void els.cdNum.offsetWidth; els.cdNum.classList.add('pop');
-  els.cdSub.textContent = state.course + 'm ' + (state.course === 200 ? '스프린트' : '챌린지') + (state.rivalCount ? ' · AI 라이벌 ' + state.rivalCount + '대' : ' · 혼자 기록 도전');
+  els.cdSub.textContent = state.course + 'm ' + (state.course === 200 ? '스프린트' : '챌린지')
+    + (state.mode > 1 ? ' · ' + state.mode + '인 가족 대결' : '')
+    + (state.rivalCount ? ' · AI 라이벌 ' + state.rivalCount + '대' : (state.mode === 1 ? ' · 혼자 기록 도전' : ''));
   motionResetForCamera();
   syncModeUI();
   Sfx.unlock();
@@ -1766,8 +2425,9 @@ function beginCountdown(){
   updateHudDom(realSec());
 }
 function motionResetForCamera(){
-  Motion.reset();
-  Motion.lastStrokeT = -99;
+  for(var i = 0; i < 3; i++){
+    if(motions[i]){ motions[i].reset(); motions[i].lastStrokeT = -99; }
+  }
 }
 
 function goMenu(){
@@ -1779,13 +2439,21 @@ function goMenu(){
   els.countdownOverlay.hidden = true;
   els.hud.hidden = true;
   els.gauge.hidden = true;
+  els.camStage.hidden = true;
   Sfx.ambientOff();
   loadSeq++;
   Camera.stop();
-  Motion.reset();
+  motionResetForCamera();
   prepareRace();
   syncStartUI();
   syncModeUI();
+}
+
+function touchHintText(){
+  var m = state.mode;
+  if(m === 2) return '1P는 A/D, 2P는 ←/→ 키나 화면 버튼 2개로 함께 당겨 보세요!';
+  if(m === 3) return '1P는 Q/W, 2P는 G/H, 3P는 ←/→ 키나 화면 버튼 3개로 함께 당겨 보세요!';
+  return '스페이스 · ‘당기기!’ 버튼 · ←/→ 교대로 당겨 보세요!';
 }
 
 /* ---------- 로딩 ---------- */
@@ -1816,7 +2484,7 @@ function beginWithInput(mode){
     Camera.stop();
     syncModeUI();
     beginCountdown();
-    showBanner('📷 ' + reasonText(err) + ' 체험 모드로 시작해요 — 스페이스 · ‘당기기!’ 버튼 · ←/→ 교대로 당겨 보세요!', 7000);
+    showBanner('📷 ' + reasonText(err) + ' 체험 모드로 시작해요 — ' + touchHintText(), 7000);
   });
 }
 
@@ -1866,6 +2534,18 @@ function toggleFullscreen(){
 function resultText(){
   var R = state.result; if(!R) return '';
   var lines = [];
+  if(R.mode > 1){
+    lines.push('🚣 모션 조정 레이스 — ' + R.course + 'm ' + (R.course === 200 ? '스프린트' : '챌린지') + ' · ' + R.mode + '인 가족 대결' + (R.rivalCount ? ' (AI 라이벌 ' + R.rivalCount + '대)' : ''));
+    var ms = ['🥇','🥈','🥉','4️⃣','5️⃣'];
+    for(var i = 0; i < R.order.length; i++){
+      var o = R.order[i];
+      lines.push((ms[i] || ((i + 1) + '위')) + ' ' + o.name + ' · ' + (o.finished ? fmtTime(o.finishTime) : '미완주(' + Math.ceil(o.remaining) + 'm 남음)')
+        + (o.isHuman ? ' · ' + o.strokes + '타 (' + o.avgSpm + ' SPM) · ' + o.kcal.toFixed(1) + ' kcal' : ''));
+    }
+    lines.push('최고 기록(1인) — 200m ' + (store.best['200'] ? fmtTime(store.best['200'].time) : '—') + ' · 500m ' + (store.best['500'] ? fmtTime(store.best['500'].time) : '—'));
+    lines.push(SHARE_URL);
+    return lines.join('\n');
+  }
   lines.push('🚣 모션 조정 레이스 — ' + R.course + 'm ' + (R.course === 200 ? '스프린트' : '챌린지'));
   lines.push((R.total > 1 ? (R.rank + '위 / ' + R.total + ' · ') : '혼자 완주 · ') + fmtTime(R.time) + ' · 총 ' + R.strokes + '타 (' + R.avgSpm + ' SPM) · 추정 ' + R.kcal.toFixed(1) + ' kcal');
   if(R.isBest) lines.push('🎉 신기록!');
@@ -1902,12 +2582,28 @@ els.courseOpts.addEventListener('click', function(e){
   Sfx.unlock(); Sfx.ui();
   prepareRace(); syncStartUI();
 });
+els.modeOpts.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-mode]') : null; if(!b) return;
+  var m = clamp(+b.dataset.mode || 1, 1, 3);
+  if(m === state.mode) return;
+  state.mode = m; store.mode = m;
+  if(m === 1) state.rivalCount = store.rival;
+  else if(m === 2) state.rivalCount = (store.rival2 === 1) ? 1 : 0;
+  else state.rivalCount = 0;
+  saveStore();
+  Sfx.unlock(); Sfx.ui();
+  prepareRace(); syncStartUI(); syncModeUI();
+  if(Camera.landmarker) Camera.setNumPoses(m);
+});
 els.rivalOpts.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('button[data-rival]') : null; if(!b) return;
-  state.rivalCount = clamp(+b.dataset.rival || 0, 0, 2);
-  store.rival = state.rivalCount; saveStore();
+  if(state.mode === 3) return;
+  var maxR = state.mode === 2 ? 1 : 2;
+  state.rivalCount = clamp(+b.dataset.rival || 0, 0, maxR);
+  if(state.mode === 2) store.rival2 = state.rivalCount; else store.rival = state.rivalCount;
+  saveStore();
   Sfx.unlock(); Sfx.ui();
-  prepareRace(); syncStartUI();
+  prepareRace(); syncStartUI(); syncModeUI();
 });
 els.weightOpts.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('button[data-weight]') : null; if(!b) return;
@@ -1926,7 +2622,7 @@ els.loadTouchBtn.addEventListener('click', function(){
   state.inputMode = 'touch';
   syncModeUI();
   beginCountdown();
-  showBanner('🎮 체험 모드로 시작! 스페이스 · ‘당기기!’ 버튼 · ←/→ 교대로 당겨 보세요.', 5000);
+  showBanner('🎮 체험 모드로 시작! ' + touchHintText(), 5000);
 });
 els.loadCancelBtn.addEventListener('click', function(){
   Sfx.ui();
@@ -1957,31 +2653,64 @@ els.pipToggle.addEventListener('click', function(e){
   syncModeUI();
   Sfx.unlock(); Sfx.ui();
 });
-els.pullBtn.addEventListener('pointerdown', function(ev){
+function playerFromPointer(pid){
+  for(var i = 0; i < activePointers.length; i++) if(activePointers[i] === pid) return i;
+  return -1;
+}
+els.pullRow.addEventListener('pointerdown', function(ev){
+  var btn = ev.target.closest ? ev.target.closest('button[data-player]') : null;
+  if(!btn) return;
   if(ev.cancelable) ev.preventDefault();
+  var p = +btn.dataset.player || 0;
+  var pid = (ev.pointerId === undefined) ? (p + 1) : ev.pointerId;
+  if(activePointers[p] === pid) return;       // 같은 포인터 중복 방지
+  activePointers[p] = pid;
+  try{ if(btn.setPointerCapture) btn.setPointerCapture(pid); }catch(e){}
   Sfx.unlock();
-  touchStroke('btn', null);
+  touchStroke('btn', null, p);
 });
-els.pullBtn.addEventListener('click', function(ev){
+els.pullRow.addEventListener('pointerup', function(ev){
+  var p = playerFromPointer(ev.pointerId); if(p >= 0) activePointers[p] = null;
+});
+els.pullRow.addEventListener('pointercancel', function(ev){
+  var p = playerFromPointer(ev.pointerId); if(p >= 0) activePointers[p] = null;
+});
+els.pullRow.addEventListener('click', function(ev){
+  var btn = ev.target.closest ? ev.target.closest('button[data-player]') : null;
+  if(!btn) return;
   ev.preventDefault();
-  if(ev.detail === 0){ Sfx.unlock(); touchStroke('btn', null); }   // 키보드로 버튼을 누른 경우
+  if(ev.detail === 0){ Sfx.unlock(); touchStroke('btn', null, +btn.dataset.player || 0); }   // 키보드로 버튼을 누른 경우
+});
+els.skipBtn.addEventListener('click', function(){
+  Sfx.unlock(); Sfx.ui();
+  if(state.phase === 'racing' && state.mode > 1 && state.graceActive){ finishRace(); }
 });
 
+function keyActionFor(code){
+  var m = state.mode;
+  if(m === 1){
+    if(code === 'Space') return { p:0, src:'space', dir:null };
+    if(code === 'ArrowLeft' || code === 'ArrowRight') return { p:0, src:'alt', dir: code === 'ArrowLeft' ? 'L' : 'R' };
+    return null;
+  }
+  if(code === 'ArrowLeft' || code === 'ArrowRight'){
+    return { p: (m === 2 ? 1 : 2), src:'alt', dir: code === 'ArrowLeft' ? 'L' : 'R' };
+  }
+  if(code === 'ArrowUp' && m === 2) return { p:1, src:'space', dir:null };
+  var map = (m === 2)
+    ? { KeyA:{p:0,dir:'L'}, KeyD:{p:0,dir:'R'}, KeyW:{p:0,src:'space'} }
+    : { KeyQ:{p:0,dir:'L'}, KeyW:{p:0,dir:'R'}, KeyG:{p:1,dir:'L'}, KeyH:{p:1,dir:'R'} };
+  var a = map[code]; if(!a) return null;
+  return { p:a.p, src: a.src || 'alt', dir: a.dir || null };
+}
 window.addEventListener('keydown', function(e){
-  if(e.code === 'Space' || e.key === ' '){
-    if(state.phase === 'racing' || state.phase === 'countdown'){
-      e.preventDefault();
-      if(e.repeat) return;
-      Sfx.unlock();
-      touchStroke('space', null);
-    }
-  } else if(e.code === 'ArrowLeft' || e.code === 'ArrowRight'){
-    if(state.phase === 'racing' || state.phase === 'countdown'){
-      e.preventDefault();
-      if(e.repeat) return;
-      Sfx.unlock();
-      touchStroke('alt', e.code === 'ArrowLeft' ? 'L' : 'R');
-    }
+  var act = keyActionFor(e.code);
+  if(!act) return;
+  if(state.phase === 'racing' || state.phase === 'countdown'){
+    e.preventDefault();
+    if(e.repeat) return;
+    Sfx.unlock();
+    touchStroke(act.src, act.dir, act.p);
   }
 });
 
@@ -2006,7 +2735,10 @@ function frame(nowMs){
 ============================================================ */
 function init(){
   state.course = store.course === '500' ? 500 : 200;
-  state.rivalCount = (store.rival === 0 || store.rival === 1 || store.rival === 2) ? store.rival : 2;
+  state.mode = (store.mode === 2 || store.mode === 3) ? store.mode : 1;
+  if(state.mode === 1) state.rivalCount = (store.rival === 0 || store.rival === 1 || store.rival === 2) ? store.rival : 2;
+  else if(state.mode === 2) state.rivalCount = (store.rival2 === 1) ? 1 : 0;
+  else state.rivalCount = 0;
   state.weight = [50, 60, 70, 80, 90].indexOf(store.weight) >= 0 ? store.weight : 70;
   Sfx.setMuted(!!store.muted);
   updateSoundUI();
@@ -2028,10 +2760,26 @@ init();
 
 /* 검증·디버그용 핸들 (Playwright 테스트에서 사용) */
 window.__MR__ = {
-  state: state, view: view, CFG: CFG, Motion: Motion, Camera: Camera, Sfx: Sfx,
+  state: state, view: view, CFG: CFG, Motion: Motion, motions: motions, PLAYERS: PLAYERS, Camera: Camera, Sfx: Sfx,
   beginWithInput: beginWithInput, beginCountdown: beginCountdown, goMenu: goMenu,
   touchStroke: touchStroke, applyStroke: applyStroke, measurePose: Motion.measure,
   prepareRace: prepareRace, render: render, resize: resize,
+  processPoses: processPoses, mapPosesToSlots: mapPosesToSlots, slotFresh: slotFresh,
+  drawCamViews: drawCamViews, drawPip: drawPip, drawStage: drawStage,
+  syncModeUI: syncModeUI, syncStartUI: syncStartUI, updateHudDom: updateHudDom, finishRace: finishRace, resultText: resultText,
+  setMode: function(m){
+    var btn = els.modeOpts.querySelector('button[data-mode="' + m + '"]');
+    if(btn) btn.click();
+  },
+  debug: {
+    setHold: function(v){ Camera.debugHold = !!v; },
+    injectPoses: function(poses, nowMs, tSec){
+      Camera.debugHold = true;
+      var s = processPoses(poses || [], nowMs === undefined ? performance.now() : nowMs, tSec);
+      drawCamViews();
+      return s;
+    }
+  },
   getStore: function(){ return store; }
 };
 
