@@ -1,9 +1,9 @@
 /* cocot 코코트(코스트코·트레이더스 할인) 서비스워커
  * - 셸 자산(./, index.html, manifest.json, privacy.html, 아이콘)은 캐시에서 바로
  * - deals.json(할인 데이터)은 network-first: 온라인이면 항상 최신, 오프라인일 때만 캐시 fallback
- * - 캐시 버전 cocot-v3(중앙 로고·트레이더스 그린·3사 상징색 리뉴얼), 버전이 바뀌면 이전 cocot-* 캐시 정리
+ * - 캐시 버전 cocot-v4(OG 미리보기 메타·쿠팡 버튼 대비 보강), 버전이 바뀌면 이전 cocot-* 캐시 정리
  */
-var VERSION = 'cocot-v3';
+var VERSION = 'cocot-v4';
 var SHELL_CACHE = VERSION + '-shell';
 var DATA_CACHE = VERSION + '-data';
 
