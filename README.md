@@ -18,7 +18,7 @@
 | `/supplement-price/` | 영양제 단가 계산기 | 오메가3·마그네슘·비타민D·유산균 1일치·함량당 단가 비교 |
 | `/price-radar/` | 가격 레이더 | 30일 가격 추이·목표가 알림 UI (현재 샘플 데이터) |
 | `/coco-cart/` | 코코트 | 코스트코·트레이더스 이번 주 할인 카탈로그 — `deals.json`(현재) + `deals_history.json`(날짜별 스냅샷, `scripts/deals_history.py`로 append/diff/validate) |
-| `/keyword-radar/` | 빈집 키워드 레이더 | 경쟁률(발행 문서수 ÷ 월 검색량)로 S+·S·A 빈집 키워드 찾기 — 예시 데이터(API 연결 전)·직접 계산기·CSV/JSON 가져오기·제목 아이디어 복사. 실측 자동 갱신은 `collect_keywords.py` + `.github/workflows/keyword-radar-update.yml`(네이버 무료 API 키를 GitHub Secrets에 등록, `keyword-radar/README_API_SETUP.md`) |
+| `/keyword-radar/` | 빈집 키워드 레이더 | 경쟁률(발행 문서수 ÷ 월 검색량)로 S+·S·A 빈집 키워드 찾기 — 예시 데이터(API 연결 전)·직접 계산기·CSV/JSON 가져오기·제목 아이디어 복사. 실측 자동 갱신은 `collect_keywords.py` + 워크플로 원본 `keyword-radar/github-actions/keyword-radar-update.yml`(GitHub 웹에서 `.github/workflows/`로 한 번 복사; 피클 GitHub 연결에 workflows 권한 없음) + 네이버 무료 API 키를 GitHub Secrets에 등록 — 자세한 건 `keyword-radar/README_API_SETUP.md` |
 
 ## 공용 만세력 엔진
 
