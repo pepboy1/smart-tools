@@ -56,7 +56,14 @@
   .top-actions{display:flex;gap:8px;align-items:center;}
   .snd-btn,.fs-btn{height:44px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:0 15px 0 12px;
     font-size:clamp(12.5px,1.15vw,15.5px);font-weight:900;letter-spacing:-.01em;white-space:nowrap;line-height:1;}
-  .snd-btn .snd-ico,.fs-btn .fs-ico{font-size:18px;line-height:1;}
+  .snd-btn .snd-ico,.fs-btn .fs-ico{display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;}
+  .snd-btn .snd-ico svg,.fs-btn .fs-ico svg{display:block;width:1em;height:1em;}
+  .snd-btn .ico-mute{display:none;}
+  .snd-btn.off .ico-on{display:none;}
+  .snd-btn.off .ico-mute{display:block;}
+  .fs-btn .fs-exit{display:none;}
+  .fs-btn.on .fs-enter{display:none;}
+  .fs-btn.on .fs-exit{display:block;}
   .snd-btn{border:1.5px solid rgba(255,255,255,.3);background:rgba(6,26,41,.68);color:#fff;}
   .snd-btn.on{background:linear-gradient(180deg, rgba(255,210,63,.30), rgba(255,180,31,.14));border-color:rgba(255,210,63,.8);color:#FFE68A;box-shadow:0 6px 18px -8px rgba(255,180,31,.6);}
   .snd-btn.off{color:#A9C0CE;background:rgba(6,26,41,.5);border-color:rgba(255,255,255,.18);}
@@ -419,6 +426,219 @@
   @media (prefers-reduced-motion: reduce){
     .cd-num.pop{animation:none;}
     .spinner{animation:none;}
+    .ready-go{animation:none;}
+  }
+
+  /* ---------- 준비 대기(Ready) 화면 ---------- */
+  .ready-layer{position:absolute;inset:0;z-index:46;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
+    padding:calc(44px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));}
+  .ready-panel{pointer-events:auto;width:min(100%,640px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 16px;border-radius:24px;
+    background:rgba(4,20,34,.84);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+  .ready-info{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;}
+  .ready-head{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+  .ready-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:rgba(91,200,255,.16);border:1px solid rgba(145,220,255,.55);
+    color:#D9F4FF;font-size:clamp(12px,1.2vw,14px);font-weight:800;white-space:nowrap;}
+  .ready-status{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .rs-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+    border-left:3px solid var(--c,#FFC42E);font-size:clamp(11px,1.1vw,13px);font-weight:800;color:#fff;white-space:nowrap;}
+  .rs-dot{width:9px;height:9px;border-radius:50%;background:#7E8C96;box-shadow:0 0 0 1.5px rgba(0,0,0,.4);flex:0 0 auto;}
+  .rs-chip.on .rs-dot{background:#4CD97B;box-shadow:0 0 8px rgba(76,217,123,.85);}
+  .rs-chip.on{border-color:rgba(76,217,123,.6);border-left-color:var(--c,#FFC42E);}
+  .rs-chip b{font-weight:900;}
+  .ready-controls{font-size:clamp(12.5px,1.35vw,16px);font-weight:800;color:#FFE68A;text-align:center;line-height:1.4;}
+  .ready-actions{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;flex-wrap:wrap;}
+  .ready-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:12px 28px;border-radius:999px;border:none;cursor:pointer;
+    background:radial-gradient(circle at 30% 24%, #FFF6BD 0%, #FFD23F 42%, #FFB81F 72%, #E78600 100%);color:#2A1A00;
+    box-shadow:0 14px 34px -8px rgba(255,170,0,.8), inset 0 -4px 0 rgba(0,0,0,.14), 0 0 0 5px rgba(255,255,255,.16);animation:readyPulse 1.6s ease-in-out infinite;}
+  .ready-go .rg-ico{font-size:26px;line-height:1;}
+  .ready-go .rg-t{font-size:clamp(19px,2.1vw,26px);font-weight:900;letter-spacing:-.02em;}
+  .ready-go .rg-s{font-size:clamp(12px,1.15vw,15px);font-weight:800;opacity:.78;}
+  .ready-go:active{transform:scale(.96);}
+  .ready-go:focus-visible,.ready-back:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+  .ready-back{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.08);color:var(--quiet);font-size:clamp(12px,1.15vw,14px);font-weight:800;cursor:pointer;}
+  .ready-back:active{transform:scale(.96);}
+  @keyframes readyPulse{0%,100%{box-shadow:0 14px 34px -8px rgba(255,170,0,.8), inset 0 -4px 0 rgba(0,0,0,.14), 0 0 0 5px rgba(255,255,255,.16);}50%{box-shadow:0 14px 34px -8px rgba(255,170,0,.95), inset 0 -4px 0 rgba(0,0,0,.14), 0 0 0 9px rgba(255,210,63,.32);}}
+  /* 카메라 전체 프리뷰: 준비 대기 중에는 하단 패널 위로 올려 크게 보여 준다 */
+  .cam-stage.ready{top:calc(48px + env(safe-area-inset-top));transform:translateX(-50%);width:min(86vw, calc((100vh - 240px) * 4 / 3));border-radius:16px;}
+  @media (max-width:600px){ .cam-stage.ready{width:min(92vw, calc((100vh - 250px) * 4 / 3));} }
+
+  /* ============================================================
+     모바일 가로모드 (orientation: landscape + height <= 540px)
+     상단 HUD·하단 조작부를 초압축해 3인칭 강물 시야를 개방한다.
+     TV 가로(1280×720)·모바일 세로(390×844)에는 적용되지 않음.
+  ============================================================ */
+  @media (orientation: landscape) and (max-height: 540px), (orientation: landscape) and (max-height: 760px) and (min-aspect-ratio: 19/10){
+    /* ---- 상단 바: 높이 32px, 미니 원형 아이콘만 ---- */
+    .topbar{height:calc(32px + env(safe-area-inset-top));padding:calc(2px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 2px calc(8px + env(safe-area-inset-left));gap:6px;align-items:center;}
+    .home{width:28px;height:28px;padding:0;justify-content:center;gap:0;font-size:0;line-height:1;}
+    .home::before{content:'←';font-size:16px;font-weight:900;line-height:1;}
+    .brand{display:none;}
+    .top-actions{gap:6px;}
+    .snd-btn,.fs-btn{width:28px;height:28px;padding:0;justify-content:center;gap:0;border-width:1.5px;box-shadow:none;}
+    .snd-btn .snd-lbl,.fs-btn .fs-lbl{display:none;}
+    .snd-btn .snd-ico,.fs-btn .fs-ico{font-size:15px;}
+    .snd-btn.on{box-shadow:none;}
+
+    /* ---- HUD: 강물 위 반투명 1줄 미니 칩 (높이 30px) ---- */
+    .hud{top:calc(33px + env(safe-area-inset-top));padding:0 calc(8px + env(safe-area-inset-right)) 0 calc(8px + env(safe-area-inset-left));gap:3px;}
+    .hud-main{display:flex;align-items:center;gap:4px;height:30px;}
+    .hud-main .cell{flex:0 0 auto;height:30px;min-width:0;flex-direction:row;align-items:baseline;justify-content:center;gap:4px;padding:0 9px;border-radius:999px;
+      background:rgba(5,22,35,.42);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+    .hud-main .cell .lbl{font-size:9px;font-weight:700;letter-spacing:0;color:rgba(220,238,248,.86);}
+    .hud-main .cell .val{gap:2px;line-height:1;}
+    .hud-main .cell b{font-size:15px;line-height:1;text-shadow:none;}
+    .hud-main .cell i{font-size:10px;}
+    .hud-main .cell.dist{grid-column:auto;flex-direction:row;align-items:baseline;justify-content:center;padding:0 10px;}
+    .hud-main .cell.dist b{font-size:20px;}
+    .hud-main .cell.rank b{font-size:16px;}
+
+    /* 2·3인: 경과 시간 + 1P/2P/3P 미니 칩 1줄 (남은 m·순위 크게, SPM/kcal 작게) */
+    .hud-multi{flex-direction:row;align-items:center;gap:4px;height:30px;}
+    .hm-top{flex:0 0 auto;flex-wrap:nowrap;gap:4px;height:30px;}
+    .hm-time{height:30px;padding:0 9px;border-radius:999px;align-items:baseline;gap:4px;background:rgba(5,22,35,.42);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+    .hm-time .lbl{font-size:9px;letter-spacing:0;}
+    .hm-time b{font-size:16px;line-height:1;}
+    .hm-course{display:none;}
+    .hm-skip{height:26px;margin-left:0;padding:0 10px;font-size:11px;align-self:center;}
+    .hm-cards{flex:1 1 auto;gap:4px;height:30px;min-width:0;}
+    .hm-card{flex:1 1 0;min-width:0;height:30px;flex-direction:row;align-items:center;gap:5px;padding:0 8px 0 6px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);border-left:3px solid var(--c);background:rgba(5,22,35,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow:hidden;}
+    .hm-head{flex:0 0 auto;gap:3px;align-items:center;font-size:11px;line-height:1;}
+    .hm-crown{font-size:10px;}
+    .hm-name{flex:0 0 auto;}
+    .hm-rank{font-size:13px;font-weight:900;line-height:1;color:#fff;}
+    .hm-card.lead .hm-rank{color:var(--yellow);}
+    .hm-dist{flex:0 0 auto;gap:2px;line-height:1;}
+    .hm-dist b{font-size:18px;line-height:1;}
+    .hm-dist i{font-size:9px;}
+    .hm-meta{flex:1 1 auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;gap:5px;font-size:9px;line-height:1;overflow:hidden;}
+    .hm-meta b{font-size:9.5px;}
+
+    /* 레인 진행바: 7px 초슬림 투명 바 (플레이어별 레일 가로 배치) */
+    .lanebar{flex-direction:row;gap:4px;height:7px;padding:0;border:none;border-radius:0;background:transparent;}
+    .lb-row{flex:1 1 0;min-width:0;height:7px;gap:0;font-size:0;}
+    .lb-name,.lb-rem{display:none;}
+    .lb-rail{height:7px;background:rgba(8,36,54,.5);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;}
+    .lb-fill{opacity:.55;}
+    .lb-dot{width:9px;height:9px;border-width:1.5px;box-shadow:0 1px 2px rgba(0,0,0,.4);}
+
+    /* ---- 리듬 게이지: 좌하단 180×22 미니 바 ---- */
+    .gauge,.input-touch .gauge{left:calc(8px + env(safe-area-inset-left));right:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:180px;height:22px;}
+    .input-camera.pip-left .gauge{left:auto;right:calc(8px + env(safe-area-inset-right));}
+    .gauge-inner{height:22px;padding:0 8px;border-radius:999px;display:flex;align-items:center;gap:5px;background:rgba(5,22,35,.5);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+    .gauge-inner.hot{border-color:rgba(255,210,63,.7);}
+    .sg-head{display:none;}
+    .sg-label{display:none;}
+    .sg-pop{display:none;}
+    .sg-track{flex:1 1 auto;height:8px;min-width:0;}
+
+    /* ---- 터치 버튼: 화면 가장자리로 이동, 중앙 시야 100% 개방 ---- */
+    /* 1인: 우하단 반투명 원형 64px */
+    .mode-1 .pull-row{left:auto;right:calc(10px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));transform:none;justify-content:flex-end;gap:0;max-width:none;}
+    .mode-1 .pull-row .pullBtn{width:64px;height:64px;opacity:.94;
+      background:radial-gradient(circle at 35% 28%, rgba(255,233,140,.96) 0%, rgba(255,196,46,.84) 52%, rgba(224,138,0,.88) 100%);
+      box-shadow:0 6px 16px -4px rgba(0,0,0,.45), inset 0 -3px 0 rgba(0,0,0,.16);}
+    .mode-1 .pull-row .pullBtn b{font-size:13.5px;}
+    .mode-1 .pull-row .pullBtn small{display:none;}
+    /* 2인: 1P 좌하단 · 2P 우하단 (엄지 위치, 반투명 64px) */
+    .mode-2 .pull-row{left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));transform:none;justify-content:space-between;gap:0;max-width:none;
+      padding:0 calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));}
+    .mode-2 .pull-row .pullBtn{width:64px;height:64px;opacity:.92;box-shadow:0 6px 16px -4px rgba(0,0,0,.45), inset 0 -3px 0 rgba(0,0,0,.16);}
+    .mode-2 .pull-row .pullBtn b{font-size:11px;letter-spacing:-.03em;}
+    .mode-2 .pull-row .pullBtn small,.mode-2 .pull-row .pullBtn .pull-key{display:none;}
+    /* 3인: 하단 가장자리 낮게 44px 컴팩트 3개 pill */
+    .mode-3 .pull-row{left:50%;right:auto;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);justify-content:center;gap:6px;max-width:none;}
+    .mode-3 .pull-row .pullBtn{width:90px;height:44px;border-radius:16px;flex-direction:row;align-items:center;justify-content:center;gap:4px;padding:0 8px;opacity:.93;
+      box-shadow:0 4px 12px -4px rgba(0,0,0,.45), inset 0 -2px 0 rgba(0,0,0,.14);}
+    .mode-3 .pull-row .pullBtn b{font-size:13px;line-height:1;}
+    .mode-3 .pull-row .pullBtn small{font-size:9.5px;line-height:1;opacity:.82;}
+    .mode-3 .pull-row .pullBtn .pull-key{display:none;}
+
+    /* 카메라 PIP: 모서리 96px 미니 창 */
+    .pip,.pip.multi{right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));width:96px;border-radius:12px;border-width:1.5px;}
+    .pip.left{left:calc(8px + env(safe-area-inset-left));right:auto;}
+    .pip-tag{display:none;}
+    .pip-toggle{width:22px;height:22px;right:4px;top:4px;font-size:11px;}
+
+    /* 배너·토스트 위치 */
+    .toast{bottom:calc(58px + env(safe-area-inset-bottom));padding:6px 12px;font-size:12px;}
+    .banner{top:calc(36px + env(safe-area-inset-top));padding:6px 10px;font-size:11px;line-height:1.35;}
+
+    /* ---- 시작 화면: 스크롤 없이 한 화면, 2단 초컴팩트 ---- */
+    .overlay{padding:calc(34px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));}
+    .start-overlay{align-items:center;}
+    .start-card{width:100%;max-width:830px;margin:0 auto;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:4px 14px;align-items:center;}
+    .start-left,.start-right{gap:5px;}
+    .start-top{gap:4px;flex-wrap:nowrap;justify-content:flex-start;}
+    .eyebrow{font-size:9.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .tv-hint{display:none;}
+    .start-left .title{font-size:22px;line-height:1.15;letter-spacing:-.03em;}
+    .start-left .sub{font-size:10px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .start-left .privacy-badge{padding:5px 8px;border-radius:10px;gap:6px;align-items:center;}
+    .pb-ico{font-size:13px;}
+    .start-left .privacy-badge strong{font-size:10.5px;line-height:1.3;}
+    .start-left .privacy-badge span{display:none;}
+    .start-left .howto{display:none;}
+    .start-left details.tips{display:none;}
+    .start-left .fineprint{display:none;}
+
+    .start-right{gap:4px;}
+    .start-right .opt-row{gap:3px 8px;align-items:center;}
+    .start-right .opt-cell{gap:5px;}
+    .start-right .opt-label{font-size:10.5px;}
+    .start-right .opt-label i{font-size:9px;}
+    .start-right .seg{padding:2px;border-radius:10px;}
+    .start-right .seg button{padding:4px 8px;font-size:10.5px;min-width:30px;border-radius:7px;}
+    .start-right .mode-seg button{padding:4px 8px;font-size:10.5px;}
+    .start-right .mode-guide{flex:1 1 100%;padding:3px 7px;border-radius:8px;font-size:9.5px;line-height:1.25;}
+    .start-right .perf-note{margin:0;font-size:9px;line-height:1.2;}
+    .start-right .section-label{margin-top:1px;font-size:9.5px;letter-spacing:.03em;line-height:1.2;}
+    .start-right .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+    .start-right .opt-card{padding:4px 9px 4px;border-radius:11px;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:5px;row-gap:0;}
+    .start-right .opt-card b{font-size:13px;line-height:1.2;}
+    .start-right .opt-card span{font-size:8.5px;line-height:1.2;}
+    .start-right .opt-card em{flex:1 1 100%;margin-top:1px;font-size:8.5px;line-height:1.2;}
+    .actions.round-actions{gap:12px;margin-top:1px;padding:0;flex-wrap:nowrap;}
+    .round-btn{--d:92px;padding:5px;gap:0;}
+    .round-btn .rb-ico{font-size:19px;}
+    .round-btn .btn-t{font-size:10.5px;line-height:1.15;}
+    .round-btn .btn-s{display:none;}
+    .round-btn.primary::after{inset:-4px;}
+
+    /* 준비 대기(Ready) 가로모드 */
+    .ready-layer{padding:calc(36px + env(safe-area-inset-top)) 8px calc(6px + env(safe-area-inset-bottom));}
+    .ready-panel{width:min(100%,700px);flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:18px;}
+    .ready-info{align-items:flex-start;gap:3px;}
+    .ready-head{justify-content:flex-start;gap:5px;}
+    .ready-badge{padding:3px 9px;font-size:10.5px;}
+    .rs-chip{padding:2px 7px;font-size:10px;}
+    .ready-controls{font-size:12px;text-align:left;line-height:1.3;}
+    .ready-actions{width:auto;gap:8px;flex-wrap:nowrap;}
+    .ready-go{min-height:52px;padding:8px 18px;gap:6px;}
+    .ready-go .rg-ico{font-size:20px;}
+    .ready-go .rg-t{font-size:18px;}
+    .ready-go .rg-s{font-size:11.5px;}
+    .ready-back{min-height:40px;padding:6px 12px;font-size:11.5px;}
+    .cam-stage.ready{top:calc(40px + env(safe-area-inset-top));width:min(64vw, calc((100vh - 152px) * 4 / 3));}
+  }
+  /* 넓은 가로 모바일(1544×720 등): 2단 시작 화면을 화면 폭에 맞게 조금만 키움 */
+  @media (orientation: landscape) and (min-width:1100px) and (max-height:760px) and (min-aspect-ratio: 19/10){
+    .start-card{max-width:1000px;gap:6px 22px;}
+    .start-left .title{font-size:30px;}
+    .start-left .sub{font-size:11.5px;}
+    .start-left .privacy-badge strong{font-size:12px;}
+    .start-right{gap:6px;}
+    .start-right .opt-label{font-size:12px;}
+    .start-right .seg button{padding:5px 10px;font-size:12px;min-width:34px;}
+    .start-right .mode-guide{font-size:11px;padding:4px 9px;}
+    .start-right .section-label{font-size:11px;}
+    .start-right .opt-card b{font-size:15px;}
+    .start-right .opt-card span{font-size:10px;}
+    .start-right .opt-card em{font-size:10px;}
+    .round-btn{--d:104px;}
+    .round-btn .rb-ico{font-size:23px;}
+    .round-btn .btn-t{font-size:12px;}
   }
 </style>
 </head>
@@ -430,8 +650,8 @@
     <a class="home" href="../">← 스마트 도구</a>
     <div class="brand"><span aria-hidden="true">🚣</span> 모션 조정 레이스</div>
     <div class="top-actions">
-      <button type="button" id="soundBtn" class="snd-btn on" aria-label="소리 끄기" aria-pressed="false"><span class="snd-ico" aria-hidden="true">🔊</span><span class="snd-lbl">사운드</span></button>
-      <button type="button" id="fsBtn" class="fs-btn" aria-label="전체화면 켜기"><span class="fs-ico" aria-hidden="true">⛶</span><span class="fs-lbl">전체화면</span></button>
+      <button type="button" id="soundBtn" class="snd-btn on" aria-label="소리 끄기" aria-pressed="false"><span class="snd-ico" aria-hidden="true"><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.5a7.6 7.6 0 0 1 0 11"/></svg><svg class="ico-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></span><span class="snd-lbl">사운드</span></button>
+      <button type="button" id="fsBtn" class="fs-btn" aria-label="전체화면 켜기"><span class="fs-ico" aria-hidden="true"><svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg><svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/></svg></span><span class="fs-lbl">전체화면</span></button>
     </div>
   </header>
 
@@ -475,7 +695,7 @@
 
   <div class="cam-stage" id="camStage" hidden aria-label="전체 카메라 프리뷰 자리 안내">
     <canvas id="stageCanvas" width="640" height="480"></canvas>
-    <span class="stage-cap">점선 구역 안에 나란히 서 주세요 · 초록 점 = 인식됨</span>
+    <span class="stage-cap" id="stageCap">점선 구역 안에 나란히 서 주세요 · 초록 점 = 인식됨</span>
   </div>
 
   <div class="pull-row" id="pullRow" hidden>
@@ -488,6 +708,25 @@
     <div id="cdNum" class="cd-num pop">3</div>
     <div id="cdSub" class="cd-sub">200m 스프린트</div>
   </div>
+
+  <!-- 준비 대기(Ready) — 시작 버튼을 눌러도 바로 카운트다운하지 않고 자세·조작법을 맞출 시간을 준다 -->
+  <section id="readyOverlay" class="ready-layer" hidden aria-label="게임 준비 대기 화면">
+    <div class="ready-panel">
+      <div class="ready-info">
+        <div class="ready-head">
+          <span class="ready-badge" id="readyBadge">🚣 출발선 대기 중</span>
+          <span class="ready-status" id="readyStatus" hidden></span>
+        </div>
+        <div class="ready-controls" id="readyControls">🎮 조작법 · SPACE / ← · →</div>
+      </div>
+      <div class="ready-actions">
+        <button type="button" id="readyGoBtn" class="ready-go" aria-label="게임 준비 시작하기">
+          <span class="rg-ico" aria-hidden="true">🚀</span><span class="rg-t">게임 준비!</span><span class="rg-s">시작하기</span>
+        </button>
+        <button type="button" id="readyBackBtn" class="ready-back" aria-label="뒤로 가기">← 뒤로</button>
+      </div>
+    </div>
+  </section>
 
   <section id="startOverlay" class="overlay start-overlay" aria-label="모션 조정 레이스 시작 화면">
     <div class="card start-card">
@@ -945,7 +1184,8 @@ var els = {
   camStage: $('camStage'), stageCanvas: $('stageCanvas'),
   pullRow: $('pullRow'),
   countdownOverlay: $('countdownOverlay'), cdNum: $('cdNum'), cdSub: $('cdSub'),
-  startOverlay: $('startOverlay'), modeOpts: $('modeOpts'), modeGuide: $('modeGuide'), perfNote: $('perfNote'),
+  startOverlay: $('startOverlay'), readyOverlay: $('readyOverlay'), readyBadge: $('readyBadge'), readyControls: $('readyControls'), readyStatus: $('readyStatus'), readyGoBtn: $('readyGoBtn'), readyBackBtn: $('readyBackBtn'), stageCap: $('stageCap'),
+  modeOpts: $('modeOpts'), modeGuide: $('modeGuide'), perfNote: $('perfNote'),
   courseOpts: $('courseOpts'), rivalOpts: $('rivalOpts'), rivalCell: $('rivalCell'), rivalNone: $('rivalNone'), weightOpts: $('weightOpts'),
   startCamBtn: $('startCamBtn'), startTouchBtn: $('startTouchBtn'), startTouchT: $('startTouchT'), startTouchS: $('startTouchS'),
   startBest200: $('startBest200'), startBest500: $('startBest500'), tipsBox: $('tipsBox'), howtoDist: $('howtoDist'),
@@ -2074,6 +2314,7 @@ function showResult(){
   els.hud.hidden = true;
   els.gauge.hidden = true;
   els.camStage.hidden = true;
+  els.readyOverlay.hidden = true;
   els.banner.hidden = true;
   try{ els.toast.classList.remove('show'); els.toast.classList.remove('badge'); }catch(e){}
   syncModeUI();
@@ -2586,45 +2827,173 @@ function drawBoatPersp(ctx, b, now){
   ctx.closePath();
   ctx.fillStyle = b.color; ctx.fill();
 
-  /* 7) 조정수 — 후방에서 본 등·어깨·머리 */
+  /* 6.5) 선수(배 앞쪽) 미니 마스코트 — 둥근 친구가 뒤돌아보는 귀염 포인트 */
+  (function(){
+    var moX0 = PX(0.30, 1.06), moY0 = PY(1.06, 0.45 + Math.sin(now * 2.2 + b.seed * 2.1) * 0.022);
+    var mz = Math.max(0.5, zR + 1.06);
+    var mr = Math.max(2.5, 0.108 * (view.fX / mz));
+    var mout = Math.max(1.5, Math.min(2.5, (view.fX / mz) * 0.020));
+    ctx.fillStyle = 'rgba(4,32,58,.22)';
+    ctx.beginPath(); ctx.ellipse(PX(0.30, 1.06), PY(1.06, 0.25), mr * 1.05, mr * 0.32, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(moX0, moY0, mr, 0, Math.PI * 2);
+    ctx.fillStyle = b.isHuman ? (b.jersey || b.color) : '#E6F0F7'; ctx.fill();
+    ctx.lineWidth = mout; ctx.strokeStyle = '#16324A'; ctx.stroke();
+    /* 미니 눈 두 개 (뒤돌아보는 눈) */
+    for(var ms = -1; ms <= 1; ms += 2){
+      var mex = moX0 + ms * mr * 0.38, mey = moY0 - mr * 0.06;
+      ctx.beginPath(); ctx.ellipse(mex, mey, mr * 0.27, mr * 0.31, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.lineWidth = Math.max(1, mout * 0.65); ctx.strokeStyle = '#16324A'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(mex + ms * mr * 0.04, mey + mr * 0.04, mr * 0.14, 0, Math.PI * 2);
+      ctx.fillStyle = '#16324A'; ctx.fill();
+      ctx.beginPath(); ctx.arc(mex - ms * mr * 0.05, mey - mr * 0.07, mr * 0.055, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,120,120,.45)';
+    ctx.beginPath(); ctx.ellipse(moX0 - mr * 0.64, moY0 + mr * 0.34, mr * 0.17, mr * 0.10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(moX0 + mr * 0.64, moY0 + mr * 0.34, mr * 0.17, mr * 0.10, 0, 0, Math.PI * 2); ctx.fill();
+    /* 미니 캡 포인트 */
+    ctx.beginPath(); ctx.arc(moX0, moY0 - mr * 0.92, mr * 0.30, Math.PI, Math.PI * 2); ctx.closePath();
+    ctx.fillStyle = b.color; ctx.fill(); ctx.lineWidth = Math.max(1.2, mout * 0.8); ctx.strokeStyle = '#16324A'; ctx.stroke();
+  })();
+
+  /* 7) 조정수 — Mii/Wii 스타일 둥글둥글 치비 캐릭터 (통통한 등·어깨·큰 머리) */
   var seatOff = lerp(-0.30, 0.10, a);
   var shOff = seatOff + lerp(0.14, -0.12, a);
   var seatH = 0.20;
-  var shH = seatH + lerp(0.46, 0.58, a);
+  var shH = seatH + lerp(0.46, 0.56, a);
+  var hbN = Math.sin(a * Math.PI);              /* 스트로크 중간 1 — 머리 까닥 바운스 */
+  var isBot = !b.isHuman;
+  var skinC = isBot ? '#E6F0F7' : '#FFE0C2';
+  var BROWN2 = '#5B3B2A';
+  var NAVY2 = '#16324A';
+  var skinLine = isBot ? NAVY2 : BROWN2;
+  var OUTL = Math.max(2, Math.min(2.8, sc * 0.021));   /* 부드러운 어둡운 외곽선 2~2.5px */
   var hy0 = PY(seatOff, seatH);
-  var slx = PX(-0.30, shOff), sly = PY(shOff, shH);
-  var srx = PX(0.30, shOff);
-  var hrx2 = PX(0.18, seatOff), hry2 = PY(seatOff, seatH - 0.02);
-  var hlx = PX(-0.18, seatOff);
+  var slx = PX(-0.35, shOff), sly = PY(shOff, shH);
+  var srx = PX(0.35, shOff);
+  var hrx2 = PX(0.20, seatOff), hry2 = PY(seatOff, seatH - 0.02);
+  var hlx = PX(-0.20, seatOff);
   ctx.beginPath();
   ctx.moveTo(hlx, hy0);
-  ctx.quadraticCurveTo(slx - sc * 0.02, sly + (hy0 - sly) * 0.45, slx, sly);
-  ctx.quadraticCurveTo(PX(0, shOff), PY(shOff, shH + 0.05), srx, sly);
-  ctx.quadraticCurveTo(srx + sc * 0.02, sly + (hry2 - sly) * 0.45, hrx2, hry2);
-  ctx.quadraticCurveTo(PX(0, seatOff), PY(seatOff, seatH - 0.07), hlx, hy0);
+  ctx.quadraticCurveTo(slx - sc * 0.035, sly + (hy0 - sly) * 0.42, slx, sly);
+  ctx.quadraticCurveTo(PX(0, shOff), PY(shOff, shH + 0.085), srx, sly);
+  ctx.quadraticCurveTo(srx + sc * 0.035, sly + (hry2 - sly) * 0.42, hrx2, hry2);
+  ctx.quadraticCurveTo(PX(0, seatOff), PY(seatOff, seatH - 0.10), hlx, hy0);
   ctx.closePath();
   var jg = ctx.createLinearGradient(0, sly, 0, hy0);
   jg.addColorStop(0, b.jersey || b.color); jg.addColorStop(1, b.color);
   ctx.fillStyle = jg; ctx.fill();
-  ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = Math.max(1, sc * 0.012); ctx.stroke();
-  /* 등 번호 표식 */
+  ctx.lineWidth = OUTL; ctx.strokeStyle = NAVY2; ctx.lineJoin = 'round'; ctx.stroke();
+  /* 둥근 등 번호 배지 (흰 원 + 팀 컬러 링 + 숫자/별) */
   var zs = Math.max(0.42, zR + shOff);
-  var nw = 0.17 * (view.fX / zs), nh = 0.13 * (view.fY / zs);
-  ctx.fillStyle = 'rgba(255,255,255,.85)';
-  rr(ctx, PX(0, shOff) - nw / 2, PY(shOff, shH - 0.17) - nh / 2, nw, nh, Math.max(1.5, nh * 0.22)); ctx.fill();
+  var br = Math.max(2.5, 0.105 * (view.fX / zs));
+  var bcx = PX(0, shOff), bcy = PY(shOff, shH - 0.20);
+  ctx.beginPath(); ctx.arc(bcx, bcy, br, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+  ctx.lineWidth = Math.max(1.5, br * 0.22); ctx.strokeStyle = b.color; ctx.stroke();
+  ctx.fillStyle = b.dark || '#2A1A00';
+  ctx.font = '900 ' + Math.round(br * 1.25) + 'px Pretendard, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(isBot ? '★' : String((b.pIdx | 0) + 1), bcx, bcy + br * 0.06);
 
-  /* 머리 (뒤통수 + 팀 컬러 캡) */
-  var headOff = shOff - 0.02, headH = shH + 0.19;
-  var headX = PX(0, headOff), headY = PY(headOff, headH);
-  var headR = Math.max(3, 0.15 * (view.fX / Math.max(0.42, zR + headOff)));
-  ctx.fillStyle = '#FFD9B8';
-  ctx.beginPath(); ctx.arc(headX, headY, headR, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#4A3326';
-  ctx.beginPath(); ctx.arc(headX, headY + headR * 0.10, headR * 0.92, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = b.color;
-  ctx.beginPath(); ctx.arc(headX, headY, headR * 1.04, Math.PI * 1.04, Math.PI * 1.96); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.18)';
-  ctx.fillRect(headX - headR * 0.8, headY - headR * 0.02, headR * 1.6, Math.max(1, headR * 0.14));
+  /* 큰 둥근 머리 + 귀여운 캡 (노에 맞춰 까닥까닥) */
+  var headOff = shOff - 0.02;
+  var headH = shH + 0.185 + 0.055 * hbN;
+  var zHead = Math.max(0.42, zR + headOff);
+  var headX = PX(0, headOff) + Math.sin(a * Math.PI * 2) * 0.035 * (view.fX / zHead);
+  var headY = PY(headOff, headH);
+  var headR = Math.max(4, 0.20 * (view.fX / zHead));
+  var OUTS = Math.max(1.8, Math.min(2.6, (view.fX / zHead) * 0.020));
+  /* 뚱뚱한 귀 (피부) */
+  if(!isBot){
+    for(var es2 = -1; es2 <= 1; es2 += 2){
+      ctx.beginPath(); ctx.arc(headX + es2 * headR * 0.94, headY + headR * 0.14, headR * 0.27, 0, Math.PI * 2);
+      ctx.fillStyle = skinC; ctx.fill();
+      ctx.lineWidth = OUTS; ctx.strokeStyle = skinLine; ctx.stroke();
+    }
+  }
+  /* 머리 베이스 */
+  ctx.beginPath(); ctx.arc(headX, headY, headR, 0, Math.PI * 2);
+  ctx.fillStyle = skinC; ctx.fill();
+  ctx.lineWidth = OUTS; ctx.strokeStyle = skinLine; ctx.stroke();
+  /* 뒤통수 머리카락 (봇은 어두운 슬레이트) */
+  ctx.beginPath(); ctx.arc(headX, headY + headR * 0.20, headR * 0.80, 0, Math.PI * 2);
+  ctx.fillStyle = isBot ? '#2B3E50' : '#4A3326'; ctx.fill();
+  /* 캡 돔 (팀 컬러) */
+  ctx.beginPath(); ctx.arc(headX, headY - headR * 0.06, headR * 1.05, Math.PI * 1.0, Math.PI * 2.0);
+  ctx.quadraticCurveTo(headX + headR * 0.9, headY + headR * 0.10, headX, headY + headR * 0.10);
+  ctx.quadraticCurveTo(headX - headR * 0.9, headY + headR * 0.10, headX - headR * 1.05, headY - headR * 0.06);
+  ctx.closePath();
+  ctx.fillStyle = b.color; ctx.fill();
+  ctx.lineWidth = OUTS; ctx.strokeStyle = NAVY2; ctx.stroke();
+  /* 캡 하이라이트 */
+  ctx.beginPath(); ctx.arc(headX - headR * 0.32, headY - headR * 0.44, headR * 0.30, Math.PI * 1.05, Math.PI * 1.62);
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = Math.max(1.5, headR * 0.12); ctx.lineCap = 'round'; ctx.stroke();
+  /* 캡 장식 — 1P 왕관·병아리 / 2P 곰귀·리본 / 3P 고양이귀 / AI 미니봇 안테나 */
+  if(isBot){
+    var anX = headX + Math.sin(now * 3 + b.seed) * headR * 0.05;
+    var anTop = headY - headR * 1.72;
+    ctx.strokeStyle = NAVY2; ctx.lineWidth = Math.max(2, OUTS); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(headX, headY - headR * 0.98); ctx.lineTo(anX, anTop); ctx.stroke();
+    ctx.beginPath(); ctx.arc(anX, anTop, headR * 0.24, 0, Math.PI * 2);
+    ctx.fillStyle = b.color; ctx.fill(); ctx.lineWidth = OUTS; ctx.strokeStyle = NAVY2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(anX - headR * 0.07, anTop - headR * 0.07, headR * 0.08, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
+    for(var bs = -1; bs <= 1; bs += 2){
+      ctx.beginPath(); ctx.arc(headX + bs * headR * 0.98, headY + headR * 0.02, headR * 0.20, 0, Math.PI * 2);
+      ctx.fillStyle = '#B9CCD9'; ctx.fill(); ctx.lineWidth = Math.max(1.5, OUTS * 0.8); ctx.strokeStyle = NAVY2; ctx.stroke();
+    }
+  } else if((b.pIdx | 0) === 0){
+    /* 1P 골드: 작은 왕관 핀 + 병아리 솜사탕 */
+    var cw = headR * 0.95, chh = headR * 0.62, cy0c = headY - headR * 0.96;
+    ctx.beginPath();
+    ctx.moveTo(headX - cw * 0.50, cy0c);
+    ctx.lineTo(headX - cw * 0.56, cy0c - chh * 0.85);
+    ctx.lineTo(headX - cw * 0.22, cy0c - chh * 0.38);
+    ctx.lineTo(headX, cy0c - chh * 1.05);
+    ctx.lineTo(headX + cw * 0.22, cy0c - chh * 0.38);
+    ctx.lineTo(headX + cw * 0.56, cy0c - chh * 0.85);
+    ctx.lineTo(headX + cw * 0.50, cy0c);
+    ctx.closePath();
+    ctx.fillStyle = '#FFE98C'; ctx.fill();
+    ctx.lineWidth = Math.max(1.8, OUTS); ctx.strokeStyle = '#8A5A00'; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(headX, cy0c - chh * 0.20, headR * 0.09, 0, Math.PI * 2);
+    ctx.fillStyle = '#FF6B6B'; ctx.fill();
+    ctx.beginPath(); ctx.arc(headX, headY - headR * 1.22, headR * 0.17, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFE98C'; ctx.fill(); ctx.lineWidth = Math.max(1.5, OUTS * 0.8); ctx.strokeStyle = '#8A5A00'; ctx.stroke();
+  } else if((b.pIdx | 0) === 1){
+    /* 2P 코랄: 곰귀 캡 + 리본 */
+    for(var be = -1; be <= 1; be += 2){
+      var exx = headX + be * headR * 0.70, eyy = headY - headR * 0.86;
+      ctx.beginPath(); ctx.arc(exx, eyy, headR * 0.34, 0, Math.PI * 2);
+      ctx.fillStyle = b.color; ctx.fill(); ctx.lineWidth = Math.max(1.8, OUTS); ctx.strokeStyle = NAVY2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(exx, eyy, headR * 0.17, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFD3CF'; ctx.fill();
+    }
+    var ry0 = headY - headR * 1.10;
+    ctx.fillStyle = '#FFD3CF'; ctx.strokeStyle = NAVY2; ctx.lineWidth = Math.max(1.5, OUTS * 0.8);
+    ctx.beginPath(); ctx.moveTo(headX, ry0); ctx.lineTo(headX - headR * 0.36, ry0 - headR * 0.20); ctx.lineTo(headX - headR * 0.36, ry0 + headR * 0.16); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(headX, ry0); ctx.lineTo(headX + headR * 0.36, ry0 - headR * 0.20); ctx.lineTo(headX + headR * 0.36, ry0 + headR * 0.16); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(headX, ry0, headR * 0.11, 0, Math.PI * 2); ctx.fillStyle = '#FF9A93'; ctx.fill(); ctx.stroke();
+  } else {
+    /* 3P 스카이: 고양이(상어) 귀 캡 */
+    for(var ce = -1; ce <= 1; ce += 2){
+      var cx0c = headX + ce * headR * 0.62, cy1c = headY - headR * 0.82;
+      ctx.beginPath();
+      ctx.moveTo(cx0c - headR * 0.28, cy1c + headR * 0.08);
+      ctx.lineTo(cx0c + ce * headR * 0.12, cy1c - headR * 0.62);
+      ctx.lineTo(cx0c + headR * 0.28, cy1c + headR * 0.02);
+      ctx.closePath();
+      ctx.fillStyle = b.color; ctx.fill(); ctx.lineWidth = Math.max(1.8, OUTS); ctx.strokeStyle = NAVY2; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx0c - headR * 0.11, cy1c - headR * 0.02);
+      ctx.lineTo(cx0c + ce * headR * 0.08, cy1c - headR * 0.36);
+      ctx.lineTo(cx0c + headR * 0.12, cy1c - headR * 0.06);
+      ctx.closePath();
+      ctx.fillStyle = '#FFD3E2'; ctx.fill();
+    }
+  }
 
   /* 8) 양팔 · 양쪽 노 */
   var handOff = shOff + lerp(0.46, -0.34, a);
@@ -2637,19 +3006,22 @@ function drawBoatPersp(ctx, b, now){
   var armSc = view.fX / armZ;
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   for(var side = -1; side <= 1; side += 2){
-    var sx0 = PX(side * 0.27, shOff - 0.02), sy0 = PY(shOff - 0.02, shH - 0.03);
+    var sx0 = PX(side * 0.32, shOff - 0.02), sy0 = PY(shOff - 0.02, shH - 0.03);
     var ex0 = PX(side * elbowOut, elbowOff), ey0 = PY(elbowOff, elbowH);
     var hx0 = PX(side * handX, handOff), hy1 = PY(handOff, handH);
-    /* 팔 (피부) */
-    ctx.strokeStyle = '#FFD9B8'; ctx.lineWidth = Math.max(2, armSc * 0.085);
+    /* 통통한 팔 — 어둡운 외곽선 → 피부 → 반팔 소매 → 둥근 손 */
+    ctx.strokeStyle = skinLine; ctx.lineWidth = Math.max(2.4, armSc * 0.125);
     ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(ex0, ey0); ctx.lineTo(hx0, hy1); ctx.stroke();
-    ctx.strokeStyle = 'rgba(0,0,0,.14)'; ctx.lineWidth = Math.max(1, armSc * 0.018);
-    ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(ex0, ey0); ctx.stroke();
-    /* 소매 */
-    ctx.strokeStyle = b.jersey || b.color; ctx.lineWidth = Math.max(2.5, armSc * 0.11);
-    ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(lerp(sx0, ex0, 0.42), lerp(sy0, ey0, 0.42)); ctx.stroke();
-    /* 손 */
-    ctx.fillStyle = '#FFD9B8'; ctx.beginPath(); ctx.arc(hx0, hy1, Math.max(1.5, armSc * 0.06), 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = skinC; ctx.lineWidth = Math.max(1.8, armSc * 0.09);
+    ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(ex0, ey0); ctx.lineTo(hx0, hy1); ctx.stroke();
+    /* 소매 (반팔) */
+    ctx.strokeStyle = NAVY2; ctx.lineWidth = Math.max(3, armSc * 0.135);
+    ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(lerp(sx0, ex0, 0.40), lerp(sy0, ey0, 0.40)); ctx.stroke();
+    ctx.strokeStyle = b.jersey || b.color; ctx.lineWidth = Math.max(2.2, armSc * 0.105);
+    ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(lerp(sx0, ex0, 0.40), lerp(sy0, ey0, 0.40)); ctx.stroke();
+    /* 손 (둥근 미니 손) */
+    ctx.beginPath(); ctx.arc(hx0, hy1, Math.max(1.8, armSc * 0.065), 0, Math.PI * 2);
+    ctx.fillStyle = skinC; ctx.fill(); ctx.lineWidth = Math.max(1.5, armSc * 0.018); ctx.strokeStyle = skinLine; ctx.stroke();
     /* 노: 손 → 오어락 → 블레이드 */
     var bladeOff = 0.05 + lerp(0.95, -1.15, a);
     var bladeX = side * (1.30 + 0.12 * Math.sin(a * Math.PI));
@@ -2785,7 +3157,7 @@ function computeCam(dt){
   dt = dt || 0.016;
   var n = clamp(state.mode | 0, 1, 3);
   var zBase = view.zBase;
-  if(state.phase === 'menu' || state.phase === 'countdown'){
+  if(state.phase === 'menu' || state.phase === 'countdown' || state.phase === 'ready'){
     view.camDist = -zBase; view._camInit = true;
     return;
   }
@@ -2967,10 +3339,14 @@ function syncModeUI(){
   var active = (state.phase === 'countdown' || state.phase === 'racing');
   var multi = state.mode > 1;
   els.app.classList.toggle('multi', multi);
+  els.app.classList.toggle('mode-1', state.mode === 1);
+  els.app.classList.toggle('mode-2', state.mode === 2);
+  els.app.classList.toggle('mode-3', state.mode === 3);
   els.pullRow.hidden = !(touch && active);
   els.pip.hidden = !(Camera.ready && !touch && active);
   els.pip.classList.toggle('multi', multi);
-  els.camStage.hidden = !(Camera.ready && !touch && active && multi && state.phase === 'countdown');
+  els.camStage.hidden = !(Camera.ready && !touch && ((state.phase === 'ready') || (active && multi && state.phase === 'countdown')));
+  els.camStage.classList.toggle('ready', state.phase === 'ready');
   els.hudMain.hidden = state.mode !== 1;
   els.hudMulti.hidden = state.mode === 1;
   els.gauge.hidden = !(active && state.mode === 1);
@@ -3064,6 +3440,7 @@ function beginCountdown(){
   clearTimeout(onCountdownStep._t);
   clearTimeout(showResult._t);
   els.startOverlay.hidden = true; els.resultOverlay.hidden = true; els.loadOverlay.hidden = true;
+  els.readyOverlay.hidden = true;
   els.countdownOverlay.hidden = true;
   prepareRace();
   state.phase = 'countdown';
@@ -3080,7 +3457,78 @@ function beginCountdown(){
   syncModeUI();
   Sfx.unlock();
   Sfx.ambientOn();
+  Sfx.bgmStart();          /* 게임 준비! → 카운트다운과 함께 경쾌한 BGM 루프 시작 */
   updateHudDom(realSec());
+}
+
+/* ---------- 준비 대기(Ready) 단계 — 시작 버튼을 눌러도 바로 카운트다운하지 않는다 ---------- */
+var readyStatusCache = [];
+function readyControlsText(){
+  var m = state.mode;
+  if(state.inputMode === 'camera'){
+    return m === 1 ? '📷 상반신이 화면에 보이게 1~2m 앞에 서 주세요 · 준비되면 아래 🚀 버튼!'
+      : m === 2 ? '📷 두 명이 점선 좌/우 구역에 나란히 서 주세요 · 준비되면 아래 🚀 버튼!'
+      : '📷 세 명이 점선 좌/중/우 구역에 나란히 서 주세요 · 준비되면 아래 🚀 버튼!';
+  }
+  return m === 1 ? '🎮 조작법 · SPACE / ← · → (또는 ‘당기기!’ 버튼) · 0.8~1.6초 리듬으로!'
+    : m === 2 ? '🎮 조작법 · 1P A / D · 2P ← / → (또는 화면 버튼 2개)'
+    : '🎮 조작법 · 1P Q/W · 2P G/H · 3P ←/→ (또는 화면 버튼 3개)';
+}
+function buildReadyStatus(){
+  var n = clamp(state.mode | 0, 1, 3);
+  var html = '';
+  for(var i = 0; i < n; i++){
+    var pl = PLAYERS[i];
+    html += '<span class="rs-chip" data-slot="' + i + '" style="--c:' + pl.color + '"><i class="rs-dot"></i>' + pl.key + ' <b class="rs-txt">대기</b></span>';
+  }
+  els.readyStatus.innerHTML = html;
+  readyStatusCache = [];
+}
+function updateReadyUI(){
+  if(state.phase !== 'ready') return;
+  if(state.inputMode !== 'camera') return;
+  var chips = els.readyStatus.querySelectorAll('.rs-chip');
+  for(var i = 0; i < chips.length; i++){
+    var on = slotFresh(i);
+    if(readyStatusCache[i] !== on){
+      readyStatusCache[i] = on;
+      chips[i].classList.toggle('on', on);
+      var t = chips[i].querySelector('.rs-txt'); if(t) t.textContent = on ? '인식됨' : '대기';
+    }
+  }
+  if(els.stageCap){
+    var m = state.mode;
+    var cap = m === 1 ? '상반신이 화면에 보이게 1~2m 앞 · 초록 점 = 인식됨'
+      : m === 2 ? '점선 좌/우 구역에 두 명 나란히 · 초록 점 = 인식됨'
+      : '점선 좌/중/우 구역에 세 명 나란히 · 초록 점 = 인식됨';
+    if(els.stageCap.textContent !== cap) els.stageCap.textContent = cap;
+  }
+}
+function enterReady(){
+  clearTimeout(onCountdownStep._t);
+  clearTimeout(showResult._t);
+  els.startOverlay.hidden = true; els.resultOverlay.hidden = true; els.loadOverlay.hidden = true;
+  els.countdownOverlay.hidden = true;
+  prepareRace();
+  state.phase = 'ready';
+  els.hud.hidden = true;
+  els.gauge.hidden = true;
+  els.camStage.hidden = true;
+  els.readyOverlay.hidden = false;
+  var cam = state.inputMode === 'camera';
+  els.readyBadge.textContent = cam ? '📷 카메라 준비 · 출발선 대기 중' : '🚣 출발선 대기 중 · 보트 정지';
+  els.readyControls.textContent = readyControlsText();
+  els.readyStatus.hidden = !cam;
+  if(cam) buildReadyStatus();
+  motionResetForCamera();
+  syncModeUI();
+  updateReadyUI();
+  Sfx.unlock();
+  Sfx.ambientOn();
+}
+function startFromReady(){
+  if(state.phase !== 'ready') return;
+  beginCountdown();
 }
 function motionResetForCamera(){
   for(var i = 0; i < 3; i++){
@@ -3096,6 +3544,7 @@ function goMenu(){
   els.startOverlay.hidden = false;
   els.loadOverlay.hidden = true;
   els.countdownOverlay.hidden = true;
+  els.readyOverlay.hidden = true;
   els.hud.hidden = true;
   els.gauge.hidden = true;
   els.camStage.hidden = true;
@@ -3126,7 +3575,7 @@ function beginWithInput(mode){
   if(mode === 'touch'){
     state.inputMode = 'touch';
     syncModeUI();
-    beginCountdown();
+    enterReady();
     return Promise.resolve();
   }
   var my = ++loadSeq;
@@ -3136,15 +3585,15 @@ function beginWithInput(mode){
   return Camera.start(setLoadText).then(function(){
     if(my !== loadSeq) return;
     hideLoad();
-    beginCountdown();
+    enterReady();
   }, function(err){
     if(my !== loadSeq) return;
     hideLoad();
     state.inputMode = 'touch';
     Camera.stop();
     syncModeUI();
-    beginCountdown();
-    showBanner('📷 ' + reasonText(err) + ' 체험 모드로 시작해요 — ' + touchHintText(), 7000);
+    enterReady();
+    showBanner('📷 ' + reasonText(err) + ' 체험 모드로 준비할게요 — ' + touchHintText(), 7000);
   });
 }
 
@@ -3172,8 +3621,6 @@ function showBanner(msg, ms){
 /* ---------- 사운드/전체화면 UI ---------- */
 function updateSoundUI(){
   var m = Sfx.isMuted();
-  var ico = els.soundBtn.querySelector('.snd-ico');
-  if(ico) ico.textContent = m ? '🔇' : '🔊';
   els.soundBtn.setAttribute('aria-label', m ? '소리 켜기' : '소리 끄기');
   els.soundBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
   els.soundBtn.classList.toggle('off', m);
@@ -3181,9 +3628,7 @@ function updateSoundUI(){
 }
 function updateFsUI(){
   var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
-  var ico = els.fsBtn.querySelector('.fs-ico');
   var lbl = els.fsBtn.querySelector('.fs-lbl');
-  if(ico) ico.textContent = on ? '🗗' : '⛶';
   if(lbl) lbl.textContent = on ? '나가기' : '전체화면';
   els.fsBtn.setAttribute('aria-label', on ? '전체화면 끄기' : '전체화면 켜기');
   els.fsBtn.classList.toggle('on', on);
@@ -3294,8 +3739,8 @@ els.loadTouchBtn.addEventListener('click', function(){
   hideLoad();
   state.inputMode = 'touch';
   syncModeUI();
-  beginCountdown();
-  showBanner('🎮 체험 모드로 시작! ' + touchHintText(), 5000);
+  enterReady();
+  showBanner('🎮 체험 모드로 준비했어요! 자세를 맞추고 🚀 게임 준비! 버튼을 눌러 주세요', 5000);
 });
 els.loadCancelBtn.addEventListener('click', function(){
   Sfx.ui();
@@ -3308,9 +3753,19 @@ els.againBtn.addEventListener('click', function(){
   Sfx.unlock(); Sfx.ui();
   els.resultOverlay.hidden = true;
   if(state.inputMode === 'camera' && !Camera.ready){ beginWithInput('camera'); }
-  else { beginCountdown(); }
+  else { enterReady(); }
 });
 els.changeBtn.addEventListener('click', function(){ Sfx.ui(); goMenu(); });
+els.readyGoBtn.addEventListener('click', function(){
+  if(state.phase !== 'ready') return;
+  Sfx.unlock(); Sfx.ui();
+  startFromReady();
+});
+els.readyBackBtn.addEventListener('click', function(){
+  if(state.phase !== 'ready') return;
+  Sfx.ui();
+  goMenu();
+});
 els.copyBtn.addEventListener('click', function(){ Sfx.unlock(); Sfx.ui(); copyResult(); });
 els.soundBtn.addEventListener('click', function(){
   var m = !Sfx.isMuted();
@@ -3377,6 +3832,15 @@ function keyActionFor(code){
   return { p:a.p, src: a.src || 'alt', dir: a.dir || null };
 }
 window.addEventListener('keydown', function(e){
+  if(state.phase === 'ready'){
+    if(e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter'){
+      e.preventDefault();
+      if(!e.repeat){ Sfx.unlock(); startFromReady(); }
+    } else if(e.code === 'Escape'){
+      e.preventDefault(); goMenu();
+    }
+    return;
+  }
   var act = keyActionFor(e.code);
   if(!act) return;
   if(state.phase === 'racing' || state.phase === 'countdown'){
@@ -3402,6 +3866,7 @@ function frame(nowMs){
   state.shake *= Math.exp(-dt * 9);
   state.zoomPulse *= Math.exp(-dt * 6);
   if(state.phase !== 'menu') updateHudDom(now);
+  if(state.phase === 'ready') updateReadyUI();
   render(now);
 }
 
@@ -3436,7 +3901,7 @@ init();
 /* 검증·디버그용 핸들 (Playwright 테스트에서 사용) */
 window.__MR__ = {
   state: state, view: view, CFG: CFG, Motion: Motion, motions: motions, PLAYERS: PLAYERS, Camera: Camera, Sfx: Sfx,
-  beginWithInput: beginWithInput, beginCountdown: beginCountdown, goMenu: goMenu,
+  beginWithInput: beginWithInput, beginCountdown: beginCountdown, enterReady: enterReady, startFromReady: startFromReady, goMenu: goMenu,
   touchStroke: touchStroke, applyStroke: applyStroke, measurePose: Motion.measure,
   prepareRace: prepareRace, render: render, resize: resize,
   processPoses: processPoses, mapPosesToSlots: mapPosesToSlots, slotFresh: slotFresh,
