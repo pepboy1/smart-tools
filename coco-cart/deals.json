@@ -2,7 +2,7 @@
  "as_of": "2026-12-26",
  "title": "코코·트레이더스 이번 주 할인",
  "period_note": "2026.12.21~12.27 넷째 주 행사 중심 · 일부 상품은 2027.1.3~1.17까지",
- "notice": "가격은 2026.12.26 확인 기준이며 매장·지점·재고에 따라 달라질 수 있어요. 코스트코는 12/27(일) 다수 지점 의무휴업, 트레이더스 삼성카드 할인은 12/27(일)·트레PICK은 2027.1.3(일)까지예요. 트레이더스 가격은 수원점 기준·의정부점 제외, 삼성카드 결제 시 적용돼요.",
+ "notice": "가격은 2026.12.26 확인 기준이며 매장·지점·재고에 따라 달라질 수 있어요. 코스트코는 12/27(일) 다수 지점 의무휴업, 트레이더스 삼성카드 할인은 12/27(일)·트레PICK은 2027.1.3(일)까지예요. 트레이더스 가격은 수원점 기준·의정부점 제외, 삼성카드 결제 시 적용돼요. 지금은 이번 주 행사 상품만 표시 중이고, 행사하지 않는 상시 상품은 넣지 않았어요.",
  "categories": [
   {
    "id": "fresh",
@@ -213,7 +213,11 @@
    "source_date": null,
    "checked_date": "2026-12-26",
    "discount": 3800,
-   "pct": 20
+   "pct": 20,
+   "origin": "이탈리아",
+   "ingredients": "정제수, 포도당시럽, 탈지분유, 마스카포네치즈 7.65%, 코코넛오일, 스폰지케이크(밀가루·계란·설탕), 난황, 마르살라와인 등",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Foods/Frozen-Foods/Instant-FoodDumplingTraditional-PancakesCheese/Emmi-Italian-Tiramisu-Cups-85g-x-6/p/693447"
   },
   {
    "id": "cc10",
@@ -233,7 +237,11 @@
    "source_date": null,
    "checked_date": "2026-12-26",
    "discount": 4500,
-   "pct": 24
+   "pct": 24,
+   "origin": "이탈리아",
+   "ingredients": "우유, 가공유크림(유크림, 변성전분, 유화제, 카라기난, 셀룰로스검, 로커스트콩검), 정제소금, 렌넷, 발효균, 충진수(정제수·정제소금)",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Foods/Frozen-Foods/Instant-FoodDumplingTraditional-PancakesCheese/Frozen-Euro-Pomella-Burrata-Cheese-100g-x-8ea/p/644167"
   },
   {
    "id": "cc11",
@@ -253,7 +261,10 @@
    "source_date": null,
    "checked_date": "2026-12-26",
    "discount": 3800,
-   "pct": 30
+   "pct": 30,
+   "origin": "호주",
+   "info_source": "판매처 상품정보(톡딜 코스트코 냉장 필라델피아 크림치즈 190g×3)",
+   "info_url": "https://store.kakao.com/happymart2/products/423534426"
   },
   {
    "id": "cc12",
@@ -273,7 +284,10 @@
    "source_date": null,
    "checked_date": "2026-12-26",
    "discount": 3000,
-   "pct": 17
+   "pct": 17,
+   "origin": "미국",
+   "info_source": "코코메이트 매장 할인 목록 상품명 원산지 표기",
+   "info_url": "https://web.coco-mate.com/deals/weekly"
   },
   {
    "id": "cc13",
@@ -293,7 +307,11 @@
    "source_date": null,
    "checked_date": "2026-12-26",
    "discount": 3500,
-   "pct": 19
+   "pct": 19,
+   "origin": "국내산",
+   "ingredients": "닭 안심(포장육·비살균제품, ㈜하림, 동물복지 인증)",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Foods/Fresh-Foods/MeatEggs/Harim-Welfare-Chicken-Tenderloin-18kg/p/692415"
   },
   {
    "id": "cc14",
@@ -313,7 +331,11 @@
    "source_date": null,
    "checked_date": "2026-12-26",
    "discount": 5000,
-   "pct": 13
+   "pct": 13,
+   "origin": "미국(등갈비)",
+   "ingredients": "돼지고기(등갈비/미국산) 72.336%, HMR 시그니처 바비큐소스, 스파이시립 마리네이드 23.981% 등",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Foods/Frozen-Foods/Instant-FoodDumplingTraditional-PancakesCheese/Ashley-Barbecue-Pork-Ribs-800gx2-50gx2/p/669358"
   },
   {
    "id": "cc15",
@@ -333,7 +355,11 @@
    "source_date": null,
    "checked_date": "2026-12-26",
    "discount": 3000,
-   "pct": 12
+   "pct": 12,
+   "origin": "태국",
+   "ingredients": "흰다리새우 99.75%(태국산), 정제소금",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰) (온라인몰 680g×2 구성 기준)",
+   "info_url": "https://www.costco.co.kr/KS-Grocery/Kirkland-Signature-RawShrimp-11-15-680g-x-2-Tail-On/p/667524"
   },
   {
    "id": "cc16",
@@ -353,7 +379,11 @@
    "source_date": null,
    "checked_date": "2026-12-26",
    "discount": 2000,
-   "pct": 8
+   "pct": 8,
+   "origin": "태국",
+   "ingredients": "흰다리새우 99.75%(태국산), 소금",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰) (온라인몰 908g×2 구성 기준)",
+   "info_url": "https://www.costco.co.kr/Foods/Frozen-Foods/Frozen-Seafood/Kirkland-Signature-CookShrimp-50-70-908gx2-Tail-Off/p/639423"
   },
   {
    "id": "cc17",
@@ -373,7 +403,10 @@
    "source_date": "2026-12-24",
    "checked_date": "2026-12-26",
    "discount": 2000,
-   "pct": 15
+   "pct": 15,
+   "origin": "국산(쌀 57.02%), 수입산(새우 11.94%)",
+   "info_source": "에누리 가격비교 상품정보(한우물 새우 볶음밥 300g×7)",
+   "info_url": "https://price.enuri.com/catalog/71793506"
   },
   {
    "id": "cc18",
@@ -413,7 +446,11 @@
    "source_date": "2026-12-24",
    "checked_date": "2026-12-26",
    "discount": 2000,
-   "pct": 13
+   "pct": 13,
+   "origin": "돼지고기 외국산(미국·스페인·네덜란드 등), 닭고기 국산",
+   "ingredients": "돼지고기(지방 일부 사용/외국산) 정제수, 기타가공품[밀가루(밀: 미국산·호주산), 쇼트닝(팜유: 말레이시아산), 옥수수전분], 닭고기(국산) 등",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Foods/Frozen-Foods/Instant-FoodDumplingTraditional-PancakesCheese/CJ-Mini-Pork-Cutlet-14kg-X-3/p/674444"
   },
   {
    "id": "cc20",
@@ -473,7 +510,11 @@
    "source_date": "2026-12-24",
    "checked_date": "2026-12-26",
    "discount": 2000,
-   "pct": 13
+   "pct": 13,
+   "origin": "칠레",
+   "ingredients": "라즈베리 36%, 블루베리 34%, 블랙베리 30%",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Food/Kirkland-Signature-Threeberry-Blend-181kg-x-240ea/p/645163"
   },
   {
    "id": "cc23",
@@ -513,7 +554,11 @@
    "source_date": "2026-12-21",
    "checked_date": "2026-12-26",
    "discount": 6000,
-   "pct": 25
+   "pct": 25,
+   "origin": "미국(제조 P&G)",
+   "ingredients": "주요물질: 정제수, 양이온계 계면활성제(디메틸 비스[2-[(1-옥소옥타데실)옥시]에틸]염화암모늄) / 알레르기반응물질: 시트로넬롤, 벤질살리실레이트 등",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/HomeKitchen/Cleaning-Products/Laundry-Detergent/Downy-AF-Fabric-Softener-503L/p/649272"
   },
   {
    "id": "cc25",
@@ -553,7 +598,11 @@
    "source_date": "2026-12-21",
    "checked_date": "2026-12-26",
    "discount": 5500,
-   "pct": 24
+   "pct": 24,
+   "origin": "대한민국(유한킴벌리)",
+   "ingredients": "천연펄프 100%, 3겹, 형광증백제 무첨가",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰) (온라인몰 160매×12롤×2팩 구성 기준)",
+   "info_url": "https://www.costco.co.kr/BeautyHouseholdPersonal-Care/BathFacial-Tissue/Paper-Towels/Kleenex-Kitchen-Towel-160ct-x-12roll-x-2/p/601018"
   },
   {
    "id": "cc27",
@@ -693,7 +742,11 @@
    "source_date": "2026-12-21",
    "checked_date": "2026-12-26",
    "discount": 5500,
-   "pct": 31
+   "pct": 31,
+   "origin": "중국",
+   "ingredients": "주요소재: 폴리아미드(나일론) 섬유, 이산화티타늄, 밀납 1.32%, 아라비아검, 민트향 2.20% 등",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/BeautyHouseholdPersonal-Care/BathBodyOral-Care/Oral-Care/Oral-B-Glide-Floss-40m-x-8/p/690136"
   },
   {
    "id": "cc34",
@@ -733,7 +786,11 @@
    "source_date": "2026-12-21",
    "checked_date": "2026-12-26",
    "discount": 5200,
-   "pct": 20
+   "pct": 20,
+   "origin": "미국(제조원 Schwabe North America)",
+   "ingredients": "비타민C, 판토텐산칼슘, 피리독신염산염, 비타민B1질산염, 니코틴산아미드, 푸마르산제일철, 비타민B2, 비타민B12, 산화아연, 비오틴, 엽산, 아연·마그네슘 등 + 과일·야채·버섯·그린푸드 분말",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/HealthSupplement/VitaminMineral/Multi-Vitamin/Alive-Once-Daily-Multi-Vitamin-1706mg-x-100-ct/p/502986"
   },
   {
    "id": "cc36",
@@ -793,7 +850,11 @@
    "source_date": "2026-12-21",
    "checked_date": "2026-12-26",
    "discount": 4500,
-   "pct": 20
+   "pct": 20,
+   "origin": "커피원두 에티오피아 50%·브라질 50% (농축액 브라질산·콜롬비아산)",
+   "ingredients": "콘트라베이스 원두커피추출액(커피원두: 에티오피아 50%, 브라질 50%), 커피추출농축액(브라질산·콜롬비아산), 정제수, 커피고형분 1.0%",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Foods/CoffeeTeaDrink/Instant-Coffee/Cantata-Contrabass-Cold-Brew-Coffee-400ml-x-24/p/671088"
   },
   {
    "id": "cc39",
@@ -813,7 +874,11 @@
    "source_date": "2026-12-24",
    "checked_date": "2026-12-26",
    "discount": 4000,
-   "pct": 20
+   "pct": 20,
+   "origin": "원재료별 상이 — 밀(호주산), 팜유(말레이시아산), 감자전분(독일·덴마크·프랑스 등)",
+   "ingredients": "면: 소맥분(밀: 호주산), 팜유(말레이시아산), 감자전분, 변성전분, 정제소금 등 / 스프: 정제수, 삼양간장본, 정백당 등",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Foods/Processed-Food/PastaNoodles/Samyang-Carbo-Buldak-Ramyun-Pouch-130g-x-16/p/690708"
   },
   {
    "id": "cc40",
@@ -833,7 +898,11 @@
    "source_date": "2026-12-24",
    "checked_date": "2026-12-26",
    "discount": 1500,
-   "pct": 11
+   "pct": 11,
+   "origin": "원재료별 상이 — 밀(미국산·호주산), 감자전분(덴마크산), 팜유(말레이시아산)",
+   "ingredients": "면: 소맥분(밀: 미국산, 호주산), 감자전분(덴마크산), 팜유(말레이시아산), 쌀가루 등 / 스프류: 정제소금, 설탕, 볶음된장분말, 사골우거지베이스 등",
+   "info_source": "코스트코 코리아 공식 상품정보(온라인몰)",
+   "info_url": "https://www.costco.co.kr/Foods/Processed-Food/PastaNoodles/Nongshim-Ansung-ramyun-125g-x-20/p/612001"
   },
   {
    "id": "cc41",
@@ -911,7 +980,10 @@
    "source_url": "https://saledoctor.co.kr/blog/2026/12/21/traders-sale-2026-12-week4/",
    "source_date": "2026-12-21",
    "checked_date": "2026-12-26",
-   "discount": 4000
+   "discount": 4000,
+   "origin": "칠레",
+   "info_source": "이마트 트레이더스 공식 전단(삼성카드 할인상품)",
+   "info_url": "https://eapp.emart.com/tradersclub/flyerImgView.do"
   },
   {
    "id": "tr02",
@@ -930,7 +1002,10 @@
    "source_url": "https://saledoctor.co.kr/blog/2026/12/21/traders-sale-2026-12-week4/",
    "source_date": "2026-12-21",
    "checked_date": "2026-12-26",
-   "discount": 6000
+   "discount": 6000,
+   "origin": "미국",
+   "info_source": "이마트 트레이더스 공식 전단(삼성카드 할인상품)",
+   "info_url": "https://eapp.emart.com/tradersclub/flyerImgView.do"
   },
   {
    "id": "tr03",
@@ -1169,7 +1244,10 @@
    "source_date": "2026-12-21",
    "checked_date": "2026-12-26",
    "discount": 2000,
-   "pct": 6
+   "pct": 6,
+   "origin": "영국",
+   "info_source": "이마트 트레이더스 공식 전단(삼성카드 할인상품)",
+   "info_url": "https://eapp.emart.com/tradersclub/flyerImgView.do"
   },
   {
    "id": "tr15",
