@@ -58,12 +58,13 @@
     font-size:clamp(12.5px,1.15vw,15.5px);font-weight:900;letter-spacing:-.01em;white-space:nowrap;line-height:1;}
   .snd-btn .snd-ico,.fs-btn .fs-ico{display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;}
   .snd-btn .snd-ico svg,.fs-btn .fs-ico svg{display:block;width:1em;height:1em;}
-  .snd-btn .ico-mute{display:none;}
-  .snd-btn.off .ico-on{display:none;}
-  .snd-btn.off .ico-mute{display:block;}
-  .fs-btn .fs-exit{display:none;}
-  .fs-btn.on .fs-enter{display:none;}
-  .fs-btn.on .fs-exit{display:block;}
+  /* SVG 2종 겹침 방지: 요소 선택자까지 포함해 특이도를 올리고 토글은 !important로 고정 */
+  .snd-btn .snd-ico svg.ico-mute{display:none !important;}
+  .snd-btn.off .snd-ico svg.ico-on{display:none !important;}
+  .snd-btn.off .snd-ico svg.ico-mute{display:block !important;}
+  .fs-btn .fs-ico svg.fs-exit{display:none !important;}
+  .fs-btn.on .fs-ico svg.fs-enter{display:none !important;}
+  .fs-btn.on .fs-ico svg.fs-exit{display:block !important;}
   .snd-btn{border:1.5px solid rgba(255,255,255,.3);background:rgba(6,26,41,.68);color:#fff;}
   .snd-btn.on{background:linear-gradient(180deg, rgba(255,210,63,.30), rgba(255,180,31,.14));border-color:rgba(255,210,63,.8);color:#FFE68A;box-shadow:0 6px 18px -8px rgba(255,180,31,.6);}
   .snd-btn.off{color:#A9C0CE;background:rgba(6,26,41,.5);border-color:rgba(255,255,255,.18);}
@@ -129,11 +130,12 @@
   .hm-dist i{font-style:normal;font-size:clamp(9.5px,1vw,13px);font-weight:700;color:var(--quiet);}
   .hm-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:clamp(9.5px,.95vw,12px);font-weight:700;color:var(--quiet);white-space:nowrap;}
   .hm-meta b{color:#fff;font-variant-numeric:tabular-nums;}
-  .pip.multi{width:clamp(180px,24vw,340px);border-color:rgba(255,255,255,.6);}
-  .cam-stage{position:absolute;z-index:44;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,calc((100vh - 110px) * 4 / 3));aspect-ratio:4/3;border-radius:20px;overflow:hidden;
-    border:2px solid rgba(255,255,255,.55);box-shadow:0 24px 60px rgba(0,0,0,.55);background:#06121c;}
+  .pip.multi{width:clamp(120px,12vw,180px);border-color:rgba(255,255,255,.6);}
+  /* 준비 대기(Ready) 카드 안 컴팩트 카메라 프리뷰 — 화면 중앙을 덮지 않는다 */
+  .cam-stage{position:relative;flex:0 0 auto;width:clamp(150px,16vw,210px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+    border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 26px rgba(0,0,0,.45);background:#06121c;}
   .cam-stage canvas{width:100%;height:100%;display:block;}
-  .stage-cap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:clamp(11px,1.1vw,14px);font-weight:800;padding:4px 12px;border-radius:99px;white-space:nowrap;}
+  .stage-cap{display:none;}
   .res-board{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);}
   .rb-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 10px;padding:7px 9px 8px;border-radius:12px;background:rgba(255,255,255,.05);}
   .rb-row.win{background:linear-gradient(90deg, rgba(255,210,63,.20), rgba(255,210,63,.05));border:1px solid rgba(255,210,63,.45);}
@@ -235,17 +237,26 @@
   .pullBtn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
 
   /* ---------- PIP camera ---------- */
-  .pip{position:absolute;z-index:34;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:clamp(126px,18vw,236px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;
-    border:2px solid rgba(255,255,255,.4);box-shadow:0 12px 30px rgba(0,0,0,.4);background:#06121c;}
+  .pip{position:fixed;z-index:34;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:clamp(110px,11vw,168px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+    border:2px solid rgba(255,255,255,.42);box-shadow:0 10px 24px rgba(0,0,0,.4);background:rgba(6,18,28,.7);opacity:.94;}
   .pip.left{right:auto;left:12px;}
   .pip canvas{width:100%;height:100%;display:block;}
   .pip-tag{position:absolute;left:6px;bottom:5px;font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,.5);padding:2px 6px;border-radius:99px;white-space:nowrap;}
-  .pip-toggle{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.5);color:#fff;
+  .pip-toggle,.pip-hide{position:absolute;top:6px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.55);color:#fff;
     font-size:13px;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;}
-  .pip-toggle:active{transform:scale(.93);}
+  .pip-toggle{left:6px;}
+  .pip-hide{right:6px;font-size:15px;}
+  .pip-toggle:active,.pip-hide:active{transform:scale(.93);}
+  .pip-show{position:fixed;z-index:34;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 13px;border-radius:99px;
+    border:1.5px solid rgba(255,255,255,.45);background:rgba(5,22,35,.68);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;line-height:1;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+  .pip-left .pip-show{left:12px;right:auto;}
+  .pip-show:active{transform:scale(.95);}
   @media (max-width:799px){
-    .pip{bottom:calc(78px + env(safe-area-inset-bottom));width:126px;right:10px;}
+    .pip,.pip.multi{bottom:calc(78px + env(safe-area-inset-bottom));width:112px;right:10px;}
     .pip.left{left:10px;right:auto;}
+    .pip-show{bottom:calc(78px + env(safe-area-inset-bottom));right:10px;}
+    .pip-left .pip-show{left:10px;right:auto;}
     .pip-tag{display:none;}
   }
 
@@ -390,6 +401,10 @@
   .banner{position:absolute;z-index:70;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);width:min(94vw,720px);
     background:rgba(26,16,2,.94);border:1.5px solid rgba(255,196,46,.7);color:#FFE9B0;border-radius:14px;padding:10px 14px;font-size:clamp(12.5px,1.25vw,15px);
     font-weight:800;line-height:1.45;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5);}
+  .banner b{color:#fff;}
+  .banner .bn-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+  .banner .bn-act{border:none;border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#FFE27A,#FFC42E);color:#2A1A00;}
+  .banner .bn-act:active{transform:scale(.96);}
   .toast{position:absolute;z-index:80;left:50%;bottom:60px;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;
     background:rgba(4,18,28,.95);border:1px solid var(--line2);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:800;white-space:nowrap;}
   .toast.show{opacity:1;transform:translate(-50%,0);}
@@ -432,11 +447,11 @@
   /* ---------- 준비 대기(Ready) 화면 ---------- */
   .ready-layer{position:absolute;inset:0;z-index:46;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
     padding:calc(44px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));}
-  .ready-panel{pointer-events:auto;width:min(100%,640px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 16px;border-radius:24px;
+  .ready-panel{pointer-events:auto;width:min(100%,860px);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:12px 16px;border-radius:24px;
     background:rgba(4,20,34,.84);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
-  .ready-info{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;}
-  .ready-head{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+  .ready-info{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;}
+  .ready-head{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap;}
   .ready-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:rgba(91,200,255,.16);border:1px solid rgba(145,220,255,.55);
     color:#D9F4FF;font-size:clamp(12px,1.2vw,14px);font-weight:800;white-space:nowrap;}
   .ready-status{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;}
@@ -446,8 +461,8 @@
   .rs-chip.on .rs-dot{background:#4CD97B;box-shadow:0 0 8px rgba(76,217,123,.85);}
   .rs-chip.on{border-color:rgba(76,217,123,.6);border-left-color:var(--c,#FFC42E);}
   .rs-chip b{font-weight:900;}
-  .ready-controls{font-size:clamp(12.5px,1.35vw,16px);font-weight:800;color:#FFE68A;text-align:center;line-height:1.4;}
-  .ready-actions{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;flex-wrap:wrap;}
+  .ready-controls{font-size:clamp(12.5px,1.35vw,16px);font-weight:800;color:#FFE68A;text-align:left;line-height:1.4;}
+  .ready-actions{display:flex;align-items:center;justify-content:center;gap:10px;width:auto;flex-wrap:nowrap;flex:0 0 auto;}
   .ready-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:12px 28px;border-radius:999px;border:none;cursor:pointer;
     background:radial-gradient(circle at 30% 24%, #FFF6BD 0%, #FFD23F 42%, #FFB81F 72%, #E78600 100%);color:#2A1A00;
     box-shadow:0 14px 34px -8px rgba(255,170,0,.8), inset 0 -4px 0 rgba(0,0,0,.14), 0 0 0 5px rgba(255,255,255,.16);animation:readyPulse 1.6s ease-in-out infinite;}
@@ -459,9 +474,15 @@
   .ready-back{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.08);color:var(--quiet);font-size:clamp(12px,1.15vw,14px);font-weight:800;cursor:pointer;}
   .ready-back:active{transform:scale(.96);}
   @keyframes readyPulse{0%,100%{box-shadow:0 14px 34px -8px rgba(255,170,0,.8), inset 0 -4px 0 rgba(0,0,0,.14), 0 0 0 5px rgba(255,255,255,.16);}50%{box-shadow:0 14px 34px -8px rgba(255,170,0,.95), inset 0 -4px 0 rgba(0,0,0,.14), 0 0 0 9px rgba(255,210,63,.32);}}
-  /* 카메라 전체 프리뷰: 준비 대기 중에는 하단 패널 위로 올려 크게 보여 준다 */
-  .cam-stage.ready{top:calc(48px + env(safe-area-inset-top));transform:translateX(-50%);width:min(86vw, calc((100vh - 240px) * 4 / 3));border-radius:16px;}
-  @media (max-width:600px){ .cam-stage.ready{width:min(92vw, calc((100vh - 250px) * 4 / 3));} }
+  /* 좁은 세로 화면: Ready 카드를 세로로 쌓고 컴팩트 프리뷰를 위에 둔다 */
+  @media (max-width:600px){
+    .ready-panel{flex-direction:column;width:min(100%,520px);gap:8px;padding:10px 12px;}
+    .ready-info{align-items:center;}
+    .ready-head{justify-content:center;}
+    .ready-controls{text-align:center;}
+    .ready-actions{width:100%;justify-content:center;}
+    .cam-stage{width:min(44vw,170px);}
+  }
 
   /* ============================================================
      모바일 가로모드 (orientation: landscape + height <= 540px)
@@ -555,15 +576,21 @@
     .mode-3 .pull-row .pullBtn small{font-size:9.5px;line-height:1;opacity:.82;}
     .mode-3 .pull-row .pullBtn .pull-key{display:none;}
 
-    /* 카메라 PIP: 모서리 96px 미니 창 */
+    /* 카메라 PIP: 모서리 96px 미니 창 (+ 🙈 숨김 / 📷 보기 버튼) */
     .pip,.pip.multi{right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));width:96px;border-radius:12px;border-width:1.5px;}
     .pip.left{left:calc(8px + env(safe-area-inset-left));right:auto;}
     .pip-tag{display:none;}
-    .pip-toggle{width:22px;height:22px;right:4px;top:4px;font-size:11px;}
+    .pip-toggle,.pip-hide{width:22px;height:22px;top:3px;font-size:11px;}
+    .pip-toggle{left:3px;}
+    .pip-hide{right:3px;font-size:12px;}
+    .pip-show{right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));height:26px;padding:0 9px;font-size:11px;gap:3px;}
+    .pip-left .pip-show{left:calc(8px + env(safe-area-inset-left));right:auto;}
 
     /* 배너·토스트 위치 */
     .toast{bottom:calc(58px + env(safe-area-inset-bottom));padding:6px 12px;font-size:12px;}
     .banner{top:calc(36px + env(safe-area-inset-top));padding:6px 10px;font-size:11px;line-height:1.35;}
+    .banner .bn-acts{margin-top:5px;gap:6px;}
+    .banner .bn-act{padding:5px 9px;font-size:11px;}
 
     /* ---- 시작 화면: 스크롤 없이 한 화면, 2단 초컴팩트 ---- */
     .overlay{padding:calc(34px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));}
@@ -606,10 +633,11 @@
     .round-btn .btn-s{display:none;}
     .round-btn.primary::after{inset:-4px;}
 
-    /* 준비 대기(Ready) 가로모드 */
+    /* 준비 대기(Ready) 가로모드 — 컴팩트 프리뷰 + 상태점 + 🚀 버튼을 한 줄 카드에 */
     .ready-layer{padding:calc(36px + env(safe-area-inset-top)) 8px calc(6px + env(safe-area-inset-bottom));}
-    .ready-panel{width:min(100%,700px);flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:18px;}
-    .ready-info{align-items:flex-start;gap:3px;}
+    .ready-panel{width:min(100%,780px);flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:18px;}
+    .cam-stage{width:132px;border-radius:12px;border-width:1.5px;box-shadow:0 8px 20px rgba(0,0,0,.4);}
+    .ready-info{align-items:flex-start;gap:3px;flex:1 1 auto;}
     .ready-head{justify-content:flex-start;gap:5px;}
     .ready-badge{padding:3px 9px;font-size:10.5px;}
     .rs-chip{padding:2px 7px;font-size:10px;}
@@ -620,7 +648,6 @@
     .ready-go .rg-t{font-size:18px;}
     .ready-go .rg-s{font-size:11.5px;}
     .ready-back{min-height:40px;padding:6px 12px;font-size:11.5px;}
-    .cam-stage.ready{top:calc(40px + env(safe-area-inset-top));width:min(64vw, calc((100vh - 152px) * 4 / 3));}
   }
   /* 넓은 가로 모바일(1544×720 등): 2단 시작 화면을 화면 폭에 맞게 조금만 키움 */
   @media (orientation: landscape) and (min-width:1100px) and (max-height:760px) and (min-aspect-ratio: 19/10){
@@ -639,6 +666,10 @@
     .round-btn{--d:104px;}
     .round-btn .rb-ico{font-size:23px;}
     .round-btn .btn-t{font-size:12px;}
+    /* 넓은 가로(1544×720): PIP 120×90, Ready 프리뷰 168×126 */
+    .pip,.pip.multi{width:120px;}
+    .pip-toggle,.pip-hide{width:24px;height:24px;font-size:12px;}
+    .cam-stage{width:168px;}
   }
 </style>
 </head>
@@ -691,12 +722,9 @@
     <canvas id="pipCanvas" width="320" height="240" aria-label="내 카메라 미리보기(거울 모드)와 관절 스켈레톤"></canvas>
     <span class="pip-tag" id="pipTag">내 카메라 · 기기 안에서만 처리</span>
     <button type="button" class="pip-toggle" id="pipToggle" aria-label="카메라 창 위치 옮기기" title="카메라 창 위치 옮기기">⇄</button>
+    <button type="button" class="pip-hide" id="pipHide" aria-label="카메라 미리보기 숨기기(인식은 계속)" title="카메라 숨김 · 인식은 계속">🙈</button>
   </div>
-
-  <div class="cam-stage" id="camStage" hidden aria-label="전체 카메라 프리뷰 자리 안내">
-    <canvas id="stageCanvas" width="640" height="480"></canvas>
-    <span class="stage-cap" id="stageCap">점선 구역 안에 나란히 서 주세요 · 초록 점 = 인식됨</span>
-  </div>
+  <button type="button" class="pip-show" id="pipShow" hidden aria-label="카메라 미리보기 보기" title="카메라 미리보기 보기">📷 보기</button>
 
   <div class="pull-row" id="pullRow" hidden>
     <button type="button" id="pullBtn" class="pullBtn" data-player="0" aria-label="당기기 버튼">
@@ -712,6 +740,10 @@
   <!-- 준비 대기(Ready) — 시작 버튼을 눌러도 바로 카운트다운하지 않고 자세·조작법을 맞출 시간을 준다 -->
   <section id="readyOverlay" class="ready-layer" hidden aria-label="게임 준비 대기 화면">
     <div class="ready-panel">
+      <div class="cam-stage" id="camStage" hidden aria-label="카메라 프리뷰 자리 안내">
+        <canvas id="stageCanvas" width="320" height="240"></canvas>
+        <span class="stage-cap" id="stageCap">점선 구역 안에 나란히 서 주세요 · 초록 점 = 인식됨</span>
+      </div>
       <div class="ready-info">
         <div class="ready-head">
           <span class="ready-badge" id="readyBadge">🚣 출발선 대기 중</span>
@@ -1180,7 +1212,7 @@ var els = {
   hudDist: $('hudDist'), hudTime: $('hudTime'), hudSpm: $('hudSpm'), hudKcal: $('hudKcal'), hudRank: $('hudRank'), hudRankOf: $('hudRankOf'),
   laneBar: $('laneBar'),
   gauge: $('gauge'), gaugeInner: $('gaugeInner'), sgLabel: $('sgLabel'), sgZone: $('sgZone'), sgFill: $('sgFill'), powerPop: $('powerPop'),
-  pip: $('pip'), pipCanvas: $('pipCanvas'), pipToggle: $('pipToggle'), pipTag: $('pipTag'),
+  pip: $('pip'), pipCanvas: $('pipCanvas'), pipToggle: $('pipToggle'), pipHide: $('pipHide'), pipShow: $('pipShow'), pipTag: $('pipTag'),
   camStage: $('camStage'), stageCanvas: $('stageCanvas'),
   pullRow: $('pullRow'),
   countdownOverlay: $('countdownOverlay'), cdNum: $('cdNum'), cdSub: $('cdSub'),
@@ -1309,6 +1341,7 @@ var state = {
   graceActive: false, graceT: 0, graceMax: 15, lowFpsWarned: false,
   sprint: false, prevRanks: [], lastOvertakeT: -99, lastSlipT: -99,
   shake: 0, zoomPulse: 0, finishFxT: 0,
+  pipHidden: false,
   _laneRows: [], _hmCards: []
 };
 
@@ -1436,22 +1469,61 @@ function reasonText(err){
   if(c === 'denied') return '카메라 권한이 거부돼서';
   if(c === 'nocam' || c === 'unsupported') return '카메라(웹캠)를 찾을 수 없어서';
   if(c === 'modload') return '모션 인식 모듈을 불러오지 못해서(인터넷 연결 확인)';
+  if(c === 'loadPose') return '모션 AI 모델을 만들지 못해서(GPU·CPU 모두 실패)';
   return '카메라를 시작하지 못해서';
 }
+function detailOf(e){
+  try{
+    if(!e) return '';
+    var s = (e && e.message) ? e.message : ((e && e.name) ? e.name : String(e));
+    return String(s).replace(/\s+/g, ' ').slice(0, 140);
+  }catch(_){ return ''; }
+}
+function poseOpts(delegate, numPoses){
+  return { baseOptions:{ modelAssetPath: POSE_MODEL, delegate: delegate }, runningMode:'VIDEO', numPoses: numPoses,
+    minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5 };
+}
+function createPoseLandmarker(mod, vision, delegate, numPoses){
+  var opts = poseOpts(delegate, numPoses);
+  return withTimeout(mod.PoseLandmarker.createFromOptions(vision, opts), 25000, 'loadPose').then(function(lm){
+    return { lm: lm, opts: opts, delegate: delegate };
+  }, function(e){
+    var ne = mkErr('loadPose', e); ne.stage = 'loadPose'; ne.detail = detailOf(e) || (e && e.code) || 'timeout'; throw ne;
+  });
+}
+var isSamsungBrowser = (function(){ try{ return /SamsungBrowser/i.test(navigator.userAgent || ''); }catch(e){ return false; } })();
 
 var Camera = {
-  ready: false, starting: null, token: 0, stream: null, video: null, landmarker: null,
+  ready: false, starting: null, token: 0, stream: null, video: null, landmarker: null, mod: null, vision: null,
   lastVideoTime: -1, landmarks: null, lastPoseAtMs: 0, hasPose: false,
   numPoses: 1, opts: null, poseSlots: [null,null,null], poseSlotAt: [-1e9,-1e9,-1e9], debugHold: false,
+  /* GPU→CPU 폴백·단계 추적 상태 (배너 안내용) */
+  delegate: '', gpuFailed: false, multiFail: false, failStage: '', lastErr: '',
+  _detectErrN: 0, _switchingCPU: false,
+  _debugForce: { gpuFail: false, multiFail: false, cpuFail: false },
   setNumPoses: function(n){
     n = clamp(n | 0, 1, 3);
     var self = this;
     if(self.numPoses === n) return Promise.resolve(true);
-    self.numPoses = n;
     if(!self.landmarker || typeof self.landmarker.setOptions !== 'function' || !self.opts) return Promise.resolve(false);
     var opts = Object.assign({}, self.opts, { numPoses: n });
-    return Promise.resolve().then(function(){ return self.landmarker.setOptions(opts); }).then(function(){ self.opts = opts; return true; }, function(){ return false; });
+    var prevOpts = self.opts;
+    return Promise.resolve().then(function(){ return self.landmarker.setOptions(opts); }).then(function(){ self.numPoses = n; self.opts = opts; return true; },
+      function(err){ self.lastErr = detailOf(err); self.opts = prevOpts; return false; });
   },
+  /* 다인(numPoses) setOptions 실패 시 CPU 델리게이트로 재생성 시도 */
+  switchToNumPoses: function(n){
+    var self = this;
+    n = clamp(n | 0, 1, 3);
+    if(!self.mod || !self.vision || !self.landmarker) return Promise.resolve(false);
+    return createPoseLandmarker(self.mod, self.vision, 'CPU', n).then(function(r){
+      try{ if(self.landmarker && self.landmarker.close) self.landmarker.close(); }catch(e){}
+      self.landmarker = r.lm; self.opts = r.opts; self.delegate = 'CPU'; self.gpuFailed = true;
+      self.numPoses = n; self._detectErrN = 0; self.multiFail = false;
+      return true;
+    }, function(e){ self.lastErr = e.detail || detailOf(e); return false; });
+  },
+  /* GPU 생성 실패 → CPU 재시도. CPU도 실패하고 다인이면 1인으로라도 카메라를 살린다(배너로 안내). */
   start: function(onStatus){
     var self = this;
     if(self.ready) return Promise.resolve(true);
@@ -1460,10 +1532,13 @@ var Camera = {
     var myToken = ++self.token;
     var wantPoses = clamp(state.mode | 0, 1, 3);
     self.numPoses = wantPoses;
+    self.gpuFailed = false; self.multiFail = false; self.delegate = ''; self.failStage = ''; self.lastErr = ''; self._detectErrN = 0; self._switchingCPU = false;
     self.starting = new Promise(function(resolve, reject){
       function alive(){ if(myToken !== self.token) throw mkErr('cancelled'); }
       status('카메라 권한을 기다리는 중…');
-      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ reject(mkErr('unsupported')); return; }
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        var eu = mkErr('unsupported'); eu.stage = 'getUserMedia'; reject(eu); return;
+      }
       var vc = wantPoses > 1
         ? { facingMode:'user', width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:30} }
         : { facingMode:'user', width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:30} };
@@ -1478,27 +1553,56 @@ var Camera = {
         return Promise.resolve(p).catch(function(){}).then(function(){
           alive();
           status('모션 인식 모듈을 불러오는 중…');
-          return withTimeout(import(MP_BUNDLE).catch(function(e){ throw mkErr('modload', e); }), 20000, 'modload');
+          return withTimeout(import(MP_BUNDLE).catch(function(e){ throw mkErr('modload', e); }), 20000, 'modload')
+            .catch(function(e){
+              var cause = (e && e.cause) ? e.cause : e;
+              var ne = mkErr('modload', cause); ne.stage = 'loadPose:module'; ne.detail = detailOf(cause) || (e && e.code) || 'module load';
+              throw ne;
+            });
         });
-      }, function(e){ throw tagCamErr(e); })
+      }, function(e){ var te = tagCamErr(e); te.stage = 'getUserMedia'; te.detail = detailOf(e); throw te; })
       .then(function(mod){
         alive();
         self.mod = mod;
         status('모션 AI 모델을 준비하는 중…');
-        return withTimeout(mod.FilesetResolver.forVisionTasks(MP_WASM), 20000, 'modload').then(function(vision){
+        return withTimeout(mod.FilesetResolver.forVisionTasks(MP_WASM), 20000, 'modload')
+          .catch(function(e){ var ne = mkErr('modload', e); ne.stage = 'loadPose:wasm'; ne.detail = detailOf(e) || 'timeout'; throw ne; })
+          .then(function(vision){ alive(); self.vision = vision; return vision; });
+      })
+      .then(function(vision){
+        alive();
+        var mod = self.mod;
+        function tryGpu(n){
+          if(self._debugForce && self._debugForce.gpuFail){ var fe = mkErr('loadPose', 'forced GPU fail'); fe.stage = 'loadPose'; fe.detail = 'forced GPU fail'; return Promise.reject(fe); }
+          return createPoseLandmarker(mod, vision, 'GPU', n);
+        }
+        function tryCpu(n){
+          if(self._debugForce && self._debugForce.cpuFail){ var ce = mkErr('loadPose', 'forced CPU fail'); ce.stage = 'loadPose'; ce.detail = 'forced CPU fail'; return Promise.reject(ce); }
+          if(self._debugForce && self._debugForce.multiFail && n > 1){ var me = mkErr('loadPose', 'forced multi CPU fail'); me.stage = 'loadPose'; me.detail = 'forced multi CPU fail'; return Promise.reject(me); }
+          return createPoseLandmarker(mod, vision, 'CPU', n);
+        }
+        return tryGpu(wantPoses).then(function(r){ return r; }, function(gErr){
           alive();
-          var gpuOpts = { baseOptions:{ modelAssetPath: POSE_MODEL, delegate:'GPU' }, runningMode:'VIDEO', numPoses: wantPoses, minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5 };
-          return withTimeout(mod.PoseLandmarker.createFromOptions(vision, gpuOpts), 25000, 'modload').then(function(lm){ self.opts = gpuOpts; return lm; }).catch(function(){
+          self.gpuFailed = true; self.lastErr = gErr.detail || detailOf(gErr.cause || gErr);
+          status('그래픽 가속(GPU)을 쓸 수 없어 CPU 모드로 다시 준비하는 중…');
+          return tryCpu(wantPoses).catch(function(cErr){
             alive();
-            var cpuOpts = { baseOptions:{ modelAssetPath: POSE_MODEL, delegate:'CPU' }, runningMode:'VIDEO', numPoses: wantPoses, minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5 };
-            return withTimeout(mod.PoseLandmarker.createFromOptions(vision, cpuOpts), 25000, 'modload').then(function(lm){ self.opts = cpuOpts; return lm; });
+            self.lastErr = (cErr.detail || detailOf(cErr)) + ' / GPU: ' + (self.lastErr || 'fail');
+            if(wantPoses <= 1) throw cErr;
+            /* 다인(numPoses 2·3) 생성 실패 → 1인 모델이라도 카메라가 살아나게 재시도 */
+            self.multiFail = true;
+            status('1인 모드로 모델을 다시 준비하는 중…');
+            return tryGpu(1).catch(function(){ alive(); return tryCpu(1); });
           });
         });
       })
-      .then(function(lm){
+      .then(function(r){
         alive();
-        self.landmarker = lm; self.lastVideoTime = -1; self.landmarks = null; self.lastPoseAtMs = 0;
+        self.landmarker = r.lm; self.opts = r.opts; self.delegate = r.delegate;
+        if(self.multiFail){ self.numPoses = 1; self.opts = Object.assign({}, r.opts, { numPoses: 1 }); }
+        self.lastVideoTime = -1; self.landmarks = null; self.lastPoseAtMs = 0;
         self.poseSlots = [null, null, null]; self.poseSlotAt = [-1e9, -1e9, -1e9]; self.debugHold = false;
+        self._detectErrN = 0; self._switchingCPU = false;
         status('거의 다 됐어요…');
         self.ready = true;
         resolve(true);
@@ -1509,6 +1613,7 @@ var Camera = {
           try{ if(self.landmarker && self.landmarker.close) self.landmarker.close(); }catch(e){}
           try{ if(self.video){ self.video.pause(); self.video.srcObject = null; } }catch(e){}
           self.stream = null; self.landmarker = null; self.video = null; self.ready = false;
+          if(err && err.code && err.code !== 'cancelled'){ self.failStage = err.stage || ''; self.lastErr = err.detail || self.lastErr || ''; }
         }
         reject(err && err.code ? err : mkErr('camfail', err));
       });
@@ -1516,14 +1621,39 @@ var Camera = {
     self.starting.then(function(){ self.starting = null; }, function(){ self.starting = null; });
     return self.starting;
   },
+  /* 실행 중 감지 오류(삼성 인터넷 WebGL 글리치 등) → CPU 델리게이트로 재생성. 실패 시 다인이면 1인으로라도 유지 */
+  switchToCPU: function(){
+    var self = this;
+    if(!self.mod || !self.vision || !self.landmarker) return Promise.resolve(false);
+    var n = self.numPoses;
+    function adopt(r, numP){
+      try{ if(self.landmarker && self.landmarker.close) self.landmarker.close(); }catch(e){}
+      self.landmarker = r.lm; self.opts = r.opts; self.delegate = 'CPU'; self.gpuFailed = true;
+      self.numPoses = numP; self.lastVideoTime = -1; self._detectErrN = 0;
+    }
+    return createPoseLandmarker(self.mod, self.vision, 'CPU', n).then(function(r){
+      adopt(r, n);
+      return true;
+    }, function(e){
+      self.lastErr = e.detail || detailOf(e);
+      if(n > 1){
+        return createPoseLandmarker(self.mod, self.vision, 'CPU', 1).then(function(r){
+          adopt(r, 1); self.multiFail = true;
+          return true;
+        }, function(){ return false; });
+      }
+      return false;
+    });
+  },
   stop: function(){
     this.token++;
     try{ if(this.stream){ var tr = this.stream.getTracks(); for(var i = 0; i < tr.length; i++) tr[i].stop(); } }catch(e){}
     try{ if(this.landmarker && this.landmarker.close) this.landmarker.close(); }catch(e){}
     try{ if(this.video){ this.video.pause(); this.video.srcObject = null; } }catch(e){}
-    this.stream = null; this.landmarker = null; this.video = null; this.mod = null;
+    this.stream = null; this.landmarker = null; this.video = null; this.mod = null; this.vision = null;
     this.ready = false; this.starting = null; this.landmarks = null; this.hasPose = false; this.lastVideoTime = -1; this.lastPoseAtMs = 0;
     this.poseSlots = [null, null, null]; this.poseSlotAt = [-1e9, -1e9, -1e9]; this.debugHold = false; this.opts = null;
+    this.delegate = ''; this.gpuFailed = false; this.multiFail = false; this.failStage = ''; this.lastErr = ''; this._detectErrN = 0; this._switchingCPU = false;
     try{ var pc = els.pipCanvas; var c = pc.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0, 0, pc.width, pc.height); }catch(e){}
     try{ var sc2 = els.stageCanvas; var c2 = sc2.getContext('2d'); c2.setTransform(1,0,0,1,0,0); c2.clearRect(0, 0, sc2.width, sc2.height); }catch(e){}
   }
@@ -1612,7 +1742,13 @@ function detectTick(){
   Camera.lastVideoTime = v.currentTime;
   var nowMs = performance.now();
   var res = null;
-  try{ res = Camera.landmarker.detectForVideo(v, nowMs); }catch(e){ res = null; }
+  try{ res = Camera.landmarker.detectForVideo(v, nowMs); Camera._detectErrN = 0; }
+  catch(e){
+    res = null;
+    Camera.lastErr = detailOf(e);
+    Camera._detectErrN = (Camera._detectErrN || 0) + 1;
+    if(Camera._detectErrN >= 3 && !Camera._switchingCPU) handleDetectFailure();
+  }
   var poses = (res && res.landmarks) ? res.landmarks : [];
   processPoses(poses, nowMs);
   /* FPS 모니터 — 3인 모드 저사양 안내 */
@@ -1627,6 +1763,36 @@ function detectTick(){
     showBanner('⚡ 3인 모드는 구형 기기에서 살짝 느려질 수 있어요', 5000);
   }
   drawCamViews();
+}
+
+/* 감지 실행 오류가 3회 연속되면 CPU 델리게이트로 자동 재시도 */
+function handleDetectFailure(){
+  if(!Camera.landmarker || Camera._switchingCPU) return;
+  Camera._switchingCPU = true;
+  var prevDelegate = Camera.delegate;
+  Camera.switchToCPU().then(function(ok){
+    Camera._switchingCPU = false;
+    if(ok){
+      if(Camera.multiFail && state.mode > 1) showMultiCompatBanner();
+      else if(prevDelegate !== 'CPU') toast('⚙️ GPU 가속 대신 CPU 모드로 카메라 인식을 계속해요');
+    } else {
+      onCameraRuntimeFail();
+    }
+  }, function(){ Camera._switchingCPU = false; onCameraRuntimeFail(); });
+}
+function onCameraRuntimeFail(){
+  if(state.inputMode !== 'camera') return;
+  var detail = Camera.lastErr ? ('(' + String(Camera.lastErr).slice(0, 70) + ') ') : '';
+  Camera.stop();
+  state.inputMode = 'touch';
+  syncModeUI();
+  if(state.phase === 'ready'){
+    els.readyBadge.textContent = '🚣 출발선 대기 중 · 보트 정지';
+    els.readyControls.textContent = readyControlsText();
+    els.readyStatus.hidden = true;
+    els.camStage.hidden = true;
+  }
+  showBanner('📷 loadPose(실행) 단계 실패 — 카메라 인식을 계속할 수 없어 버튼 체험 모드로 전환했어요 ' + detail + touchHintText(), 10000);
 }
 
 function skeletonColorFor(i){
@@ -1752,8 +1918,8 @@ function drawCameraCanvas(canvas, small, showHint){
     c.fillText(msg, W / 2, yy + hh / 2);
   }
 }
-function drawPip(){ drawCameraCanvas(els.pipCanvas, true, true); }
-function drawStage(){ if(els.camStage && !els.camStage.hidden) drawCameraCanvas(els.stageCanvas, false, false); }
+function drawPip(){ if(els.pip && els.pip.hidden) return; drawCameraCanvas(els.pipCanvas, true, true); }
+function drawStage(){ if(els.camStage && !els.camStage.hidden) drawCameraCanvas(els.stageCanvas, true, false); }
 function drawCamViews(){ drawPip(); drawStage(); }
 
 /* ============================================================
@@ -2315,7 +2481,7 @@ function showResult(){
   els.gauge.hidden = true;
   els.camStage.hidden = true;
   els.readyOverlay.hidden = true;
-  els.banner.hidden = true;
+  if(typeof hideBanner === 'function') hideBanner();
   try{ els.toast.classList.remove('show'); els.toast.classList.remove('badge'); }catch(e){}
   syncModeUI();
   updateStartRecords();
@@ -3330,7 +3496,7 @@ function updateHudDom(now){
     updateHudMulti(now);
   }
   updateLaneRows();
-  var pipOn = Camera.ready && state.inputMode === 'camera' && (state.phase === 'countdown' || state.phase === 'racing');
+  var pipOn = Camera.ready && state.inputMode === 'camera' && (state.phase === 'countdown' || state.phase === 'racing') && !state.pipHidden;
   if(els.pip.hidden === pipOn) els.pip.hidden = !pipOn;
 }
 
@@ -3343,9 +3509,12 @@ function syncModeUI(){
   els.app.classList.toggle('mode-2', state.mode === 2);
   els.app.classList.toggle('mode-3', state.mode === 3);
   els.pullRow.hidden = !(touch && active);
-  els.pip.hidden = !(Camera.ready && !touch && active);
+  var camActive = Camera.ready && !touch && active;
+  els.pip.hidden = !(camActive && !state.pipHidden);
+  els.pipShow.hidden = !(camActive && state.pipHidden);
   els.pip.classList.toggle('multi', multi);
-  els.camStage.hidden = !(Camera.ready && !touch && ((state.phase === 'ready') || (active && multi && state.phase === 'countdown')));
+  /* 레이싱·카운트다운 중에는 중앙 대형 프리뷰를 쓰지 않고, Ready 대기 카드 안 컴팩트 프리뷰만 */
+  els.camStage.hidden = !(Camera.ready && !touch && state.phase === 'ready');
   els.camStage.classList.toggle('ready', state.phase === 'ready');
   els.hudMain.hidden = state.mode !== 1;
   els.hudMulti.hidden = state.mode === 1;
@@ -3439,6 +3608,7 @@ function updateStartRecords(){
 function beginCountdown(){
   clearTimeout(onCountdownStep._t);
   clearTimeout(showResult._t);
+  ensurePlayEntry();
   els.startOverlay.hidden = true; els.resultOverlay.hidden = true; els.loadOverlay.hidden = true;
   els.readyOverlay.hidden = true;
   els.countdownOverlay.hidden = true;
@@ -3507,6 +3677,7 @@ function updateReadyUI(){
 function enterReady(){
   clearTimeout(onCountdownStep._t);
   clearTimeout(showResult._t);
+  ensurePlayEntry();
   els.startOverlay.hidden = true; els.resultOverlay.hidden = true; els.loadOverlay.hidden = true;
   els.countdownOverlay.hidden = true;
   prepareRace();
@@ -3536,7 +3707,7 @@ function motionResetForCamera(){
   }
 }
 
-function goMenu(){
+function goMenu(opts){
   clearTimeout(onCountdownStep._t);
   clearTimeout(showResult._t);
   state.phase = 'menu';
@@ -3548,6 +3719,7 @@ function goMenu(){
   els.hud.hidden = true;
   els.gauge.hidden = true;
   els.camStage.hidden = true;
+  if(typeof hideBanner === 'function') hideBanner();
   Sfx.bgmStop();
   Sfx.ambientOff();
   loadSeq++;
@@ -3556,7 +3728,30 @@ function goMenu(){
   prepareRace();
   syncStartUI();
   syncModeUI();
+  /* 게임 내 뒤로/코스 바꾸기로 돌아온 경우가 아니면, push해 둔 게임 항목을 되돌려 다음 뒤로가기부터 원래 버퍼로 나가게 한다 */
+  if(!(opts && opts.fromBack)) releasePlayEntry();
 }
+
+/* ---------- 안드로이드 뒤로가기: 게임 중에는 허브로 나가지 않고 시작 화면으로 복귀 ---------- */
+var navGuard = false;
+function ensurePlayEntry(){
+  if(navGuard) return;
+  try{ history.pushState({ mr:'play' }, '', location.href); navGuard = true; }catch(e){ navGuard = false; }
+}
+function releasePlayEntry(){
+  if(!navGuard) return;
+  navGuard = false;
+  try{ history.back(); }catch(e){}
+}
+window.addEventListener('popstate', function(){
+  if(!navGuard) return;                 /* 시작 화면 항목에서는 원래대로 브라우저가 뒤로 이동 */
+  navGuard = false;
+  var loading = !!(els.loadOverlay && !els.loadOverlay.hidden);
+  if(state.phase !== 'menu' || loading){
+    loadSeq++;                         /* 준비 중인 카메라 시작 취소 */
+    goMenu({ fromBack: true });
+  }
+});
 
 function touchHintText(){
   var m = state.mode;
@@ -3571,13 +3766,31 @@ function showLoad(text){ els.loadText.textContent = text; els.loadOverlay.hidden
 function setLoadText(text){ if(!els.loadOverlay.hidden) els.loadText.textContent = text; }
 function hideLoad(){ els.loadOverlay.hidden = true; }
 
+function camFailBanner(err){
+  var code = err && err.code;
+  var stage = (err && err.stage) || (code === 'denied' || code === 'nocam' || code === 'unsupported' ? 'getUserMedia' : (code === 'modload' || code === 'loadPose' ? 'loadPose' : 'getUserMedia'));
+  var detail = (err && err.detail) ? (' (' + String(err.detail).slice(0, 70) + ')') : '';
+  var head;
+  if(code === 'denied') head = 'getUserMedia 단계 실패 — 카메라 권한이 거부됐어요. 주소창의 카메라 아이콘에서 ‘허용’을 누른 뒤 다시 시도해 주세요.';
+  else if(code === 'nocam') head = 'getUserMedia 단계 실패 — 카메라(웹캠)를 찾을 수 없어요.';
+  else if(code === 'unsupported') head = 'getUserMedia 단계 실패 — 이 브라우저는 카메라 기능(getUserMedia)을 지원하지 않아요.';
+  else if(code === 'modload') head = 'loadPose 단계 실패 — 모션 인식 모듈을 불러오지 못했어요' + (stage === 'loadPose:wasm' ? '(WASM)' : '(모듈)') + detail + '. 인터넷 연결을 확인해 주세요.';
+  else if(code === 'loadPose') head = 'loadPose 단계 실패 — 모션 AI 모델을 만들지 못했어요(GPU·CPU 모두 실패)' + detail + '.';
+  else head = (stage === 'loadPose' ? 'loadPose' : 'getUserMedia') + ' 단계 실패 — 카메라를 시작하지 못했어요' + detail + '.';
+  var modeNote = state.mode > 1
+    ? ' 삼성 인터넷에서는 다인 카메라 인식이 제한될 수 있어요. Chrome 브라우저에서 열면 1~3인 모두 안정적으로 작동합니다. 1인 모드로 다시 시도해 보세요'
+    : ' Chrome 브라우저에서 다시 시도해 보세요';
+  return '📷 ' + head + modeNote + '. 지금은 버튼 체험 모드로 준비했어요 — ' + touchHintText();
+}
 function beginWithInput(mode){
   if(mode === 'touch'){
+    ensurePlayEntry();
     state.inputMode = 'touch';
     syncModeUI();
     enterReady();
     return Promise.resolve();
   }
+  ensurePlayEntry();
   var my = ++loadSeq;
   state.inputMode = 'camera';
   syncModeUI();
@@ -3586,6 +3799,12 @@ function beginWithInput(mode){
     if(my !== loadSeq) return;
     hideLoad();
     enterReady();
+    if(Camera.multiFail){
+      /* numPoses 2·3 생성 실패 → 1인 모델로 카메라는 살았지만 다인 인식 불가: 안내 배너 */
+      showMultiCompatBanner();
+    } else if(Camera.gpuFailed){
+      toast('⚙️ GPU 가속 대신 CPU 모드로 카메라 인식을 준비했어요');
+    }
   }, function(err){
     if(my !== loadSeq) return;
     hideLoad();
@@ -3593,7 +3812,8 @@ function beginWithInput(mode){
     Camera.stop();
     syncModeUI();
     enterReady();
-    showBanner('📷 ' + reasonText(err) + ' 체험 모드로 준비할게요 — ' + touchHintText(), 7000);
+    if(err && err.code === 'cancelled') return;
+    showBanner(camFailBanner(err), 12000);
   });
 }
 
@@ -3614,8 +3834,49 @@ function badgeToast(msg, ms){
 }
 function showBanner(msg, ms){
   els.banner.textContent = msg; els.banner.hidden = false;
+  bannerActions = {};
   clearTimeout(bannerTimer);
   bannerTimer = setTimeout(function(){ els.banner.hidden = true; }, ms || 6500);
+}
+var bannerActions = {};
+function hideBanner(){
+  clearTimeout(bannerTimer);
+  els.banner.hidden = true; els.banner.innerHTML = '';
+  bannerActions = {};
+}
+function showBannerHTML(html, ms, actions){
+  els.banner.innerHTML = html;
+  els.banner.hidden = false;
+  bannerActions = actions || {};
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(function(){ els.banner.hidden = true; els.banner.innerHTML = ''; bannerActions = {}; }, ms || 9000);
+}
+/* 삼성 인터넷 등에서 다인(numPoses 2·3) 카메라 인식이 실패했을 때의 안내 배너 + 현재 모드에서 가능한 방법 */
+function showMultiCompatBanner(){
+  var head = '삼성 인터넷에서는 다인 카메라 인식이 제한될 수 있어요. <b>Chrome 브라우저</b>에서 열면 1~3인 모두 안정적으로 작동합니다.';
+  if(state.mode > 1){
+    var acts = {
+      mode1: function(){
+        hideBanner();
+        var btn = els.modeOpts.querySelector('button[data-mode="1"]');
+        if(btn) btn.click();
+        if(Camera.ready) enterReady(); else beginWithInput('camera');
+      },
+      touch: function(){
+        hideBanner();
+        state.inputMode = 'touch';
+        Camera.stop();
+        syncModeUI();
+        enterReady();
+        showBanner('🎮 체험 모드로 준비했어요! 자세를 맞추고 🚀 게임 준비! 버튼을 눌러 주세요', 5000);
+      }
+    };
+    showBannerHTML(head + '<br>지금은 <b>1인 모드</b>로 카메라를 계속하거나 <b>체험 모드(버튼)</b>로 즐겨 주세요.'
+      + '<div class="bn-acts"><button type="button" class="bn-act" data-bact="mode1">📷 1인 모드로 카메라 계속</button>'
+      + '<button type="button" class="bn-act" data-bact="touch">🎮 체험 모드로</button></div>', 16000, acts);
+  } else {
+    showBannerHTML(head, 9000, {});
+  }
 }
 
 /* ---------- 사운드/전체화면 UI ---------- */
@@ -3711,7 +3972,17 @@ els.modeOpts.addEventListener('click', function(e){
   saveStore();
   Sfx.unlock(); Sfx.ui();
   prepareRace(); syncStartUI(); syncModeUI();
-  if(Camera.landmarker) Camera.setNumPoses(m);
+  if(Camera.landmarker){
+    Camera.setNumPoses(m).then(function(ok){
+      if(ok) return;
+      if(!Camera.ready || m <= 1) return;
+      /* setOptions 실패(삼성 인터넷 등) → CPU 델리게이트로 재생성 시도, 그래도 실패하면 안내 배너 */
+      Camera.switchToNumPoses(m).then(function(ok2){
+        if(ok2){ toast('⚙️ ' + m + '인 인식을 CPU 모드로 다시 준비했어요'); }
+        else { Camera.multiFail = true; showMultiCompatBanner(); }
+      });
+    });
+  }
 });
 els.rivalOpts.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('button[data-rival]') : null; if(!b) return;
@@ -3775,6 +4046,24 @@ els.soundBtn.addEventListener('click', function(){
   if(!m) Sfx.ui();
 });
 els.fsBtn.addEventListener('click', toggleFullscreen);
+els.pipHide.addEventListener('click', function(e){
+  e.stopPropagation();
+  state.pipHidden = true;
+  syncModeUI();
+  Sfx.unlock(); Sfx.ui();
+});
+els.pipShow.addEventListener('click', function(e){
+  e.stopPropagation();
+  state.pipHidden = false;
+  syncModeUI();
+  Sfx.unlock(); Sfx.ui();
+});
+els.banner.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-bact]') : null;
+  if(!b) return;
+  var fn = bannerActions[b.getAttribute('data-bact')];
+  if(typeof fn === 'function'){ Sfx.unlock(); Sfx.ui(); fn(); }
+});
 els.pipToggle.addEventListener('click', function(e){
   e.stopPropagation();
   store.corner = store.corner === 'bl' ? 'br' : 'bl'; saveStore();
@@ -3893,6 +4182,8 @@ function init(){
   document.addEventListener('fullscreenchange', updateFsUI);
   document.addEventListener('webkitfullscreenchange', updateFsUI);
   document.addEventListener('visibilitychange', function(){ lastF = 0; });
+  /* 시작 화면 항목을 표시해 두고, 게임 진입 시 pushState로 한 항목을 쌓아 뒤로가기를 가로챈다 */
+  try{ history.replaceState(Object.assign({}, (history.state || {}), { mr:'title' }), ''); }catch(e){}
   requestAnimationFrame(frame);
   requestAnimationFrame(detectTick);
 }
@@ -3921,7 +4212,11 @@ window.__MR__ = {
       return s;
     }
   },
-  getStore: function(){ return store; }
+  getStore: function(){ return store; },
+  navGuard: function(){ return navGuard; },
+  showMultiCompatBanner: showMultiCompatBanner,
+  camFailBanner: camFailBanner,
+  handleDetectFailure: handleDetectFailure
 };
 
 })();
