@@ -36,24 +36,35 @@
     --text: #1E1B16;
     --quiet: #625C50;
     --faint: #8E8677;
+    /* 로고: coco/코코 = 코스트코 레드 · t/트 = 트레이더스 그린 */
     --coco: #D92D20;
-    --coco-hi: #E03131;
-    --khaki: #5F6F3A;
-    --khaki-hi: #6B7C45;
-    --blue: #5F6F3A;
-    --blue-t: rgba(95, 111, 58, 0.12);
-    --blue-deep: #4A582C;
-    --s1: #0B57C2;
-    --s1t: rgba(11, 87, 194, 0.09);
-    --s2: #A65A00;
-    --s2t: rgba(166, 90, 0, 0.09);
+    --coco-hi: #E31837;
+    --khaki: #15803D;
+    --khaki-hi: #16A34A;
+    /* 3사 상징색: 코스트코 블루 / 트레이더스 그린 / 쿠팡 레드오렌지 */
+    --costco: #005DAA;
+    --costco-deep: #004B8D;
+    --costco-t: rgba(0, 93, 170, 0.10);
+    --traders: #15803D;
+    --traders-hi: #16A34A;
+    --traders-t: rgba(21, 128, 61, 0.11);
+    --cp: #E03131;
+    --cp-hi: #D9480F;
+    --cp-t: rgba(224, 49, 49, 0.10);
+    --blue: #005DAA;
+    --blue-t: rgba(0, 93, 170, 0.10);
+    --blue-deep: #004B8D;
+    --s1: #005DAA;
+    --s1t: rgba(0, 93, 170, 0.10);
+    --s2: #15803D;
+    --s2t: rgba(21, 128, 61, 0.11);
     --s3: #C22135;
     --s3t: rgba(194, 33, 53, 0.09);
     --ok: #0F7B4F;
     --ok-t: rgba(15, 123, 79, 0.11);
     --warn: #8A5A00;
     --warn-t: rgba(138, 90, 0, 0.11);
-    --key: #5F6F3A;
+    --key: #1E293B;
     --on-key: #FFFFFF;
     --tick: #FFFFFF;
     --shadow: 0 1px 2px rgba(20, 32, 46, 0.04), 0 10px 24px -20px rgba(20, 32, 46, 0.22);
@@ -69,23 +80,32 @@
       --faint: #7D8A9B;
       --coco: #FF6B5E;
       --coco-hi: #FF8074;
-      --khaki: #A9BC7A;
-      --khaki-hi: #BCCD91;
-      --blue: #A9BC7A;
-      --blue-t: rgba(169, 188, 122, 0.18);
-      --blue-deep: #C9D8A3;
-      --s1: #74ABFF;
-      --s1t: rgba(116, 171, 255, 0.16);
-      --s2: #F2B65A;
-      --s2t: rgba(242, 182, 90, 0.15);
+      --khaki: #4ADE80;
+      --khaki-hi: #86EFAC;
+      --costco: #6FB3FF;
+      --costco-deep: #A9CBFF;
+      --costco-t: rgba(111, 179, 255, 0.16);
+      --traders: #4ADE80;
+      --traders-hi: #86EFAC;
+      --traders-t: rgba(74, 222, 128, 0.16);
+      --cp: #FF7A70;
+      --cp-hi: #FF9A6B;
+      --cp-t: rgba(255, 122, 112, 0.15);
+      --blue: #6FB3FF;
+      --blue-t: rgba(111, 179, 255, 0.16);
+      --blue-deep: #A9CBFF;
+      --s1: #6FB3FF;
+      --s1t: rgba(111, 179, 255, 0.16);
+      --s2: #4ADE80;
+      --s2t: rgba(74, 222, 128, 0.16);
       --s3: #FF8D9B;
       --s3t: rgba(255, 141, 155, 0.15);
       --ok: #63D3A0;
       --ok-t: rgba(99, 211, 160, 0.14);
       --warn: #F0B45C;
       --warn-t: rgba(240, 180, 92, 0.15);
-      --key: #A9BC7A;
-      --on-key: #0B1B33;
+      --key: #E2E8F0;
+      --on-key: #0F172A;
       --tick: #0B1B33;
       --shadow: none;
     }
@@ -119,14 +139,15 @@
   }
 
   /* ---------- hero ---------- */
-  .hero { display: flex; flex-direction: column; gap: 8px; padding: 6px 2px 2px; }
-  .brand { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--khaki); }
-  .brand-mark { width: 11px; height: 11px; border-radius: 3.5px; background: linear-gradient(135deg, var(--coco) 50%, var(--khaki) 50%); flex: 0 0 auto; }
-  h1.logo { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0.26em; row-gap: 0; font-size: clamp(32px, 9.4vw, 42px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; }
-  .logo-en { display: inline-block; white-space: nowrap; }
-  .logo-ko { display: inline-block; font-size: 0.53em; font-weight: 800; letter-spacing: 0.1em; white-space: nowrap; }
+  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 8px 2px 2px; }
+  .brand { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--traders); }
+  .brand-mark { width: 11px; height: 11px; border-radius: 3.5px; background: linear-gradient(135deg, var(--coco) 50%, var(--traders) 50%); flex: 0 0 auto; }
+  /* 중앙 대형 로고: cocot(44~48px) + 그 아래 코코트 */
+  h1.logo { margin: 2px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 1px; column-gap: 0.26em; width: 100%; font-size: clamp(44px, 12.4vw, 48px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; text-align: center; }
+  .logo-en { display: block; white-space: nowrap; }
+  .logo-ko { display: block; font-size: 0.52em; font-weight: 800; letter-spacing: 0.14em; padding-left: 0.14em; line-height: 1.15; white-space: nowrap; }
   .logo .c-coco { color: var(--coco); }
-  .logo .c-t { color: var(--khaki); }
+  .logo .c-t { color: var(--traders); }
   .lead { margin: 0; font-size: 14px; line-height: 1.6; color: var(--quiet); letter-spacing: -0.01em; }
   .lead b { color: var(--text); font-weight: 800; }
   .save-note { margin: 2px 0 0; padding: 9px 12px; border-radius: 12px; background: var(--blue-t); color: var(--blue-deep); font-size: 12.5px; font-weight: 700; line-height: 1.45; }
@@ -143,6 +164,7 @@
   .cnt { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
   .pill2 { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
   .pill2.blue { background: var(--blue-t); color: var(--blue); }
+  .pill2.green { background: var(--traders-t); color: var(--traders); }
   .pill2.amber { background: var(--warn-t); color: var(--warn); }
 
   .s1 { --sc: var(--s1); --st: var(--s1t); }
@@ -256,7 +278,7 @@
 
   .iacts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .iacts .btn { flex: 1 1 auto; }
-  .cpbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--blue-t); color: var(--blue); font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .cpbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--cp); color: #fff; font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
   .cpbtn:active { transform: scale(0.98); }
 
   /* ---------- empty ---------- */
@@ -318,7 +340,9 @@
 
   .partner .cpw { background: var(--fill); border-radius: 10px; padding: 4px; min-height: 44px; overflow: hidden; }
   .partner iframe { display: block; border: 0; width: 100%; }
-  .aff { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+  .aff { margin: 0; padding: 7px 10px; border-radius: 10px; background: var(--fill); font-size: 12px; line-height: 1.5; color: var(--quiet); font-weight: 700; }
+  .aff b { color: var(--text); font-weight: 800; }
+  .aff-foot { margin: 2px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--quiet); font-weight: 700; }
 
   footer { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; color: var(--faint); letter-spacing: -0.005em; }
   footer p { margin: 0; }
@@ -330,7 +354,7 @@
   .visit-counter b { color: var(--text); font-weight: 700; }
 
   /* ---------- ad badge / community / reports ---------- */
-  .adbadge { display: block; align-self: flex-start; margin: 2px 0 0; padding: 6px 12px; border-radius: 999px; background: var(--warn-t); color: var(--warn); font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+  .adbadge { display: block; align-self: center; max-width: 100%; margin: 2px 0 0; padding: 6px 12px; border-radius: 12px; background: var(--warn-t); color: var(--warn); font-size: 12px; font-weight: 800; line-height: 1.4; text-align: center; }
   .commitcard { border: 1px solid var(--blue-t); }
   .polrow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
   .polbadge { font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--text); color: var(--card); white-space: nowrap; }
@@ -431,23 +455,23 @@
   .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 70; background: var(--text); color: var(--card); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; max-width: 86%; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
 
   /* ===== 이번 주 할인 카탈로그 (2026-12 전면 개편) ===== */
-  .hero .metarow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+  .hero .metarow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; }
   .hero .metarow .pill2 { font-size: 12px; padding: 5px 10px; }
-  .hero .metarow .adbadge { margin: 0; padding: 5px 10px; font-size: 11.5px; }
+  .hero .metarow .adbadge { margin: 0; padding: 6px 11px; font-size: 11.5px; }
   .hero .notice { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--quiet); font-weight: 600; }
   .hero .notice b { color: var(--text); font-weight: 800; }
 
   .storetabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .stbtn { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--quiet); min-height: 48px; border-radius: 13px; font-size: 13px; font-weight: 800; cursor: pointer; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; gap: 2px; letter-spacing: -0.02em; }
   .stbtn small { font-size: 10.5px; font-weight: 700; opacity: .78; }
-  .stbtn.on { background: var(--text); border-color: var(--text); color: var(--card); }
+  .stbtn.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
   .stbtn.on[data-store="costco"] { background: var(--s1); border-color: var(--s1); color: #fff; }
   .stbtn.on[data-store="traders"] { background: var(--s2); border-color: var(--s2); color: #fff; }
   .stbtn.on[data-store="ending"] { background: var(--s3); border-color: var(--s3); color: #fff; }
   @media (prefers-color-scheme: dark) {
-    .stbtn.on { color: var(--card); }
+    .stbtn.on { color: var(--on-key); }
     .stbtn.on[data-store="costco"] { color: #0B1B33; }
-    .stbtn.on[data-store="traders"] { color: #2A1A00; }
+    .stbtn.on[data-store="traders"] { color: #052E16; }
     .stbtn.on[data-store="ending"] { color: #3A0A10; }
   }
 
@@ -469,7 +493,7 @@
   .dtile .dstore.traders { background: var(--s2); color: #fff; }
   @media (prefers-color-scheme: dark) {
     .dtile .dstore.costco { color: #0B1B33; }
-    .dtile .dstore.traders { color: #2A1A00; }
+    .dtile .dstore.traders { color: #052E16; }
   }
   .dtile .dday { position: absolute; z-index: 1; top: 8px; right: 8px; font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; line-height: 1.25; }
   .dtile .dday.hot { background: var(--s3); color: #fff; }
@@ -510,7 +534,7 @@
   .dbtn { appearance: none; border: 0; width: 100%; min-height: 42px; border-radius: 11px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 3px; cursor: pointer; text-decoration: none; white-space: nowrap; padding: 0 6px; letter-spacing: -0.01em; }
   .dbtn.add { background: var(--key); color: var(--on-key); }
   .dbtn.add.in { background: var(--ok-t); color: var(--ok); }
-  .dbtn.cp { background: var(--fill); color: var(--text); }
+  .dbtn.cp { background: var(--cp); color: #fff; }
   .dbtn:active { transform: scale(0.98); }
 
   .dealempty { background: var(--card); border-radius: 18px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; box-shadow: var(--shadow); grid-column: 1 / -1; }
@@ -537,7 +561,8 @@
   .cmp-intro .ci-row { display: flex; flex-wrap: wrap; gap: 5px; }
 
   .hero.compact { gap: 4px; }
-  .hero.compact h1 { font-size: 20px; line-height: 1.2; }
+  .hero.compact h1 { flex-direction: row; align-items: baseline; row-gap: 0; font-size: 22px; line-height: 1.2; }
+  .hero.compact .logo-ko { font-size: 0.56em; letter-spacing: 0.08em; padding-left: 0.08em; line-height: 1.2; }
   .hero.compact .lead, .hero.compact .notice { display: none; }
   .hero.compact .metarow { margin-top: 0; }
 
@@ -574,8 +599,12 @@
   .ddaft .btn { flex: 1 1 0; }
   .ddacts { display: flex; flex-direction: column; gap: 6px; }
   .ddacts .btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .ddacts #ddCoupang { background: var(--cp); color: #fff; }
   .ddlink { font-size: 11.5px; font-weight: 600; color: var(--faint); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
   #ddOut { width: 100%; border-radius: 11px; border: 1px solid var(--line); background: var(--card); padding: 10px 11px; font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.5; min-height: 90px; resize: vertical; }
+  @media (prefers-color-scheme: dark) {
+    .dbtn.cp, .cpbtn, .ddacts #ddCoupang { color: #3A0A10; }
+  }
 </style>
 </head>
 <body>
@@ -587,7 +616,7 @@
       <div class="metarow">
         <span class="pill2 blue" id="dealMetaBadge">2026.12.26 기준 · 총 –건</span>
         <span class="pill2 amber" id="dealScopeBadge">현재 행사 상품만 표시 중 · 비행사 상시 상품 미포함</span>
-        <span class="adbadge" id="adBadge"><b>광고</b> · 쿠팡파트너스 활동으로 수수료를 받아요</span>
+        <span class="adbadge" id="adBadge"><b>광고</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
       </div>
       <p class="notice" id="dealNotice">이번 주 코스트코·트레이더스 할인 상품을 불러오는 중이에요…</p>
     </header>
@@ -726,8 +755,8 @@
         <section class="card partner" aria-label="쿠팡 파트너스">
           <div class="chd"><h2>쿠팡 최저가 둘러보기</h2></div>
           <p class="hint2">쿠팡 검색 위젯에서 바로 찾아보세요. 상품별 <b>쿠팡가 보기 →</b> 버튼은 쿠팡 일반 검색으로 연결되며, 가격은 직접 확인해 주세요.</p>
+          <p class="aff" id="affWidget"><b>광고</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="cpw"><iframe src="https://coupa.ng/cr2WVy" width="100%" height="36" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 파트너스 검색 위젯" loading="lazy"></iframe></div>
-          <p class="aff">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </section>
       </section>
     </main>
@@ -736,6 +765,7 @@
       <p><b>코코트</b> — 코스트코·트레이더스 이번 주 할인 &amp; 쿠팡 단가 비교. 장바구니·관심상품·메모는 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요. 할인 가격은 2026.12.26 공개 자료 기준이라 매장·지점·재고에 따라 달라질 수 있어요.</p>
       <p class="visit-counter" id="visitCounter" hidden><span class="vc-dot" aria-hidden="true"></span>방문 오늘 <b id="vcToday">–</b>명 · 누적 <b id="vcTotal">–</b>명</p>
       <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a> · <a href="privacy.html" id="privacyLink">개인정보처리방침</a></p>
+      <p class="aff-foot" id="affFooter">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <a class="hub-link" href="../">← 스마트 도구 전체 보기</a>
     </footer>
   </div>
@@ -2418,7 +2448,7 @@
   function dealStoreLabel(d) { return d.store === 'traders' ? '트레이더스' : '코스트코'; }
   function detailBadgesHTML(d) {
     var dd = dealDday(d);
-    var h = '<span class="pill2 ' + (d.store === 'traders' ? 'amber' : 'blue') + '">' + dealStoreLabel(d) + '</span>';
+    var h = '<span class="pill2 ' + (d.store === 'traders' ? 'green' : 'blue') + '">' + dealStoreLabel(d) + '</span>';
     h += '<span class="pill2">' + esc(CATNAME[d.cat] || '') + '</span>';
     if (dd) h += '<span class="pill2' + (dd.hot ? ' red' : '') + '">' + esc(dd.txt) + '</span>';
     return h;
