@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>코코·트레이더스·쿠팡 장보기 &amp; 단가 비교 — 코스트코·트레이더스·쿠팡 3곳 최저가 | 스마트 도구</title>
+<meta name="description" content="코스트코(코코)·트레이더스·쿠팡 3곳의 장보기 목록과 단가 비교. 로그인 없이 바로 쓰고, 100g·100ml·1롤·1개 단가로 어디가 싼지 자동 비교해요. 동일상품은 3곳 직접 비교, 용량이 다르면 단가 환산 비교. 목록 공유 링크·카톡 문구 복사까지.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="스마트 도구 · 코코·트레이더스·쿠팡 장보기">
+<meta property="og:title" content="코코·트레이더스·쿠팡 장보기 &amp; 단가 비교">
+<meta property="og:description" content="코스트코·트레이더스·쿠팡 3곳 가격을 직접 적으면 100g·100ml·1롤·1개 단가로 어디가 싼지 자동 비교. 로그인 없이 바로 쓰고 목록 공유까지.">
+<meta property="og:url" content="https://pepboy1.github.io/smart-tools/coco-cart/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="코코·트레이더스·쿠팡 장보기 &amp; 단가 비교">
+<meta name="twitter:description" content="코스트코·트레이더스·쿠팡 3곳 가격을 직접 적으면 100g·100ml·1롤·1개 단가로 어디가 싼지 자동 비교. 로그인 없이 바로 쓰고 목록 공유까지.">
+<link rel="canonical" href="https://pepboy1.github.io/smart-tools/coco-cart/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B57C2'/%3E%3Cpath d='M15 19h6l4.5 21h18.5l4-14H24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='48' r='3.5' fill='%23fff'/%3E%3Ccircle cx='43' cy='48' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E131A" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #F4F6FA;
+    --card: #FFFFFF;
+    --fill: #EDF1F7;
+    --line: #DFE5EE;
+    --text: #14202E;
+    --quiet: #586575;
+    --faint: #8A96A6;
+    --blue: #0B57C2;
+    --blue-t: rgba(11, 87, 194, 0.10);
+    --blue-deep: #0A489F;
+    --s1: #0B57C2;
+    --s1t: rgba(11, 87, 194, 0.09);
+    --s2: #A65A00;
+    --s2t: rgba(166, 90, 0, 0.09);
+    --s3: #C22135;
+    --s3t: rgba(194, 33, 53, 0.09);
+    --ok: #0F7B4F;
+    --ok-t: rgba(15, 123, 79, 0.11);
+    --warn: #8A5A00;
+    --warn-t: rgba(138, 90, 0, 0.11);
+    --key: #0B57C2;
+    --on-key: #FFFFFF;
+    --tick: #FFFFFF;
+    --shadow: 0 1px 2px rgba(20, 32, 46, 0.04), 0 10px 24px -20px rgba(20, 32, 46, 0.22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0E131A;
+      --card: #171E28;
+      --fill: rgba(255, 255, 255, 0.07);
+      --line: #293444;
+      --text: #F0F4F9;
+      --quiet: #AEB9C8;
+      --faint: #7D8A9B;
+      --blue: #74ABFF;
+      --blue-t: rgba(116, 171, 255, 0.16);
+      --blue-deep: #A9C9FF;
+      --s1: #74ABFF;
+      --s1t: rgba(116, 171, 255, 0.16);
+      --s2: #F2B65A;
+      --s2t: rgba(242, 182, 90, 0.15);
+      --s3: #FF8D9B;
+      --s3t: rgba(255, 141, 155, 0.15);
+      --ok: #63D3A0;
+      --ok-t: rgba(99, 211, 160, 0.14);
+      --warn: #F0B45C;
+      --warn-t: rgba(240, 180, 92, 0.15);
+      --key: #74ABFF;
+      --on-key: #0B1B33;
+      --tick: #0B1B33;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { display: flex; flex-direction: column; gap: 8px; padding: 6px 2px 2px; }
+  .brand { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--blue); }
+  .brand-mark { width: 11px; height: 11px; border-radius: 3.5px; background: linear-gradient(135deg, var(--s1) 50%, var(--s3) 50%); flex: 0 0 auto; }
+  h1 { margin: 0; font-size: clamp(25px, 7.6vw, 34px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.17; }
+  .lead { margin: 0; font-size: 14px; line-height: 1.6; color: var(--quiet); letter-spacing: -0.01em; }
+  .lead b { color: var(--text); font-weight: 800; }
+  .save-note { margin: 2px 0 0; padding: 9px 12px; border-radius: 12px; background: var(--blue-t); color: var(--blue-deep); font-size: 12.5px; font-weight: 700; line-height: 1.45; }
+
+  .main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+  /* ---------- shared ---------- */
+  .card { background: var(--card); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow); min-width: 0; }
+  .chd { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .chd h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; }
+  .hint2 { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--quiet); font-weight: 500; }
+  .hint2 b { color: var(--text); font-weight: 700; }
+  .cnt { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .pill2 { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+  .pill2.blue { background: var(--blue-t); color: var(--blue); }
+  .pill2.amber { background: var(--warn-t); color: var(--warn); }
+
+  .s1 { --sc: var(--s1); --st: var(--s1t); }
+  .s2 { --sc: var(--s2); --st: var(--s2t); }
+  .s3 { --sc: var(--s3); --st: var(--s3t); }
+
+  /* ---------- search & chips ---------- */
+  .search { position: relative; min-width: 0; }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; }
+  .search input {
+    appearance: none; -webkit-appearance: none;
+    width: 100%; height: 48px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--card); padding: 0 12px 0 38px; font-size: 15px; font-weight: 600; color: var(--text); outline: 0;
+  }
+  .search input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-t); }
+  .search input::placeholder { color: var(--faint); font-weight: 500; font-size: 13.5px; }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .search.sm input { height: 44px; font-size: 14px; }
+
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 1px 0 3px; min-width: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--quiet); min-height: 40px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .chip.on { background: var(--key); border-color: var(--key); color: var(--on-key); font-weight: 800; }
+  .storechips .chip.on { background: var(--text); border-color: var(--text); color: var(--card); }
+
+  /* ---------- toolbar ---------- */
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding: 2px 4px 0; }
+  .count { margin: 0; font-size: 13px; font-weight: 700; color: var(--quiet); }
+  .count b { color: var(--text); font-weight: 800; }
+  .toolacts { display: flex; align-items: center; gap: 2px; }
+  .switch { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 13px; font-weight: 700; color: var(--quiet); cursor: pointer; padding: 0 4px; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--blue); margin: 0; }
+  .lnk { appearance: none; border: 0; background: transparent; color: var(--quiet); font-size: 13px; font-weight: 700; min-height: 40px; padding: 0 8px; border-radius: 8px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .lnk.center { align-self: center; }
+  .delbox { background: var(--s3t); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .delbox p { margin: 0; font-size: 13px; font-weight: 700; color: var(--s3); line-height: 1.4; }
+
+  /* ---------- buttons ---------- */
+  .btn { appearance: none; border: 0; background: var(--fill); color: var(--text); min-height: 48px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; padding: 0 12px; }
+  .btn:active { transform: scale(0.98); }
+  .btn.key { background: var(--key); color: var(--on-key); }
+  .btn.ghost { background: transparent; color: var(--quiet); }
+  .btn.sm { min-height: 44px; font-size: 13px; }
+  .btn.dgr { background: var(--s3t); color: var(--s3); }
+  .btn[disabled] { opacity: 0.45; cursor: default; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+  /* ---------- item cards ---------- */
+  .cards { display: flex; flex-direction: column; gap: 8px; }
+  .item { background: var(--card); border-radius: 18px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow); min-width: 0; }
+  .ihead { display: flex; align-items: flex-start; gap: 4px; min-width: 0; }
+  .chk { position: relative; flex: 0 0 auto; width: 36px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-left: -4px; }
+  .chk input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  .chk span { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--faint); display: block; position: relative; background: var(--card); }
+  .chk input:checked + span { background: var(--blue); border-color: var(--blue); }
+  .chk input:checked + span::after { content: ""; position: absolute; left: 7px; top: 2px; width: 7px; height: 13px; border: solid var(--tick); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .chk input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .ititle { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding-top: 6px; }
+  .ititle b { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .ititle small { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+  .ic { appearance: none; border: 0; background: transparent; width: 40px; height: 44px; border-radius: 10px; font-size: 18px; line-height: 1; color: var(--faint); cursor: pointer; flex: 0 0 auto; }
+  .ic.wish-on { color: var(--s3); }
+  .ic.del { font-size: 15px; }
+  .ic:active { background: var(--fill); }
+  .item.done .ititle b { color: var(--faint); text-decoration: line-through; }
+  .item.done .cmp3, .item.done .res, .item.done .iacts, .item.done .iqty { opacity: 0.62; }
+
+  .iqty { display: flex; align-items: center; gap: 6px; }
+  .iqty > span { font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-right: auto; }
+  .step { appearance: none; border: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer; }
+  .step:active { transform: scale(0.96); }
+  .qnum { min-width: 28px; text-align: center; font-size: 17px; font-weight: 800; }
+
+  /* ---------- 3-way compare ---------- */
+  .cmp3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+  .sd { background: var(--st); border-radius: 12px; padding: 7px 6px 8px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .slab { display: flex; align-items: baseline; gap: 3px; font-size: 11.5px; font-weight: 800; color: var(--sc); white-space: nowrap; overflow: hidden; line-height: 1.3; }
+  .slab small { font-size: 9.5px; font-weight: 700; opacity: 0.82; }
+  .inp { position: relative; display: block; min-width: 0; }
+  .inp input {
+    appearance: none; -webkit-appearance: none;
+    width: 100%; height: 44px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); padding: 0 19px 0 8px; font-size: 14px; font-weight: 700; color: var(--text); outline: 0; min-width: 0;
+  }
+  .inp input:focus { border-color: var(--sc); box-shadow: 0 0 0 2px var(--st); }
+  .inp input::placeholder { color: var(--faint); font-weight: 500; font-size: 12px; }
+  .inp i { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--quiet); pointer-events: none; }
+
+  .res { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 9px; min-width: 0; }
+  .rhint { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+  .spec { align-self: flex-start; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; line-height: 1.35; }
+  .spec.direct { background: var(--ok-t); color: var(--ok); }
+  .spec.unit { background: var(--warn-t); color: var(--warn); }
+  .spec.partial { background: var(--fill); color: var(--quiet); }
+  .usum { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .usum li { display: flex; align-items: baseline; gap: 5px; min-width: 0; font-size: 13px; line-height: 1.35; padding: 4px 7px; border-radius: 9px; background: var(--fill); }
+  .usum li .nm { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--sc); white-space: nowrap; }
+  .usum li b { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+  .usum li i { font-style: normal; font-size: 11.5px; color: var(--quiet); font-weight: 600; white-space: nowrap; }
+  .usum li em { font-style: normal; margin-left: auto; font-size: 11.5px; color: var(--quiet); font-weight: 600; white-space: nowrap; }
+  .usum li.win { background: var(--st); }
+  .usum li.win .nm::after { content: " ✓"; font-weight: 800; }
+  .usum li.off { opacity: 0.62; }
+  .winline { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; line-height: 1.3; background: var(--st); color: var(--sc); white-space: nowrap; }
+  .badge.s0 { background: var(--fill); color: var(--quiet); }
+  .wdet { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--quiet); font-weight: 600; flex: 1 1 140px; min-width: 0; }
+  .wdet b { color: var(--text); font-weight: 800; }
+  .snote { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--faint); font-weight: 600; }
+
+  .iacts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .iacts .btn { flex: 1 1 auto; }
+  .cpbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--blue-t); color: var(--blue); font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .cpbtn:active { transform: scale(0.98); }
+
+  /* ---------- empty ---------- */
+  .empty { background: var(--card); border-radius: 18px; padding: 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; box-shadow: var(--shadow); }
+  .empty b { font-size: 15.5px; font-weight: 800; }
+  .empty p { margin: 0; font-size: 13px; color: var(--quiet); line-height: 1.5; font-weight: 500; }
+  .empty .btn { margin-top: 6px; min-width: 180px; }
+
+  /* ---------- totals ---------- */
+  .total { background: var(--card); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); border: 1px solid var(--blue-t); min-width: 0; }
+  .total .tl { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; color: var(--text); }
+  .total .tl span { font-size: 11.5px; font-weight: 600; color: var(--quiet); text-align: right; }
+  .total .big { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .total .big b { font-size: 31px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+  .total .big span { font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .tsum3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tsum3 div { background: var(--st); border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .tsum3 span { font-size: 11px; font-weight: 800; color: var(--sc); white-space: nowrap; }
+  .tsum3 b { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+  .tsub { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+
+  /* ---------- add / catalog ---------- */
+  .fld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .fld label { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .fld input[type=text], .fld select {
+    appearance: none; -webkit-appearance: none;
+    width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--fill); padding: 0 12px; font-size: 15px; font-weight: 600; color: var(--text); outline: 0; min-width: 0;
+  }
+  .fld input[type=text]:focus, .fld select:focus { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-t); }
+  .fld input::placeholder { color: var(--faint); font-weight: 500; font-size: 13.5px; }
+  .selw { position: relative; min-width: 0; }
+  .selw::after { content: "\25BE"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--quiet); pointer-events: none; }
+  .selw select { padding-right: 30px; }
+  .catcard .search { margin-top: 2px; }
+  .plist { display: flex; flex-direction: column; gap: 6px; }
+  .prow { display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 12px; border-radius: 13px; background: var(--fill); min-width: 0; }
+  .pinfo { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .pinfo b { font-size: 14.5px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
+  .pinfo small { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .pacts { display: flex; gap: 4px; flex: 0 0 auto; }
+  .pbtn { appearance: none; border: 0; min-height: 42px; padding: 0 13px; border-radius: 11px; background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .pbtn.ghost { background: var(--card); color: var(--s3); width: 42px; padding: 0; font-size: 17px; border: 1px solid var(--line); }
+  .pbtn:active { transform: scale(0.97); }
+  .pempty { padding: 14px; text-align: center; font-size: 13px; color: var(--quiet); font-weight: 600; }
+
+  /* ---------- share / next / partner ---------- */
+  .sharecard { border: 1px solid var(--blue-t); }
+  #shareOut { display: flex; flex-direction: column; gap: 7px; }
+  #shareLink, #shareText { width: 100%; border-radius: 11px; border: 1px solid var(--line); background: var(--fill); color: var(--text); font-weight: 600; }
+  #shareLink { height: 44px; padding: 0 11px; font-size: 12px; }
+  #shareText { padding: 10px 11px; font-size: 12.5px; line-height: 1.5; min-height: 120px; resize: vertical; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .nextcard { border: 1px dashed var(--line); box-shadow: none; }
+  .nexttitle { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.35; }
+  .tip { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--fill); font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+  .tip b { color: var(--text); font-weight: 800; }
+
+  .partner .cpw { background: var(--fill); border-radius: 10px; padding: 4px; min-height: 44px; overflow: hidden; }
+  .partner iframe { display: block; border: 0; width: 100%; }
+  .aff { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+
+  footer { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; color: var(--faint); letter-spacing: -0.005em; }
+  footer p { margin: 0; }
+  footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .hub-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 13px; font-weight: 700; color: var(--quiet); text-decoration: none; align-self: flex-start; }
+  .visit-counter { display: inline-flex; align-items: center; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 12px; font-weight: 600; }
+  .visit-counter[hidden] { display: none; }
+  .visit-counter .vc-dot { width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: var(--ok); flex: 0 0 auto; }
+  .visit-counter b { color: var(--text); font-weight: 700; }
+
+  /* ---------- bottom tabbar ---------- */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+    max-width: 640px; margin: 0 auto;
+    background: var(--card); border-top: 1px solid var(--line);
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 20px -16px rgba(20, 32, 46, 0.35);
+  }
+  .tb { appearance: none; border: 0; background: transparent; min-height: 54px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 800; color: var(--faint); cursor: pointer; position: relative; }
+  .tb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tb.on { color: var(--blue); background: var(--blue-t); }
+  .tb .cnt { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--blue); color: var(--tick); font-style: normal; font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+  .tb .cnt.zero { display: none; }
+
+  /* ---------- modal / toast ---------- */
+  .modal { position: fixed; inset: 0; z-index: 60; background: rgba(10, 16, 24, 0.55); display: flex; align-items: flex-end; justify-content: center; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .modal-box { width: 100%; max-width: 520px; max-height: 82vh; overflow-y: auto; background: var(--card); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3); }
+  .modal-box h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .sm-list { display: flex; flex-direction: column; gap: 6px; }
+  .smi { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; background: var(--fill); border-radius: 11px; padding: 8px 10px; min-width: 0; }
+  .smi > span { font-size: 14px; font-weight: 800; color: var(--blue); }
+  .smi b { font-size: 13.5px; font-weight: 800; min-width: 0; }
+  .smi small { flex-basis: 100%; font-size: 11.5px; color: var(--quiet); font-weight: 600; line-height: 1.4; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+
+  .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 70; background: var(--text); color: var(--card); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; max-width: 86%; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="brand"><span class="brand-mark" aria-hidden="true"></span>스마트 도구 · 코코·트레이더스·쿠팡 장보기</p>
+      <h1>코코·트레이더스·쿠팡<br>장보기 &amp; 단가 비교</h1>
+      <p class="lead">코스트코(코코)·트레이더스·쿠팡 <b>3곳 가격을 직접 적으면</b> 100g·100ml·1롤·1개 단가로 어디가 싼지 바로 비교해 드려요.</p>
+      <p class="save-note">이 기기 브라우저에 자동 저장돼요. 기기를 바꾸거나 공유하려면 아래 목록 공유를 쓰세요.</p>
+    </header>
+
+    <main class="main">
+      <!-- 장보기 목록 -->
+      <section class="panel" id="panel-list" aria-label="장보기 목록">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input id="q-list" type="search" placeholder="품목 이름·초성 검색 (예: ㅎㅈㅈ)" autocomplete="off" enterkeyhint="search" aria-label="장보기 품목 검색">
+        </div>
+        <div class="chips" id="chips-list" aria-label="카테고리 필터"></div>
+        <div class="chips storechips" id="storeChips" aria-label="최저가 매장 필터"></div>
+        <div id="listBody"></div>
+      </section>
+
+      <!-- 관심상품 -->
+      <section class="panel" id="panel-wish" aria-label="관심상품" hidden>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input id="q-wish" type="search" placeholder="관심상품 이름·초성 검색" autocomplete="off" enterkeyhint="search" aria-label="관심상품 검색">
+        </div>
+        <div class="chips" id="chips-wish" aria-label="카테고리 필터"></div>
+        <div id="wishBody"></div>
+      </section>
+
+      <!-- 담기 -->
+      <section class="panel" id="panel-add" aria-label="품목 담기" hidden>
+        <div class="card addcard">
+          <div class="chd"><h2>직접 품목 추가</h2><span class="pill2">가격은 담은 뒤 입력</span></div>
+          <p class="hint2">목록에 없는 품목은 이름과 비교 기준을 골라 담아요. 가격·용량은 카드에서 직접 입력해요.</p>
+          <div class="fld"><label for="addName">품목 이름</label><input id="addName" type="text" maxlength="40" autocomplete="off" placeholder="예: 코스트코 케이크"></div>
+          <div class="grid2">
+            <div class="fld"><label for="addCat">카테고리</label><div class="selw">
+              <select id="addCat">
+                <option value="fresh">신선·냉동</option>
+                <option value="living">생필품·휴지·세제</option>
+                <option value="drink">음료·커피</option>
+                <option value="snack">간식·베이커리</option>
+                <option value="health">건강·영양제</option>
+                <option value="etc">가전·기타</option>
+              </select>
+            </div></div>
+            <div class="fld"><label for="addKind">단가 기준</label><div class="selw">
+              <select id="addKind">
+                <option value="w">100g 기준</option>
+                <option value="v">100ml 기준</option>
+                <option value="r">1롤 기준</option>
+                <option value="e">1개 기준</option>
+              </select>
+            </div></div>
+          </div>
+          <div class="row2">
+            <button type="button" class="btn key" id="addToList">장보기에 담기</button>
+            <button type="button" class="btn" id="addToWish">관심상품에 찜</button>
+          </div>
+        </div>
+
+        <div class="card catcard">
+          <div class="chd"><h2>프리셋 카탈로그</h2><span class="cnt" id="catCount"></span></div>
+          <p class="hint2">코스트코 단골 품목명과 비교 기준만 준비했어요. <b>가격은 넣지 않았어요</b> — 담은 뒤 직접 입력하면 3곳 단가를 비교해 드려요.</p>
+          <div class="search sm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <input id="q-add" type="search" placeholder="프리셋 이름·초성 검색 (예: ㅋㅋㄹㄷ)" autocomplete="off" enterkeyhint="search" aria-label="프리셋 검색">
+          </div>
+          <div class="chips" id="chips-add" aria-label="카테고리 필터"></div>
+          <div id="catBody"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="card sharecard" id="shareCard" aria-label="목록 공유">
+      <div class="chd"><h2>목록 공유</h2><span class="pill2 blue">로그인 불필요</span></div>
+      <p class="hint2" id="shareMeta">아직 공유할 품목이 없어요.</p>
+      <div class="row2">
+        <button type="button" class="btn key" id="copyLink">공유 링크 복사</button>
+        <button type="button" class="btn" id="copyText">카톡용 텍스트 복사</button>
+      </div>
+      <div id="shareOut" hidden>
+        <label class="sr" for="shareLink">공유 링크</label>
+        <input id="shareLink" type="text" readonly aria-label="공유 링크">
+        <textarea id="shareText" readonly rows="6" hidden aria-label="카톡용 텍스트"></textarea>
+        <p class="hint2">링크를 연 사람은 목록을 미리 본 뒤 <b>내 목록에 추가</b> 또는 <b>덮어쓰기</b>를 고를 수 있어요. 목록은 링크 안에만 담겨서 서버로 보내지 않아요.</p>
+      </div>
+    </section>
+
+    <section class="card nextcard" aria-label="2단계 안내">
+      <div class="chd"><h2>2단계 준비 중</h2><span class="pill2 amber">회원 기능 예정</span></div>
+      <p class="nexttitle">할인 알림 · 후기 게시판 (회원 기능 준비 중)</p>
+      <p class="hint2">가격이 내려가면 알려 주는 할인 알림과 사용자 후기 게시판은 회원 기능과 함께 다음 단계로 준비하고 있어요. 지금은 로그인 없이 이 기기에서 바로 쓰는 1단계예요.</p>
+      <p class="tip">아이폰 사파리에서 웹 알림을 받으려면 공유 버튼 → <b>홈 화면에 추가</b> 후 홈 화면 아이콘으로 열어야 해요.</p>
+    </section>
+
+    <section class="card partner" aria-label="쿠팡 파트너스">
+      <div class="chd"><h2>쿠팡 최저가 둘러보기</h2></div>
+      <p class="hint2">쿠팡 검색 위젯에서 바로 찾아보세요. 품목별 <b>쿠팡가 보기 →</b> 버튼은 쿠팡 일반 검색으로 연결되며, 가격은 직접 확인해 주세요.</p>
+      <div class="cpw"><iframe src="https://coupa.ng/cr2WVy" width="100%" height="36" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 파트너스 검색 위젯" loading="lazy"></iframe></div>
+      <p class="aff">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <footer>
+      <p>모든 목록과 계산은 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요. 가격·용량은 직접 입력한 값이라 실제 판매가와 다를 수 있어요.</p>
+      <p class="visit-counter" id="visitCounter" hidden><span class="vc-dot" aria-hidden="true"></span>방문 오늘 <b id="vcToday">–</b>명 · 누적 <b id="vcTotal">–</b>명</p>
+      <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a></p>
+      <a class="hub-link" href="../">← 스마트 도구 전체 보기</a>
+    </footer>
+  </div>
+
+  <nav class="tabbar" role="tablist" aria-label="메뉴">
+    <button type="button" class="tb on" data-tab="list" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.4a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.3L20 8H6.1"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>
+      <span>장보기</span><i class="cnt zero" id="tbListCnt">0</i>
+    </button>
+    <button type="button" class="tb" data-tab="wish" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4 4 0 0 1 12 8a4 4 0 0 1 7 2.6C19 15.6 12 20 12 20z"/></svg>
+      <span>관심</span><i class="cnt zero" id="tbWishCnt">0</i>
+    </button>
+    <button type="button" class="tb" data-tab="add" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>담기</span>
+    </button>
+  </nav>
+
+  <div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="smTitle">
+    <div class="modal-box">
+      <h2 id="smTitle">공유받은 목록</h2>
+      <p class="hint2" id="smSummary"></p>
+      <div class="sm-list" id="smList"></div>
+      <div class="col">
+        <button type="button" class="btn key" id="smAdd">내 목록에 추가</button>
+        <button type="button" class="btn" id="smReplace">덮어쓰기</button>
+        <button type="button" class="btn ghost" id="smClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS_ITEMS = 'cc_items_v1';
+  var LS_WISH = 'cc_wish_v1';
+
+  var CATS = [
+    { id: 'fresh', name: '신선·냉동' },
+    { id: 'living', name: '생필품·휴지·세제' },
+    { id: 'drink', name: '음료·커피' },
+    { id: 'snack', name: '간식·베이커리' },
+    { id: 'health', name: '건강·영양제' },
+    { id: 'etc', name: '가전·기타' }
+  ];
+  var CATNAME = {};
+  CATS.forEach(function (c) { CATNAME[c.id] = c.name; });
+
+  var KIND = {
+    w: { per: '100g', suf: '100g', unit: 'g', qty: '총 중량(g)', ph: '예: 2,000' },
+    v: { per: '100ml', suf: '100ml', unit: 'ml', qty: '총 용량(ml)', ph: '예: 2,000' },
+    r: { per: '1롤', suf: '롤', unit: '롤', qty: '총 롤 수(롤)', ph: '예: 30' },
+    e: { per: '1개', suf: '개', unit: '개', qty: '총 개수(개)', ph: '예: 12' }
+  };
+
+  var STORES = [
+    { name: '코코', long: '코스트코', sub: '코스트코', cls: 's1' },
+    { name: '트레이더스', long: '트레이더스', sub: '', cls: 's2' },
+    { name: '쿠팡', long: '쿠팡', sub: '', cls: 's3' }
+  ];
+
+  var PRESETS = [
+    { n: '로티세리 치킨', c: 'fresh', k: 'e', h: '예: 1' },
+    { n: '삼겹살', c: 'fresh', k: 'w', h: '예: 2,000' },
+    { n: '냉동 블루베리', c: 'fresh', k: 'w', h: '예: 1,360' },
+    { n: '냉동 새우', c: 'fresh', k: 'w', h: '예: 900' },
+    { n: '그릭요거트', c: 'fresh', k: 'w', h: '예: 907' },
+    { n: '냉동 모짜렐라 치즈', c: 'fresh', k: 'w', h: '예: 2,270' },
+
+    { n: '커클랜드 화장지', c: 'living', k: 'r', h: '예: 30' },
+    { n: '커클랜드 키친타월', c: 'living', k: 'r', h: '예: 12' },
+    { n: '타이드 세탁세제', c: 'living', k: 'v', h: '예: 5,020' },
+    { n: '다우니 섬유유연제', c: 'living', k: 'v', h: '예: 4,000' },
+    { n: '커클랜드 주방세제', c: 'living', k: 'v', h: '예: 3,780' },
+    { n: '커클랜드 물티슈', c: 'living', k: 'e', h: '예: 10' },
+
+    { n: '커클랜드 생수 2L', c: 'drink', k: 'v', h: '예: 12,000' },
+    { n: '커클랜드 스파클링 워터', c: 'drink', k: 'v', h: '예: 20,000' },
+    { n: '커클랜드 원두', c: 'drink', k: 'w', h: '예: 1,000' },
+    { n: '커클랜드 캡슐커피', c: 'drink', k: 'e', h: '예: 120' },
+    { n: '커클랜드 우유 2L', c: 'drink', k: 'v', h: '예: 2,000' },
+    { n: '커클랜드 녹차 티백', c: 'drink', k: 'e', h: '예: 100' },
+
+    { n: '커클랜드 머핀', c: 'snack', k: 'e', h: '예: 12' },
+    { n: '커클랜드 치즈케이크', c: 'snack', k: 'w', h: '예: 1,600' },
+    { n: '커클랜드 초콜릿', c: 'snack', k: 'w', h: '예: 850' },
+    { n: '커클랜드 믹스넛', c: 'snack', k: 'w', h: '예: 1,130' },
+    { n: '커클랜드 베이글', c: 'snack', k: 'e', h: '예: 12' },
+    { n: '커클랜드 감자칩', c: 'snack', k: 'w', h: '예: 900' },
+
+    { n: '커클랜드 오메가3', c: 'health', k: 'e', h: '예: 400' },
+    { n: '커클랜드 멀티비타민', c: 'health', k: 'e', h: '예: 500' },
+    { n: '커클랜드 마그네슘', c: 'health', k: 'e', h: '예: 300' },
+    { n: '커클랜드 유산균', c: 'health', k: 'e', h: '예: 100' },
+    { n: '커클랜드 비타민D', c: 'health', k: 'e', h: '예: 600' },
+    { n: '커클랜드 프로틴', c: 'health', k: 'w', h: '예: 2,000' },
+
+    { n: '커클랜드 알카라인 건전지', c: 'etc', k: 'e', h: '예: 48' },
+    { n: '커클랜드 LED 전구', c: 'etc', k: 'e', h: '예: 8' },
+    { n: '커클랜드 주방용 랩', c: 'etc', k: 'r', h: '예: 3' },
+    { n: '커클랜드 그립락 지퍼백', c: 'etc', k: 'e', h: '예: 500' },
+    { n: '커클랜드 수세미', c: 'etc', k: 'e', h: '예: 8' },
+    { n: '커클랜드 종량제 쓰레기봉투', c: 'etc', k: 'e', h: '예: 100' }
+  ];
+
+  var state = {
+    items: [],
+    wish: [],
+    tab: 'list',
+    q: { list: '', wish: '', add: '' },
+    cat: { list: 'all', wish: 'all', add: 'all' },
+    store: 'all',
+    hideDone: false,
+    delOpen: false,
+    wishDelOpen: false,
+    shared: null
+  };
+
+  var uidSeq = 0;
+  var toastTimer = null;
+
+  function $(s) { return document.querySelector(s); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid() { return 'i' + Date.now().toString(36) + (uidSeq++).toString(36) + Math.random().toString(36).slice(2, 6); }
+  function clampInt(v, lo, hi, def) {
+    var n = Number(v);
+    if (!isFinite(n)) return def;
+    n = Math.floor(n);
+    if (n < lo) return lo;
+    if (n > hi) return hi;
+    return n;
+  }
+  function numOr0(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) return 0;
+    return Math.min(Math.round(n), 99999999);
+  }
+  function fmtWon(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function fmtUnit(v) {
+    if (v >= 100) return Math.round(v).toLocaleString('ko-KR');
+    var r = Math.round(v * 10) / 10;
+    return r.toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+  }
+  function fmtPct(p) {
+    var r = Math.round(p * 10) / 10;
+    return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1)) + '%';
+  }
+  function todayStr() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+  }
+  function toast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  /* ---------- chosung search ---------- */
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  function chosung(s) {
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += CHO[Math.floor((c - 0xAC00) / 588)];
+      else if (s.charAt(i).trim()) out += s.charAt(i).toLowerCase();
+    }
+    return out;
+  }
+  function normQ(q) { return String(q || '').toLowerCase().replace(/\s+/g, ''); }
+  function textMatch(name, rawQ) {
+    var q = normQ(rawQ);
+    if (!q) return true;
+    if (/^[ㄱ-ㅎ]+$/.test(q)) return chosung(name).indexOf(q) >= 0;
+    return name.toLowerCase().replace(/\s+/g, '').indexOf(q) >= 0;
+  }
+
+  /* ---------- storage ---------- */
+  function readLS(key) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function norm(it) {
+    it = it || {};
+    return {
+      id: (typeof it.id === 'string' && it.id) ? it.id : uid(),
+      n: String(it.n || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+      c: CATNAME[it.c] ? it.c : 'etc',
+      k: KIND[it.k] ? it.k : 'e',
+      h: String(it.h || '').slice(0, 14),
+      q: clampInt(it.q, 1, 99, 1),
+      d: it.d ? 1 : 0,
+      cu: it.cu ? 1 : 0,
+      sp: [0, 1, 2].map(function (i) { return numOr0(it.sp && it.sp[i]); }),
+      sq: [0, 1, 2].map(function (i) { return numOr0(it.sq && it.sq[i]); })
+    };
+  }
+  function save() {
+    try {
+      localStorage.setItem(LS_ITEMS, JSON.stringify(state.items.map(cleanItem)));
+      localStorage.setItem(LS_WISH, JSON.stringify(state.wish.map(cleanItem)));
+    } catch (e) {}
+  }
+  function cleanItem(it) {
+    return { id: it.id, n: it.n, c: it.c, k: it.k, h: it.h, q: it.q, d: it.d, cu: it.cu, sp: it.sp, sq: it.sq };
+  }
+  function loadState() {
+    state.items = readLS(LS_ITEMS).map(norm).filter(function (x) { return x.n; });
+    state.wish = readLS(LS_WISH).map(norm).filter(function (x) { return x.n; });
+  }
+  function cloneItem(it) { return norm(JSON.parse(JSON.stringify(it))); }
+
+  function findItem(id) {
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
+    return null;
+  }
+  function findWish(id) {
+    for (var i = 0; i < state.wish.length; i++) if (state.wish[i].id === id) return state.wish[i];
+    return null;
+  }
+
+  /* ---------- unit price / 3-way compare ---------- */
+  function computeUnit(price, qty, kind) {
+    if (!(price > 0) || !(qty > 0)) return null;
+    if (kind === 'w' || kind === 'v') return price / qty * 100;
+    return price / qty;
+  }
+  function unitInfo(it) {
+    var per = [0, 1, 2].map(function (i) { return computeUnit(it.sp[i], it.sq[i], it.k); });
+    var filled = [];
+    for (var i = 0; i < 3; i++) if (per[i] != null) filled.push(i);
+    var res = { per: per, filled: filled, best: -1, winners: [], second: null, diff: 0, pct: 0, spec: null };
+    if (!filled.length) return res;
+    var sorted = filled.slice().sort(function (a, b) { return per[a] - per[b]; });
+    res.best = sorted[0];
+    res.winners = filled.filter(function (i) { return Math.abs(per[i] - per[res.best]) < 0.005; });
+    var rest = filled.filter(function (i) { return res.winners.indexOf(i) < 0; })
+      .sort(function (a, b) { return per[a] - per[b]; });
+    if (rest.length) {
+      res.second = rest[0];
+      res.diff = per[res.second] - per[res.best];
+      res.pct = res.diff / per[res.second] * 100;
+    }
+    var full = it.sp[0] > 0 && it.sq[0] > 0 && it.sp[1] > 0 && it.sq[1] > 0 && it.sp[2] > 0 && it.sq[2] > 0;
+    var sameAll = full && it.sq[0] === it.sq[1] && it.sq[1] === it.sq[2];
+    var sameFilled = filled.length >= 2 && filled.every(function (i) { return it.sq[i] === it.sq[filled[0]]; });
+    if (sameAll) res.spec = 'direct';
+    else if (filled.length >= 2 && !sameFilled) res.spec = 'unit';
+    else if (filled.length >= 2 && sameFilled) res.spec = 'partial';
+    return res;
+  }
+  function specLabel(spec, n) {
+    if (spec === 'direct') return '동일상품 3곳 직접 비교';
+    if (spec === 'partial') return '동일 규격 ' + n + '곳 직접 비교';
+    if (spec === 'unit') return '용량 다름 · 단가 환산 비교';
+    return '';
+  }
+  function winnerText(info) {
+    if (!info.filled.length) return '가격 미입력';
+    if (info.winners.length > 1) return info.winners.map(function (i) { return STORES[i].name; }).join('·') + ' 동일 최저';
+    return '최저가 구매처: ' + STORES[info.best].name;
+  }
+  function shortWinner(info) {
+    if (!info.filled.length) return '가격 미입력';
+    if (info.winners.length > 1) return info.winners.map(function (i) { return STORES[i].name; }).join('·') + ' 동일 최저';
+    return STORES[info.best].name + ' 최저';
+  }
+
+  function resultHTML(it) {
+    var K = KIND[it.k];
+    var info = unitInfo(it);
+    var h = '';
+    if (!info.filled.length) {
+      return '<p class="rhint">3곳의 가격과 ' + K.qty + '를 넣으면 ' + K.per + ' 단가로 어디가 싼지 비교해 드려요.</p>';
+    }
+    var spec = specLabel(info.spec, info.filled.length);
+    if (spec) {
+      h += '<span class="spec ' + (info.spec === 'direct' ? 'direct' : info.spec === 'unit' ? 'unit' : 'partial') + '">' + spec + '</span>';
+    }
+    h += '<ul class="usum">';
+    for (var i = 0; i < 3; i++) {
+      var s = STORES[i];
+      if (info.per[i] != null) {
+        h += '<li class="' + s.cls + (info.winners.indexOf(i) >= 0 ? ' win' : '') + '">' +
+          '<span class="nm">' + s.name + '</span>' +
+          '<b>' + fmtUnit(info.per[i]) + '원</b><i>/' + K.suf + '</i>' +
+          '<em>총 ' + fmtWon(it.sp[i]) + '원</em></li>';
+      } else {
+        h += '<li class="' + s.cls + ' off"><span class="nm">' + s.name + '</span><em>미입력</em></li>';
+      }
+    }
+    h += '</ul>';
+
+    if (info.winners.length === 1 && info.second != null) {
+      var w = STORES[info.best];
+      var sec = STORES[info.second];
+      h += '<div class="winline"><span class="badge ' + w.cls + '">' + w.name + ' 최저</span>' +
+        '<p class="wdet">2위 ' + sec.name + '보다 <b>' + K.per + '당 ' + fmtWon(Math.round(info.diff)) + '원(' + fmtPct(info.pct) + ')</b> 더 싸요</p></div>';
+    } else if (info.winners.length === 1) {
+      h += '<div class="winline"><span class="badge s0">1곳 입력</span>' +
+        '<p class="wdet">' + STORES[info.best].name + ' ' + K.per + '당 <b>' + fmtUnit(info.per[info.best]) + '원</b> · 다른 곳 가격도 넣으면 최저가를 가려 드려요</p></div>';
+    } else if (info.winners.length > 1) {
+      var nm = info.winners.map(function (i) { return STORES[i].name; }).join('·');
+      h += '<div class="winline"><span class="badge s0">' + nm + ' 동일 최저</span>' +
+        '<p class="wdet">' + K.per + '당 <b>' + fmtUnit(info.per[info.best]) + '원</b>으로 같아요' +
+        (info.second != null ? ' · ' + STORES[info.second].name + '보다 ' + fmtWon(Math.round(info.diff)) + '원 싸요' : '') + '</p></div>';
+    }
+    if (info.spec === 'direct') {
+      h += '<p class="snote">3곳 총용량·수량이 같아 총액과 단가를 그대로 비교할 수 있어요.</p>';
+    } else if (info.spec === 'unit') {
+      h += '<p class="snote">총용량이 서로 달라 ' + K.per + ' 단가로 환산해 비교했어요.</p>';
+    }
+    return h;
+  }
+
+  function fieldsHTML(it) {
+    var K = KIND[it.k];
+    var ph = it.h || K.ph;
+    return '<div class="cmp3">' + STORES.map(function (s, i) {
+      return '<div class="sd ' + s.cls + '">' +
+        '<span class="slab">' + s.name + (s.sub ? '<small>' + s.sub + '</small>' : '') + '</span>' +
+        '<label class="inp"><input type="text" inputmode="numeric" autocomplete="off" data-f="p' + i + '" value="' + (it.sp[i] || '') + '" placeholder="가격" aria-label="' + s.long + ' 가격"><i>원</i></label>' +
+        '<label class="inp"><input type="text" inputmode="numeric" autocomplete="off" data-f="q' + i + '" value="' + (it.sq[i] || '') + '" placeholder="' + esc(ph) + '" aria-label="' + s.long + ' ' + K.qty + '"><i>' + K.unit + '</i></label>' +
+        '</div>';
+    }).join('') + '</div>';
+  }
+
+  function metaText(it) {
+    return CATNAME[it.c] + ' · ' + KIND[it.k].per + ' 기준' + (it.cu ? ' · 직접 추가' : '');
+  }
+  function cpSearchUrl(name) { return 'https://www.coupang.com/np/search?q=' + encodeURIComponent(name); }
+
+  function listCardHTML(it) {
+    return '<article class="item' + (it.d ? ' done' : '') + '" data-id="' + it.id + '">' +
+      '<div class="ihead">' +
+        '<label class="chk"><input type="checkbox" class="ck"' + (it.d ? ' checked' : '') + ' aria-label="' + esc(it.n) + ' 구매 완료"><span></span></label>' +
+        '<div class="ititle"><b>' + esc(it.n) + '</b><small>' + esc(metaText(it)) + '</small></div>' +
+        '<button type="button" class="ic" data-act="wish" aria-label="관심상품에 찜" title="관심상품에 찜">♡</button>' +
+        '<button type="button" class="ic del" data-act="del" aria-label="삭제" title="삭제">✕</button>' +
+      '</div>' +
+      '<div class="iqty"><span>수량</span>' +
+        '<button type="button" class="step" data-act="minus" aria-label="수량 줄이기">−</button>' +
+        '<b class="qnum">' + it.q + '</b>' +
+        '<button type="button" class="step" data-act="plus" aria-label="수량 늘리기">+</button>' +
+      '</div>' +
+      fieldsHTML(it) +
+      '<div class="res" data-res>' + resultHTML(it) + '</div>' +
+      '<div class="iacts"><a class="cpbtn" href="' + cpSearchUrl(it.n) + '" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a></div>' +
+    '</article>';
+  }
+
+  function wishCardHTML(it) {
+    return '<article class="item" data-id="' + it.id + '">' +
+      '<div class="ihead">' +
+        '<button type="button" class="ic wish-on" data-act="wishDel" aria-label="관심상품에서 빼기" title="관심상품에서 빼기">♥</button>' +
+        '<div class="ititle"><b>' + esc(it.n) + '</b><small>' + esc(metaText(it)) + '</small></div>' +
+      '</div>' +
+      fieldsHTML(it) +
+      '<div class="res" data-res>' + resultHTML(it) + '</div>' +
+      '<div class="iacts">' +
+        '<button type="button" class="btn key sm" data-act="toList">장보기에 담기</button>' +
+        '<a class="cpbtn" href="' + cpSearchUrl(it.n) + '" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function matchesPane(it, pane) {
+    if (!textMatch(it.n, state.q[pane])) return false;
+    var cat = state.cat[pane];
+    if (cat !== 'all' && it.c !== cat) return false;
+    if (pane === 'list' && state.store !== 'all') {
+      var info = unitInfo(it);
+      if (info.winners.indexOf(Number(state.store)) < 0) return false;
+    }
+    return true;
+  }
+
+  /* ---------- totals ---------- */
+  function calcTotals() {
+    var sums = [0, 0, 0];
+    var has = [false, false, false];
+    var bestSum = 0, priced = 0, missing = 0, activeCount = 0, doneCount = 0;
+    state.items.forEach(function (it) {
+      if (it.d) { doneCount++; return; }
+      activeCount++;
+      var q = it.q || 1;
+      for (var i = 0; i < 3; i++) {
+        if (it.sp[i] > 0) {
+          sums[i] += it.sp[i] * q;
+          has[i] = true;
+        }
+      }
+      var info = unitInfo(it);
+      var pick = -1;
+      if (info.winners.length) {
+        pick = info.winners[0];
+        info.winners.forEach(function (i) { if (it.sp[i] < it.sp[pick]) pick = i; });
+      } else if (info.filled.length) {
+        pick = info.filled[0];
+        info.filled.forEach(function (i) { if (it.sp[i] < it.sp[pick]) pick = i; });
+      } else {
+        for (var j = 0; j < 3; j++) { if (it.sp[j] > 0 && (pick < 0 || it.sp[j] < it.sp[pick])) pick = j; }
+      }
+      if (pick >= 0 && it.sp[pick] > 0) { bestSum += it.sp[pick] * q; priced++; } else { missing++; }
+    });
+    return { sums: sums, has: has, bestSum: bestSum, priced: priced, missing: missing, activeCount: activeCount, doneCount: doneCount };
+  }
+
+  function totalsHTML() {
+    if (!state.items.length) return '';
+    var t = calcTotals();
+    var h = '<section class="total" aria-label="예상 총액">' +
+      '<p class="tl">예상 총액 <span>최저가 구매처 가격 × 수량</span></p>';
+    if (t.priced) {
+      h += '<div class="big"><b id="totalVal">' + fmtWon(t.bestSum) + '원</b><span>남은 품목 ' + t.activeCount + '개 기준</span></div>';
+      h += '<div class="tsum3">' + STORES.map(function (s, i) {
+        return '<div class="' + s.cls + '"><span>' + s.name + '</span><b>' + (t.has[i] ? fmtWon(t.sums[i]) + '원' : '—') + '</b></div>';
+      }).join('') + '</div>';
+      var parts = [];
+      var names = STORES.filter(function (s, i) { return t.has[i]; }).map(function (s) { return s.name; });
+      if (names.length) parts.push(names.join('·') + '에서 전부 살 때 가격이에요.');
+      if (t.missing) parts.push('가격이 비어 있는 품목 ' + t.missing + '개는 빼고 계산했어요.');
+      if (t.doneCount) parts.push('구매 완료 ' + t.doneCount + '개도 빼고 계산했어요.');
+      h += '<p class="tsub">' + parts.join(' ') + '</p>';
+    } else {
+      h += '<div class="big"><b id="totalVal">—</b></div>';
+      h += '<p class="tsub">' + (t.activeCount ? '품목 카드에서 어느 한 곳이라도 가격과 용량을 넣으면 예상 총액이 나와요.' : '구매 완료한 품목만 있어요. 완료 숨기기를 끄면 다시 볼 수 있어요.') + '</p>';
+    }
+    return h + '</section>';
+  }
+  function updateTotalBox() {
+    var box = document.getElementById('totalBox');
+    if (box) box.innerHTML = totalsHTML();
+  }
+
+  /* ---------- render: list ---------- */
+  function renderListBody() {
+    var box = document.getElementById('listBody');
+    var all = state.items;
+    var vis = all.filter(function (it) { return !(state.hideDone && it.d) && matchesPane(it, 'list'); });
+    var doneCount = all.filter(function (it) { return it.d; }).length;
+    var h = '';
+    h += '<div class="toolbar">' +
+      '<p class="count">장보기 <b>' + all.length + '</b>개' + (doneCount ? ' · 완료 <b>' + doneCount + '</b>개' : '') + (state.store !== 'all' ? ' · 필터 <b>' + vis.length + '</b>개' : '') + '</p>' +
+      '<div class="toolacts">' +
+        '<label class="switch"><input type="checkbox" id="hideDone"' + (state.hideDone ? ' checked' : '') + '>완료 숨기기</label>' +
+        (all.length ? '<button type="button" class="lnk" data-act="bulkOpen">일괄 삭제</button>' : '') +
+      '</div></div>';
+    if (state.delOpen && all.length) {
+      h += '<div class="delbox"><p>어떤 항목을 지울까요? 지운 목록은 되돌릴 수 없어요.</p><div class="row2">' +
+        '<button type="button" class="btn sm" data-act="bulkDone"' + (doneCount ? '' : ' disabled') + '>완료 항목만 (' + doneCount + ')</button>' +
+        '<button type="button" class="btn sm dgr" data-act="bulkAll">전체 삭제</button>' +
+      '</div><button type="button" class="lnk center" data-act="bulkCancel">취소</button></div>';
+    }
+    if (!all.length) {
+      h += '<div class="empty"><b>아직 담은 품목이 없어요</b><p>프리셋에서 고르거나 직접 품목을 추가해 보세요.</p><button type="button" class="btn key" data-act="gotoAdd">품목 담으러 가기</button></div>';
+    } else if (!vis.length) {
+      h += '<div class="empty"><b>조건에 맞는 품목이 없어요</b><p>' + (state.hideDone ? '완료한 품목을 숨긴 상태예요. ' : '') + (state.store !== 'all' ? '‘' + storeChipName(state.store) + '’ 필터가 켜져 있어요. ' : '') + '검색어나 필터를 바꿔 보세요.</p><button type="button" class="btn" data-act="resetFilter">필터 초기화</button></div>';
+    } else {
+      h += '<div class="cards">' + vis.map(listCardHTML).join('') + '</div>';
+    }
+    h += '<div id="totalBox">' + totalsHTML() + '</div>';
+    box.innerHTML = h;
+  }
+
+  /* ---------- render: wish ---------- */
+  function renderWishBody() {
+    var box = document.getElementById('wishBody');
+    var all = state.wish;
+    var vis = all.filter(function (it) { return matchesPane(it, 'wish'); });
+    var h = '<div class="toolbar"><p class="count">관심상품 <b>' + all.length + '</b>개</p><div class="toolacts">' +
+      (all.length ? '<button type="button" class="lnk" data-act="wishBulk">전체 삭제</button>' : '') + '</div></div>';
+    if (state.wishDelOpen && all.length) {
+      h += '<div class="delbox"><p>관심상품을 모두 비울까요? 되돌릴 수 없어요.</p><div class="row2">' +
+        '<button type="button" class="btn sm dgr" data-act="wishBulkYes">전체 삭제</button>' +
+        '<button type="button" class="btn sm" data-act="wishBulkNo">취소</button></div></div>';
+    }
+    if (!all.length) {
+      h += '<div class="empty"><b>찜한 품목이 없어요</b><p>살까 고민 중인 품목은 ♡로 찜해 두고 3곳 가격을 비교해 보세요.</p><button type="button" class="btn key" data-act="gotoAdd">품목 담으러 가기</button></div>';
+    } else if (!vis.length) {
+      h += '<div class="empty"><b>조건에 맞는 관심상품이 없어요</b><p>검색어나 카테고리를 바꿔 보세요.</p><button type="button" class="btn" data-act="resetWishFilter">필터 초기화</button></div>';
+    } else {
+      h += '<div class="cards">' + vis.map(wishCardHTML).join('') + '</div>';
+    }
+    box.innerHTML = h;
+  }
+
+  /* ---------- render: catalog ---------- */
+  function renderCatalogBody() {
+    var box = document.getElementById('catBody');
+    var vis = [];
+    PRESETS.forEach(function (p, idx) {
+      if (state.cat.add !== 'all' && p.c !== state.cat.add) return;
+      if (!textMatch(p.n, state.q.add)) return;
+      vis.push({ p: p, idx: idx });
+    });
+    document.getElementById('catCount').textContent = vis.length + ' / ' + PRESETS.length + '개';
+    if (!vis.length) {
+      box.innerHTML = '<p class="pempty">조건에 맞는 프리셋이 없어요. 위 ‘직접 품목 추가’로 담아 보세요.</p>';
+      return;
+    }
+    box.innerHTML = '<div class="plist">' + vis.map(function (o) {
+      return '<div class="prow"><div class="pinfo"><b>' + esc(o.p.n) + '</b><small>' + CATNAME[o.p.c] + ' · ' + KIND[o.p.k].per + ' 기준</small></div>' +
+        '<div class="pacts"><button type="button" class="pbtn" data-act="pAdd" data-idx="' + o.idx + '">담기</button>' +
+        '<button type="button" class="pbtn ghost" data-act="pWish" data-idx="' + o.idx + '" aria-label="' + esc(o.p.n) + ' 관심상품에 찜">♡</button></div></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ---------- render: chips / tabs / share meta ---------- */
+  function chipsHTML(pane) {
+    var h = '<button type="button" class="chip' + (state.cat[pane] === 'all' ? ' on' : '') + '" data-cat="all">전체</button>';
+    CATS.forEach(function (c) {
+      h += '<button type="button" class="chip' + (state.cat[pane] === c.id ? ' on' : '') + '" data-cat="' + c.id + '">' + c.name + '</button>';
+    });
+    return h;
+  }
+  function renderChips(pane) { document.getElementById('chips-' + pane).innerHTML = chipsHTML(pane); }
+
+  var STORE_OPTS = [['all', '전체'], ['0', '코스트코 최저'], ['1', '트레이더스 최저'], ['2', '쿠팡 최저']];
+  function storeChipName(v) {
+    for (var i = 0; i < STORE_OPTS.length; i++) if (STORE_OPTS[i][0] === String(v)) return STORE_OPTS[i][1];
+    return '전체';
+  }
+  function renderStoreChips() {
+    document.getElementById('storeChips').innerHTML = STORE_OPTS.map(function (o) {
+      return '<button type="button" class="chip' + (state.store === o[0] ? ' on' : '') + '" data-store="' + o[0] + '">' + o[1] + '</button>';
+    }).join('');
+  }
+
+  function renderTabs() {
+    var l = document.getElementById('tbListCnt');
+    var w = document.getElementById('tbWishCnt');
+    l.textContent = state.items.length;
+    l.classList.toggle('zero', !state.items.length);
+    w.textContent = state.wish.length;
+    w.classList.toggle('zero', !state.wish.length);
+    document.querySelectorAll('.tb').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === state.tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function renderShareMeta() {
+    var el = document.getElementById('shareMeta');
+    var n = state.items.length, m = state.wish.length;
+    if (!n && !m) {
+      el.textContent = '아직 공유할 품목이 없어요. 장보기 목록에 품목을 담으면 여기서 링크와 카톡 문구를 만들 수 있어요.';
+    } else {
+      el.textContent = '장보기 ' + n + '개 · 관심상품 ' + m + '개를 3곳 비교 결과·최저가 구매처와 함께 링크·카톡 문구로 보내요.';
+    }
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderChips('list'); renderStoreChips(); renderListBody();
+    renderChips('wish'); renderWishBody();
+    renderChips('add'); renderCatalogBody();
+    renderShareMeta();
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    ['list', 'wish', 'add'].forEach(function (t) {
+      document.getElementById('panel-' + t).hidden = (t !== tab);
+    });
+    renderTabs();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- item actions ---------- */
+  function addPreset(p, target) {
+    if (target === 'list') {
+      var ex = state.items.filter(function (x) { return x.n === p.n && x.k === p.k; })[0];
+      if (ex) {
+        ex.q = Math.min(99, ex.q + 1);
+        save(); renderAll();
+        toast('이미 담겨 있어서 수량을 +1 했어요 (' + p.n + ')');
+        return;
+      }
+      state.items.push(norm({ id: uid(), n: p.n, c: p.c, k: p.k, h: p.h, q: 1, d: 0, sp: [0, 0, 0], sq: [0, 0, 0], cu: 0 }));
+      save(); renderAll();
+      toast('장보기에 담았어요. 카드에서 3곳 가격을 입력하세요');
+    } else {
+      var exw = state.wish.filter(function (x) { return x.n === p.n && x.k === p.k; })[0];
+      if (exw) { toast('이미 관심상품에 있어요'); return; }
+      state.wish.push(norm({ id: uid(), n: p.n, c: p.c, k: p.k, h: p.h, q: 1, d: 0, sp: [0, 0, 0], sq: [0, 0, 0], cu: 0 }));
+      save(); renderAll();
+      toast('관심상품에 찜했어요 ♥');
+    }
+  }
+
+  function addCustom(target) {
+    var nameEl = document.getElementById('addName');
+    var name = nameEl.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!name) { toast('품목 이름을 먼저 적어 주세요'); nameEl.focus(); return; }
+    var cat = document.getElementById('addCat').value;
+    var kind = document.getElementById('addKind').value;
+    if (!KIND[kind]) kind = 'e';
+    if (target === 'list') {
+      var ex = state.items.filter(function (x) { return x.n === name && x.k === kind; })[0];
+      if (ex) {
+        ex.q = Math.min(99, ex.q + 1);
+        save(); renderAll(); nameEl.value = '';
+        toast('이미 담겨 있어서 수량을 +1 했어요');
+        switchTab('list');
+        return;
+      }
+      var item = norm({ id: uid(), n: name, c: cat, k: kind, h: '', q: 1, d: 0, sp: [0, 0, 0], sq: [0, 0, 0], cu: 1 });
+      state.items.push(item);
+      save(); renderAll(); nameEl.value = '';
+      switchTab('list');
+      var el = document.querySelector('.item[data-id="' + item.id + '"]');
+      if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+      toast('장보기에 추가했어요. 3곳 가격을 입력해 보세요');
+    } else {
+      var exw = state.wish.filter(function (x) { return x.n === name && x.k === kind; })[0];
+      if (exw) { toast('이미 관심상품에 있어요'); return; }
+      state.wish.push(norm({ id: uid(), n: name, c: cat, k: kind, h: '', q: 1, d: 0, sp: [0, 0, 0], sq: [0, 0, 0], cu: 1 }));
+      save(); renderAll(); nameEl.value = '';
+      toast('관심상품에 찜했어요 ♥');
+    }
+  }
+
+  function addToWishFrom(it) {
+    var ex = state.wish.filter(function (x) { return x.n === it.n && x.k === it.k; })[0];
+    if (ex) { toast('이미 관심상품에 있어요'); return; }
+    state.wish.push(norm({ id: uid(), n: it.n, c: it.c, k: it.k, h: it.h, q: 1, d: 0, sp: it.sp.slice(), sq: it.sq.slice(), cu: it.cu }));
+    save(); renderTabs(); renderWishBody(); renderShareMeta();
+    toast('관심상품에 찜했어요 ♥');
+  }
+
+  function wishToList(it) {
+    var ex = state.items.filter(function (x) { return x.n === it.n && x.k === it.k; })[0];
+    if (ex) {
+      ex.q = Math.min(99, ex.q + 1);
+      for (var i = 0; i < 3; i++) {
+        if (!ex.sp[i] && it.sp[i]) ex.sp[i] = it.sp[i];
+        if (!ex.sq[i] && it.sq[i]) ex.sq[i] = it.sq[i];
+      }
+      toast('장보기에 이미 있어서 수량을 +1 했어요');
+    } else {
+      state.items.push(norm({ id: uid(), n: it.n, c: it.c, k: it.k, h: it.h, q: 1, d: 0, sp: it.sp.slice(), sq: it.sq.slice(), cu: it.cu }));
+      toast('장보기에 담았어요');
+    }
+    save(); renderAll();
+  }
+
+  /* ---------- share: encode / decode ---------- */
+  function b64u(u8) {
+    var s = '';
+    for (var i = 0; i < u8.length; i += 0x8000) {
+      s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    }
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64uDec(str) {
+    str = String(str).replace(/-/g, '+').replace(/_/g, '/');
+    while (str.length % 4) str += '=';
+    var bin = atob(str);
+    var u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+  async function encList(obj) {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (typeof CompressionStream === 'function') {
+      try {
+        var cs = new CompressionStream('deflate-raw');
+        var buf = await new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer();
+        return 'z.' + b64u(new Uint8Array(buf));
+      } catch (e) {}
+    }
+    return 'j.' + b64u(bytes);
+  }
+  async function decList(s) {
+    var kind = s.slice(0, 2);
+    var body = s.slice(2);
+    var bytes = b64uDec(body);
+    if (kind === 'z.') {
+      if (typeof DecompressionStream !== 'function') throw new Error('no decompress');
+      var ds = new DecompressionStream('deflate-raw');
+      var buf = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+      bytes = new Uint8Array(buf);
+    } else if (kind !== 'j.') {
+      throw new Error('bad format');
+    }
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  function packItem(it) {
+    return [it.n, it.c, it.k, it.q || 1, it.d ? 1 : 0, it.sp[0] || 0, it.sq[0] || 0, it.sp[1] || 0, it.sq[1] || 0, it.sp[2] || 0, it.sq[2] || 0];
+  }
+  function packWish(it) {
+    return [it.n, it.c, it.k, it.sp[0] || 0, it.sq[0] || 0, it.sp[1] || 0, it.sq[1] || 0, it.sp[2] || 0, it.sq[2] || 0];
+  }
+  function unpackItem(a) {
+    if (!Array.isArray(a) || a.length < 11) return null;
+    var n = String(a[0] || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!n) return null;
+    return norm({ id: uid(), n: n, c: a[1], k: a[2], h: '', q: a[3], d: a[4], sp: [a[5], a[7], a[9]], sq: [a[6], a[8], a[10]] });
+  }
+  function unpackWish(a) {
+    if (!Array.isArray(a) || a.length < 9) return null;
+    var n = String(a[0] || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!n) return null;
+    return norm({ id: uid(), n: n, c: a[1], k: a[2], h: '', q: 1, d: 0, sp: [a[3], a[5], a[7]], sq: [a[4], a[6], a[8]] });
+  }
+  function payload() {
+    return { v: 2, i: state.items.map(packItem), w: state.wish.map(packWish) };
+  }
+
+  function copyStr(s, el) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = s;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus(); ta.select();
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        } catch (e) {}
+        if (!ok && el && el.select) {
+          try { el.focus(); el.select(); ok = document.execCommand('copy'); } catch (e) {}
+        }
+        resolve(!!ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(s).then(function () { resolve(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  async function onCopyLink() {
+    if (!state.items.length && !state.wish.length) {
+      toast('공유할 품목이 없어요. 먼저 장보기 목록에 품목을 담아 주세요.');
+      return;
+    }
+    var enc = await encList(payload());
+    var url = location.href.split('#')[0] + '#list=' + enc;
+    var inp = document.getElementById('shareLink');
+    var ta = document.getElementById('shareText');
+    inp.value = url;
+    ta.hidden = true;
+    document.getElementById('shareOut').hidden = false;
+    var ok = await copyStr(url, inp);
+    toast(ok ? '공유 링크를 복사했어요' : '복사가 막혔어요. 아래 링크를 길게 눌러 복사해 주세요');
+  }
+
+  function buildKakao() {
+    if (!state.items.length && !state.wish.length) return '';
+    var lines = [];
+    lines.push('🛒 코코·트레이더스·쿠팡 장보기 (' + todayStr() + ')');
+    lines.push('');
+
+    function itemLines(it) {
+      var K = KIND[it.k];
+      var info = unitInfo(it);
+      var head = (it.d ? '[x] ' : '[ ] ') + it.n + ' ×' + (it.q || 1);
+      if (!info.filled.length) return [head + ' (가격 미입력)'];
+      var out = [head];
+      var spec = specLabel(info.spec, info.filled.length);
+      if (spec) out.push('    ' + spec);
+      out.push('    ' + info.filled.map(function (i) {
+        return STORES[i].name + ' ' + fmtUnit(info.per[i]) + '원/' + K.suf + ' (' + fmtWon(it.sp[i]) + '원)';
+      }).join(' · '));
+      if (info.winners.length === 1) {
+        out.push('    → ' + winnerText(info) + (info.second != null ? ' · ' + K.per + '당 ' + fmtWon(Math.round(info.diff)) + '원(' + fmtPct(info.pct) + ') 더 싸요' : ''));
+      } else {
+        out.push('    → ' + winnerText(info) + ' (' + K.per + '당 ' + fmtUnit(info.per[info.best]) + '원)');
+      }
+      out.push('    https://www.coupang.com/np/search?q=' + encodeURIComponent(it.n));
+      return out;
+    }
+
+    var undone = state.items.filter(function (it) { return !it.d; });
+    var done = state.items.filter(function (it) { return it.d; });
+    if (undone.length) {
+      lines.push('[ 남은 장보기 ]');
+      undone.forEach(function (it) { lines.push.apply(lines, itemLines(it)); });
+    }
+    if (done.length) {
+      if (undone.length) lines.push('');
+      lines.push('[ 구매 완료 ]');
+      done.forEach(function (it) { lines.push.apply(lines, itemLines(it)); });
+    }
+    if (state.wish.length) {
+      lines.push('');
+      lines.push('[ 관심상품 ]');
+      state.wish.forEach(function (it) {
+        var info = unitInfo(it);
+        lines.push('♡ ' + it.n + (info.filled.length ? ' → ' + shortWinner(info) : ''));
+      });
+    }
+    var t = calcTotals();
+    lines.push('');
+    lines.push('예상 총액: ' + (t.priced ? fmtWon(t.bestSum) + '원 (최저가 구매처 기준)' : '가격 입력 전'));
+    if (t.priced) {
+      lines.push('코코 ' + (t.has[0] ? fmtWon(t.sums[0]) + '원' : '—') + ' · 트레이더스 ' + (t.has[1] ? fmtWon(t.sums[1]) + '원' : '—') + ' · 쿠팡 ' + (t.has[2] ? fmtWon(t.sums[2]) + '원' : '—'));
+    }
+    lines.push(location.href.split('#')[0]);
+    return lines.join('\n');
+  }
+
+  async function onCopyText() {
+    var text = buildKakao();
+    if (!text) {
+      toast('공유할 품목이 없어요. 먼저 장보기 목록에 품목을 담아 주세요.');
+      return;
+    }
+    var inp = document.getElementById('shareLink');
+    var ta = document.getElementById('shareText');
+    inp.hidden = true;
+    ta.hidden = false;
+    ta.value = text;
+    document.getElementById('shareOut').hidden = false;
+    var ok = await copyStr(text, ta);
+    toast(ok ? '카톡용 텍스트를 복사했어요' : '복사가 막혔어요. 아래 문구를 길게 눌러 복사해 주세요');
+  }
+
+  /* ---------- shared list preview ---------- */
+  function openShareModal(data) {
+    state.shared = data;
+    document.getElementById('smSummary').textContent = '장보기 ' + data.items.length + '개 · 관심상품 ' + data.wish.length + '개';
+    var h = '';
+    data.items.forEach(function (it) {
+      var info = unitInfo(it);
+      var K = KIND[it.k];
+      h += '<div class="smi"><span>' + (it.d ? '☑' : '☐') + '</span><b>' + esc(it.n) + ' ×' + it.q + '</b>' +
+        '<small>' + (info.filled.length ? info.filled.map(function (i) { return STORES[i].name + ' ' + fmtUnit(info.per[i]) + '원/' + K.suf; }).join(' · ') + ' → ' + shortWinner(info) : '가격 미입력') + '</small></div>';
+    });
+    data.wish.forEach(function (it) {
+      var info = unitInfo(it);
+      var K = KIND[it.k];
+      h += '<div class="smi"><span>♡</span><b>' + esc(it.n) + '</b>' +
+        '<small>' + (info.filled.length ? info.filled.map(function (i) { return STORES[i].name + ' ' + fmtUnit(info.per[i]) + '원/' + K.suf; }).join(' · ') + ' → ' + shortWinner(info) : '가격 미입력') + '</small></div>';
+    });
+    document.getElementById('smList').innerHTML = h;
+    document.getElementById('shareModal').hidden = false;
+  }
+  function clearHash() {
+    try { history.replaceState(null, '', location.pathname + location.search); }
+    catch (e) { try { location.hash = ''; } catch (e2) {} }
+  }
+  function closeShareModal(clear) {
+    document.getElementById('shareModal').hidden = true;
+    if (clear) { state.shared = null; clearHash(); }
+  }
+  function applyShared(replace) {
+    var d = state.shared;
+    if (!d) return;
+    if (replace) {
+      state.items = d.items.map(function (it) { var c = cloneItem(it); c.id = uid(); return c; });
+      state.wish = d.wish.map(function (it) { var c = cloneItem(it); c.id = uid(); c.q = 1; c.d = 0; return c; });
+      toast('공유받은 목록으로 덮어썼어요');
+    } else {
+      d.items.forEach(function (it) {
+        var ex = state.items.filter(function (x) { return x.n === it.n && x.k === it.k; })[0];
+        if (ex) {
+          ex.q = Math.min(99, (ex.q || 1) + (it.q || 1));
+          for (var i = 0; i < 3; i++) {
+            if (!ex.sp[i] && it.sp[i]) ex.sp[i] = it.sp[i];
+            if (!ex.sq[i] && it.sq[i]) ex.sq[i] = it.sq[i];
+          }
+        } else {
+          var c = cloneItem(it); c.id = uid(); c.d = 0; state.items.push(c);
+        }
+      });
+      d.wish.forEach(function (it) {
+        var ex = state.wish.filter(function (x) { return x.n === it.n && x.k === it.k; })[0];
+        if (ex) {
+          for (var i = 0; i < 3; i++) {
+            if (!ex.sp[i] && it.sp[i]) ex.sp[i] = it.sp[i];
+            if (!ex.sq[i] && it.sq[i]) ex.sq[i] = it.sq[i];
+          }
+        } else {
+          var c = cloneItem(it); c.id = uid(); c.q = 1; c.d = 0; state.wish.push(c);
+        }
+      });
+      toast('공유받은 품목을 내 목록에 추가했어요');
+    }
+    state.shared = null;
+    document.getElementById('shareModal').hidden = true;
+    clearHash();
+    save(); renderAll();
+  }
+
+  async function handleHash() {
+    var m = /^#list=(.+)$/.exec(location.hash || '');
+    if (!m) return;
+    var data = null;
+    try {
+      var obj = await decList(decodeURIComponent(m[1]));
+      if (!obj || obj.v !== 2 || !Array.isArray(obj.i) || !Array.isArray(obj.w)) throw new Error('bad payload');
+      data = {
+        items: obj.i.slice(0, 200).map(unpackItem).filter(Boolean),
+        wish: obj.w.slice(0, 200).map(unpackWish).filter(Boolean)
+      };
+    } catch (e) {
+      toast('공유 링크를 읽지 못했어요. 링크가 잘렸는지 확인해 주세요.');
+      return;
+    }
+    if (!data.items.length && !data.wish.length) { toast('공유 링크에 담긴 품목이 없어요.'); return; }
+    openShareModal(data);
+  }
+
+  /* ---------- live input handling ---------- */
+  function onFieldInput(e, list) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var f = t.getAttribute('data-f');
+    if (!f) return;
+    var card = t.closest('.item');
+    if (!card) return;
+    var it = list === 'wish' ? findWish(card.getAttribute('data-id')) : findItem(card.getAttribute('data-id'));
+    if (!it) return;
+    var v = String(t.value).replace(/[^\d]/g, '').slice(0, 8);
+    if (t.value !== v) t.value = v;
+    var idx = Number(f.slice(1));
+    var val = v ? Math.min(Number(v), 99999999) : 0;
+    if (f.charAt(0) === 'p') it.sp[idx] = val; else it.sq[idx] = val;
+    save();
+    var res = card.querySelector('[data-res]');
+    if (res) res.innerHTML = resultHTML(it);
+    if (list === 'list') updateTotalBox();
+  }
+
+  /* ---------- bind ---------- */
+  function bind() {
+    document.querySelector('.tabbar').addEventListener('click', function (e) {
+      var b = e.target.closest('.tb');
+      if (b) switchTab(b.getAttribute('data-tab'));
+    });
+
+    ['list', 'wish', 'add'].forEach(function (pane) {
+      var inp = document.getElementById('q-' + pane);
+      inp.addEventListener('input', function () {
+        state.q[pane] = inp.value;
+        if (pane === 'list') renderListBody();
+        else if (pane === 'wish') renderWishBody();
+        else renderCatalogBody();
+      });
+      document.getElementById('chips-' + pane).addEventListener('click', function (e) {
+        var c = e.target.closest('[data-cat]');
+        if (!c) return;
+        state.cat[pane] = c.getAttribute('data-cat');
+        renderChips(pane);
+        if (pane === 'list') renderListBody();
+        else if (pane === 'wish') renderWishBody();
+        else renderCatalogBody();
+      });
+    });
+
+    document.getElementById('storeChips').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-store]');
+      if (!c) return;
+      state.store = c.getAttribute('data-store');
+      renderStoreChips();
+      renderListBody();
+    });
+
+    var lb = document.getElementById('listBody');
+    lb.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      var act = b.getAttribute('data-act');
+      var card = b.closest('.item');
+      var it = card ? findItem(card.getAttribute('data-id')) : null;
+      if (act === 'minus' && it) { it.q = Math.max(1, it.q - 1); save(); renderListBody(); }
+      else if (act === 'plus' && it) { it.q = Math.min(99, it.q + 1); save(); renderListBody(); }
+      else if (act === 'del' && it) {
+        state.items = state.items.filter(function (x) { return x.id !== it.id; });
+        save(); renderAll(); toast('품목을 지웠어요');
+      }
+      else if (act === 'wish' && it) { addToWishFrom(it); }
+      else if (act === 'bulkOpen') { state.delOpen = !state.delOpen; renderListBody(); }
+      else if (act === 'bulkDone') {
+        state.items = state.items.filter(function (x) { return !x.d; });
+        state.delOpen = false; save(); renderAll(); toast('완료한 항목을 지웠어요');
+      }
+      else if (act === 'bulkAll') {
+        state.items = []; state.delOpen = false; save(); renderAll(); toast('장보기 목록을 비웠어요');
+      }
+      else if (act === 'bulkCancel') { state.delOpen = false; renderListBody(); }
+      else if (act === 'gotoAdd') { switchTab('add'); }
+      else if (act === 'resetFilter') {
+        state.q.list = ''; state.cat.list = 'all'; state.store = 'all'; state.hideDone = false;
+        document.getElementById('q-list').value = '';
+        renderChips('list'); renderStoreChips(); renderListBody();
+      }
+    });
+    lb.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.classList && t.classList.contains('ck')) {
+        var card = t.closest('.item');
+        var it = findItem(card.getAttribute('data-id'));
+        if (it) { it.d = t.checked ? 1 : 0; save(); renderListBody(); renderTabs(); }
+      } else if (t.id === 'hideDone') {
+        state.hideDone = t.checked; renderListBody();
+      }
+    });
+    lb.addEventListener('input', function (e) { onFieldInput(e, 'list'); });
+
+    var wb = document.getElementById('wishBody');
+    wb.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      var act = b.getAttribute('data-act');
+      var card = b.closest('.item');
+      var it = card ? findWish(card.getAttribute('data-id')) : null;
+      if (act === 'wishDel' && it) {
+        state.wish = state.wish.filter(function (x) { return x.id !== it.id; });
+        save(); renderAll(); toast('관심상품에서 뺐어요');
+      }
+      else if (act === 'toList' && it) { wishToList(it); }
+      else if (act === 'wishBulk') { state.wishDelOpen = !state.wishDelOpen; renderWishBody(); }
+      else if (act === 'wishBulkYes') { state.wish = []; state.wishDelOpen = false; save(); renderAll(); toast('관심상품을 비웠어요'); }
+      else if (act === 'wishBulkNo') { state.wishDelOpen = false; renderWishBody(); }
+      else if (act === 'gotoAdd') { switchTab('add'); }
+      else if (act === 'resetWishFilter') {
+        state.q.wish = ''; state.cat.wish = 'all';
+        document.getElementById('q-wish').value = '';
+        renderChips('wish'); renderWishBody();
+      }
+    });
+    wb.addEventListener('input', function (e) { onFieldInput(e, 'wish'); });
+
+    var cb = document.getElementById('catBody');
+    cb.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      var p = PRESETS[Number(b.getAttribute('data-idx'))];
+      if (!p) return;
+      if (b.getAttribute('data-act') === 'pAdd') addPreset(p, 'list');
+      else if (b.getAttribute('data-act') === 'pWish') addPreset(p, 'wish');
+    });
+
+    document.getElementById('addToList').addEventListener('click', function () { addCustom('list'); });
+    document.getElementById('addToWish').addEventListener('click', function () { addCustom('wish'); });
+    document.getElementById('addName').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addCustom('list'); }
+    });
+
+    document.getElementById('copyLink').addEventListener('click', function () { onCopyLink(); });
+    document.getElementById('copyText').addEventListener('click', function () { onCopyText(); });
+
+    document.getElementById('smAdd').addEventListener('click', function () { applyShared(false); });
+    document.getElementById('smReplace').addEventListener('click', function () { applyShared(true); });
+    document.getElementById('smClose').addEventListener('click', function () { closeShareModal(true); });
+
+    window.addEventListener('hashchange', function () { handleHash(); });
+  }
+
+  /* ---------- init ---------- */
+  loadState();
+  bind();
+  renderAll();
+  handleHash();
+})();
+</script>
+<script>
+(function () {
+  var el = document.getElementById("visitCounter");
+  if (!el) return;
+  var NS = "pepboy1-smart-tools";
+  var PAGE = "cococart";
+  var BASE = "https://abacus.jasoncameron.dev";
+  var host = location.hostname;
+  var isLocal = location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "0.0.0.0";
+  if (isLocal) return;
+  var today;
+  try {
+    today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  } catch (e) {
+    today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  var TOTAL_KEY = PAGE + "-total";
+  var DAY_KEY = PAGE + "-" + today;
+  var flagKey = "vc_hit_" + PAGE + "_" + today;
+  var cacheKey = "vc_cache_" + PAGE;
+  var hitState = {};
+  try { hitState = JSON.parse(sessionStorage.getItem(flagKey) || "{}") || {}; } catch (e) {}
+  var cache = {};
+  try { cache = JSON.parse(localStorage.getItem(cacheKey) || "{}") || {}; } catch (e) {}
+
+  function count(method, key) {
+    return new Promise(function (resolve) {
+      if (typeof fetch !== "function" || typeof AbortController !== "function") return resolve(null);
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+      fetch(BASE + "/" + method + "/" + NS + "/" + key, { method: "GET", cache: "no-store", credentials: "omit", signal: ctrl.signal })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (j) {
+          clearTimeout(timer);
+          resolve(j && typeof j.value === "number" && isFinite(j.value) ? j.value : null);
+        })
+        .catch(function () { clearTimeout(timer); resolve(null); });
+    });
+  }
+  function countOnce(part, key) {
+    var method = (!isLocal && !hitState[part]) ? "hit" : "get";
+    return count(method, key).then(function (v) {
+      if (v !== null) {
+        if (method === "hit") {
+          hitState[part] = 1;
+          try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {}
+        }
+        return v;
+      }
+      return method === "hit" ? count("get", key).then(function (v2) {
+        if (v2 !== null) {
+          hitState[part] = 1;
+          try { sessionStorage.setItem(flagKey, JSON.stringify(hitState)); } catch (e) {}
+        }
+        return v2;
+      }) : null;
+    });
+  }
+  function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+
+  var todayEl = document.getElementById("vcToday");
+  var totalEl = document.getElementById("vcTotal");
+
+  Promise.all([countOnce("total", TOTAL_KEY), countOnce("day", DAY_KEY)]).then(function (r) {
+    var total = r[0];
+    var day = r[1];
+    if (total !== null) cache.total = total;
+    if (day !== null) cache.day = { date: today, value: day };
+    if (total !== null || day !== null) {
+      try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (e) {}
+    }
+    if (total === null && typeof cache.total === "number") total = cache.total;
+    if (day === null && cache.day && cache.day.date === today && typeof cache.day.value === "number") day = cache.day.value;
+    if (total === null && day === null) return;
+    if (todayEl) todayEl.textContent = day === null ? "–" : fmt(day);
+    if (totalEl) totalEl.textContent = total === null ? "–" : fmt(total);
+    el.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
