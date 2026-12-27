@@ -196,7 +196,7 @@ SHOPPING_HARD_EXCLUDE_PATTERNS = (
     "자격", "비교견적", "자동차가격", "신차", "중고차", "리스", "렌트카", "전기차가격", "병원", "의원", "한의원",
     "약국", "치과", "성형", "로또", "복권", "프로토", "토토", "날씨", "폭설", "한파특보", "지진",
     # v4.1 — 진료·접종·약 정보는 상품이 아니다
-    "예방접종", "백신", "주사", "비아그라", "보청기", "독감", "폐렴", "대상포진", "변비약", "검진", "시술", "수술",
+    "예방접종", "백신", "주사", "비아그라", "팔팔정", "보청기", "독감", "폐렴", "대상포진", "변비약", "검진", "시술", "수술",
     "처방", "임플란트", "틀니", "치료", "면역",
     # v4.1 — 영양·효능·증상 정보 키워드도 상품 링크용이 아니다
     "효능", "복용", "부작용", "증상", "원인", "수치", "많은음식", "칼로리", "레시피", "다이어트",
@@ -204,7 +204,7 @@ SHOPPING_HARD_EXCLUDE_PATTERNS = (
 # '리스'는 자동차 리스를 뜻하므로 구리스·리스키 같은 동음 단어는 제외 판정에서 뺀다.
 SHOPPING_PATTERN_EXCEPTIONS = {"리스": ("구리스", "리스키")}
 # 이 말로 끝나는 키워드는 상품 카테고리여도 쇼핑커넥트로 보지 않는다 (예: '마그네슘음식').
-SHOPPING_SUFFIX_EXCLUDE = ("음식",)
+SHOPPING_SUFFIX_EXCLUDE = ("음식", "세척", "제거", "주기")
 # 후보풀에서 아예 빼는 저품질 키워드 — 민원·고객센터·로또·복권·인강 브랜드·보험사·창업·매장·재난·포털·브랜드 단독어
 HARD_EXCLUDE_PATTERNS = (
     # 민원·고객센터·전화번호
@@ -219,6 +219,8 @@ HARD_EXCLUDE_PATTERNS = (
     "창업", "가맹점", "프랜차이즈", "매장", "지점",
     # 시험 접수
     "원서접수", "시험접수",
+    # 의약품 브랜드
+    "팔팔정",
     # 재난·날씨
     "폭설", "대설", "한파특보", "폭염", "태풍", "장마", "미세먼지", "지진", "산불",
     # 포털·브랜드·차종명 단독어 (경쟁 의미 없는 검색어)
@@ -812,6 +814,7 @@ def extract_news_phrases(articles: list[dict], topic: str, stats: dict) -> None:
     v4.1 — 주제어(토픽)가 들어간 명사구만 남긴다(인물 이름·기관명·일반 명사 오수집 방지) + 숫자가 든 말(날짜 등)은 버린다.
     """
     topic_toks = [norm_kw(x) for x in str(topic).split() if x.strip()]
+    topic_norm = norm_kw(topic)
     for art in articles:
         title = re.sub(r"\[[^\]]*\]|【[^】]*】|\([^)]*\)|<[^>]*>", " ", str(art.get("title") or ""))
         title = re.sub(r"[^0-9A-Za-z가-힣\s]", " ", title)
@@ -841,6 +844,8 @@ def extract_news_phrases(articles: list[dict], topic: str, stats: dict) -> None:
             pn = norm_kw(ph)
             if topic_toks and not any(tk and tk in pn for tk in topic_toks):
                 continue
+            if pn == topic_norm:
+                continue        # 주제어 그 자체(예: '운세'·'가전')는 너무 넓어서 뉴스 씨앗으로 쓰지 않는다
             rec = stats.get(pn)
             if rec is None:
                 rec = {"phrase": ph, "titles": set(), "topics": {}, "latest": art["pub"], "sample": art["title"]}
