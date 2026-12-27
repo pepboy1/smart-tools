@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>키워드 심마니 — 경쟁률로 캐는 산삼 같은 꿀키워드 · 스마트 도구</title>
-<meta name="description" content="월 검색량과 발행 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산해 S+·S·A 꿀키워드(산삼 같은 틈새 키워드)를 캐 주는 무료 도구. 직접 계산기와 CSV/JSON으로 내 키워드 분석까지. 설치·회원가입 없이 브라우저에서 바로.">
+<meta name="description" content="초대형 단일어 대신 복합·소형(롱테일) 키워드를 캐는 무료 도구. 월 검색량과 발행 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산해 천종산삼(S+)·산삼(S)·영지(A)·더덕(B)·도라지(C)로 나누고, 복합 키워드 확장 칩과 목적별 제목 복사까지. 직접 계산기·CSV/JSON 분석 포함.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스마트 도구">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="키워드 심마니 — 경쟁률로 캐는 산삼 같은 꿀키워드">
-<meta property="og:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 달아오른 키워드 말고, 아직 뚫려 있는 꿀키워드(산삼 같은 틈새 키워드)를 S+·S·A 등급으로 캐보세요. 직접 계산기·CSV/JSON 분석 포함.">
+<meta property="og:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 초대형 포털·브랜드 단일어 대신 복합·소형(롱테일) 키워드를 천종산삼(S+)·산삼(S)·영지(A)·더덕(B)·도라지(C)로 캐보세요. 복합 키워드 확장 칩·목적별 제목 복사·직접 계산기 포함.">
 <meta property="og:url" content="https://pepboy1.github.io/smart-tools/keyword-radar/">
 <meta property="og:image" content="https://pepboy1.github.io/smart-tools/og/keyword-radar.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="키워드 심마니 — 경쟁률로 캐는 산삼 같은 꿀키워드">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="키워드 심마니 — 경쟁률로 캐는 산삼 같은 꿀키워드">
-<meta name="twitter:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 아직 뚫려 있는 꿀키워드(산삼 같은 틈새 키워드)를 S+·S·A 등급으로 캐보세요.">
+<meta name="twitter:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 복합·소형(롱테일) 키워드를 천종산삼(S+)~도라지(C) 등급으로 캐보세요.">
 <meta name="twitter:image" content="https://pepboy1.github.io/smart-tools/og/keyword-radar.png?v=2">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
@@ -267,6 +267,11 @@
   }
   .chip.on { background: var(--green); border-color: var(--green); color: #fff; }
   @media (prefers-color-scheme: dark) { .chip.on { color: #06180E; } }
+  .chip.purpose-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; padding: 7px 11px; white-space: normal; }
+  .chip.purpose-chip .pl { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+  .chip.purpose-chip .ps { font-size: 10.5px; font-weight: 600; opacity: .74; line-height: 1.25; }
+  .chip.toggle { border-style: dashed; }
+  .chip.toggle.on { border-style: solid; }
   .chiplabel { font-size: 11.5px; font-weight: 700; color: var(--faint); margin: 0; letter-spacing: 0.02em; }
 
   .toolbar {
@@ -377,6 +382,29 @@
   .kstat b { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
   .kdesc { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
   .kacts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .ktag {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 800; border-radius: 999px; padding: 4px 8px; line-height: 1.2;
+    background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); white-space: nowrap;
+  }
+  .ktag.derived { background: var(--violet-bg); color: var(--violet); border-color: rgba(91, 61, 190, 0.28); }
+  @media (prefers-color-scheme: dark) { .ktag.derived { border-color: rgba(185, 164, 255, 0.36); } }
+  .kxchips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; }
+  .kxlab { font-size: 11px; font-weight: 800; color: var(--faint); margin-right: 1px; white-space: nowrap; }
+  .xchip {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px dashed var(--green-line); background: var(--green-soft); color: var(--green);
+    border-radius: 999px; padding: 6px 9px; font-size: 11.5px; font-weight: 800; line-height: 1.2;
+    text-decoration: none; white-space: nowrap;
+  }
+  .xchip .xv { font-size: 10.5px; font-weight: 700; opacity: .8; }
+  .xchip:hover { border-style: solid; }
+  .kdiscl {
+    margin: 0; padding: 8px 10px; border-radius: 10px;
+    background: var(--amber-bg); border: 1px solid var(--amber-line); color: var(--amber);
+    font-size: 11.5px; line-height: 1.55; font-weight: 600;
+  }
+  .kdiscl b { font-weight: 800; }
 
   .btn {
     display: inline-flex;
@@ -595,7 +623,7 @@
         </svg>
         <span>키워드 심마니</span>
       </h1>
-      <p class="lead">월 검색량은 있는데 글이 적은 <b>'꿀키워드'</b>(산삼처럼 귀한 틈새 키워드)를 캐는 도구예요. <b>경쟁률 = 발행 문서수 ÷ 월 검색량</b> — 숫자가 낮을수록 아직 뚫려 있는 틈이에요. 결과는 <b>목적별</b>(📣 홈판·핫이슈 / 🛒 쇼핑커넥트 / 📖 정보·검색)로도 골라 볼 수 있어요.</p>
+      <p class="lead">초대형 포털·브랜드 단일어 대신 <b>복합·소형(롱테일) 키워드</b>를 캐는 도구예요. <b>경쟁률 = 발행 문서수 ÷ 월 검색량</b> — 낮을수록 아직 뚫려 있는 자리예요. 결과는 <b>목적별</b>(📣 홈판·핫이슈 / 🛒 쇼핑커넥트 / 📖 정보·검색)로 골라 보고, 카드의 <b>복합 확장 칩</b>을 눌러 더 작은 복합검색어까지 내려가 보세요.</p>
       <div class="databar sample" id="dataBar"><span class="dot" aria-hidden="true"></span><span id="dataBarText">예시 데이터 · API 연결 전</span></div>
       <p class="datadesc" id="dataDesc"></p>
     </header>
@@ -617,7 +645,9 @@
         <div class="chips" id="catChips" role="group" aria-label="카테고리 필터"></div>
         <p class="chiplabel">목적 (어디에 쓸 키워드인가요?)</p>
         <div class="chips" id="purposeChips" role="group" aria-label="목적 필터"></div>
-        <p class="chiplabel">꿀키워드 등급</p>
+        <p class="chiplabel">복합검색어 · 검색량 구간</p>
+        <div class="chips" id="sizeChips" role="group" aria-label="복합검색어·검색량 구간 필터"></div>
+        <p class="chiplabel">꿀키워드 등급 <span id="gradeBasis" style="font-weight:600;letter-spacing:0"></span></p>
         <div class="chips scroll" id="gradeChips" role="group" aria-label="등급 필터"></div>
       </div>
 
@@ -634,11 +664,7 @@
 
       <div class="klist" id="klist"></div>
 
-      <p class="gradenote">
-        <b>등급 기준</b> — 경쟁률(문서수 ÷ 검색량): S+ 0.05 미만(극희소 산삼) · S 0.15 미만(황금 산삼) · A 0.40 미만(경쟁 낮음) · B 1.00 미만(보통) · C 1.00 이상(경쟁 높음).
-        <b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(시즌·화제·일정) / 🛒 쇼핑커넥트(가격·비교·추천·할인·제품) / 📖 정보·검색(건강·절차·지원금·레시피).
-        수치는 API 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 카드의 <b>네이버 검색 확인</b>으로 실제 문서를 꼭 한 번 봐 주세요.
-      </p>
+      <p class="gradenote" id="gradeNote"></p>
     </section>
 
     <!-- ================= 직접 계산기 ================= -->
@@ -672,7 +698,7 @@
         </div>
         <div class="crratio">
           <span class="big" id="crRatio">0.068</span>
-          <span class="lab">경쟁률 · <span id="crStatus">황금 산삼</span></span>
+          <span class="lab">경쟁률 · <span id="crStatus">산삼</span></span>
         </div>
         <p class="crline" id="crLine"></p>
         <div class="scale" id="crScale" aria-label="등급 기준표"></div>
@@ -688,6 +714,7 @@
             <li>연도·숫자·조건(예: 2026, 3가지, 초보)을 붙이면 같은 꿀키워드라도 클릭률이 좋아져요.</li>
             <li>스레드는 첫 문장에 결론을 한 줄로 쓰고 3~5줄로 끊어 쓴 뒤, 마지막에 저장·공유를 유도해 보세요.</li>
             <li>경쟁률이 낮아도 띄어쓰기·자동완성에 따라 실제 문서수가 달라요. 네이버에서 직접 한 번 확인하세요.</li>
+            <li>키워드 뒤에 '후기·비교·방법·가격·추천'을 붙인 복합검색어는 검색량은 작아도 경쟁이 훨씬 낮아요 — 탐색기 카드의 복합 확장 칩을 눌러 바로 찾아보세요.</li>
           </ul>
         </div>
       </div>
@@ -741,21 +768,66 @@
   var FIXED_CATS = ['생활·정보', '건강·의학', '맛집·카페', '쇼핑·할인', '자동차', '교육·취업'];
   var GRADE_ORDER = ['S+', 'S', 'A', 'B', 'C'];
   var GRADE_META = {
-    'S+': { emoji: '👑', status: '극희소 산삼', short: '극희소', desc: '문서가 거의 없어요 — 지금 쓰면 상위 노출을 노릴 수 있어요.', cls: 'g-splus', range: '0.05 미만' },
-    'S':  { emoji: '💎', status: '황금 산삼',   short: '황금',   desc: '경쟁이 낮아요 — 핵심만 정리한 글 한 편이면 충분해요.', cls: 'g-s', range: '0.05 ~ 0.15' },
-    'A':  { emoji: '🔥', status: '경쟁 낮음',   short: '경쟁 낮음', desc: '아직 틈이 있어요 — 차별화 포인트나 최신 정보를 더해 보세요.', cls: 'g-a', range: '0.15 ~ 0.40' },
-    'B':  { emoji: '🧩', status: '보통',        short: '보통',   desc: '경쟁이 있는 편이에요 — 더 구체적인 롱테일 조합을 찾아보세요.', cls: 'g-b', range: '0.40 ~ 1.00' },
-    'C':  { emoji: '🌊', status: '경쟁 높음',   short: '경쟁 높음', desc: '문서가 많아요 — 지역·상황·연도를 붙여 더 좁혀 보세요.', cls: 'g-c', range: '1.00 이상' }
+    'S+': { emoji: '👑', status: '천종산삼', short: '천종산삼', desc: '오늘 캔 키워드 중 경쟁이 가장 낮아요 — 지금 쓰면 상위 노출을 노릴 수 있어요.', cls: 'g-splus' },
+    'S':  { emoji: '💎', status: '산삼',     short: '산삼',   desc: '경쟁이 낮아요 — 핵심만 정리한 글 한 편이면 충분해요.', cls: 'g-s' },
+    'A':  { emoji: '🔥', status: '영지',     short: '영지',   desc: '아직 틈이 있어요 — 차별화 포인트나 최신 정보를 더해 보세요.', cls: 'g-a' },
+    'B':  { emoji: '🌿', status: '더덕',     short: '더덕',   desc: '경쟁이 있는 편이에요 — 더 구체적인 복합검색어로 좁혀 보세요.', cls: 'g-b' },
+    'C':  { emoji: '🌱', status: '도라지',   short: '도라지', desc: '문서가 많아요 — 지역·상황·연도를 붙여 더 좁혀 보세요.', cls: 'g-c' }
   };
-  var THRESHOLDS = [['S+', 0.05], ['S', 0.15], ['A', 0.40], ['B', 1.00]];
+  // 예시 데이터·직접 계산기·내 CSV용 고정 임계값 (실측 API 데이터는 keywords.json의 분포 백분위 thresholds를 씁니다)
+  var FIXED_THRESHOLDS = { 'S+': 0.05, 'S': 0.15, 'A': 0.40, 'B': 1.00 };
+  var FIXED_RANGE = { 'S+': '0.05 미만', 'S': '0.05 ~ 0.15', 'A': '0.15 ~ 0.40', 'B': '0.40 ~ 1.00', 'C': '1.00 이상' };
+  var PERCENTILE_SHARE = { 'S+': '상위 10%', 'S': '상위 25%', 'A': '상위 50%', 'B': '상위 75%', 'C': '나머지' };
 
   // 목적 분류 — collect_keywords.py의 purpose_of()와 같은 규칙(카테고리 + 키워드 패턴)
   var PURPOSE_ORDER = ['homepan', 'shopping', 'info'];
   var PURPOSE_META = {
-    homepan: { emoji: '📣', label: '홈판·핫이슈', desc: '시즌·화제·일정처럼 지금 몰리는 검색이에요.' },
-    shopping: { emoji: '🛒', label: '쇼핑커넥트', desc: '가격·비교·추천·할인·제품 — 쿠팡 파트너스·쇼핑커넥트 링크를 붙이기 좋은 검색이에요.' },
-    info: { emoji: '📖', label: '정보·검색', desc: '건강·절차·지원금·자격·레시피처럼 꾸준히 검색되는 롱테일이에요.' }
+    homepan: { emoji: '📣', label: '홈판·핫이슈', sub: '지금 터지는 이슈', desc: '시즌·화제·일정처럼 지금 몰리는 검색이에요.' },
+    shopping: { emoji: '🛒', label: '쇼핑커넥트', sub: '장바구니행 키워드', desc: '가격·비교·추천·할인 — 쿠팡 파트너스·쇼핑커넥트 링크를 붙이기 좋은 검색이에요.' },
+    info: { emoji: '📖', label: '정보·검색', sub: '검색 알짜', desc: '건강·절차·지원금·자격·레시피처럼 꾸준히 검색되는 롱테일이에요.' }
   };
+  // 검색량 구간 필터 — 소형 300~5천 / 중형 5천~3만 / 대형 3만+ (collect_keywords.py volume_bands와 같은 경계)
+  var SIZE_ORDER = ['전체', 'small', 'mid', 'large'];
+  var SIZE_META = {
+    '전체': { label: '전체', short: '' },
+    small: { label: '소형 300~5천', short: '소형' },
+    mid: { label: '중형 5천~3만', short: '중형' },
+    large: { label: '대형 3만+', short: '대형' }
+  };
+  function sizeOf(monthly) {
+    var v = Number(monthly) || 0;
+    if (v < 5000) return 'small';
+    if (v < 30000) return 'mid';
+    return 'large';
+  }
+  // 복합검색어 판별 — collect_keywords.py의 compound_info()와 같은 목록·규칙
+  var COMPOUND_SUFFIXES = ['방법', '후기', '리뷰', '비교', '추천', '가격', '단점', '장점', '차이', '순서', '시간',
+    '조건', '기간', '신청', '발급', '준비물', '주의사항', '보관', '세척', '수리', '교체',
+    '설치', '할인', '쿠폰', '최저가', '정리', '뜻', '효능', '부작용', '예약', '주차', '메뉴',
+    '조회', '확인', '계산기', '계산', '사용법', '만드는법', '담그는법', '끓이는법', '만들기', '레시피',
+    '증상', '원인', '치료', '정상수치', '수치', '비용', '요금', '서류', '자격', '일정',
+    '맛집', '판매처', '성분', '복용법', '복용시간', '효과', '견적', '고객센터', '전화번호',
+    '사용처', '가맹점', '유효기간', '기출문제', '합격률', '난이도', '순위', '배송비', '반품',
+    '환불', '출시일', '가격표', '선물세트', '선물', '추천템', '가성비', '특가', '세일',
+    '이유', '총정리', '절차', '신청서', '양식', '차단', '제거', '청소', '관리', '섭취',
+    '먹는법', '고르는법', '낮추는법', '높이는법', '갈만한곳', '가볼만한곳', '당첨번호',
+    '당첨확인', '예상번호', '실수령액', '판매사이트', '학점은행제', '환급금', '지원금',
+    '사이즈', '택배', '양념', '음식'];
+  function normKey(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toUpperCase(); }
+  function compoundInfo(keyword) {
+    var kw = String(keyword == null ? '' : keyword).trim();
+    var nk = normKey(kw);
+    var nchar = nk.length;
+    var suffix = '';
+    for (var i = 0; i < COMPOUND_SUFFIXES.length; i++) {
+      if (nk.indexOf(COMPOUND_SUFFIXES[i]) !== -1) { suffix = COMPOUND_SUFFIXES[i]; break; }
+    }
+    var hasHangul = /[가-힣]/.test(kw);
+    var spaced = kw.split(/\s+/).filter(Boolean).length >= 2 && nchar >= 5;
+    var longTail = !spaced && !suffix && hasHangul && nchar >= 7;
+    var kind = spaced ? '어절' : (suffix ? '접미어·' + suffix : (longTail ? '롱테일' : ''));
+    return { compound: !!kind, kind: kind, suffix: suffix };
+  }
   var HOMEPAN_PATTERNS = ['크리스마스', '연말', '연초', '새해', '설날', '설연휴', '추석', '명절', '연휴', '휴가', '방학', '개학',
     '수능', '개봉', '출시', '신작', '컴백', '시즌', '티저', '예고편', '예매', '축제', '페스티벌', '콘서트',
     '전시', '공연', '드라마', '영화', '예능', '아이돌', '배우', '가수', '월드컵', '올림픽', '환율', '금리',
@@ -781,10 +853,30 @@
   }
 
   function gradeOf(ratio) {
-    for (var i = 0; i < THRESHOLDS.length; i++) {
-      if (ratio < THRESHOLDS[i][1]) return THRESHOLDS[i][0];
+    var st = (typeof state !== 'undefined' && state) ? state : null;
+    var thr = (st && st.thresholds) ? st.thresholds : FIXED_THRESHOLDS;
+    var pct = !!(st && st.gradeMethod === 'percentile');
+    for (var i = 0; i < 4; i++) {
+      var g = GRADE_ORDER[i];
+      var cut = Number(thr[g]);
+      if (!isFinite(cut)) continue;
+      if (pct ? (ratio <= cut) : (ratio < cut)) return g;
     }
     return 'C';
+  }
+  function gradeRangeText(g) {
+    if (state && state.gradeMethod === 'percentile' && state.thresholds) {
+      if (g === 'C') return '>' + pctLabel(Number(state.thresholds.B));
+      return '≤ ' + pctLabel(Number(state.thresholds[g]));
+    }
+    return FIXED_RANGE[g] || '';
+  }
+  function pctLabel(v) {
+    if (!isFinite(v)) return '–';
+    if (v >= 100) return Math.round(v).toLocaleString('ko-KR');
+    if (v >= 10) return v.toFixed(1);
+    if (v >= 1) return v.toFixed(2);
+    return v.toFixed(3);
   }
   function ratioOf(it) {
     if (!it || !(it.monthly > 0)) return null;
@@ -871,11 +963,13 @@
       title: '성인 영어 회화 공부법 — 혼자서 입 열게 하는 순서' }
   ].map(function (x) {
     var r = x.docs / x.monthly;
+    var ci = compoundInfo(x.keyword);
     return {
       keyword: x.keyword, category: x.category,
       purpose: purposeOf(x.keyword, x.category),
       monthly: x.monthly, docs: x.docs,
-      ratio: r, grade: gradeOf(r), title: x.title
+      ratio: r, grade: gradeOf(r), title: x.title,
+      compound: ci.compound, compoundKind: ci.kind
     };
   });
 
@@ -892,8 +986,14 @@
     cat: '전체',
     purpose: '전체',
     grade: '전체',
+    size: '전체',               // '전체' | 'small' | 'mid' | 'large'
+    compoundOnly: false,       // 복합검색어만 보기
     sort: 'ratio',
-    q: ''
+    q: '',
+    thresholds: FIXED_THRESHOLDS,
+    gradeMethod: 'fixed',      // 'fixed' | 'percentile'(오늘 실측 분포 기준)
+    gradeN: 0,
+    expansions: null           // keywords.json의 확장 조합 실측 {정규화 베이스: [{suffix, keyword, monthlySearches}]}
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -938,7 +1038,7 @@
     if (state.source === 'api') {
       bar.classList.add('api');
       barText.textContent = '실측 데이터 · 네이버 API ' + (state.generatedAt ? state.generatedAt.slice(0, 10).replace(/-/g, '.') + ' 갱신' : '연결됨') + ' · ' + state.items.length + '개';
-      desc.innerHTML = '<b>네이버 검색광고 키워드도구</b>(월 검색량)와 <b>네이버 검색 OpenAPI 블로그</b>(발행 문서수)로 수집한 실측 데이터예요. API 집계 시점·띄어쓰기에 따라 값이 달라질 수 있으니 글을 쓰기 전 네이버 검색으로 한 번 더 확인해 주세요.';
+      desc.innerHTML = '<b>네이버 검색광고 키워드도구</b>(월 검색량)와 <b>네이버 검색 OpenAPI 블로그</b>(발행 문서수)로 수집한 <b>복합·소형(롱테일) 키워드</b> 실측 데이터예요. 초대형 단일 브랜드·포털어(월 5만 회 초과)는 빼고, 월 300~50,000회 구간에서 복합검색어를 우선 선발했어요. 등급은 ' + (state.gradeMethod === 'percentile' && state.gradeN ? '<b>오늘 실측 ' + state.gradeN + '개 분포 기준</b>(상위 10% S+ ~ 상위 75% B)' : '고정 기준') + '이에요. API 집계 시점·띄어쓰기에 따라 값이 달라질 수 있으니 글을 쓰기 전 네이버 검색으로 한 번 더 확인해 주세요.';
       desc.hidden = false;
     } else if (state.source === 'user') {
       var when = state.importedAt ? state.importedAt.slice(0, 16).replace('T', ' ') : '';
@@ -982,7 +1082,26 @@
     state.items.forEach(function (it) { if (counts[it.purpose] != null) counts[it.purpose]++; });
     var html = '<button type="button" class="chip' + (state.purpose === '전체' ? ' on' : '') + '" data-purpose="전체">전체 ' + counts.all + '</button>';
     PURPOSE_ORDER.forEach(function (p) {
-      html += '<button type="button" class="chip' + (state.purpose === p ? ' on' : '') + '" data-purpose="' + p + '">' + PURPOSE_META[p].emoji + ' ' + esc(PURPOSE_META[p].label) + ' ' + counts[p] + '</button>';
+      var m = PURPOSE_META[p];
+      html += '<button type="button" class="chip purpose-chip' + (state.purpose === p ? ' on' : '') + '" data-purpose="' + p + '" aria-pressed="' + (state.purpose === p ? 'true' : 'false') + '">'
+        + '<span class="pl">' + m.emoji + ' ' + esc(m.label) + ' ' + counts[p] + '</span>'
+        + '<span class="ps">' + esc(m.sub) + '</span></button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function renderSizeChips() {
+    var box = $('sizeChips');
+    if (!box) return;
+    var counts = { '전체': state.items.length, small: 0, mid: 0, large: 0 };
+    var comp = 0;
+    state.items.forEach(function (it) {
+      counts[sizeOf(it.monthly)]++;
+      if (it.compound) comp++;
+    });
+    var html = '<button type="button" class="chip toggle' + (state.compoundOnly ? ' on' : '') + '" data-compound="1" aria-pressed="' + (state.compoundOnly ? 'true' : 'false') + '">🌿 복합검색어만 ' + comp + '</button>';
+    SIZE_ORDER.forEach(function (s) {
+      html += '<button type="button" class="chip' + (state.size === s ? ' on' : '') + '" data-size="' + s + '" aria-pressed="' + (state.size === s ? 'true' : 'false') + '">' + (s === '전체' ? '전체' : esc(SIZE_META[s].label)) + ' ' + counts[s] + '</button>';
     });
     box.innerHTML = html;
   }
@@ -994,9 +1113,30 @@
     state.items.forEach(function (it) { if (counts[it.grade] != null) counts[it.grade]++; });
     var html = '<button type="button" class="chip' + (state.grade === '전체' ? ' on' : '') + '" data-grade="전체">전체 ' + counts.all + '</button>';
     GRADE_ORDER.forEach(function (g) {
-      html += '<button type="button" class="chip' + (state.grade === g ? ' on' : '') + '" data-grade="' + g + '">' + GRADE_META[g].emoji + ' ' + g + ' ' + counts[g] + '</button>';
+      html += '<button type="button" class="chip' + (state.grade === g ? ' on' : '') + '" data-grade="' + g + '">' + GRADE_META[g].emoji + ' ' + g + ' ' + esc(GRADE_META[g].short) + ' ' + counts[g] + '</button>';
     });
     box.innerHTML = html;
+  }
+
+  function renderGradeNote() {
+    var el = $('gradeNote');
+    if (!el) return;
+    var html = '';
+    if (state.source === 'api' && state.gradeMethod === 'percentile' && state.gradeN > 0) {
+      html += '<b>등급 기준 (오늘 실측 ' + state.gradeN + '개 기준)</b> — 오늘 실측한 ' + state.gradeN + '개 키워드의 경쟁률(문서수 ÷ 검색량) 분포 백분위: '
+        + GRADE_ORDER.map(function (g) {
+          var m = GRADE_META[g];
+          return m.emoji + ' ' + g + ' ' + m.status + ' ' + (g === 'C' ? PERCENTILE_SHARE.C + ' (' + gradeRangeText('C') + ')' : PERCENTILE_SHARE[g] + ' (' + gradeRangeText(g) + ')');
+        }).join(' · ') + '. ';
+    } else {
+      html += '<b>등급 기준</b> — 경쟁률(문서수 ÷ 검색량): S+ 0.05 미만(천종산삼) · S 0.15 미만(산삼) · A 0.40 미만(영지) · B 1.00 미만(더덕) · C 1.00 이상(도라지). ';
+    }
+    html += '<b>복합검색어</b>는 2어절 이상이거나 기능성 접미어(방법·후기·비교·추천·가격·주의사항…)가 붙은 검색어예요. ';
+    html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(지금 터지는 이슈) / 🛒 쇼핑커넥트(장바구니행 키워드) / 📖 정보·검색(검색 알짜). ';
+    html += '수치는 API 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 카드의 <b>네이버 검색 확인</b>으로 실제 문서를 꼭 한 번 봐 주세요.';
+    el.innerHTML = html;
+    var gb = $('gradeBasis');
+    if (gb) gb.textContent = (state.source === 'api' && state.gradeMethod === 'percentile' && state.gradeN) ? '(' + state.gradeN + '개 실측 분포 기준)' : '(고정 기준)';
   }
 
   /* ============================================================
@@ -1008,6 +1148,8 @@
       if (state.cat !== '전체' && it.category !== state.cat) return false;
       if (state.purpose !== '전체' && it.purpose !== state.purpose) return false;
       if (state.grade !== '전체' && it.grade !== state.grade) return false;
+      if (state.size !== '전체' && sizeOf(it.monthly) !== state.size) return false;
+      if (state.compoundOnly && !it.compound) return false;
       if (q && String(it.keyword).toLowerCase().indexOf(q) === -1 && String(it.title || '').toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
@@ -1026,17 +1168,44 @@
     return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(keyword);
   }
 
+  // 복합 키워드 확장 칩 — 목적별 기능성 접미어. state.expansions에 실측값이 있으면 같이 보여 준다.
+  var EXP_SUFFIX_BY_PURPOSE = {
+    homepan: ['이유', '일정', '총정리', '후기'],
+    shopping: ['추천', '비교', '가격', '후기', '할인'],
+    info: ['방법', '주의사항', '후기', '비교']
+  };
+  function expansionList(it) {
+    var k = String(it.keyword || '').trim();
+    if (!k) return [];
+    var sfx = EXP_SUFFIX_BY_PURPOSE[it.purpose] || EXP_SUFFIX_BY_PURPOSE.info;
+    var measured = {};
+    var arr = state.expansions ? state.expansions[normKey(k)] : null;
+    if (arr && arr.length) {
+      arr.forEach(function (x) {
+        if (x && x.suffix != null && x.monthlySearches != null) measured[normKey(x.suffix)] = Number(x.monthlySearches);
+      });
+    }
+    return sfx.map(function (s) {
+      var vol = measured[normKey(s)];
+      return { suffix: s, keyword: k + ' ' + s, volume: (vol != null && isFinite(vol) ? vol : null) };
+    });
+  }
+
   function cardHTML(it, idx) {
     var r = ratioOf(it);
     var g = GRADE_META[it.grade];
     var pm = PURPOSE_META[it.purpose] || PURPOSE_META.info;
     var title = it.title || '';
     var lowVol = it.monthly < 100;
+    var sz = SIZE_META[sizeOf(it.monthly)];
+    var exps = expansionList(it);
     var h = '';
     h += '<article class="kcard" data-idx="' + idx + '">';
     h += '<div class="khead">';
     h += '<span class="kcat">' + esc(it.category || '기타') + '</span>';
     h += '<span class="kpurp p-' + esc(it.purpose || 'info') + '">' + pm.emoji + ' ' + esc(pm.label) + '</span>';
+    if (it.compound) h += '<span class="ktag" title="복합검색어 판별: ' + esc(it.compoundKind || '복합어') + '">🌿 복합어' + (it.compoundKind ? ' · ' + esc(it.compoundKind) : '') + '</span>';
+    if (it.derivedFrom) h += '<span class="ktag derived">🪄 ' + esc(it.derivedFrom) + ' + ' + esc(it.derivedSuffix || '') + ' 실측</span>';
     h += '<span class="grade ' + g.cls + '">' + g.emoji + ' ' + esc(it.grade) + ' · 문서 ' + fmtNum(it.docs) + '건</span>';
     h += '<span class="kstatus">' + esc(g.status) + '</span>';
     h += '</div>';
@@ -1044,16 +1213,27 @@
     h += '<h3 class="kword">' + esc(it.keyword) + '</h3>';
     if (title) h += '<p class="ktitle"><span class="tl">📝</span>' + esc(title) + '</p>';
     h += '<div class="kstats">';
-    h += '<div class="kstat"><span>월 검색량</span><b>' + fmtNum(it.monthly) + '</b></div>';
+    h += '<div class="kstat"><span>월 검색량' + (sz && sz.short ? ' · ' + esc(sz.short) : '') + '</span><b>' + fmtNum(it.monthly) + '</b></div>';
     h += '<div class="kstat"><span>발행 문서수</span><b>' + fmtNum(it.docs) + '건</b></div>';
     h += '<div class="kstat"><span>꿀키워드 등급</span><b>' + esc(it.grade) + ' · ' + esc(g.short) + '</b></div>';
     h += '</div>';
     h += '<p class="kdesc">' + esc(g.desc) + (lowVol ? ' <b style="color:var(--amber)">· 월 검색량이 적어요(100 미만)</b>' : '') + ' <span style="color:var(--faint)">· ' + pm.emoji + ' ' + esc(pm.label) + ': ' + esc(pm.desc) + '</span></p>';
+    if (it.purpose === 'shopping') {
+      h += '<p class="kdiscl">🛒 쇼핑커넥트 글에는 글 하단에 <b>대가성(수수료) 문구</b> 표기를 권장해요 — 예: “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”</p>';
+    }
     h += '<div class="kacts">';
     h += '<button type="button" class="btn soft small" data-act="copy-title" data-idx="' + idx + '"' + (title ? '' : ' disabled') + '>📋 제목 복사</button>';
     h += '<button type="button" class="btn small" data-act="copy-word" data-idx="' + idx + '">🔑 키워드 복사</button>';
     h += '<a class="btn small" href="' + esc(naverUrl(it.keyword)) + '" target="_blank" rel="noopener noreferrer">네이버 검색 확인 ↗</a>';
     h += '</div>';
+    if (exps.length) {
+      h += '<div class="kxchips" role="group" aria-label="복합 키워드 확장 — 누르면 복사 + 네이버 검색">';
+      h += '<span class="kxlab">🌿 복합 확장</span>';
+      exps.forEach(function (x) {
+        h += '<a class="xchip" href="' + esc(naverUrl(x.keyword)) + '" target="_blank" rel="noopener noreferrer" data-act="expand" data-copy="' + esc(x.keyword) + '" title="누르면 복사 + 네이버 검색">' + esc(x.suffix) + (x.volume != null ? ' <span class="xv">' + fmtNum(x.volume) + '회</span>' : '') + ' ↗</a>';
+      });
+      h += '</div>';
+    }
     h += '</article>';
     return h;
   }
@@ -1064,15 +1244,15 @@
     _shown = list;
     var box = $('klist');
     var sum = $('summary');
-    var isFiltered = state.cat !== '전체' || state.purpose !== '전체' || state.grade !== '전체' || state.q.trim() !== '';
+    var isFiltered = state.cat !== '전체' || state.purpose !== '전체' || state.grade !== '전체' || state.size !== '전체' || state.compoundOnly || state.q.trim() !== '';
     sum.innerHTML = (isFiltered ? '조건에 맞는 키워드 <b>' + list.length + '</b>개 / 전체 ' + state.items.length + '개' : '전체 <b>' + list.length + '</b>개');
 
     if (!list.length) {
       box.innerHTML = '<div class="empty"><b>조건에 맞는 키워드가 없어요</b>검색어나 카테고리·등급 필터를 바꿔 보세요.<br><button type="button" class="btn small" id="resetFilters" style="margin-top:10px">필터 초기화</button></div>';
       var rf = $('resetFilters');
       if (rf) rf.addEventListener('click', function () {
-        state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.q = ''; $('q').value = '';
-        renderCatChips(); renderPurposeChips(); renderGradeChips(); renderList();
+        state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.q = ''; $('q').value = '';
+        renderCatChips(); renderPurposeChips(); renderSizeChips(); renderGradeChips(); renderList();
       });
       return;
     }
@@ -1107,27 +1287,35 @@
     var n = Number(t);
     return isFinite(n) ? n : NaN;
   }
-  function buildTitles(keyword, category) {
-    var k = (keyword || '').trim();
-    var kk = k || '키워드';
-    var year = new Date().getFullYear();
-    var list = [
-      kk + ' 총정리 — ' + year + ' 최신 정보와 꼭 알아야 할 포인트',
-      kk + ', 이렇게 찾고 계셨나요? 핵심만 정리했어요',
-      kk + ' 검색 전에 알아두면 좋은 3가지'
-    ];
-    if (category === '건강·의학') {
-      list[1] = kk + ' — 언제·어떻게가 중요한 이유와 주의할 점';
-    } else if (category === '맛집·카페') {
-      list[1] = kk + ' — 실패 없이 만드는 황금 비율과 보관 팁';
-    } else if (category === '쇼핑·할인') {
-      list[1] = kk + ' — 지금 사기 전에 꼭 비교해야 할 기준';
-    } else if (category === '자동차') {
-      list[1] = kk + ' — 놓치면 손해인 기준과 확인 순서';
-    } else if (category === '교육·취업') {
-      list[1] = kk + ' — 일정·자격·서류까지 한 번에 정리';
+  // 목적별 제목 템플릿(부이 제안) — collect_keywords.py의 title_for()와 같은 규칙
+  var TITLE_METHOD_HINTS = ['방법', '사용법', '순서', '절차', '준비물', '신청'];
+  var TITLE_CARE_HINTS = ['수치', '효능', '부작용', '증상', '원인', '시간', '복용'];
+  function hasAny(nk, arr) {
+    for (var i = 0; i < arr.length; i++) if (nk.indexOf(arr[i]) !== -1) return true;
+    return false;
+  }
+  function titleForPurpose(keyword, purpose) {
+    var k = (keyword || '').trim() || '키워드';
+    var nk = normKey(k);
+    if (purpose === 'homepan') {
+      if (nk.indexOf('총정리') !== -1) return k + ' 지금 알아야 할 3가지';
+      return k + ' 왜 난리일까? 지금 알아야 할 3가지';
     }
-    return list;
+    if (purpose === 'shopping') return k + ' 추천 비교, 살까 말까 후기 정리';
+    if (hasAny(nk, TITLE_METHOD_HINTS)) return k + ' — 준비물부터 순서까지 한 번에 정리';
+    if (hasAny(nk, TITLE_CARE_HINTS)) return k + ' — 꼭 알아야 할 주의사항 한 번에 정리';
+    return k + ' 방법·주의사항, 한 번에 정리';
+  }
+  function buildTitles(keyword, category, purpose) {
+    var k = (keyword || '').trim() || '키워드';
+    var p = purpose || purposeOf(keyword, category);
+    var year = new Date().getFullYear();
+    var alt;
+    if (p === 'homepan') alt = k + ' 총정리, 이것만 보면 끝';
+    else if (p === 'shopping') alt = k + ' 어디서 사야 싸요? 가격 비교';
+    else alt = k + ' 방법, 5분이면 끝 (' + year + ' 최신)';
+    var primary = titleForPurpose(k, p);
+    return (alt && alt !== primary) ? [primary, alt] : [primary];
   }
   function threadLine(keyword) {
     var k = (keyword || '').trim() || '키워드';
@@ -1138,13 +1326,13 @@
     var box = $('crScale');
     box.innerHTML = GRADE_ORDER.map(function (g) {
       var m = GRADE_META[g];
-      return '<div class="scalerow' + (g === activeGrade ? ' on' : '') + '"><span>' + m.emoji + ' ' + g + ' · ' + m.status + '</span><span class="rng">' + m.range + '</span></div>';
+      return '<div class="scalerow' + (g === activeGrade ? ' on' : '') + '"><span>' + m.emoji + ' ' + g + ' · ' + m.status + '</span><span class="rng">' + gradeRangeText(g) + '</span></div>';
     }).join('');
   }
 
-  function renderCalcIdeas(keyword, category) {
+  function renderCalcIdeas(keyword, category, purpose) {
     var secret = threadLine(keyword);
-    var titles = buildTitles(keyword, category);
+    var titles = buildTitles(keyword, category, purpose);
     var box = $('calcIdeas');
     var html = '';
     titles.forEach(function (t, i) {
@@ -1195,7 +1383,7 @@
     renderScale(g);
     $('calcResult').hidden = false;
 
-    renderCalcIdeas(keyword, guessCategory(keyword));
+    renderCalcIdeas(keyword, guessCategory(keyword), purposeOf(keyword, guessCategory(keyword)));
     $('calcIdeasCard').hidden = false;
     $('calcResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -1325,13 +1513,19 @@
 
   function applyUserItems(items, importedAt) {
     state.source = 'user';
+    state.thresholds = FIXED_THRESHOLDS;
+    state.gradeMethod = 'fixed';
+    state.gradeN = 0;
+    state.expansions = null;
     state.items = items.map(function (it) {
       var r = it.docs / it.monthly;
       var cat = it.category || '기타';
-      return { keyword: it.keyword, category: cat, purpose: (it.purpose && PURPOSE_META[it.purpose]) ? it.purpose : purposeOf(it.keyword, cat), monthly: it.monthly, docs: it.docs, ratio: r, grade: gradeOf(r), title: it.title || buildTitles(it.keyword, it.category)[0] };
+      var pp = (it.purpose && PURPOSE_META[it.purpose]) ? it.purpose : purposeOf(it.keyword, cat);
+      var ci = compoundInfo(it.keyword);
+      return { keyword: it.keyword, category: cat, purpose: pp, monthly: it.monthly, docs: it.docs, ratio: r, grade: gradeOf(r), title: it.title || titleForPurpose(it.keyword, pp), compound: ci.compound, compoundKind: ci.kind };
     });
     state.importedAt = importedAt || new Date().toISOString();
-    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.q = '';
+    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.q = '';
     var q = $('q'); if (q) q.value = '';
     saveUser();
     renderAll();
@@ -1364,7 +1558,11 @@
     state.items = SAMPLE_ITEMS;
     state.importedAt = null;
     state.generatedAt = null;
-    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.q = '';
+    state.thresholds = FIXED_THRESHOLDS;
+    state.gradeMethod = 'fixed';
+    state.gradeN = 0;
+    state.expansions = null;
+    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.q = '';
     var q = $('q'); if (q) q.value = '';
     renderAll();
     toast('예시 데이터로 되돌렸어요');
@@ -1402,7 +1600,9 @@
     renderSource();
     renderCatChips();
     renderPurposeChips();
+    renderSizeChips();
     renderGradeChips();
+    renderGradeNote();
     renderList();
     var rb = $('importReset');
     if (rb) rb.hidden = (state.source !== 'user');
@@ -1434,14 +1634,32 @@
       state.grade = b.getAttribute('data-grade');
       renderGradeChips(); renderList();
     });
+    $('sizeChips').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-compound]');
+      if (c) {
+        state.compoundOnly = !state.compoundOnly;
+        renderSizeChips(); renderList();
+        return;
+      }
+      var b = e.target.closest('[data-size]');
+      if (!b) return;
+      state.size = b.getAttribute('data-size');
+      renderSizeChips(); renderList();
+    });
 
     $('klist').addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]');
       if (!b) return;
       var idx = Number(b.getAttribute('data-idx'));
       var it = _shown[idx];
-      if (!it) return;
       var act = b.getAttribute('data-act');
+      if (act === 'expand') {
+        // 복합 확장 칩: 복사하고 네이버 검색으로 이동(기본 동작 유지)
+        var ck = b.getAttribute('data-copy') || '';
+        if (ck) copyText(ck, "복합 키워드 '" + ck + "' 복사 — 네이버 검색으로 이동해요");
+        return;
+      }
+      if (!it) return;
       if (act === 'copy-title') copyText(it.title, '제목 아이디어를 복사했어요');
       else if (act === 'copy-word') copyText(it.keyword, '키워드를 복사했어요');
     });
@@ -1505,27 +1723,54 @@
     }).then(function (j) {
       if (!j || !Array.isArray(j.items) || !j.items.length) throw new Error('empty');
       if (j.source === 'sample') throw new Error('sample');
+      // 등급 기준: keywords.json의 실측 분포 백분위 thresholds(없으면 고정 기준)
+      var thr = (j.thresholds && typeof j.thresholds === 'object') ? j.thresholds : null;
+      if (thr && isFinite(Number(thr['S+'])) && isFinite(Number(thr['S'])) && isFinite(Number(thr['A'])) && isFinite(Number(thr['B']))) {
+        state.thresholds = { 'S+': Number(thr['S+']), 'S': Number(thr['S']), 'A': Number(thr['A']), 'B': Number(thr['B']) };
+        state.gradeMethod = (j.grade_method === 'percentile') ? 'percentile' : 'fixed';
+      } else {
+        state.thresholds = FIXED_THRESHOLDS;
+        state.gradeMethod = 'fixed';
+      }
+      var ex = null;
+      if (j.expansions && typeof j.expansions === 'object' && !Array.isArray(j.expansions)) {
+        ex = {};
+        Object.keys(j.expansions).forEach(function (k) { ex[normKey(k)] = j.expansions[k]; });
+      }
+      state.expansions = ex;
       var items = j.items.map(function (x) {
         var vol = Number(x.monthlySearches != null ? x.monthlySearches : x.monthly);
         var docs = Number(x.docCount != null ? x.docCount : x.docs);
         var r = docs / vol;
         var cat = normCategory(x.category);
+        var pp = (x.purpose && PURPOSE_META[x.purpose]) ? x.purpose : purposeOf(x.keyword, cat);
+        var ci = compoundInfo(x.keyword);
         return {
           keyword: String(x.keyword || '').trim(),
           category: cat,
-          purpose: (x.purpose && PURPOSE_META[x.purpose]) ? x.purpose : purposeOf(x.keyword, cat),
+          purpose: pp,
+          compound: (x.compound != null ? !!x.compound : ci.compound),
+          compoundKind: x.compoundKind || ci.kind,
+          derivedFrom: x.derivedFrom || '',
+          derivedSuffix: x.derivedSuffix || '',
           monthly: vol, docs: docs,
-          ratio: r, grade: gradeOf(r),
-          title: x.title || buildTitles(x.keyword, x.category)[0]
+          ratio: r,
+          grade: (x.grade && GRADE_META[x.grade]) ? x.grade : gradeOf(r),
+          title: x.title || titleForPurpose(x.keyword, pp)
         };
       }).filter(function (x) { return x.keyword && x.monthly > 0 && isFinite(x.docs); });
       if (!items.length) throw new Error('no valid');
       state.source = 'api';
       state.items = items;
       state.generatedAt = j.generated_at || null;
-      state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.q = '';
+      state.gradeN = items.length;
+      state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.q = '';
       renderAll();
     }).catch(function () {
+      state.thresholds = FIXED_THRESHOLDS;
+      state.gradeMethod = 'fixed';
+      state.gradeN = 0;
+      state.expansions = null;
       // 2) keywords.json이 없으면 브라우저에 저장된 내 데이터 → 없으면 예시
       var saved = loadSavedUser();
       if (saved) {
