@@ -5,7 +5,7 @@
 흐름
   1) 네이버 검색광고 '키워드도구'(keywordstool)  → 월 검색량(PC + 모바일)과 연관 키워드
      + 중형·대형 머리 키워드에 '후기·비교·방법·가격·추천'을 붙인 복합검색어 조합을 실측 조회(확장)
-  2) 블로그 검색 API                              → 발행 문서수(total)
+  2) 블로그 검색 API(display=10, sort=sim)          → 발행 문서수(total) + 상위 10개 글 제목 일치·신선도
      - 기본값: NAVER API HUB(네이버 클라우드 플랫폼) https://naverapihub.apigw.ntruss.com/search/v1/blog
        (헤더 X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY)
      - NAVER_SEARCH_API_MODE=developers: 기존 네이버 개발자센터 openapi.naver.com
@@ -47,9 +47,20 @@
     최근 7일 vs 직전 7일 기울기(trendDelta)를 기록한다 → 카드의 📰 최신이슈 / 📈 급상승 배지.
   - 키워드마다 목적을 자동 태깅한다: homepan(홈판·핫이슈) / shopping(쇼핑커넥트) / info(정보·검색).
 
+v3 (2026-12-27) — 상위 10개 제목 일치율 · 280개 스캔 후 알짜 선발
+  - 블로그 검색을 display=10으로 한 번에 받아(추가 호출 0회) 상위 10개 글 제목에서 HTML 태그·공백을 지우고
+    키워드가 제목에 그대로 들어간 글 수(titleMatchCount, 0~10)와 비율(titleMatchRate)을 잰다 —
+    이 값이 낮을수록 '제목 빈틈'(상위 노출 글들이 제목으로 그 키워드를 노리는 글이 거의 없음).
+    최근 90일 안에 올라온 상위 10개 글 수(top10FreshCount)도 함께 기록한다(postdate 기준).
+  - 후보 스캔을 280개로 넓혀 실제 측정한 뒤(기본 scan_keywords), ratio 오름차순 → titleMatchCount 오름차순
+    (제목 빈틈 우선)으로 알짜만 최종 150개(기본 max_keywords)를 keywords.json에 싣는다. ratio <= 5.0이
+    150개 이상이면 그 안에서만, 부족하면 titleMatchCount <= 3(제목 빈틈)을 더해 채운다.
+  - 복합 확장 조합을 28개 베이스 × 11개 접미어(후기·비교·가격·방법·단점·기준·보조금·설치·추천·차이·정리)
+    ≈ 300조합으로 넓혀 실측하고, 월 검색량 300~50,000회인 조합만 후보에 더한다.
+
 사용 예:
   python3 keyword-radar/collect_keywords.py
-  python3 keyword-radar/collect_keywords.py --max-keywords 40 --min-volume 300
+  python3 keyword-radar/collect_keywords.py --max-keywords 280 --final-keywords 150 --min-volume 300
 """
 from __future__ import annotations
 
@@ -98,7 +109,8 @@ FIXED_THRESHOLDS = [("S+", 0.05), ("S", 0.15), ("A", 0.40), ("B", 1.00)]
 PERCENTILE_CUTS = [("S+", 0.10), ("S", 0.25), ("A", 0.50), ("B", 0.75)]
 
 # 후보 선발 기본값 — 복합·소형(롱테일) 중심
-DEFAULT_MAX_KEYWORDS = 140
+DEFAULT_MAX_KEYWORDS = 150          # 스캔 측정 후 keywords.json에 최종 수록할 알짜 키워드 수
+DEFAULT_SCAN_KEYWORDS = 280         # 블로그 API(display=10)로 실제 측정(스캔)할 후보 키워드 수
 DEFAULT_MIN_VOLUME = 300
 DEFAULT_MAX_VOLUME = 50000
 DEFAULT_BANDS = [
@@ -109,8 +121,14 @@ DEFAULT_BANDS = [
 ]
 DEFAULT_COMPOUND_SHARE = 0.85          # 구간 목표 중 복합검색어 몫(나머지는 단일어로 채움)
 MIN_PLAIN_CHARS = 3                     # 단일어 보충은 3자 이상만('복지·과잉·외과' 같은 2자 넓은 단어 제외)
-DEFAULT_EXPANSION_SUFFIXES = ["후기", "비교", "방법", "가격", "추천"]
-DEFAULT_EXPANSION_BASES = 20
+# 2~3어절 조합 확장(v3) — 베이스 28개 × 접미어 11개 ≈ 300조합을 검색광고 API로 실측
+DEFAULT_EXPANSION_SUFFIXES = ["후기", "비교", "가격", "방법", "단점", "기준", "보조금", "설치", "추천", "차이", "정리"]
+DEFAULT_EXPANSION_BASES = 28
+# 알짜 선발(v3) — ratio 컷·제목 빈틈 기준·최근 글 기준
+ALZA_RATIO_CUT = 5.0                    # 이 비율 이하가 충분하면 그 안쪽에서만 최종 선발
+TITLE_GAP_MAX = 3                       # 제목 일치 <= 3/10 이면 '제목 빈틈' (부족할 때 우선 채움)
+TITLE_TOP_N = 10                        # blog API display — 상위 10개 제목 일치 조사
+FRESH_WINDOW_DAYS = 90                  # top10FreshCount: 최근 90일 안에 올라온 글
 
 # 복합검색어 판별 — 기능성 접미어(포함되면 복합검색어). 지시받은 핵심 목록 + 실전 블로그 롱테일에서 자주 붙는 꼬리
 COMPOUND_SUFFIXES = (
@@ -344,9 +362,17 @@ def fetch_keywordstool(hints: list[str], ad_key: str, ad_secret: str, customer_i
     return data.get("keywordList") or []
 
 
-def fetch_blog_total(keyword: str, client_id: str, client_secret: str, mode: str = "hub") -> int:
+def fetch_blog_stats(keyword: str, client_id: str, client_secret: str, mode: str = "hub",
+                     now: datetime | None = None) -> dict:
+    """블로그 검색 API(display=10, sort=sim) → 문서수(total) + 상위 10개 글의 제목 일치·신선도.
+
+    기존 total 조회와 같은 요청에서 items를 함께 받으므로 추가 API 호출은 0회다.
+      - titleMatchCount: 상위 10개 글 제목에서 HTML 태그·공백을 지우고 비교했을 때 키워드가 그대로 포함된 글 수(0~10)
+      - titleMatchRate : titleMatchCount ÷ 실제로 받은 글 수(0~1)
+      - top10FreshCount: 상위 10개 글 중 최근 90일(now 기준) 안에 올라온 글 수(postdate YYYYMMDD)
+    """
     if mode == "developers":
-        q = urllib.parse.urlencode({"query": keyword, "display": 1, "start": 1, "sort": "sim"})
+        q = urllib.parse.urlencode({"query": keyword, "display": TITLE_TOP_N, "start": 1, "sort": "sim"})
         url = f"{BLOG_API_DEVELOPERS}?{q}"
         headers = {
             "X-Naver-Client-Id": client_id,
@@ -354,7 +380,7 @@ def fetch_blog_total(keyword: str, client_id: str, client_secret: str, mode: str
         }
         label = "네이버 개발자센터 검색 OpenAPI"
     else:
-        q = urllib.parse.urlencode({"query": keyword, "display": 1, "start": 1, "sort": "sim", "format": "json"})
+        q = urllib.parse.urlencode({"query": keyword, "display": TITLE_TOP_N, "start": 1, "sort": "sim", "format": "json"})
         url = f"{BLOG_API_HUB}?{q}"
         headers = {
             "X-NCP-APIGW-API-KEY-ID": client_id,
@@ -362,17 +388,46 @@ def fetch_blog_total(keyword: str, client_id: str, client_secret: str, mode: str
         }
         label = "NAVER API HUB 블로그 검색"
     req = urllib.request.Request(url, headers=headers, method="GET")
+    data = None
     for attempt in range(2):
         try:
             data = http_json(req)
-            return int(data.get("total") or 0)
+            break
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 503) and attempt == 0:
                 time.sleep(1.5)
                 continue
             body = e.read().decode("utf-8", "replace")[:500]
             raise RuntimeError(f"{label} 오류 HTTP {e.code}: {body}") from e
-    return 0
+        except (urllib.error.URLError, TimeoutError) as e:  # 타임아웃·연결 끊김도 한 건 실패로
+            if attempt == 0:
+                time.sleep(1.5)
+                continue
+            raise RuntimeError(f"{label} 오류: {e}") from e
+    data = data or {}
+    rows = (data.get("items") or [])[:TITLE_TOP_N]
+    nk = norm_kw(keyword).lower()
+    now_dt = now or datetime.now(KST)
+    cutoff = (now_dt - timedelta(days=FRESH_WINDOW_DAYS)).strftime("%Y%m%d")
+    today_key = now_dt.strftime("%Y%m%d")
+    match = 0
+    fresh = 0
+    for row in rows:
+        title_plain = clean_text(row.get("title"))      # <b> 태그·&amp; 같은 HTML 엔티티 제거
+        tn = "".join(title_plain.split()).lower()          # 공백 제거 비교
+        if nk and nk in tn:
+            match += 1
+        pd = str(row.get("postdate") or "").strip()
+        if len(pd) == 8 and pd.isdigit() and cutoff <= pd <= today_key:
+            fresh += 1
+    n = len(rows)
+    return {
+        "total": int(data.get("total") or 0),
+        "titleMatchCount": match,
+        "titleMatchRate": round(match / n, 2) if n else 0.0,
+        "top10FreshCount": fresh,
+        "top10Checked": n,
+    }
 
 
 def clean_text(s) -> str:
@@ -761,11 +816,87 @@ def apply_percentile_grades(items: list[dict]) -> tuple[dict, dict]:
     return cuts, counts
 
 
+def alza_counts(items: list[dict]) -> dict:
+    """알짜 분포 요약 — ratio 컷별·제목 빈틈별 개수와 최소/중간/최대 비율."""
+    rs = [float(it["ratio"]) for it in items]
+    tms = [int(it.get("titleMatchCount", 99)) for it in items]
+    return {
+        "total": len(items),
+        "ratio_le_1": sum(1 for r in rs if r <= 1.0),
+        "ratio_le_2": sum(1 for r in rs if r <= 2.0),
+        "ratio_le_5": sum(1 for r in rs if r <= ALZA_RATIO_CUT),
+        "title_match_le_2": sum(1 for t in tms if t <= 2),
+        "title_match_le_3": sum(1 for t in tms if t <= TITLE_GAP_MAX),
+        "title_match_avg": round(sum(tms) / len(tms), 2) if tms else 0.0,
+        "ratio_min": round(min(rs), 4) if rs else 0.0,
+        "ratio_median": round(sorted(rs)[len(rs) // 2], 4) if rs else 0.0,
+        "ratio_max": round(max(rs), 4) if rs else 0.0,
+    }
+
+
+def select_alza(measured: list[dict], final_n: int, ratio_cut: float = ALZA_RATIO_CUT,
+                gap_max: int = TITLE_GAP_MAX) -> tuple[list[dict], dict]:
+    """스캔 측정 결과(기본 280개)에서 '알짜'만 골라 최종 수록(기본 150개)한다.
+
+    정렬 우선순위: ratio 오름차순 → titleMatchCount 오름차순(제목 빈틈 우선) → 월 검색량 큰 순.
+      1) ratio <= ratio_cut(5.0) 인 키워드가 final_n개 이상이면 → 그 안에서 정렬 상위 final_n개만 수록
+      2) 부족하면 → ratio <= ratio_cut 전부 + titleMatchCount <= gap_max(3)인 키워드(제목 빈틈, ratio 순)로 채움
+      3) 그래도 모자라면 → 정렬 순서대로 마저 채움
+    """
+    def sort_key(it: dict):
+        return (float(it["ratio"]), int(it.get("titleMatchCount", 0)), -int(it["monthlySearches"]),
+                int(it["docCount"]), it["keyword"])
+
+    ordered = sorted(measured, key=sort_key)
+    le_cut = [it for it in ordered if float(it["ratio"]) <= ratio_cut]
+    gap_added = 0
+    if len(le_cut) >= final_n:
+        picked = le_cut[:final_n]
+        rule = "ratio_cut_only"
+    else:
+        picked = list(le_cut)
+        chosen = {it["keyword"] for it in picked}
+        for it in ordered:
+            if len(picked) >= final_n:
+                break
+            if it["keyword"] in chosen:
+                continue
+            if int(it.get("titleMatchCount", 99)) <= gap_max:
+                picked.append(it)
+                chosen.add(it["keyword"])
+                gap_added += 1
+        for it in ordered:
+            if len(picked) >= final_n:
+                break
+            if it["keyword"] in chosen:
+                continue
+            picked.append(it)
+            chosen.add(it["keyword"])
+        rule = "ratio_cut_plus_title_gap" if len(le_cut) else "ratio_order_fill"
+    picked.sort(key=sort_key)
+    summary = {
+        "strategy": "alza_ratio_titlegap",
+        "rule": rule,
+        "measured": len(measured),
+        "final": len(picked),
+        "ratio_cut": ratio_cut,
+        "title_gap_max": gap_max,
+        "title_gap_added": gap_added,
+        "dropped": max(0, len(measured) - len(picked)),
+        "measured_counts": alza_counts(measured),
+        "final_counts": alza_counts(picked),
+    }
+    return picked, summary
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="키워드 심마니 데이터 수집(네이버 무료 API)")
     ap.add_argument("--seeds", default=str(DEFAULT_SEEDS))
     ap.add_argument("--out", default=str(DEFAULT_OUT))
-    ap.add_argument("--max-keywords", type=int, default=None, help="블로그 문서수를 조회할 최대 키워드 수")
+    ap.add_argument("--max-keywords", type=int, default=None,
+                    help="블로그 API로 실제 측정(스캔)할 후보 키워드 수 (기본 seeds의 scan_keywords · 280)")
+    ap.add_argument("--final-keywords", type=int, default=None,
+                    help="알짜 선발 후 keywords.json에 수록할 키워드 수 (기본 seeds의 max_keywords · 150)")
     ap.add_argument("--min-volume", type=int, default=None, help="최소 월 검색량(기본 300)")
     ap.add_argument("--max-volume", type=int, default=None, help="최대 월 검색량 상한(기본 50,000 — 초대형 단일어 제외)")
     ap.add_argument("--sleep", type=float, default=0.12, help="블로그 검색 호출 간격(초)")
@@ -793,7 +924,9 @@ def main(argv=None) -> int:
     seeds_doc = json.loads(Path(args.seeds).read_text(encoding="utf-8"))
     min_volume = args.min_volume if args.min_volume is not None else int(seeds_doc.get("min_monthly_volume", DEFAULT_MIN_VOLUME))
     max_volume = args.max_volume if args.max_volume is not None else int(seeds_doc.get("max_monthly_volume", DEFAULT_MAX_VOLUME))
-    max_keywords = args.max_keywords if args.max_keywords is not None else int(seeds_doc.get("max_keywords", DEFAULT_MAX_KEYWORDS))
+    max_keywords = args.final_keywords if args.final_keywords is not None else int(seeds_doc.get("max_keywords", DEFAULT_MAX_KEYWORDS))
+    scan_keywords = args.max_keywords if args.max_keywords is not None else int(seeds_doc.get("scan_keywords", DEFAULT_SCAN_KEYWORDS))
+    scan_keywords = max(scan_keywords, max_keywords)
     compound_share = float(seeds_doc.get("compound_share", DEFAULT_COMPOUND_SHARE))
     bands_cfg = seeds_doc.get("volume_bands")
     if not bands_cfg:
@@ -917,7 +1050,7 @@ def main(argv=None) -> int:
                     "suffix": m["suffix"], "keyword": m["kw"], "monthlySearches": vol,
                 })
                 n = m["n"]
-                if vol >= min_volume and n not in pool_by_norm and not is_expired_season(m["kw"], now):
+                if min_volume <= vol <= max_volume and n not in pool_by_norm and not is_expired_season(m["kw"], now):
                     item = {
                         "n": n,
                         "kw": m["kw"],
@@ -934,32 +1067,33 @@ def main(argv=None) -> int:
                 expansions_out[base_kw].sort(key=lambda x: (order.get(x["suffix"], 99), -x["monthlySearches"]))
 
     candidates, sel_summary = select_compound_longtail(
-        pool, max_keywords, min_volume, max_volume, bands, category_order, compound_share)
+        pool, scan_keywords, min_volume, max_volume, bands, category_order, compound_share)
 
     print(f"검색광고 키워드도구: 씨앗 {ad_calls}회 호출 · 전체 후보 {len(pool):,}개(월 검색량 {min_volume:,} 이상)"
           + (f" · 실패 {ad_errors}묶음" if ad_errors else ""))
     print(f"복합 확장 실측: 베이스 {exp_summary['base_count']}개 × 접미어 {len(exp_suffixes)}개 = {exp_summary['combos_requested']}조합 · "
           f"실측 {exp_summary['measured']}개 · 후보 추가 {exp_summary['candidate_added']}개 · 호출 {exp_summary['calls']}회"
           + (f" · 실패 {exp_summary['errors']}묶음" if exp_summary["errors"] else ""))
-    print(f"복합·소형 중심 선발 {len(candidates)}개 — 월 검색량 {min_volume:,}~{max_volume:,}회 "
+    print(f"1차 스캔 후보 {len(candidates)}개 선발 — 월 검색량 {min_volume:,}~{max_volume:,}회 "
           f"구간별 {sel_summary['by_tier']} · 복합어 {sel_summary['compound_selected']}개 · 파생 {sel_summary['derived_selected']}개"
           f" · 상한 초과 보충 {sel_summary['fallback_over_cap']}개"
           f" (후보 풀: 범위 안 {sel_summary['pool_in_band']:,}개 중 복합어 {sel_summary['pool_compound']:,}개)")
 
-    # ---- 2) 블로그 검색 total (기본: NAVER API HUB) ----
-    items = []
+    # ---- 2) 블로그 검색(display=10, sort=sim) → 문서수 + 상위 10개 제목 일치·신선도 (기본: NAVER API HUB) ----
+    measured = []
     blog_calls = 0
     errors = 0
     for cand in candidates:
         kw = cand["kw"]
         monthly = int(cand["volume"])
         try:
-            docs = fetch_blog_total(kw, client_id, client_secret, api_mode)
+            stats = fetch_blog_stats(kw, client_id, client_secret, api_mode, now)
             blog_calls += 1
         except Exception as e:  # 한 건 실패가 전체를 막지 않게
             errors += 1
-            print(f"  ! '{kw}' 문서수 조회 실패: {e}", file=sys.stderr)
+            print(f"  ! '{kw}' 문서수·제목 일치 조회 실패: {e}", file=sys.stderr)
             continue
+        docs = int(stats["total"])
         ratio = docs / monthly
         purpose = purpose_of(kw, cand["category"])
         it = {
@@ -972,25 +1106,35 @@ def main(argv=None) -> int:
             "docCount": docs,
             "ratio": round(ratio, 4),
             "grade": grade_of(ratio),
+            "titleMatchCount": int(stats["titleMatchCount"]),
+            "titleMatchRate": float(stats["titleMatchRate"]),
+            "top10FreshCount": int(stats["top10FreshCount"]),
             "title": title_for(kw, cand["category"], purpose, year),
             "checkedAt": today,
         }
         if cand.get("derived_from"):
             it["derivedFrom"] = cand["derived_from"]
             it["derivedSuffix"] = cand.get("derived_suffix", "")
-        items.append(it)
-        if blog_calls % 10 == 0:
-            print(f"  … {blog_calls}/{len(candidates)} 문서수 조회 완료")
+        measured.append(it)
+        if blog_calls % 20 == 0:
+            print(f"  … {blog_calls}/{len(candidates)} 스캔 측정 완료")
         time.sleep(max(0.0, args.sleep))
 
-    if not items:
+    if not measured:
         print("수집된 키워드가 없어 keywords.json을 바꾸지 않습니다.", file=sys.stderr)
         return 1
 
-    # 꿀키워드(경쟁률 낮은) 순으로 정렬 — 동률이면 월 검색량 큰 순
-    items.sort(key=lambda it: (it["ratio"], -it["monthlySearches"], it["docCount"], it["keyword"]))
+    # ---- 2a) 알짜 선발: 스캔 측정치에서 ratio 오름차순 → 제목 빈틈(titleMatchCount 오름차순) 우선 ----
+    items, alza_summary = select_alza(measured, max_keywords)
+    fc = alza_summary["final_counts"]
+    mc = alza_summary["measured_counts"]
+    print(f"알짜 선발 {len(items)}개 / 스캔 측정 {len(measured)}개 — 규칙 {alza_summary['rule']} · "
+          f"ratio≤1.0 {fc['ratio_le_1']} · ≤2.0 {fc['ratio_le_2']} · ≤{ALZA_RATIO_CUT:.1f} {fc['ratio_le_5']} · "
+          f"제목 빈틈(≤{TITLE_GAP_MAX}/10) {fc['title_match_le_3']} · 최대 ratio {fc['ratio_max']}")
+    print(f"  (스캔 전체 {alza_summary['measured']}개 분포: ratio≤1.0 {mc['ratio_le_1']} · ≤2.0 {mc['ratio_le_2']} · "
+          f"≤{ALZA_RATIO_CUT:.1f} {mc['ratio_le_5']} · 제목 빈틈 {mc['title_match_le_3']} · 제목 일치 평균 {mc['title_match_avg']}/10)")
 
-    # 등급: 오늘 실측 분포 백분위(고정 임계값 대신)
+    # 등급: 오늘 실측(최종 수록분) 분포 백분위(고정 임계값 대신)
     cuts, by_grade = apply_percentile_grades(items)
     thresholds = {g: round(cuts[g], 4) for g, _ in PERCENTILE_CUTS}
 
@@ -1064,6 +1208,8 @@ def main(argv=None) -> int:
                   + f"{min_volume:,}~{max_volume:,}회 범위의 복합·소형(롱테일) 키워드 중심"
                   + " · 복합어 = 2어절 이상·기능성 접미어(방법·후기·비교·추천·가격·주의사항…)·7자 이상 롱테일"
                   + " · 목적 = 카테고리+키워드 패턴 자동 분류(homepan 홈판·핫이슈 / shopping 쇼핑커넥트 / info 정보·검색)"
+                  + f" · 스캔 = 후보 {scan_keywords}개를 블로그 검색(display={TITLE_TOP_N}, sort=sim)으로 측정해 문서수와 상위 {TITLE_TOP_N}개 글 제목 일치(titleMatchCount 0~{TITLE_TOP_N}, 태그·공백 제거 후 정확 포함·titleMatchRate) 및 최근 {FRESH_WINDOW_DAYS}일 글 수(top10FreshCount)를 함께 기록"
+                  + f" · 알짜 선발 = 스캔 측정치에서 ratio 오름차순 → titleMatchCount 오름차순(제목 빈틈 우선) 상위 {max_keywords}개(ratio ≤ {ALZA_RATIO_CUT:.1f}가 충분하면 그 안에서만, 부족하면 titleMatchCount ≤ {TITLE_GAP_MAX} 포함해 채움)"
                   + " · 등급 = 오늘 실측 분포 백분위(상위 10% S+ · 25% S · 50% A · 75% B · 나머지 C)",
         "grade_method": "percentile",
         "grade_basis": {
@@ -1079,7 +1225,9 @@ def main(argv=None) -> int:
         "min_monthly_volume": min_volume,
         "max_monthly_volume": max_volume,
         "max_keywords": max_keywords,
+        "scan_keywords": scan_keywords,
         "selection": sel_summary,
+        "alza": alza_summary,
         "expansion": exp_summary,
         "expansions": expansions_out,
         "season_excluded": {
@@ -1098,13 +1246,18 @@ def main(argv=None) -> int:
             "by_band": by_band,
             "compound": sum(1 for it in items if it.get("compound")),
             "derived": sum(1 for it in items if it.get("derivedFrom")),
+            "titleGap": sum(1 for it in items if int(it.get("titleMatchCount", 99)) <= TITLE_GAP_MAX),
+            "ratioLe1": sum(1 for it in items if float(it["ratio"]) <= 1.0),
+            "ratioLe2": sum(1 for it in items if float(it["ratio"]) <= 2.0),
+            "ratioLe5": sum(1 for it in items if float(it["ratio"]) <= ALZA_RATIO_CUT),
         },
         "items": items,
     }
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"저장 완료: {out_path} · {len(items)}개 · 등급 {by_grade} · 목적 {by_purpose} · 구간 {by_band} · 복합어 {out['counts']['compound']}개"
+    print(f"저장 완료: {out_path} · {len(items)}개 · 등급 {by_grade} · 목적 {by_purpose} · 구간 {by_band} · 복합어 {out['counts']['compound']}개 · "
+          f"제목 빈툼(≤{TITLE_GAP_MAX}/10) {out['counts']['titleGap']}개 · ratio≤1 {out['counts']['ratioLe1']} · ≤2 {out['counts']['ratioLe2']}"
           + (f" · 실패 {errors}건" if errors else ""))
     return 0
 

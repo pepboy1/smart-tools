@@ -413,9 +413,17 @@
   }
   .kbadge.b-news { background: #FDECEC; color: #C0392B; border-color: #F5C6C0; }
   .kbadge.b-trend { background: var(--green-soft); color: var(--green); border-color: var(--green-line); }
+  .kbadge.b-tm-gap { background: var(--green-soft); color: var(--green); border-color: var(--green-line); }
+  .kbadge.b-tm-mid { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-line); }
+  .kbadge.b-tm-hot { background: var(--red-bg); color: var(--red); border-color: rgba(180, 35, 24, 0.28); }
   @media (prefers-color-scheme: dark) {
     .kbadge.b-news { background: rgba(255, 99, 99, 0.14); color: #FF8E8E; border-color: rgba(255, 99, 99, 0.32); }
+    .kbadge.b-tm-hot { border-color: rgba(255, 138, 125, 0.36); }
   }
+  .ktmatch { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+  .ktmatch b { color: var(--text); font-weight: 800; }
+  .ktmatch.gap b { color: var(--green); }
+  .ktmatch.hot b { color: var(--red); }
   .knews {
     margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--fill);
     font-size: 12px; line-height: 1.5; color: var(--quiet);
@@ -639,7 +647,7 @@
         </svg>
         <span>키워드 심마니</span>
       </h1>
-      <p class="lead">초대형 포털·브랜드 단일어 대신 <b>복합·소형(롱테일) 키워드</b>를 캐는 도구예요. <b>경쟁률 = 발행 문서수 ÷ 월 검색량</b> — 낮을수록 아직 뚫려 있는 자리예요. 결과는 <b>목적별</b>(📣 홈판·핫이슈 / 🛒 쇼핑커넥트 / 📖 정보·검색)로 골라 보고, 카드의 <b>복합 확장 칩</b>을 눌러 더 작은 복합검색어까지 내려가 보세요.</p>
+      <p class="lead">초대형 포털·브랜드 단일어 대신 <b>복합·소형(롱테일) 키워드</b>를 캐는 도구예요. <b>경쟁률 = 발행 문서수 ÷ 월 검색량</b> — 낮을수록 아직 뚫려 있는 자리예요. 카드의 <b>🎯 제목 일치 X/10</b>은 상위 10개 블로그 글 제목 중 키워드가 그대로 들어간 글 수 — 적을수록 <b>제목 빈틈</b>이에요. 결과는 <b>목적별</b>(📣 홈판·핫이슈 / 🛒 쇼핑커넥트 / 📖 정보·검색)로 골라 보고, 카드의 <b>복합 확장 칩</b>을 눌러 더 작은 복합검색어까지 내려가 보세요.</p>
       <div class="databar sample" id="dataBar"><span class="dot" aria-hidden="true"></span><span id="dataBarText">예시 데이터 · API 연결 전</span></div>
       <p class="datadesc" id="dataDesc"></p>
     </header>
@@ -657,6 +665,8 @@
           <input type="search" id="q" placeholder="키워드 검색 (예: 비타민, 김치, 자동차)" autocomplete="off" aria-label="키워드 검색">
           <span class="sicon" aria-hidden="true">🔍</span>
         </div>
+        <p class="chiplabel">알짜 빠른 필터 <span style="font-weight:600;letter-spacing:0">— 진짜 알짜만 골라 보기</span></p>
+        <div class="chips" id="alzaChips" role="group" aria-label="알짜 빠른 필터"></div>
         <p class="chiplabel">카테고리</p>
         <div class="chips" id="catChips" role="group" aria-label="카테고리 필터"></div>
         <p class="chiplabel">목적 (어디에 쓸 키워드인가요?)</p>
@@ -672,6 +682,7 @@
         <label class="sortwrap">정렬
           <select id="sort" aria-label="정렬">
             <option value="ratio">경쟁률 낮은순</option>
+            <option value="titlegap">🎯 제목 경쟁 적은 순</option>
             <option value="volume">검색량 높은순</option>
             <option value="docs">문서수 적은순</option>
             <option value="trend">📈 급상승순(트렌드)</option>
@@ -901,6 +912,15 @@
     if (!it || !(it.monthly > 0)) return null;
     return it.docs / it.monthly;
   }
+  // 🎯 제목 일치(titleMatchCount 0~10) — 상위 10개 글 제목 중 키워드가 그대로 들어간 글 수(실측 데이터만)
+  var TITLE_GAP_MAX = 3;       // 🎯 제목 빈틈 필터 기준 (collect_keywords.py와 동일)
+  var TITLE_GAP_GREEN = 2;     // 0~2/10 초록 '제목 빈틈!'
+  var TITLE_GAP_HOT = 6;       // 6~10/10 빨강 '치열'
+  function tmOf(it) {
+    if (!it || it.titleMatchCount == null || it.titleMatchCount === '') return null;
+    var n = Number(it.titleMatchCount);
+    return isFinite(n) ? n : null;
+  }
   function fmtNum(n) {
     return Number(n).toLocaleString('ko-KR');
   }
@@ -1007,11 +1027,14 @@
     grade: '전체',
     size: '전체',               // '전체' | 'small' | 'mid' | 'large'
     compoundOnly: false,       // 복합검색어만 보기
+    tmGapOnly: false,          // 🎯 제목 빈틈만 (titleMatchCount <= 3)
+    ratioCap: null,            // 🔥 비율 ≤ 2.0 / 💎 비율 ≤ 1.0 (null | 2 | 1)
     sort: 'ratio',
     q: '',
     thresholds: FIXED_THRESHOLDS,
     gradeMethod: 'fixed',      // 'fixed' | 'percentile'(오늘 실측 분포 기준)
     gradeN: 0,
+    scanN: 0,                  // keywords.json의 scan_keywords(블로그 스캔 수)
     expansions: null           // keywords.json의 확장 조합 실측 {정규화 베이스: [{suffix, keyword, monthlySearches}]}
   };
 
@@ -1057,7 +1080,7 @@
     if (state.source === 'api') {
       bar.classList.add('api');
       barText.textContent = '실측 데이터 · 네이버 API ' + (state.generatedAt ? state.generatedAt.slice(0, 10).replace(/-/g, '.') + ' 갱신' : '연결됨') + ' · ' + state.items.length + '개';
-      desc.innerHTML = '<b>네이버 검색광고 키워드도구</b>(월 검색량)와 <b>네이버 검색 OpenAPI 블로그</b>(발행 문서수)로 수집한 <b>복합·소형(롱테일) 키워드</b> 실측 데이터예요. 초대형 단일 브랜드·포털어(월 5만 회 초과)는 빼고, 월 300~50,000회 구간에서 복합검색어를 우선 선발했어요. 등급은 ' + (state.gradeMethod === 'percentile' && state.gradeN ? '<b>오늘 실측 ' + state.gradeN + '개 분포 기준</b>(상위 10% S+ ~ 상위 75% B)' : '고정 기준') + '이에요. API 집계 시점·띄어쓰기에 따라 값이 달라질 수 있으니 글을 쓰기 전 네이버 검색으로 한 번 더 확인해 주세요.';
+      desc.innerHTML = '<b>네이버 검색광고 키워드도구</b>(월 검색량)와 <b>네이버 검색 OpenAPI 블로그</b>(발행 문서수·상위 10개 글 제목 일치)로 수집한 <b>복합·소형(롱테일) 키워드</b> 실측 데이터예요. 후보 ' + (state.scanN || 280) + '개를 블로그 검색(display=10)으로 스캔한 뒤 경쟁률 오름차순·🎯 제목 빈틈 우선으로 알짜 ' + state.items.length + '개만 실었어요. 초대형 단일 브랜드·포털어(월 5만 회 초과)는 빼고, 월 300~50,000회 구간에서 복합검색어를 우선 선발했어요. 등급은 ' + (state.gradeMethod === 'percentile' && state.gradeN ? '<b>오늘 실측 ' + state.gradeN + '개 분포 기준</b>(상위 10% S+ ~ 상위 75% B)' : '고정 기준') + '이에요. API 집계 시점·띄어쓰기에 따라 값이 달라질 수 있으니 글을 쓰기 전 네이버 검색으로 한 번 더 확인해 주세요.';
       desc.hidden = false;
     } else if (state.source === 'user') {
       var when = state.importedAt ? state.importedAt.slice(0, 16).replace('T', ' ') : '';
@@ -1137,6 +1160,57 @@
     box.innerHTML = html;
   }
 
+  /* 알짜 빠른 필터 — 🎯 제목 빈틈(제목 일치 ≤ 3/10) · 🔥 비율 ≤ 2.0 · 💎 비율 ≤ 1.0 */
+  function alzaCounts() {
+    var c = { tmGap: 0, le2: 0, le1: 0, tmAny: 0 };
+    state.items.forEach(function (it) {
+      var tm = tmOf(it), r = ratioOf(it);
+      if (tm !== null) { c.tmAny++; if (tm <= TITLE_GAP_MAX) c.tmGap++; }
+      if (r !== null) {
+        if (r <= 2.0 + 1e-9) c.le2++;
+        if (r <= 1.0 + 1e-9) c.le1++;
+      }
+    });
+    return c;
+  }
+  function renderAlzaChips() {
+    var box = $('alzaChips');
+    if (!box) return;
+    var c = alzaCounts();
+    var html = '';
+    html += '<button type="button" class="chip toggle' + (state.tmGapOnly ? ' on' : '') + '" data-tmgap="1" aria-pressed="' + (state.tmGapOnly ? 'true' : 'false') + '" title="상위 10개 글 제목 중 키워드가 그대로 들어간 글이 3개 이하(0~3/10) — 제목을 노리는 경쟁 글이 적어요">🎯 제목 빈틈만 (≤' + TITLE_GAP_MAX + '/10) ' + c.tmGap + '</button>';
+    html += '<button type="button" class="chip toggle' + (state.ratioCap === 2 ? ' on' : '') + '" data-ratiocap="2" aria-pressed="' + (state.ratioCap === 2 ? 'true' : 'false') + '" title="경쟁률(문서수 ÷ 검색량) 2.0 이하 — 문서수가 월 검색량의 2배 이내">🔥 비율 ≤ 2.0 ' + c.le2 + '</button>';
+    html += '<button type="button" class="chip toggle' + (state.ratioCap === 1 ? ' on' : '') + '" data-ratiocap="1" aria-pressed="' + (state.ratioCap === 1 ? 'true' : 'false') + '" title="경쟁률(문서수 ÷ 검색량) 1.0 이하 — 문서수가 월 검색량보다 적은 진짜 알짜">💎 비율 ≤ 1.0 ' + c.le1 + '</button>';
+    box.innerHTML = html;
+  }
+  // 알짜 필터 때문에 결과가 0개일 때 자동 안내 문구 + 바로 바꿔 볼 대안 필터
+  function alzaEmptyHint() {
+    var c = alzaCounts();
+    var gapLbl = '🎯 제목 빈틈만(≤' + TITLE_GAP_MAX + '/10)';
+    if (state.ratioCap === 1 && c.le1 === 0) {
+      if (c.le2 > 0) return { msg: '💎 비율 ≤ 1.0 키워드는 오늘 측정에는 없어요. 대신 🔥 비율 ≤ 2.0에 ' + c.le2 + '개, ' + gapLbl + '에 ' + c.tmGap + '개가 있어요.', alt: '🔥 비율 ≤ 2.0으로 보기 (' + c.le2 + '개)', ratioCap: 2 };
+      if (c.tmGap > 0) return { msg: '💎 비율 ≤ 1.0 키워드는 오늘 측정에는 없어요. 대신 ' + gapLbl + '에 ' + c.tmGap + '개가 있어요.', alt: '🎯 제목 빈틈만 보기 (' + c.tmGap + '개)', tmGap: true };
+      return { msg: '💎 비율 ≤ 1.0 키워드는 오늘 측정에는 없어요. 다른 조건을 풀거나 필터를 초기화해 보세요.' };
+    }
+    if (state.ratioCap === 2 && c.le2 === 0) {
+      if (c.le1 > 0) return { msg: '🔥 비율 ≤ 2.0 키워드는 오늘 측정에는 없어요. 대신 💎 비율 ≤ 1.0에 ' + c.le1 + '개가 있어요.', alt: '💎 비율 ≤ 1.0으로 보기 (' + c.le1 + '개)', ratioCap: 1 };
+      if (c.tmGap > 0) return { msg: '🔥 비율 ≤ 2.0 키워드는 오늘 측정에는 없어요. 대신 ' + gapLbl + '에 ' + c.tmGap + '개가 있어요.', alt: '🎯 제목 빈틈만 보기 (' + c.tmGap + '개)', tmGap: true };
+      return { msg: '🔥 비율 ≤ 2.0 키워드는 오늘 측정에는 없어요. 다른 조건을 풀거나 필터를 초기화해 보세요.' };
+    }
+    if (state.tmGapOnly && c.tmGap === 0) {
+      if (c.le2 > 0) return { msg: '🎯 제목 빈틈(제목 일치 ≤' + TITLE_GAP_MAX + '/10) 키워드는 오늘 측정에는 없어요. 대신 🔥 비율 ≤ 2.0에 ' + c.le2 + '개가 있어요.', alt: '🔥 비율 ≤ 2.0으로 보기 (' + c.le2 + '개)', ratioCap: 2 };
+      if (c.le1 > 0) return { msg: '🎯 제목 빈틈(제목 일치 ≤' + TITLE_GAP_MAX + '/10) 키워드는 오늘 측정에는 없어요. 대신 💎 비율 ≤ 1.0에 ' + c.le1 + '개가 있어요.', alt: '💎 비율 ≤ 1.0으로 보기 (' + c.le1 + '개)', ratioCap: 1 };
+      return { msg: '🎯 제목 빈틈(제목 일치 ≤' + TITLE_GAP_MAX + '/10) 키워드는 오늘 측정에는 없어요. 다른 조건을 풀거나 필터를 초기화해 보세요.' };
+    }
+    return null;
+  }
+  function resetAllFilters() {
+    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체';
+    state.compoundOnly = false; state.tmGapOnly = false; state.ratioCap = null; state.q = '';
+    var q = $('q'); if (q) q.value = '';
+    renderCatChips(); renderPurposeChips(); renderSizeChips(); renderGradeChips(); renderAlzaChips(); renderList();
+  }
+
   function renderGradeNote() {
     var el = $('gradeNote');
     if (!el) return;
@@ -1153,7 +1227,9 @@
     html += '<b>복합검색어</b>는 2어절 이상이거나 기능성 접미어(방법·후기·비교·추천·가격·주의사항…)가 붙은 검색어예요. ';
     html += '<b>지난 시즌 키워드</b>(크리스마스·산타·할로윈·블랙프라이데이 등)는 날짜가 지나면 수집 단계에서 자동으로 빠져요. ';
     html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(지금 터지는 이슈) / 🛒 쇼핑커넥트(장바구니행 키워드) / 📖 정보·검색(검색 알짜). ';
-    html += '<b>배지</b>(카드당 최대 2개) — 📰 최신이슈: 최근 7일 내 네이버 뉴스 기사 있음 · 📈 급상승: 네이버 검색어트렌드 최근 7일 평균이 직전 7일보다 +15% 이상. ';
+    html += '<b>🎯 제목 일치 X/10</b>은 네이버 블로그 검색 상위 10개 글 제목 중 키워드가 그대로 들어간 글 수예요 — 0~2/10은 <b>제목 빈틈!</b>(초록), 6~10/10은 치열(빨강). 최근 90일 안에 올라온 글 수(top10FreshCount)도 함께 잽니다. ';
+    html += '<b>알짜 빠른 필터</b> — 🎯 제목 빈틈만(≤3/10) · 🔥 비율 ≤ 2.0 · 💎 비율 ≤ 1.0(문서수 ÷ 검색량 컷). ';
+    html += '<b>배지</b> — 📰 최신이슈: 최근 7일 내 네이버 뉴스 기사 있음 · 📈 급상승: 네이버 검색어트렌드 최근 7일 평균이 직전 7일보다 +15% 이상(뉴스·급상승은 카드당 최대 2개). ';
     html += '수치는 API 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 카드의 <b>네이버 검색 확인</b>으로 실제 문서를 꼭 한 번 봐 주세요.';
     el.innerHTML = html;
     var gb = $('gradeBasis');
@@ -1171,11 +1247,21 @@
       if (state.grade !== '전체' && it.grade !== state.grade) return false;
       if (state.size !== '전체' && sizeOf(it.monthly) !== state.size) return false;
       if (state.compoundOnly && !it.compound) return false;
+      if (state.tmGapOnly) { var tmv = tmOf(it); if (tmv === null || tmv > TITLE_GAP_MAX) return false; }
+      if (state.ratioCap != null) { var rv = ratioOf(it); if (rv === null || rv > state.ratioCap + 1e-9) return false; }
       if (q && String(it.keyword).toLowerCase().indexOf(q) === -1 && String(it.title || '').toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
     var arr = list.slice();
-    if (state.sort === 'volume') {
+    if (state.sort === 'titlegap') {
+      arr.sort(function (a, b) {
+        var ta = tmOf(a), tb = tmOf(b);
+        if (ta === null && tb === null) return ratioOf(a) - ratioOf(b) || b.monthly - a.monthly;
+        if (ta === null) return 1;
+        if (tb === null) return -1;
+        return ta - tb || ratioOf(a) - ratioOf(b) || b.monthly - a.monthly;
+      });
+    } else if (state.sort === 'volume') {
       arr.sort(function (a, b) { return b.monthly - a.monthly || (ratioOf(a) - ratioOf(b)); });
     } else if (state.sort === 'docs') {
       arr.sort(function (a, b) { return a.docs - b.docs || b.monthly - a.monthly; });
@@ -1257,6 +1343,8 @@
     var sz = SIZE_META[sizeOf(it.monthly)];
     var exps = expansionList(it);
     var badges = badgesFor(it);
+    var tm = tmOf(it);
+    var tmFresh = (it.top10FreshCount == null || it.top10FreshCount === '') ? null : Number(it.top10FreshCount);
     var h = '';
     h += '<article class="kcard" data-idx="' + idx + '">';
     h += '<div class="khead">';
@@ -1267,12 +1355,25 @@
     h += '<span class="grade ' + g.cls + '">' + g.emoji + ' ' + esc(it.grade) + ' · 문서 ' + fmtNum(it.docs) + '건</span>';
     h += '<span class="kstatus">' + esc(g.status) + '</span>';
     h += '</div>';
-    if (badges.length) {
+    if (badges.length || tm !== null) {
       h += '<div class="kbadges">';
+      if (tm !== null) {
+        var tmCls = tm <= TITLE_GAP_GREEN ? 'b-tm-gap' : (tm >= TITLE_GAP_HOT ? 'b-tm-hot' : 'b-tm-mid');
+        var tmTxt = '🎯 제목 일치 ' + tm + '/10' + (tm <= TITLE_GAP_GREEN ? ' · 제목 빈틈!' : (tm >= TITLE_GAP_HOT ? ' · 치열' : ''));
+        var tmTip = '상위 10개 블로그 글 중 키워드가 제목에 그대로 들어간 글 ' + tm + '개'
+          + (it.titleMatchRate != null && isFinite(Number(it.titleMatchRate)) ? ' (비율 ' + Math.round(Number(it.titleMatchRate) * 100) + '%)' : '')
+          + (tmFresh !== null && isFinite(tmFresh) ? ' · 최근 90일 글 ' + tmFresh + '/10' : '');
+        h += '<span class="kbadge ' + tmCls + '" title="' + esc(tmTip) + '">' + esc(tmTxt) + '</span>';
+      }
       badges.forEach(function (b) {
         h += '<span class="kbadge ' + b.cls + '" title="' + esc(b.title) + '">' + esc(b.text) + '</span>';
       });
       h += '</div>';
+    }
+    if (tm !== null) {
+      var tmNote = tm <= TITLE_GAP_GREEN ? '제목 빈틈!' : (tm >= TITLE_GAP_HOT ? '치열' : '보통');
+      h += '<p class="ktmatch' + (tm <= TITLE_GAP_GREEN ? ' gap' : (tm >= TITLE_GAP_HOT ? ' hot' : '')) + '">🎯 상위 10개 글 중 <b>제목에 키워드가 그대로 들어간 글 ' + tm + '개</b>'
+        + (tmFresh !== null && isFinite(tmFresh) ? ' · 최근 90일 글 ' + tmFresh + '/10' : '') + ' — ' + esc(tmNote) + '</p>';
     }
     h += '<div class="kratio"><span class="l">경쟁률</span><span class="v">' + fmtRatio(r) + '</span><span class="u">= 문서 ' + fmtNum(it.docs) + ' ÷ 검색 ' + fmtNum(it.monthly) + '</span></div>';
     h += '<h3 class="kword">' + esc(it.keyword) + '</h3>';
@@ -1310,15 +1411,27 @@
     _shown = list;
     var box = $('klist');
     var sum = $('summary');
-    var isFiltered = state.cat !== '전체' || state.purpose !== '전체' || state.grade !== '전체' || state.size !== '전체' || state.compoundOnly || state.q.trim() !== '';
+    var isFiltered = state.cat !== '전체' || state.purpose !== '전체' || state.grade !== '전체' || state.size !== '전체' || state.compoundOnly || state.tmGapOnly || state.ratioCap != null || state.q.trim() !== '';
     sum.innerHTML = (isFiltered ? '조건에 맞는 키워드 <b>' + list.length + '</b>개 / 전체 ' + state.items.length + '개' : '전체 <b>' + list.length + '</b>개');
 
     if (!list.length) {
-      box.innerHTML = '<div class="empty"><b>조건에 맞는 키워드가 없어요</b>검색어나 카테고리·등급 필터를 바꿔 보세요.<br><button type="button" class="btn small" id="resetFilters" style="margin-top:10px">필터 초기화</button></div>';
+      var hint = alzaEmptyHint();
+      var hb = '';
+      if (hint) {
+        hb = '<b>알짜 조건에 맞는 키워드가 없어요</b>' + esc(hint.msg)
+          + (hint.alt ? '<br><button type="button" class="btn small primary" id="alzaAlt" style="margin-top:10px">' + esc(hint.alt) + '</button>' : '');
+      } else {
+        hb = '<b>조건에 맞는 키워드가 없어요</b>검색어나 카테고리·등급 필터를 바꿔 보세요.';
+      }
+      box.innerHTML = '<div class="empty">' + hb + '<br><button type="button" class="btn small" id="resetFilters" style="margin-top:10px">필터 초기화</button></div>';
       var rf = $('resetFilters');
-      if (rf) rf.addEventListener('click', function () {
-        state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.q = ''; $('q').value = '';
-        renderCatChips(); renderPurposeChips(); renderSizeChips(); renderGradeChips(); renderList();
+      if (rf) rf.addEventListener('click', resetAllFilters);
+      var alt = $('alzaAlt');
+      if (alt && hint) alt.addEventListener('click', function () {
+        state.ratioCap = null; state.tmGapOnly = false;
+        if (hint.ratioCap != null) state.ratioCap = hint.ratioCap;
+        if (hint.tmGap) state.tmGapOnly = true;
+        renderAlzaChips(); renderList();
       });
       return;
     }
@@ -1591,7 +1704,7 @@
       return { keyword: it.keyword, category: cat, purpose: pp, monthly: it.monthly, docs: it.docs, ratio: r, grade: gradeOf(r), title: it.title || titleForPurpose(it.keyword, pp), compound: ci.compound, compoundKind: ci.kind };
     });
     state.importedAt = importedAt || new Date().toISOString();
-    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.q = '';
+    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.tmGapOnly = false; state.ratioCap = null; state.q = '';
     var q = $('q'); if (q) q.value = '';
     saveUser();
     renderAll();
@@ -1627,8 +1740,9 @@
     state.thresholds = FIXED_THRESHOLDS;
     state.gradeMethod = 'fixed';
     state.gradeN = 0;
+    state.scanN = 0;
     state.expansions = null;
-    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.q = '';
+    state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.tmGapOnly = false; state.ratioCap = null; state.q = '';
     var q = $('q'); if (q) q.value = '';
     renderAll();
     toast('예시 데이터로 되돌렸어요');
@@ -1668,6 +1782,7 @@
     renderPurposeChips();
     renderSizeChips();
     renderGradeChips();
+    renderAlzaChips();
     renderGradeNote();
     renderList();
     var rb = $('importReset');
@@ -1711,6 +1826,20 @@
       if (!b) return;
       state.size = b.getAttribute('data-size');
       renderSizeChips(); renderList();
+    });
+
+    $('alzaChips').addEventListener('click', function (e) {
+      var t = e.target.closest('[data-tmgap]');
+      if (t) {
+        state.tmGapOnly = !state.tmGapOnly;
+        renderAlzaChips(); renderList();
+        return;
+      }
+      var r = e.target.closest('[data-ratiocap]');
+      if (!r) return;
+      var v = Number(r.getAttribute('data-ratiocap'));
+      state.ratioCap = (state.ratioCap === v) ? null : v;
+      renderAlzaChips(); renderList();
     });
 
     $('klist').addEventListener('click', function (e) {
@@ -1819,6 +1948,9 @@
           compoundKind: x.compoundKind || ci.kind,
           derivedFrom: x.derivedFrom || '',
           derivedSuffix: x.derivedSuffix || '',
+          titleMatchCount: (x.titleMatchCount === null || x.titleMatchCount === undefined || x.titleMatchCount === '') ? null : Number(x.titleMatchCount),
+          titleMatchRate: (x.titleMatchRate === null || x.titleMatchRate === undefined || x.titleMatchRate === '') ? null : Number(x.titleMatchRate),
+          top10FreshCount: (x.top10FreshCount === null || x.top10FreshCount === undefined || x.top10FreshCount === '') ? null : Number(x.top10FreshCount),
           newsRecent7d: !!x.newsRecent7d,
           newsCount7d: Number(x.newsCount7d || 0),
           newsLatestDate: x.newsLatestDate || '',
@@ -1837,12 +1969,14 @@
       state.items = items;
       state.generatedAt = j.generated_at || null;
       state.gradeN = items.length;
-      state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.q = '';
+      state.scanN = Number(j.scan_keywords || 0) || 0;
+      state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.tmGapOnly = false; state.ratioCap = null; state.q = '';
       renderAll();
     }).catch(function () {
       state.thresholds = FIXED_THRESHOLDS;
       state.gradeMethod = 'fixed';
       state.gradeN = 0;
+      state.scanN = 0;
       state.expansions = null;
       // 2) keywords.json이 없으면 브라우저에 저장된 내 데이터 → 없으면 예시
       var saved = loadSavedUser();

@@ -100,9 +100,9 @@
     - cron: "0 0 * * *"   # 09:00 KST (UTC 00:00)
 ```
 
-- 수집 범위는 `keyword-radar/seed_keywords.json`의 씨앗 키워드(카테고리별 20~28개 · 정보성 복합 롱테일 + 연관 복합검색어를 넓혀 주는 브랜드·포털·모델명 씨앗)와 그 연관 키워드, 그리고 머리 키워드에 `후기·비교·방법·가격·추천`을 붙여 실측한 복합검색어 조합입니다. 씨앗을 고치거나 추가하면 다음 실행부터 반영됩니다.
-- 한 번 실행에 검색광고 API 약 31회(씨앗 5개씩 묶음) + 약 16회(복합 확장 조합 5개씩 묶음, `expansion.max_bases` 16 × 접미어 5개) · 블로그 검색 최대 140회(기본)를 호출합니다. 무료 일일 한도(25,000회) 안에서 여유롭게 돌고, 호출 사이에 짧은 간격을 둡니다.
-- 워크플로의 `max_keywords`·`min_volume`은 `.github/workflows/keyword-radar-update.yml`의 실행 명령에 인자로 바꿀 수 있습니다(예: `--max-keywords 40`).
+- 수집 범위는 `keyword-radar/seed_keywords.json`의 씨앗 키워드(카테고리별 20~28개 · 정보성 복합 롱테일 + 연관 복합검색어를 넓혀 주는 브랜드·포털·모델명 씨앗)와 그 연관 키워드, 그리고 머리 키워드에 `후기·비교·가격·방법·단점·기준·보조금·설치·추천·차이·정리`를 붙여 실측한 복합검색어 조합입니다. 씨앗을 고치거나 추가하면 다음 실행부터 반영됩니다.
+- 한 번 실행에 검색광고 API 약 33회(씨앗 5개씩 묶음) + 최대 약 62회(복합 확장 조합 5개씩 묶음, `expansion.max_bases` 28 × 접미어 11개 ≈ 300조합) · 블로그 검색 최대 280회(`scan_keywords`, 기본)를 호출합니다. 무료 일일 한도(25,000회) 안에서 여유롭게 돌고, 호출 사이에 짧은 간격을 둡니다.
+- 워크플로의 `scan_keywords`·`max_keywords`·`min_volume`은 `.github/workflows/keyword-radar-update.yml`의 실행 명령에 인자로 바꿀 수 있습니다(예: `--max-keywords 280 --final-keywords 150` · `--max-keywords`가 블로그 스캔 수, `--final-keywords`가 최종 수록 수).
 
 ---
 
@@ -116,7 +116,7 @@ export NAVER_CLIENT_ID="..."
 export NAVER_CLIENT_SECRET="..."
 # 기존 개발자센터 키를 쓸 때만: export NAVER_SEARCH_API_MODE="developers"
 
-python3 keyword-radar/collect_keywords.py --max-keywords 5 --out /tmp/keywords_test.json
+python3 keyword-radar/collect_keywords.py --max-keywords 5 --final-keywords 3 --out /tmp/keywords_test.json
 ```
 
 `/tmp/keywords_test.json`을 열어 항목이 나오면 정상입니다.
@@ -127,8 +127,10 @@ python3 keyword-radar/collect_keywords.py --max-keywords 5 --out /tmp/keywords_t
 
 - **월 검색량** = 검색광고 키워드도구의 `monthlyPcQcCnt + monthlyMobileQcCnt`. 10 미만은 API가 `"< 10"` 문자열을 주므로 보수적으로 5로 계산합니다.
 - **발행 문서수** = NAVER API HUB 블로그 검색의 `total`(기본값 · `NAVER_SEARCH_API_MODE=developers`이면 네이버 개발자센터 OpenAPI의 `total`).
+- **제목 일치·신선도(v3, 2026-12-27)**: 블로그 검색을 `display=10`·`sort=sim`으로 한 번에 받아(추가 호출 0회) 상위 10개 글의 제목에서 HTML 태그·공백을 지우고 키워드가 그대로 들어간 글 수 `titleMatchCount`(0~10)와 비율 `titleMatchRate`, 최근 90일 안에 올라온 글 수 `top10FreshCount`(`postdate` 기준)를 기록합니다. 제목 일치가 적을수록 '제목 빈틈'(상위 노출 글들이 제목으로 그 키워드를 노리는 글이 거의 없음)입니다.
 - **후보 선발(복합·소형 롱테일 중심, 2026-12-27 개편)**: 월 검색량 300~50,000회만 선발합니다 — 동행복권·홈택스·알바몬·무신사 같은 초대형 단일 브랜드·포털어는 검색량 상한(50,000회)에서 자동으로 빠집니다. 검색량 구간 비중은 소형 300~5,000(50%) · 중형 5,000~15,000(30%) · 중대형 15,000~30,000(15%) · 상한 30,000~50,000(5%)이고, 구간 목표의 약 85%(`compound_share`)는 **복합검색어**(2어절 이상 · 기능성 접미어 방법·후기·비교·추천·가격·단점·주의사항·효능·부작용·정상수치… 포함 · 7자 이상 구체 롱테일)로, 나머지는 3자 이상 구체 단일어로 카테고리를 돌아가며 고릅니다(2자 이하 넓은 단어 제외). 복합어 정렬은 강한 복합어(어절·접미어) → 구체 롱테일 → 검색량 큰 순입니다. 자리가 남으면 구간 밖 후보로 보충합니다. (`seed_keywords.json`의 `min_monthly_volume`·`max_monthly_volume`·`volume_bands`·`max_keywords`·`compound_share`로 조정 가능)
-- **정렬**: 최종 목록은 경쟁률 오름차순(꿀키워드가 위) — 동률이면 검색량 큰 순입니다.
+- **알짜 선발(v3)**: 위 방식으로 뽑은 후보 280개(`scan_keywords`)를 블로그 검색으로 실제 측정한 뒤, `ratio` 오름차순 → `titleMatchCount` 오름차순(제목 빈틈 우선) → 검색량 큰 순으로 **최종 150개(`max_keywords`)**만 `keywords.json`에 싣습니다. `ratio ≤ 5.0`이 150개 이상이면 그 안에서만 뽑고, 부족하면 `ratio ≤ 5.0` 전부 + `titleMatchCount ≤ 3`(제목 빈틈)을 더해 채운 뒤 그래도 모자라면 정렬 순서대로 마저 채웁니다. 결과 통계는 `keywords.json`의 `alza`에 기록됩니다.
+- **정렬**: 최종 목록은 경쟁률 오름차순 → 제목 일치 적은 순(제목 빈틈 우선) → 검색량 큰 순입니다.
 - **경쟁률** = 발행 문서수 ÷ 월 검색량. 낮을수록 꿀키워드(저경쟁).
 - **등급(실측 분포 백분위)**: 고정 임계값 대신 **오늘 실측한 키워드들의 경쟁률 분포**로 등급 컷을 정합니다 — 경쟁률 오름차순 상위 10% `S+` 천종산삼 · 상위 25% `S` 산삼 · 상위 50% `A` 영지 · 상위 75% `B` 더덕 · 나머지 `C` 도라지. 컷은 `keywords.json`의 `thresholds`·`grade_basis`에 저장되고 화면에도 “오늘 실측 N개 기준”으로 표시됩니다. 예시 데이터·직접 계산기·내 CSV는 고정 기준(`S+` 0.05 미만 · `S` 0.15 미만 · `A` 0.40 미만 · `B` 1.00 미만 · `C` 그 이상)을 씁니다.
 - **목적(purpose)**: 키워드마다 `homepan`(📣 홈판·핫이슈 — 시즌·화제·일정 패턴) / `shopping`(🛒 쇼핑커넥트 — 가격·비교·추천·할인·제품 패턴 또는 쇼핑·할인 카테고리) / `info`(📖 정보·검색 — 나머지)로 자동 태깅합니다. 규칙은 `collect_keywords.py`의 `purpose_of()`와 `index.html`의 `purposeOf()`가 같습니다.
@@ -136,7 +138,7 @@ python3 keyword-radar/collect_keywords.py --max-keywords 5 --out /tmp/keywords_t
 - **뉴스 신호(📰 최신이슈)**: `homepan` 키워드만 NAVER API HUB 뉴스 검색(`https://naverapihub.apigw.ntruss.com/search/v1/news`, 최신순 10건, 같은 `NAVER_CLIENT_ID`/`NAVER_CLIENT_SECRET` 키)으로 조회해 최근 7일 기사 여부(`newsRecent7d`·`newsCount7d`·`newsLatestDate`·`newsSampleTitle`)를 기록합니다.
 - **검색어트렌드 신호(📈 급상승)**: 상위 20개(경쟁률순) + `homepan` 키워드를 데이터랩 검색어트렌드(`POST https://naverapihub.apigw.ntruss.com/search-trend/v1/search`, 일간 30일, 5그룹씩)로 조회해 최근 7일 평균 vs 직전 7일 평균 기울기(`trendDelta`)를 기록합니다. +15% 초과면 📈 급상승 배지.
 - 뉴스·트렌드 호출은 선별 키워드에만 하고, 403/404·429 등 오류가 나면 경고만 남기고 수집은 그대로 계속합니다(신호 항목은 비어 있음).
-- **복합 키워드 확장**: 머리 키워드(중형 5,000~300,000회, 대형 300,000회 초과~2,000만 회, 공백 없음·2~6자)에 `후기·비교·방법·가격·추천`을 붙인 조합을 검색광고 API로 실측 조회합니다. 실측된 조합은 (1) 월 300회 이상이면 후보로 더해 선발 대상에 넣고(선발되면 `derivedFrom`·`derivedSuffix` 표시), (2) 실측 검색량은 `keywords.json`의 `expansions`에 담아 카드의 **복합 확장 칩**(실측값 표시 + 누르면 복사·네이버 검색)에 씁니다. 실측이 없는 키워드는 같은 목적별 접미어를 일반 확장 칩으로 보여 줍니다.
+- **복합 키워드 확장**: 머리 키워드(중형 5,000~300,000회, 대형 300,000회 초과~2,000만 회, 공백 없음·2~6자)에 `후기·비교·가격·방법·단점·기준·보조금·설치·추천·차이·정리`를 붙인 조합(28개 베이스 × 11개 접미어 ≈ 300조합)을 검색광고 API로 실측 조회합니다. 실측된 조합은 (1) 월 300~50,000회이면 후보로 더해 선발 대상에 넣고(선발되면 `derivedFrom`·`derivedSuffix` 표시), (2) 실측 검색량은 `keywords.json`의 `expansions`에 담아 카드의 **복합 확장 칩**(실측값 표시 + 누르면 복사·네이버 검색)에 씁니다. 실측이 없는 키워드는 같은 목적별 접미어를 일반 확장 칩으로 보여 줍니다.
 - 검색광고 API는 공백을 지워 집계하므로 씨앗 키워드는 공백을 지워 보내고, 표시는 원래 띄어쓰기로 합니다. 연관 키워드는 API가 돌려준 형태(공백 없음) 그대로 표시됩니다.
 - 네이버 블로그 `total`은 띄어쓰기·시점·필터에 따라 달라질 수 있습니다. 꿀키워드 판정 전에 사이트의 **네이버 검색 확인** 버튼으로 실제 문서를 한 번 확인하세요.
 - 수집 데이터는 참고용이며, 네이버 각 서비스 이용약관·API 호출 정책을 지켜 사용하세요. 과도한 호출이나 재판매는 하지 않습니다.
