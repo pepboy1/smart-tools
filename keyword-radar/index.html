@@ -405,6 +405,22 @@
     font-size: 11.5px; line-height: 1.55; font-weight: 600;
   }
   .kdiscl b { font-weight: 800; }
+  .kbadges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .kbadge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 4px 9px; line-height: 1.2;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .kbadge.b-news { background: #FDECEC; color: #C0392B; border-color: #F5C6C0; }
+  .kbadge.b-trend { background: var(--green-soft); color: var(--green); border-color: var(--green-line); }
+  @media (prefers-color-scheme: dark) {
+    .kbadge.b-news { background: rgba(255, 99, 99, 0.14); color: #FF8E8E; border-color: rgba(255, 99, 99, 0.32); }
+  }
+  .knews {
+    margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--fill);
+    font-size: 12px; line-height: 1.5; color: var(--quiet);
+  }
+  .knews b { color: var(--text); font-weight: 800; }
 
   .btn {
     display: inline-flex;
@@ -658,6 +674,7 @@
             <option value="ratio">경쟁률 낮은순</option>
             <option value="volume">검색량 높은순</option>
             <option value="docs">문서수 적은순</option>
+            <option value="trend">📈 급상승순(트렌드)</option>
           </select>
         </label>
       </div>
@@ -812,7 +829,7 @@
     '이유', '총정리', '절차', '신청서', '양식', '차단', '제거', '청소', '관리', '섭취',
     '먹는법', '고르는법', '낮추는법', '높이는법', '갈만한곳', '가볼만한곳', '당첨번호',
     '당첨확인', '예상번호', '실수령액', '판매사이트', '학점은행제', '환급금', '지원금',
-    '사이즈', '택배', '양념', '처리기', '음식'];
+    '사이즈', '택배', '양념', '처리기', '음식', '통증'];
   function normKey(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toUpperCase(); }
   function compoundInfo(keyword) {
     var kw = String(keyword == null ? '' : keyword).trim();
@@ -832,7 +849,9 @@
     '수능', '개봉', '출시', '신작', '컴백', '시즌', '티저', '예고편', '예매', '축제', '페스티벌', '콘서트',
     '전시', '공연', '드라마', '영화', '예능', '아이돌', '배우', '가수', '월드컵', '올림픽', '환율', '금리',
     '날씨', '한파', '폭염', '태풍', '장마', '미세먼지', '선거', '논란', '화제', '트렌드', '인기', '유행',
-    '블랙프라이데이', '송년', '신년', '카운트다운', '해맞이', '해돋이', '벚꽃', '단풍', '연말정산', '정미년', '병오년'];
+    '블랙프라이데이', '송년', '신년', '카운트다운', '해맞이', '해돋이', '일출', '떡국', '벚꽃', '단풍',
+    '연말정산', '정미년', '병오년'];
+  var TREND_RISE_PCT = 15;   // 검색어트렌드 최근 7일 vs 직전 7일 +15%↑ → 📈 급상승 (collect_keywords.py와 동일)
   var SHOPPING_PATTERNS = ['추천', '가격', '비교', '후기', '리뷰', '할인', '세일', '쿠폰', '단가', '최저가', '가성비', '구매', '판매',
     '배송', '반품', '교환', '견적', '보험료', '다이렉트', '요금제', '신차', '중고', '시세', '렌탈', '구독', '특가',
     '공동구매', '체험단', '선물세트', '세트', '선물', '싸게', '가격대', '출고', '할부', '리스'];
@@ -1132,7 +1151,9 @@
       html += '<b>등급 기준</b> — 경쟁률(문서수 ÷ 검색량): S+ 0.05 미만(천종산삼) · S 0.15 미만(산삼) · A 0.40 미만(영지) · B 1.00 미만(더덕) · C 1.00 이상(도라지). ';
     }
     html += '<b>복합검색어</b>는 2어절 이상이거나 기능성 접미어(방법·후기·비교·추천·가격·주의사항…)가 붙은 검색어예요. ';
+    html += '<b>지난 시즌 키워드</b>(크리스마스·산타·할로윈·블랙프라이데이 등)는 날짜가 지나면 수집 단계에서 자동으로 빠져요. ';
     html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(지금 터지는 이슈) / 🛒 쇼핑커넥트(장바구니행 키워드) / 📖 정보·검색(검색 알짜). ';
+    html += '<b>배지</b>(카드당 최대 2개) — 📰 최신이슈: 최근 7일 내 네이버 뉴스 기사 있음 · 📈 급상승: 네이버 검색어트렌드 최근 7일 평균이 직전 7일보다 +15% 이상. ';
     html += '수치는 API 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 카드의 <b>네이버 검색 확인</b>으로 실제 문서를 꼭 한 번 봐 주세요.';
     el.innerHTML = html;
     var gb = $('gradeBasis');
@@ -1158,10 +1179,35 @@
       arr.sort(function (a, b) { return b.monthly - a.monthly || (ratioOf(a) - ratioOf(b)); });
     } else if (state.sort === 'docs') {
       arr.sort(function (a, b) { return a.docs - b.docs || b.monthly - a.monthly; });
+    } else if (state.sort === 'trend') {
+      arr.sort(function (a, b) {
+        var ta = trendOf(a), tb = trendOf(b);
+        if (ta === tb) return ratioOf(a) - ratioOf(b) || b.monthly - a.monthly;
+        if (ta === null) return 1;
+        if (tb === null) return -1;
+        return tb - ta;
+      });
     } else {
       arr.sort(function (a, b) { return ratioOf(a) - ratioOf(b) || b.monthly - a.monthly; });
     }
     return arr;
+  }
+
+  function trendOf(it) {
+    if (!it || it.trendDelta == null || !isFinite(it.trendDelta)) return null;
+    return Number(it.trendDelta);
+  }
+  // 카드 배지(최대 2개) — 📰 최신이슈: 최근 7일 내 뉴스 · 📈 급상승: 검색어트렌드 +15%↑
+  function badgesFor(it) {
+    var out = [];
+    if (it.newsRecent7d) {
+      out.push({ cls: 'b-news', text: '📰 최신이슈', title: it.newsSampleTitle ? ('최근 7일 뉴스: ' + it.newsSampleTitle) : '최근 7일 내 네이버 뉴스 기사 있음' });
+    }
+    var td = trendOf(it);
+    if (td !== null && td > TREND_RISE_PCT) {
+      out.push({ cls: 'b-trend', text: '📈 급상승 +' + Math.round(td) + '%', title: '네이버 검색어트렌드 최근 7일 평균이 직전 7일보다 +' + Math.round(td) + '%' });
+    }
+    return out.slice(0, 2);
   }
 
   function naverUrl(keyword) {
@@ -1210,6 +1256,7 @@
     var lowVol = it.monthly < 100;
     var sz = SIZE_META[sizeOf(it.monthly)];
     var exps = expansionList(it);
+    var badges = badgesFor(it);
     var h = '';
     h += '<article class="kcard" data-idx="' + idx + '">';
     h += '<div class="khead">';
@@ -1220,9 +1267,17 @@
     h += '<span class="grade ' + g.cls + '">' + g.emoji + ' ' + esc(it.grade) + ' · 문서 ' + fmtNum(it.docs) + '건</span>';
     h += '<span class="kstatus">' + esc(g.status) + '</span>';
     h += '</div>';
+    if (badges.length) {
+      h += '<div class="kbadges">';
+      badges.forEach(function (b) {
+        h += '<span class="kbadge ' + b.cls + '" title="' + esc(b.title) + '">' + esc(b.text) + '</span>';
+      });
+      h += '</div>';
+    }
     h += '<div class="kratio"><span class="l">경쟁률</span><span class="v">' + fmtRatio(r) + '</span><span class="u">= 문서 ' + fmtNum(it.docs) + ' ÷ 검색 ' + fmtNum(it.monthly) + '</span></div>';
     h += '<h3 class="kword">' + esc(it.keyword) + '</h3>';
     if (title) h += '<p class="ktitle"><span class="tl">📝</span>' + esc(title) + '</p>';
+    if (it.newsRecent7d && it.newsSampleTitle) h += '<p class="knews">📰 <b>' + esc(it.newsLatestDate || '') + '</b> 최근 7일 뉴스: ' + esc(it.newsSampleTitle) + '</p>';
     h += '<div class="kstats">';
     h += '<div class="kstat"><span>월 검색량' + (sz && sz.short ? ' · ' + esc(sz.short) : '') + '</span><b>' + fmtNum(it.monthly) + '</b></div>';
     h += '<div class="kstat"><span>발행 문서수</span><b>' + fmtNum(it.docs) + '건</b></div>';
@@ -1764,6 +1819,13 @@
           compoundKind: x.compoundKind || ci.kind,
           derivedFrom: x.derivedFrom || '',
           derivedSuffix: x.derivedSuffix || '',
+          newsRecent7d: !!x.newsRecent7d,
+          newsCount7d: Number(x.newsCount7d || 0),
+          newsLatestDate: x.newsLatestDate || '',
+          newsSampleTitle: x.newsSampleTitle || '',
+          trendDelta: (x.trendDelta === null || x.trendDelta === undefined || x.trendDelta === '') ? null : Number(x.trendDelta),
+          trendRecent: (x.trendRecent === null || x.trendRecent === undefined) ? null : Number(x.trendRecent),
+          trendPrev: (x.trendPrev === null || x.trendPrev === undefined) ? null : Number(x.trendPrev),
           monthly: vol, docs: docs,
           ratio: r,
           grade: (x.grade && GRADE_META[x.grade]) ? x.grade : gradeOf(r),

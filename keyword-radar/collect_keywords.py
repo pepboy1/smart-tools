@@ -33,12 +33,18 @@
     구간별 목표의 약 85%(compound_share)는 복합검색어로 채우고, 나머지는 단일어로 채운다.
   - 검색량 구간 비중: 소형 300~5,000(50%) · 중형 5,000~15,000(30%) · 중대형 15,000~30,000(15%) · 상한 30,000~50,000(5%).
     구간 안에서는 카테고리를 한 개씩 돌아가며(라운드로빈) 선발한다.
-  - 복합어가 모자라 채우는 단일어는 3자 이상 구체어만 — 2자 이하 넓은 단어(복지·과일·외과 등) 제외.
+  - 복합어가 모자라 채우는 단일어는 한글 포함 3자 이상 구체어만 — 2자 이하 넓은 단어(복지·과일·외과 등),
+    영문·모델·부품 코드(BMW530IXDRIVE·LOTTO6/45 등)는 제외.
   - 중형·대형 머리 키워드(예: 콜레스테롤·무신사)에 '후기·비교·방법·가격·추천'을 붙인 조합을 검색광고
     API로 실측 조회해 후보에 더하고, 실측 결과는 keywords.json의 expansions에 담아 카드의
     '복합 키워드 확장 칩'에 보여 준다.
   - 등급은 고정 임계값이 아니라 오늘 실측한 키워드들의 경쟁률 분포 백분위로 매긴다
     (상위 10% S+ · 상위 25% S · 상위 50% A · 상위 75% B · 나머지 C) — 초대형어가 빠진 소형 분포에 맞춤.
+  - 지난 시즌 자동 제외: KST 오늘 날짜 기준으로 시즌이 지난 키워드는 후보에서 뺀다(EXPIRED_SEASON_RULES —
+    크리스마스·성탄절·산타·루돌프·크리스마스트리 12/26~10/31, 할로윈 11/2~9/15, 블랙프라이데이 12/5~10/15 등).
+  - 뉴스·검색어트렌드 신호(선별 호출 · 실패해도 계속): homepan 키워드는 NAVER API HUB 뉴스 검색으로
+    최근 7일 기사 여부(newsRecent7d·newsSampleTitle), 상위 키워드+homepan은 데이터랩 검색어트렌드로
+    최근 7일 vs 직전 7일 기울기(trendDelta)를 기록한다 → 카드의 📰 최신이슈 / 📈 급상승 배지.
   - 키워드마다 목적을 자동 태깅한다: homepan(홈판·핫이슈) / shopping(쇼핑커넥트) / info(정보·검색).
 
 사용 예:
@@ -49,11 +55,14 @@ from __future__ import annotations
 
 import argparse
 import base64
+import email.utils
 import hashlib
 import hmac
+import html
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -72,6 +81,14 @@ AD_PATH = "/keywordstool"
 BLOG_API_HUB = "https://naverapihub.apigw.ntruss.com/search/v1/blog"
 # 기존 네이버 개발자센터 — NAVER_SEARCH_API_MODE=developers 일 때만 사용
 BLOG_API_DEVELOPERS = "https://openapi.naver.com/v1/search/blog.json"
+# NAVER API HUB 뉴스 검색·검색어트렌드(데이터랩) — 같은 NAVER_CLIENT_ID/SECRET 키로 호출
+NEWS_API_HUB = "https://naverapihub.apigw.ntruss.com/search/v1/news"
+DATALAB_API_HUB = "https://naverapihub.apigw.ntruss.com/datalab/v1/search"
+NEWS_WINDOW_DAYS = 7          # 최근 7일 내 뉴스가 있으면 '📰 최신이슈'
+NEWS_CHECK_MAX = 30           # 뉴스 조회는 homepan(홈판·핫이슈) 키워드에만, 최대 30개
+TREND_RISE_PCT = 15.0         # 최근 7일 평균이 직전 7일 평균보다 +15%↑ 면 '📈 급상승'
+TREND_CHECK_TOP = 20          # 트렌드 조회에 더할 상위(경쟁률순) 키워드 수
+TREND_MAX_GROUPS = 5          # 검색어트렌드 1회 최대 그룹 수
 KST = timezone(timedelta(hours=9))
 
 # 예시 데이터·직접 계산기·내 CSV용 고정 임계값(경쟁률 문서수÷검색량) — index.html의 FIXED_THRESHOLDS와 같음
@@ -109,7 +126,7 @@ COMPOUND_SUFFIXES = (
     "이유", "총정리", "절차", "신청서", "양식", "차단", "제거", "청소", "관리", "섭취",
     "먹는법", "고르는법", "낮추는법", "높이는법", "갈만한곳", "가볼만한곳", "당첨번호",
     "당첨확인", "예상번호", "실수령액", "판매사이트", "학점은행제", "환급금", "지원금",
-    "사이즈", "택배", "양념", "음식", "처리기",
+    "사이즈", "택배", "양념", "음식", "처리기", "통증",
 )
 
 # 목적 분류(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색) — 카테고리 + 키워드 패턴 기반 자동 태깅
@@ -119,7 +136,22 @@ HOMEPAN_PATTERNS = (
     "수능", "개봉", "출시", "신작", "컴백", "시즌", "티저", "예고편", "예매", "축제", "페스티벌", "콘서트",
     "전시", "공연", "드라마", "영화", "예능", "아이돌", "배우", "가수", "월드컵", "올림픽", "환율", "금리",
     "날씨", "한파", "폭염", "태풍", "장마", "미세먼지", "선거", "논란", "화제", "트렌드", "인기", "유행",
-    "블랙프라이데이", "송년", "신년", "카운트다운", "해맞이", "해돋이", "벚꽃", "단풍", "연말정산", "정미년", "병오년",
+    "블랙프라이데이", "송년", "신년", "카운트다운", "해맞이", "해돋이", "일출", "떡국", "벚꽃", "단풍",
+    "연말정산", "정미년", "병오년",
+)
+
+# 시즌 만료 자동 제외 — (시즌 단어들, 제외 시작(월,일), 제외 끝(월,일)).
+# 제외 기간은 연말을 넘어가는 형태(시작 > 끝) — today가 시작 이후 또는 끝 이전이면 '지난 시즌'으로 보고 제외한다.
+# 예: 크리스마스 → 12월 26일 ~ 다음 해 10월 31일 제외, 11월 1일~12월 25일만 통과.
+# 수능은 연중 정보성 검색이 꾸준히 유지돼 자동 제외하지 않는다(시험 직후 이벤트성만 줄임).
+EXPIRED_SEASON_RULES = (
+    (("크리스마스", "성탄절", "산타", "루돌프", "크리스마스트리"), (12, 26), (10, 31)),
+    (("블랙프라이데이", "블프"), (12, 5), (10, 15)),
+    (("할로윈",), (11, 2), (9, 15)),
+    (("빼빼로데이",), (11, 13), (10, 15)),
+    (("발렌타인", "발렌타인데이"), (2, 16), (1, 15)),
+    (("화이트데이",), (3, 16), (2, 15)),
+    (("어버이날", "스승의날"), (5, 17), (4, 10)),
 )
 SHOPPING_PATTERNS = (
     "추천", "가격", "비교", "후기", "리뷰", "할인", "세일", "쿠폰", "단가", "최저가", "가성비", "구매", "판매",
@@ -135,6 +167,17 @@ CAR_SHOPPING_PATTERNS = (
 # 목적별 제목 템플릿(부이 제안) 보조 단서 — index.html의 titleForPurpose()와 같은 규칙
 TITLE_METHOD_HINTS = ("방법", "사용법", "순서", "절차", "준비물", "신청")
 TITLE_CARE_HINTS = ("수치", "효능", "부작용", "증상", "원인", "시간", "복용")
+
+
+def is_expired_season(keyword: str, today) -> str:
+    """지난 시즌 키워드면 그 시즌 단어를, 아니면 ''을 돌려준다 (today는 KST datetime — 월·일만 사용)."""
+    kc = "".join(str(keyword or "").split())
+    md = (today.month, today.day)
+    for terms, start, end in EXPIRED_SEASON_RULES:
+        if any(t in kc for t in terms):
+            if md >= start or md <= end:
+                return terms[0]
+    return ""
 
 
 def purpose_of(keyword: str, category: str) -> str:
@@ -228,6 +271,7 @@ def compound_info(keyword: str) -> dict:
         "kind": kind,
         "suffix": suffix,
         "chars": nchar,
+        "hangul": has_hangul,
         "score": 2 if (spaced or suffix) else (1 if long_tail else 0),
     }
 
@@ -317,6 +361,83 @@ def fetch_blog_total(keyword: str, client_id: str, client_secret: str, mode: str
             body = e.read().decode("utf-8", "replace")[:500]
             raise RuntimeError(f"{label} 오류 HTTP {e.code}: {body}") from e
     return 0
+
+
+def clean_text(s) -> str:
+    """뉴스 제목·요약의 <b> 태그와 HTML 엔티티를 평문으로."""
+    return html.unescape(re.sub(r"<[^>]+>", "", str(s or ""))).replace("\n", " ").strip()
+
+
+def parse_pubdate(s):
+    """뉴스 pubDate(RFC 822) → KST datetime. 해석 실패 시 None."""
+    try:
+        dt = email.utils.parsedate_to_datetime(str(s or ""))
+        if dt is None:
+            return None
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=KST)
+        return dt.astimezone(KST)
+    except Exception:
+        return None
+
+
+def news_signal(keyword: str, client_id: str, client_secret: str, now: datetime) -> dict:
+    """NAVER API HUB 뉴스 검색(최신순 10건) → 최근 7일 기사 여부·표본 제목. 실패 시 예외."""
+    q = urllib.parse.urlencode({"query": keyword, "display": 10, "start": 1, "sort": "date", "format": "json"})
+    req = urllib.request.Request(NEWS_API_HUB + "?" + q, headers={
+        "X-NCP-APIGW-API-KEY-ID": client_id, "X-NCP-APIGW-API-KEY": client_secret}, method="GET")
+    data = http_json(req)
+    rows = data.get("items") or []
+    nk = norm_kw(keyword).lower()
+    tokens = [t.lower() for t in str(keyword).split() if t]
+    recent = 0
+    latest_dt, latest_title = None, ""
+    for row in rows:
+        title = clean_text(row.get("title"))
+        desc = clean_text(row.get("description"))
+        hay = (title + " " + desc).replace(" ", "").lower()
+        if nk and nk not in hay and not (len(tokens) > 1 and all(t in hay for t in tokens)):
+            continue        # 키워드가 제목·요약에 없는 기사는 건너뜀
+        pub = parse_pubdate(row.get("pubDate"))
+        if pub is None:
+            continue
+        if latest_dt is None or pub > latest_dt:
+            latest_dt, latest_title = pub, title
+        if (now - pub).total_seconds() <= NEWS_WINDOW_DAYS * 86400:
+            recent += 1
+    return {
+        "newsRecent7d": recent > 0,
+        "newsCount7d": recent,
+        "newsLatestDate": latest_dt.strftime("%Y-%m-%d") if latest_dt else "",
+        "newsSampleTitle": latest_title[:80],
+        "newsTotal": int(data.get("total") or 0),
+    }
+
+
+def trend_signal_batch(keywords: list[str], client_id: str, client_secret: str,
+                       start_date: str, end_date: str) -> dict:
+    """검색어트렌드(데이터랩) 일간 30일 — 최근 7일 평균 vs 직전 7일 평균 기울기(%). 최대 5그룹. 실패 시 예외."""
+    names = [str(k)[:90] for k in keywords[:TREND_MAX_GROUPS]]
+    body = json.dumps({
+        "startDate": start_date, "endDate": end_date, "timeUnit": "date",
+        "keywordGroups": [{"groupName": n, "keywords": [k]} for n, k in zip(names, keywords[:TREND_MAX_GROUPS])],
+    }, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(DATALAB_API_HUB, data=body, method="POST", headers={
+        "X-NCP-APIGW-API-KEY-ID": client_id, "X-NCP-APIGW-API-KEY": client_secret,
+        "Content-Type": "application/json"})
+    data = http_json(req)
+    out = {}
+    for res in data.get("results") or []:
+        title = str(res.get("title") or "")
+        ratios = [float(p.get("ratio") or 0.0) for p in (res.get("data") or [])]
+        if len(ratios) < 14:
+            out[title] = {"trendDelta": None, "trendRecent": None, "trendPrev": None}
+            continue
+        recent = sum(ratios[-7:]) / 7.0
+        prev = sum(ratios[-14:-7]) / 7.0
+        delta = round((recent - prev) / prev * 100.0, 1) if prev > 0 else None
+        out[title] = {"trendDelta": delta, "trendRecent": round(recent, 1), "trendPrev": round(prev, 1)}
+    return out
 
 
 def pick_expansion_bases(pool: list[dict], max_bases: int, category_order: list[str]) -> list[dict]:
@@ -438,6 +559,7 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
         c["compound"] = ci["compound"]
         c["compoundKind"] = ci["kind"]
         c["compoundScore"] = ci["score"]
+        c["hangul"] = ci["hangul"]
 
     in_range = [c for c in cands if min_volume <= int(c["volume"]) <= max_volume]
     over_cap = [c for c in cands if int(c["volume"]) > max_volume]
@@ -451,8 +573,12 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
     band_plain: list[dict[str, list[dict]]] = [dict() for _ in bands]
     rest_in: list[dict] = []
     plain_too_short = 0
+    non_hangul = 0
     for c in in_range:
         v = int(c["volume"])
+        if not c.get("hangul"):
+            non_hangul += 1   # BMW530IXDRIVE·LOTTO6/45·97133-L1100 같은 영문·부품 코드 제외
+            continue
         bi = next((i for i, b in enumerate(bands) if int(b["min"]) <= v < int(b["max"])), None)
         if bi is None:
             rest_in.append(c)
@@ -581,9 +707,10 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
         "compound_share_target": compound_share,
         "pool_total": len(cands),
         "pool_in_band": len(in_range),
-        "pool_compound": sum(1 for c in in_range if c["compound"]),
-        "pool_plain": sum(1 for c in in_range if not c["compound"] and char_len(c["kw"]) >= MIN_PLAIN_CHARS),
+        "pool_compound": sum(1 for c in in_range if c["compound"] and c.get("hangul")),
+        "pool_plain": sum(1 for c in in_range if not c["compound"] and c.get("hangul") and char_len(c["kw"]) >= MIN_PLAIN_CHARS),
         "pool_plain_too_short": plain_too_short,
+        "pool_non_hangul": non_hangul,
         "pool_over_cap": len(over_cap),
         "compound_selected": sum(1 for c in selected if c["compound"]),
         "derived_selected": sum(1 for c in selected if c.get("derived_from")),
@@ -736,6 +863,24 @@ def main(argv=None) -> int:
         print("[중단] 검색광고 API에서 후보 키워드를 하나도 받지 못했습니다. 키·권한·호출 한도를 확인해 주세요.", file=sys.stderr)
         return 1
 
+    now = datetime.now(KST)
+    today = now.strftime("%Y-%m-%d")
+    year = now.year
+
+    # ---- 1a) 지난 시즌 자동 제외 (KST 오늘 날짜 기준) ----
+    season_hits: dict[str, int] = {}
+    kept = []
+    for c in pool:
+        hit = is_expired_season(c["kw"], now)
+        if hit:
+            season_hits[hit] = season_hits.get(hit, 0) + 1
+            continue
+        kept.append(c)
+    season_excluded = len(pool) - len(kept)
+    pool = kept
+    if season_excluded:
+        print(f"지난 시즌 자동 제외: {season_excluded}개 {season_hits} (기준일 {today} · 예: 크리스마스·산타·루돌프 12/26~10/31 제외)")
+
     pool_by_norm = {c["n"]: c for c in pool}
 
     # ---- 1b) 복합검색어 확장: 머리 키워드 + 기능성 접미어(후기·비교·방법·가격·추천)를 실측 조회 ----
@@ -760,7 +905,7 @@ def main(argv=None) -> int:
                     "suffix": m["suffix"], "keyword": m["kw"], "monthlySearches": vol,
                 })
                 n = m["n"]
-                if vol >= min_volume and n not in pool_by_norm:
+                if vol >= min_volume and n not in pool_by_norm and not is_expired_season(m["kw"], now):
                     item = {
                         "n": n,
                         "kw": m["kw"],
@@ -790,9 +935,6 @@ def main(argv=None) -> int:
           f" (후보 풀: 범위 안 {sel_summary['pool_in_band']:,}개 중 복합어 {sel_summary['pool_compound']:,}개)")
 
     # ---- 2) 블로그 검색 total (기본: NAVER API HUB) ----
-    now = datetime.now(KST)
-    today = now.strftime("%Y-%m-%d")
-    year = now.year
     items = []
     blog_calls = 0
     errors = 0
@@ -840,6 +982,60 @@ def main(argv=None) -> int:
     cuts, by_grade = apply_percentile_grades(items)
     thresholds = {g: round(cuts[g], 4) for g, _ in PERCENTILE_CUTS}
 
+    # ---- 2b) 뉴스·검색어트렌드 시그널 (선별 호출 · 실패해도 수집은 계속) ----
+    trend_end = (now - timedelta(days=1)).date()
+    trend_start = (trend_end - timedelta(days=29)).date()
+    signals = {
+        "news": {"enabled": True, "checked": 0, "recent7d": 0, "errors": 0, "window_days": NEWS_WINDOW_DAYS,
+                 "api": NEWS_API_HUB},
+        "trend": {"enabled": True, "checked": 0, "rising15": 0, "errors": 0, "rise_pct": TREND_RISE_PCT,
+                  "start": trend_start.isoformat(), "end": trend_end.isoformat(), "time_unit": "date",
+                  "api": DATALAB_API_HUB},
+    }
+    # 뉴스: homepan(홈판·핫이슈) 키워드만 — 최근 7일 기사 여부·표본 제목
+    for it in [x for x in items if x["purpose"] == "homepan"][:NEWS_CHECK_MAX]:
+        try:
+            sig = news_signal(it["keyword"], client_id, client_secret, now)
+            it.update(sig)
+            signals["news"]["checked"] += 1
+            if sig["newsRecent7d"]:
+                signals["news"]["recent7d"] += 1
+        except Exception as e:
+            signals["news"]["errors"] += 1
+            print(f"  ! 뉴스 신호 실패 '{it['keyword']}': {e}", file=sys.stderr)
+        time.sleep(max(0.05, args.sleep))
+    # 검색어트렌드: 상위(경쟁률순) 키워드 + homepan — 최근 7일 vs 직전 7일 기울기
+    trend_targets: list[dict] = []
+    seen_trend: set[str] = set()
+    for it in items[:TREND_CHECK_TOP] + [x for x in items if x["purpose"] == "homepan"]:
+        if it["keyword"] in seen_trend:
+            continue
+        seen_trend.add(it["keyword"])
+        trend_targets.append(it)
+    for i in range(0, len(trend_targets), TREND_MAX_GROUPS):
+        batch = trend_targets[i:i + TREND_MAX_GROUPS]
+        try:
+            res = trend_signal_batch([b["keyword"] for b in batch], client_id, client_secret,
+                                     trend_start.isoformat(), trend_end.isoformat())
+        except Exception as e:
+            signals["trend"]["errors"] += 1
+            print(f"  ! 검색어트렌드 신호 실패({', '.join(b['keyword'] for b in batch)}): {e}", file=sys.stderr)
+            continue
+        for b in batch:
+            sig = res.get(str(b["keyword"])[:90])
+            if not sig:
+                continue
+            b.update(sig)
+            signals["trend"]["checked"] += 1
+            if sig.get("trendDelta") is not None and sig["trendDelta"] > TREND_RISE_PCT:
+                signals["trend"]["rising15"] += 1
+        time.sleep(max(0.05, args.sleep))
+
+    print(f"뉴스 신호: homepan {signals['news']['checked']}개 조회 · 최근 {NEWS_WINDOW_DAYS}일 기사 있음 {signals['news']['recent7d']}개"
+          + (f" · 실패 {signals['news']['errors']}건" if signals["news"]["errors"] else ""))
+    print(f"검색어트렌드 신호: {signals['trend']['checked']}개 조회({trend_start.isoformat()}~{trend_end.isoformat()}) · 급상승(+{TREND_RISE_PCT:.0f}%↑) {signals['trend']['rising15']}개"
+          + (f" · 실패 {signals['trend']['errors']}건" if signals["trend"]["errors"] else ""))
+
     by_purpose = {p: 0 for p in PURPOSE_KEYS}
     for it in items:
         by_purpose[it["purpose"]] += 1
@@ -874,6 +1070,15 @@ def main(argv=None) -> int:
         "selection": sel_summary,
         "expansion": exp_summary,
         "expansions": expansions_out,
+        "season_excluded": {
+            "date": today,
+            "count": season_excluded,
+            "by_term": season_hits,
+            "rules": [{"terms": list(t), "exclude_from": f"{s[0]:02d}-{s[1]:02d}", "exclude_to": f"{e[0]:02d}-{e[1]:02d}"}
+                      for t, s, e in EXPIRED_SEASON_RULES],
+            "note": "지난 시즌 키워드는 KST 오늘 날짜 기준으로 자동 제외 — 예: 크리스마스·성탄절·산타·루돌프·크리스마스트리 12/26~10/31. 수능은 연중 정보성 검색이 꾸준해 자동 제외하지 않음.",
+        },
+        "signals": signals,
         "counts": {
             "total": len(items),
             "by_grade": by_grade,
