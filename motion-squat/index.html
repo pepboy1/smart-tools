@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>모션 스쿼트 챌린지 — TV 카메라 모션 1~3인 가족 레이스 | 스마트 도구</title>
+<meta name="description" content="가족이 거실 TV·폰 앞에서 카메라 모션으로 1~3인 같이 즐기는 모션 스쿼트 챌린지. 앉았다 일어나면 캐릭터가 쭉쭉! 거리 250m·500m·1km, 테마 4종, 콤보 피버 부스터·슬립스트림 추격·막판 스퍼트, 50m마다 '?' 박스와 양손 만세 아이템 4종(터보·순풍·바나나/물폭탄·쉴드). 카메라 영상은 서버로 전송되지 않고 기기 안에서만 처리하며, 카메라가 없어도 키보드·터치로 완주합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스마트 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="모션 스쿼트 챌린지 — TV 카메라 모션 1~3인 가족 레이스">
+<meta property="og:description" content="TV 앞에서 앉았다 일어나면 내 캐릭터가 쭉쭉! AI 라이벌과 겨루는 250m·500m·1km 스쿼트 레이스. 피버 부스터·슬립스트림·양손 만세 아이템. 카메라 영상은 기기 안에서만 처리(영상 전송 0)하고, 카메라 없이도 체험 모드로 완주.">
+<meta property="og:url" content="https://pepboy1.github.io/smart-tools/motion-squat/">
+<meta property="og:image" content="https://pepboy1.github.io/smart-tools/og/motion-squat.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="모션 스쿼트 챌린지 — 보라색 배경 위 스쿼트 캐릭터와 '?' 아이템 박스가 있는 대표 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="모션 스쿼트 챌린지 — TV 카메라 모션 1~3인 가족 레이스">
+<meta name="twitter:description" content="TV 앞에서 앉았다 일어나면 내 캐릭터가 쭉쭉! AI 라이벌과 겨루는 250m·500m·1km 스쿼트 레이스. 피버 부스터·슬립스트림·양손 만세 아이템. 카메라 영상은 기기 안에서만 처리(영상 전송 0)하고, 카메라 없이도 체험 모드로 완주.">
+<meta name="twitter:image" content="https://pepboy1.github.io/smart-tools/og/motion-squat.png?v=1">
+<meta name="twitter:image:alt" content="모션 스쿼트 챌린지 — 보라색 배경 위 스쿼트 캐릭터와 '?' 아이템 박스가 있는 대표 이미지">
+<link rel="canonical" href="https://pepboy1.github.io/smart-tools/motion-squat/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E8A4E'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle'%3E%F0%9F%8F%8B%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2A1D5C">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--hue:265;--bg:#0d1226;--card:#171e3d;--ink:#f4f6ff;--mut:#aab4dd;--acc:hsl(var(--hue) 90% 62%);--acc2:hsl(calc(var(--hue) + 60) 90% 60%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,hsl(var(--hue) 70% 30%),var(--bg));color:var(--ink);min-height:100vh;padding:14px}
+.wrap{max-width:1180px;margin:0 auto}
+header{text-align:center;padding:10px 0 4px}
+h1{font-size:clamp(26px,5vw,44px);letter-spacing:-.5px}
+.sub{color:var(--mut);margin-top:6px;font-size:clamp(14px,2.4vw,18px)}
+.privacy{margin:12px auto;max-width:820px;background:#10261c;border:1px solid #1f6b4a;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.55}
+.card{background:var(--card);border:1px solid #2a3468;border-radius:18px;padding:16px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.lbl{font-weight:700;min-width:92px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;background:#242e5c;color:var(--ink);font-weight:700}
+button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#10142e}
+button.big{font-size:18px;padding:14px 26px}
+button:disabled{opacity:.45;cursor:default}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.step{background:#101736;border-radius:14px;padding:12px;line-height:1.5}
+.step b{display:inline-block;background:var(--acc);color:#10142e;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;margin-right:6px}
+#stage{position:relative;border-radius:18px;overflow:hidden;border:2px solid #2a3468;background:#000}
+canvas#game{display:block;width:100%;aspect-ratio:16/9}
+#camWrap{position:absolute;right:10px;bottom:10px;width:170px;border-radius:12px;overflow:hidden;border:2px solid #ffffff55;display:none;background:#000}
+#camWrap video{width:100%;display:block;transform:scaleX(-1)}
+#camWrap span{position:absolute;left:6px;top:4px;font-size:11px;background:#000a;padding:2px 7px;border-radius:8px}
+#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#05081acc;text-align:center;padding:20px;z-index:5}
+#overlay .big2{font-size:clamp(40px,9vw,90px);font-weight:900}
+#overlay .res{font-size:clamp(17px,3vw,24px);line-height:1.8;white-space:pre-line}
+#touch{display:none;gap:10px;margin-top:10px}
+.tbtn{flex:1;padding:18px 6px;font-size:17px;border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none}
+.tbtn small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:3px}
+.note{color:var(--mut);font-size:13.5px;line-height:1.65}
+#status{font-weight:700;color:#ffd76a;min-height:22px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:14px;line-height:1.6}
+#play{display:block}
+#play:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;padding:8px 8px 14px}
+#play:fullscreen #stage{width:min(100%,calc((100vh - 120px)*16/9))}
+a.hub{display:inline-block;margin:0 0 8px;padding:6px 13px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff12;color:var(--mut);text-decoration:none;font-size:14px;font-weight:700}
+a.hub:hover{color:#fff;border-color:#ffffff66}
+footer a{color:#bcd0ff}
+@media(max-width:640px){#camWrap{width:110px}.lbl{min-width:70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="hub" href="../">← 스마트 도구</a>
+<h1>🏋️ 모션 스쿼트 챌린지</h1>
+<p class="sub">앉았다 일어나면 캐릭터가 앞으로 쭉! · 가족 운동 레이스 · TV·가로모드로 보면 더 실감 나요!</p>
+</header>
+<div class="privacy">🔒 <b>카메라 영상은 서버로 전송되지 않고 내 기기 안에서만 처리돼요.</b> 모션 인식(MediaPipe)이 브라우저 안에서만 돌아가며 영상 저장·업로드·외부 전송은 없습니다.</div>
+
+<section class="card" id="setup">
+<div class="steps"><div class="step"><b>1</b>카메라 1~2m 앞, 전신이 보이게 서기</div><div class="step"><b>2</b>무릎을 굽혀 엉덩이를 내리기</div><div class="step"><b>3</b>힘차게 일어나면 가속!</div></div>
+<div class="row"><span class="lbl">플레이어</span><span id="pBtns"></span>
+<label><input type="checkbox" id="bots" checked> 빈자리는 AI 봇으로 채우기</label></div>
+<div class="row"><span class="lbl">거리</span><span id="dBtns"></span></div>
+<div class="row"><span class="lbl">테마</span><span id="tBtns"></span></div>
+<div class="row">
+<button class="big on" id="camBtn">📷 카메라로 시작</button>
+<button class="big" id="keyBtn">⌨️ 키보드·터치로 시작</button>
+<button id="fsBtn">⛶ 전체화면</button>
+</div>
+<p id="status"></p>
+<p class="note">동작: 엉덩이를 내렸다가 힘차게 일어나세요. 한 번의 스쿼트 사이클이 한 번의 가속입니다.<br>
+🎁 50m마다 '?' 박스를 지나면 아이템을 얻고, <b>양손 만세</b> 동작으로 발동해요 (터보 부스터·순풍·바나나/물폭탄·쉴드). 뒤처진 사람일수록 좋은 아이템 확률이 올라갑니다.<br>
+🔥 연속 동작 콤보가 쌓이면 피버 부스터(1.5배속), 뒤처지면 슬립스트림 추격 보정, 마지막 20% 구간은 막판 스퍼트!<br>
+👨‍👩‍👧 1~3인: 카메라 화면 좌·중·우 구역에 한 명씩 서세요. 솔직히 말씀드리면, 한 대의 카메라로 여러 명을 동시에 인식하는 건 조명·겹침에 따라 정확도가 떨어질 수 있어요. 인식이 불안정하면 키보드(1P=A, 2P=G, 3P=L · 아이템 Q/T/O)나 화면 터치 버튼을 섞어 쓰세요.</p>
+</section>
+
+<div id="play">
+<div id="stage">
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="camWrap"><video id="cam" playsinline muted></video><span>내 모습 (기기 내 처리)</span></div>
+<div id="overlay"><div class="big2" id="ovBig"></div><div class="res" id="ovRes"></div>
+<div class="row" style="justify-content:center"><button class="big on" id="againBtn" style="display:none">다시 하기</button></div></div>
+</div>
+<div id="touch"></div>
+</div>
+<footer>충분한 공간을 두고 무리하지 않는 선에서 즐겨 주세요. TV로 크게 보려면 Smart View·구글 캐스트·HDMI를 쓰세요. 카메라는 게임을 실행하는 기기의 카메라를 사용합니다.<br><a href="../">스마트 도구 다른 도구 보기</a></footer>
+</div>
+
+<script type="module">
+const CFG = {"id": "motion-squat", "title": "모션 스쿼트 챌린지", "emoji": "🏋️", "vehicle": "squat", "action": "엉덩이를 내렸다가 힘차게 일어나세요. 한 번의 스쿼트 사이클이 한 번의 가속입니다."};
+// ===== 필수 밸런스 상수 =====
+const COOLDOWN_MS = 220;            // 최소 쿨다운 200~250ms
+const COMBO_WINDOW_MS = 1700;       // 콤보 유지 창(연속 동작)
+const FEVER_MULT = 1.5;             // 피버 부스터 1.4~1.6배속
+const FEVER_COMBO = 8, FEVER_MS = 4000;
+const SLIPSTREAM_MIN = 0.15, SLIPSTREAM_MAX = 0.25; // 슬립스트림 +15~25%
+const FINAL_SPURT_RATIO = 0.8;      // 마지막 20% 구간
+const ITEM_BOX_EVERY_M = 50;        // 50m마다 '?' 박스
+const DISTANCES = [250, 500, 1000]; // 250m·500m·1km
+const THEMES = {
+  day:   {name:"☀️ 낮",   sky:["#7ec8ff","#dff4ff"], far:"#5aa469", ground:"#3e8e5a", road:"#8a6f4d", line:"#fff"},
+  sunset:{name:"🌇 노을", sky:["#ff9a5a","#ffd9a0"], far:"#8e5a7a", ground:"#6b4a5e", road:"#7a5a48", line:"#ffe9c9"},
+  night: {name:"🌙 밤",   sky:["#101a3d","#2a3a6e"], far:"#1d2b4d", ground:"#16233f", road:"#3a4460", line:"#cfe0ff"},
+  neon:  {name:"🪩 네온", sky:["#1a0533","#3d0a5e"], far:"#2a0a4d", ground:"#20063d", road:"#33105e", line:"#ff5ad2"}
+};
+const ITEMS = [
+ {id:"turbo",  name:"터보 부스터", icon:"🚀"},
+ {id:"tailwind",name:"순풍",       icon:"🌬️"},
+ {id:"banana", name:"바나나·물폭탄",icon:"🍌"},
+ {id:"shield", name:"쉴드",       icon:"🛡️"}
+];
+const COLORS = ["#ff5a5a","#4da3ff","#ffd23e"];
+const NAMES  = ["1P 빨강","2P 파랑","3P 노랑"];
+const KEYS   = ["KeyA","KeyG","KeyL"], ITEM_KEYS = ["KeyQ","KeyT","KeyO"];
+
+let opt = {players:1, dist:250, theme:"day"};
+let racers = [], race = null, raf = 0, lastT = 0;
+const $ = s => document.querySelector(s);
+const cv = $("#game"), ctx = cv.getContext("2d");
+
+// ---------- 설정 UI ----------
+function btnGroup(el, items, get, set){
+  el.innerHTML = "";
+  items.forEach(([v,label])=>{
+    const b=document.createElement("button"); b.textContent=label;
+    if(get()===v) b.className="on";
+    b.onclick=()=>{set(v); btnGroup(el,items,get,set); drawIdle();};
+    el.appendChild(b); el.appendChild(document.createTextNode(" "));
+  });
+}
+btnGroup($("#pBtns"),[[1,"1인"],[2,"2인"],[3,"3인"]],()=>opt.players,v=>opt.players=v);
+btnGroup($("#dBtns"),DISTANCES.map(d=>[d,d>=1000?"1km":d+"m"]),()=>opt.dist,v=>opt.dist=v);
+btnGroup($("#tBtns"),Object.entries(THEMES).map(([k,t])=>[k,t.name]),()=>opt.theme,v=>opt.theme=v);
+$("#fsBtn").onclick=()=>{const s=$("#play"); if(s.requestFullscreen) s.requestFullscreen(); else if(s.webkitRequestFullscreen) s.webkitRequestFullscreen();};
+$("#againBtn").onclick=()=>{$("#overlay").style.display="none"; race=null; drawIdle(); $("#setup").scrollIntoView({behavior:"smooth"});};
+
+// ---------- 레이서 ----------
+function makeRacers(){
+  const total = $("#bots").checked ? 3 : opt.players;
+  racers = Array.from({length:total},(_,i)=>({
+    i, human:i<opt.players, name:NAMES[i], color:COLORS[i],
+    dist:0, speed:0, phase:Math.random()*6, lastAct:0, combo:0, comboUntil:0,
+    feverUntil:0, boostUntil:0, boostMult:1, slowUntil:0, shield:false,
+    item:null, nextBox:ITEM_BOX_EVERY_M, finished:0, acts:0, msg:"", msgUntil:0,
+    det:{state:0, prev:null, handsUp:false, base:null, peak:0}, botNext:0
+  }));
+}
+function rankOf(r){ return 1 + racers.filter(o=>o.dist>r.dist).length; }
+function leaderDist(){ return Math.max(...racers.map(r=>r.dist)); }
+function say(r,msg,now){ r.msg=msg; r.msgUntil=now+2200; }
+
+// ---------- 동작 1회 = 가속 (속도 비례) ----------
+function act(r, power, now){
+  if(!race || race.state!=="run" || r.finished) return;
+  if(now - r.lastAct < COOLDOWN_MS) return;               // 최소 쿨다운 220ms
+  const gap = now - r.lastAct; r.lastAct = now; r.acts++;
+  const rate = Math.min(1.6, 600/Math.max(gap,COOLDOWN_MS)); // 빠른 동작일수록 속도 비례 가속
+  r.combo = (now < r.comboUntil) ? r.combo+1 : 1;
+  r.comboUntil = now + COMBO_WINDOW_MS;
+  if(r.combo >= FEVER_COMBO && now >= r.feverUntil){
+    r.feverUntil = now + FEVER_MS; r.combo = 0; say(r,"🔥 피버 부스터!",now);
+  }
+  let mult = rate * (0.7 + 0.6*Math.min(power,1));
+  if(now < r.feverUntil) mult *= FEVER_MULT;              // 피버 1.5배속
+  const behind = leaderDist() - r.dist;
+  if(behind > 8) mult *= 1 + Math.min(SLIPSTREAM_MAX, SLIPSTREAM_MIN + behind/400); // 슬립스트림 +15~25%
+  if(r.dist >= opt.dist*FINAL_SPURT_RATIO) mult *= 1.18;  // 마지막 20% 막판 스퍼트
+  if(now < r.slowUntil) mult *= 0.35;
+  r.speed = Math.min(14, r.speed + 1.55*mult);
+  r.phase += 1;
+}
+
+// ---------- 아이템 ----------
+function grantItem(r, now){
+  if(r.item) return;
+  const behind = leaderDist() - r.dist;                   // 뒤처진 사람 좋은 아이템 확률 UP
+  const good = Math.min(0.75, 0.35 + behind/120);
+  const roll = Math.random();
+  r.item = roll < good*0.55 ? ITEMS[0] : roll < good ? ITEMS[1] : roll < good+(1-good)*0.6 ? ITEMS[2] : ITEMS[3];
+  say(r,"🎁 "+r.item.icon+" "+r.item.name+" 획득! 양손 만세로 발동",now);
+}
+function useItem(r, now){
+  if(!race || race.state!=="run" || !r.item || r.finished) return;
+  const it = r.item; r.item = null;
+  if(it.id==="turbo"){ r.boostUntil=now+2600; r.boostMult=1.9; say(r,"🚀 터보 부스터!",now); }
+  else if(it.id==="tailwind"){ r.boostUntil=now+5200; r.boostMult=1.45; say(r,"🌬️ 순풍!",now); }
+  else if(it.id==="shield"){ r.shield=true; say(r,"🛡️ 쉴드 전개!",now); }
+  else {
+    const ahead = racers.filter(o=>o!==r && !o.finished && o.dist>r.dist).sort((a,b)=>a.dist-b.dist)[0]
+               || racers.filter(o=>o!==r && !o.finished).sort((a,b)=>b.dist-a.dist)[0];
+    if(ahead){
+      if(ahead.shield){ ahead.shield=false; say(ahead,"🛡️ 쉴드로 막았다!",now); say(r,"🍌 막혔다!",now); }
+      else { ahead.slowUntil=now+2800; ahead.speed*=0.3; say(ahead,"🍌 미끄러졌다!",now); say(r,"🍌 명중!",now); }
+    } else say(r,"🍌 던졌지만 아무도 없다…",now);
+  }
+}
+
+// ---------- 레이스 루프 ----------
+function startRace(){
+  makeRacers();
+  race = {state:"count", t0:performance.now(), startAt:performance.now()+3000, runStart:0};
+  $("#overlay").style.display="flex"; $("#againBtn").style.display="none";
+  buildTouch();
+  cancelAnimationFrame(raf); lastT = performance.now();
+  raf = requestAnimationFrame(loop);
+}
+function loop(now){
+  const dt = Math.max(0, Math.min(0.05,(now-lastT)/1000)); lastT = now;
+  if(race.state==="count"){
+    const left = Math.ceil((race.startAt-now)/1000);
+    $("#ovBig").textContent = left>0 ? Math.min(3,left) : "출발!";
+    $("#ovRes").textContent = CFG.action;
+    if(now>=race.startAt){ race.state="run"; race.runStart=now; $("#overlay").style.display="none"; racers.forEach(r=>r.lastAct=now); }
+  } else if(race.state==="run"){
+    for(const r of racers){
+      if(r.finished) continue;
+      if(!r.human && now>r.botNext){                       // AI 봇
+        r.botNext = now + 380 + Math.random()*420;
+        act(r, 0.55+Math.random()*0.5, now);
+        if(r.item && Math.random()<0.35) useItem(r, now);
+      }
+      let v = r.speed;
+      if(now<r.boostUntil) v *= r.boostMult;
+      if(now<r.slowUntil) v *= 0.45;
+      r.dist += v*dt;
+      r.speed = Math.max(0, r.speed - r.speed*0.55*dt - 0.25*dt);
+      if(now>r.comboUntil) r.combo = 0;
+      while(r.dist >= r.nextBox && r.nextBox < opt.dist){ grantItem(r,now); r.nextBox += ITEM_BOX_EVERY_M; }
+      if(r.dist >= opt.dist){ r.dist=opt.dist; r.finished=now; }
+    }
+    if(racers.filter(r=>r.human).every(r=>r.finished)) finish(now);
+  }
+  draw(now);
+  if(race.state!=="done") raf = requestAnimationFrame(loop);
+}
+function finish(now){
+  race.state="done";
+  const order=[...racers].sort((a,b)=>((a.finished||1e15)-(b.finished||1e15))||(b.dist-a.dist));
+  const medal=["🥇","🥈","🥉"];
+  const total=race.runStart ? (now-race.runStart)/1000 : 0;
+  $("#ovBig").textContent="🏁 완주!";
+  $("#ovRes").textContent = order.map((r,i)=>{
+    const tm = (r.finished && race.runStart) ? ` · ${((r.finished-race.runStart)/1000).toFixed(1)}초` : "";
+    return `${medal[i]||(i+1)+"위"} ${r.human?"":"🤖 "}${r.name} · 동작 ${r.acts}회${tm}`;
+  }).join("\n") + `\n⏱ 경과 ${total.toFixed(1)}초 · 거리 ${opt.dist>=1000?"1km":opt.dist+"m"}`;
+  $("#overlay").style.display="flex"; $("#againBtn").style.display="";
+}
+
+// ---------- 그리기 (마리오카트식 분할 화면) ----------
+function drawIdle(){ if(!race){ makeRacers(); draw(performance.now()); } }
+function draw(now){
+  const W=cv.width,H=cv.height,th=THEMES[opt.theme];
+  const n=racers.length||1, vw=W/n;
+  for(let i=0;i<n;i++) drawView(racers[i], i*vw, 0, vw, H, th, now);
+  // 진행 바
+  ctx.fillStyle="#00000088"; ctx.fillRect(0,0,W,34);
+  ctx.fillStyle="#ffffff33"; ctx.fillRect(70,14,W-140,6);
+  for(const r of racers){
+    const x=70+(W-140)*Math.min(1,r.dist/opt.dist);
+    ctx.fillStyle=r.color; ctx.beginPath(); ctx.arc(x,17,10,0,7); ctx.fill();
+    ctx.font="13px sans-serif"; ctx.textAlign="center"; ctx.fillText(CFG.emoji,x,22);
+  }
+  ctx.fillStyle="#fff"; ctx.font="bold 15px sans-serif"; ctx.textAlign="left";
+  ctx.fillText("🏁 "+(opt.dist>=1000?"1km":opt.dist+"m"),10,22);
+}
+function drawView(r,x,y,w,h,th,now){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+  const horizon=h*0.42;
+  const sky=ctx.createLinearGradient(0,0,0,horizon); sky.addColorStop(0,th.sky[0]); sky.addColorStop(1,th.sky[1]);
+  ctx.fillStyle=sky; ctx.fillRect(x,y,w,horizon);
+  ctx.fillStyle=opt.theme==="night"||opt.theme==="neon"?"#f5f0d0":"#fff3a0";
+  ctx.beginPath(); ctx.arc(x+w*0.82,y+h*0.14,26,0,7); ctx.fill();
+  // 먼 산/나무 (스크롤)
+  ctx.fillStyle=th.far;
+  for(let i=-1;i<6;i++){
+    const mx=x+((i*w/4 - (r.dist*2)%(w/4)) );
+    ctx.beginPath(); ctx.moveTo(mx,horizon); ctx.lineTo(mx+w/8,horizon-h*0.16); ctx.lineTo(mx+w/4,horizon); ctx.fill();
+  }
+  ctx.fillStyle=th.ground; ctx.fillRect(x,horizon,w,h-horizon);
+  // 트랙 (원근 사다리꼴)
+  const cx=x+w/2, twTop=w*0.16, twBot=w*0.86;
+  ctx.fillStyle=th.road;
+  ctx.beginPath(); ctx.moveTo(cx-twTop/2,horizon); ctx.lineTo(cx+twTop/2,horizon);
+  ctx.lineTo(cx+twBot/2,h); ctx.lineTo(cx-twBot/2,h); ctx.fill();
+  // 스크롤 줄무늬
+  ctx.fillStyle=th.line;
+  for(let i=0;i<9;i++){
+    const p=((i/9)+(r.dist%10)/90)%1, yy=horizon+(h-horizon)*p*p, ww=3+p*w*0.02, len=4+p*26;
+    ctx.globalAlpha=0.25+p*0.75; ctx.fillRect(cx-ww/2,yy,ww,len);
+  }
+  ctx.globalAlpha=1;
+  // '?' 박스 (다음 50m 지점)
+  const toBox=r.nextBox-r.dist;
+  if(toBox>0 && toBox<45 && r.nextBox<opt.dist){
+    const p=1-toBox/45, yy=horizon+(h-horizon)*p*p*0.85, s=14+p*44;
+    ctx.fillStyle="#ffb300"; roundRect(cx-s/2,yy-s,s,s,6); ctx.fill();
+    ctx.fillStyle="#7a4d00"; ctx.font=`900 ${s*0.72}px sans-serif`; ctx.textAlign="center";
+    ctx.fillText("?",cx,yy-s*0.22);
+  }
+  // 다른 레이서 (상대 거리)
+  for(const o of racers){
+    if(o===r) continue;
+    const rel=o.dist-r.dist; if(rel<-15||rel>60) continue;
+    const p=rel>=0?1-rel/70:1, yy=horizon+(h-horizon)*Math.pow(Math.max(0.12,p),2)*0.8;
+    const ox=cx+(o.i-r.i)*w*0.22*p, s=20+p*54;
+    ctx.font=`${s}px sans-serif`; ctx.textAlign="center";
+    ctx.fillText(CFG.emoji,ox,yy);
+    ctx.fillStyle=o.color; ctx.font=`bold ${Math.max(11,s*0.26)}px sans-serif`;
+    ctx.fillText(o.name,ox,yy-s*0.95);
+  }
+  // 내 캐릭터
+  const bounce=Math.abs(Math.sin(r.phase*2.2+now/90))* (r.speed>0.5?10:3);
+  const cy=h*0.86-bounce, cs=Math.min(w*0.34,190);
+  if(now<r.feverUntil){ ctx.fillStyle="#ff7a0033"; ctx.beginPath(); ctx.arc(cx,cy-cs*0.4,cs*0.75,0,7); ctx.fill(); }
+  if(r.shield){ ctx.strokeStyle="#6ee7ff"; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(cx,cy-cs*0.4,cs*0.68,0,7); ctx.stroke(); }
+  drawVehicle(r,cx,cy,cs,now);
+  // HUD
+  ctx.fillStyle="#00000077"; roundRect(x+8,42,Math.min(w-16,250),104,12); ctx.fill();
+  ctx.fillStyle=r.color; ctx.font="900 21px sans-serif"; ctx.textAlign="left";
+  ctx.fillText(`${r.human?"":"🤖 "}${r.name}  ${rankOf(r)}위`,x+18,70);
+  ctx.fillStyle="#fff"; ctx.font="bold 17px sans-serif";
+  ctx.fillText(`${Math.floor(r.dist)}m · ${(r.speed*3.6).toFixed(0)}km/h`,x+18,96);
+  // 콤보/피버 게이지
+  ctx.fillStyle="#ffffff33"; roundRect(x+18,106,180,12,6); ctx.fill();
+  const fp=now<r.feverUntil?1:Math.min(1,r.combo/FEVER_COMBO);
+  ctx.fillStyle=now<r.feverUntil?"#ff7a00":"#ffd23e"; roundRect(x+18,106,180*fp,12,6); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.font="bold 14px sans-serif";
+  ctx.fillText(now<r.feverUntil?"🔥 피버!":`콤보 ${r.combo}/${FEVER_COMBO}`,x+18,136);
+  if(r.item){ ctx.font="26px sans-serif"; ctx.textAlign="right"; ctx.fillText(r.item.icon,x+w-16,74);
+    ctx.font="bold 12px sans-serif"; ctx.fillText("양손 만세!",x+w-16,94); }
+  const behind=leaderDist()-r.dist;
+  ctx.textAlign="left"; ctx.font="bold 14px sans-serif";
+  if(r.dist>=opt.dist*FINAL_SPURT_RATIO && !r.finished){ ctx.fillStyle="#ff5a5a"; ctx.fillText("🏁 막판 스퍼트!",x+18,164); }
+  else if(behind>8 && !r.finished){ ctx.fillStyle="#6ee7ff"; ctx.fillText("💨 슬립스트림 추격 중",x+18,164); }
+  if(now<r.msgUntil){ ctx.font="900 19px sans-serif"; const tw=ctx.measureText(r.msg).width;
+    const bw=Math.min(w-20,tw+44); ctx.fillStyle="#000000aa";
+    roundRect(cx-bw/2,h*0.2,bw,40,14); ctx.fill();
+    ctx.fillStyle="#ffe27a"; ctx.textAlign="center"; ctx.fillText(r.msg,cx,h*0.2+27,Math.max(40,w-28)); }
+  if(r.finished){ ctx.fillStyle="#fff"; ctx.font="900 34px sans-serif"; ctx.textAlign="center"; ctx.fillText("🏁 완주!",cx,h*0.3); }
+  ctx.strokeStyle="#ffffff44"; ctx.lineWidth=2; ctx.strokeRect(x+1,y+1,w-2,h-2);
+  ctx.restore();
+}
+function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawVehicle(r,cx,cy,s,now){
+  ctx.textAlign="center";
+  const lean=Math.sin(r.phase*2.2)*0.06;
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(lean);
+  if(CFG.vehicle==="boat"){
+    ctx.fillStyle="#8a5a33"; ctx.beginPath(); ctx.moveTo(-s*0.55,0); ctx.lineTo(s*0.55,0);
+    ctx.lineTo(s*0.36,s*0.24); ctx.lineTo(-s*0.36,s*0.24); ctx.fill();
+    ctx.strokeStyle="#d9c39a"; ctx.lineWidth=s*0.045;
+    const sw=Math.sin(r.phase*2.2)*s*0.2;
+    ctx.beginPath(); ctx.moveTo(-s*0.2,-s*0.28); ctx.lineTo(-s*0.62,-s*0.05+sw);
+    ctx.moveTo(s*0.2,-s*0.28); ctx.lineTo(s*0.62,-s*0.05-sw); ctx.stroke();
+  } else if(CFG.vehicle==="bike"){
+    ctx.strokeStyle="#222"; ctx.lineWidth=s*0.05;
+    for(const dx of[-0.34,0.34]){ ctx.beginPath(); ctx.arc(dx*s,s*0.12,s*0.2,0,7); ctx.stroke(); }
+    ctx.strokeStyle=r.color; ctx.beginPath();
+    ctx.moveTo(-s*0.34,s*0.12); ctx.lineTo(-s*0.05,-s*0.18); ctx.lineTo(s*0.34,s*0.12);
+    ctx.moveTo(-s*0.05,-s*0.18); ctx.lineTo(s*0.05,s*0.12); ctx.stroke();
+  }
+  ctx.font=`${s*0.82}px sans-serif`;
+  ctx.fillText(CFG.emoji,0,-s*0.08);
+  ctx.restore();
+}
+
+// ---------- 터치/키보드 대체 입력 ----------
+function buildTouch(){
+  const box=$("#touch"); box.innerHTML=""; box.style.display="flex";
+  racers.filter(r=>r.human).forEach(r=>{
+    const b=document.createElement("button"); b.className="tbtn"; b.style.background=r.color; b.style.color="#10142e";
+    b.innerHTML=`${CFG.emoji} ${r.name} 동작!<small>연타 또는 ${"AGL"[r.i]} 키 · 아이템은 길게/ ${"QTO"[r.i]} 키</small>`;
+    let t0=0;
+    b.addEventListener("pointerdown",e=>{e.preventDefault(); try{b.setPointerCapture(e.pointerId);}catch(_){} t0=performance.now(); act(r,0.85,performance.now());});
+    b.addEventListener("pointerup",()=>{ if(performance.now()-t0>450) useItem(r,performance.now()); });
+    box.appendChild(b);
+  });
+}
+addEventListener("keydown",e=>{
+  if(e.repeat) return;
+  racers.forEach(r=>{ if(!r.human) return;
+    if(e.code===KEYS[r.i]) act(r,0.85,performance.now());
+    if(e.code===ITEM_KEYS[r.i]) useItem(r,performance.now());
+  });
+});
+
+// ---------- 카메라 + MediaPipe PoseLandmarker (최대 3인) ----------
+let landmarker=null, camStream=null, detecting=false, camBusy=false;
+async function startCamera(){
+  if(camBusy) return;
+  const st=$("#status"), btn=$("#camBtn");
+  camBusy=true; btn.disabled=true;
+  st.textContent="카메라와 모션 인식을 준비 중…";
+  try{
+    if(camStream){ try{camStream.getTracks().forEach(t=>t.stop());}catch(e){} camStream=null; }
+    camStream = await navigator.mediaDevices.getUserMedia({video:{width:1280,height:720,facingMode:"user"},audio:false});
+    const v=$("#cam"); v.srcObject=camStream; await v.play();
+    $("#camWrap").style.display="block";
+    const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+    const fileset = await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    const nP = Math.max(1, Math.min(3, opt.players));
+    const mk = delegate => ({
+      baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate},
+      runningMode:"VIDEO", numPoses:nP,
+      minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5
+    });
+    try{ landmarker = await vision.PoseLandmarker.createFromOptions(fileset, mk("GPU")); }
+    catch(eGpu){ landmarker = await vision.PoseLandmarker.createFromOptions(fileset, mk("CPU")); }
+    st.textContent="✅ 카메라 인식 준비 완료! 화면 좌·중·우 구역에 한 명씩 서세요. 아이템은 양손 만세!";
+    camBusy=false; btn.disabled=false;
+    startRace(); detectLoop();
+  }catch(err){
+    if(camStream){ try{camStream.getTracks().forEach(t=>t.stop());}catch(e){} camStream=null; }
+    landmarker=null; $("#camWrap").style.display="none";
+    camBusy=false; btn.disabled=false;
+    st.textContent="⚠️ 카메라를 쓸 수 없어 키보드·터치 모드로 시작합니다. ("+((err&&err.message)?err.message:String(err))+") 스마트폰은 Chrome 앱에서 카메라를 허용해 주세요.";
+    startRace();
+  }
+}
+function detectLoop(){
+  if(detecting) return; detecting=true;
+  const v=$("#cam"); let lastVideoTime=-1;
+  const step=()=>{
+    if(!landmarker){detecting=false;return;}
+    if(v.readyState>=2 && v.currentTime!==lastVideoTime){
+      lastVideoTime=v.currentTime;
+      try{
+        const res=landmarker.detectForVideo(v,performance.now());
+        handlePoses(res.landmarks||[], performance.now());
+      }catch(e){/* 프레임 스킵 */}
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+// 랜드마크: 11/12 어깨, 13/14 팔꿈치, 15/16 손목, 23/24 엉덩이, 25/26 무릎, 27/28 발목
+function handlePoses(poses, now){
+  if(!race || race.state!=="run") return;
+  const humans=racers.filter(r=>r.human);
+  if(!humans.length) return;
+  const list=[...(poses||[])].filter(p=>p&&p[23]&&p[24]);
+  if(!list.length) return;
+  const hx = p => (p[23].x+p[24].x)/2;
+  if(list.length>=humans.length){
+    list.sort((a,b)=>hx(b)-hx(a)); // 거울 화면 기준 좌→우 (원본 카메라 x는 반대)
+    for(let i=0;i<humans.length;i++) detectAction(humans[i],list[i],now);
+    return;
+  }
+  // 인식된 사람이 플레이어 수보다 적으면: 화면 구역(좌·중·우)으로 해당 슬롯에 배정
+  const n=humans.length, used=new Set();
+  for(const lm of list){
+    const cx=Math.min(0.999,Math.max(0,hx(lm)));
+    let slot=n-1-Math.floor(cx*n);
+    if(used.has(slot)){
+      for(let dl=1;dl<n;dl++){
+        if(slot-dl>=0 && !used.has(slot-dl)){ slot-=dl; break; }
+        if(slot+dl<n && !used.has(slot+dl)){ slot+=dl; break; }
+      }
+    }
+    if(!used.has(slot)){ used.add(slot); detectAction(humans[slot],lm,now); }
+  }
+}
+function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
+// 로잉(정면 카메라): 팔꿈치 펴짐 각도 + 손목이 어깨보다 카메라 앞쪽(z)인 정도를 합친 '뻗기' 지표
+function rowingReach(lm){
+  const S=[lm[11],lm[12]], E=[lm[13],lm[14]], W=[lm[15],lm[16]];
+  if(!S[0]||!S[1]||!E[0]||!E[1]||!W[0]||!W[1]) return null;
+  let sw=Math.hypot(S[0].x-S[1].x,S[0].y-S[1].y);
+  if(!(sw>0.04)) sw=0.15;
+  sw=Math.max(0.05,Math.min(0.6,sw));
+  let sum=0, wsum=0;
+  for(let k=0;k<2;k++){
+    const sk=S[k], ek=E[k], wk=W[k];
+    const sz=sk.z||0, ez=ek.z||0, wz=wk.z||0;
+    const ax=sk.x-ek.x, ay=sk.y-ek.y, az=sz-ez;
+    const bx=wk.x-ek.x, by=wk.y-ek.y, bz=wz-ez;
+    const la=Math.hypot(ax,ay,az), lb=Math.hypot(bx,by,bz);
+    let cos=(la>1e-6&&lb>1e-6)?(ax*bx+ay*by+az*bz)/(la*lb):0;
+    cos=Math.max(-1,Math.min(1,cos));
+    const ang=Math.acos(cos)*180/Math.PI;
+    const angN=Math.max(0,Math.min(1,(ang-70)/(168-70)));      // 뻗으면 1 · 접히면 0
+    const depthN=Math.max(0,Math.min(1,((sz-wz)/sw)/0.70));    // 손목이 어깨보다 카메라 앞쪽이면 1
+    sum += Math.max(0,Math.min(1,0.62*angN+0.38*depthN)); wsum++;
+  }
+  return wsum ? sum/wsum : null;
+}
+function detectAction(r,lm,now){
+  const d=r.det, sh=mid(lm[11],lm[12]), hip=mid(lm[23],lm[24]);
+  // 양손 만세 = 아이템 발동
+  const handsUp = lm[15].y<lm[11].y-0.08 && lm[16].y<lm[12].y-0.08;
+  if(handsUp && !d.handsUp) useItem(r,now);
+  d.handsUp=handsUp;
+  const prev=d.prev; d.prev={sh,hip,
+    lk:lm[25].y, rk:lm[26].y, lw:lm[15], rw:lm[16], t:now};
+  if(!prev) return;
+  const dt=Math.max(16,now-prev.t)/1000;
+  const vel=(a,b)=>Math.abs(a-b)/dt;
+  if(CFG.id==="motion-squat"){
+    const depth=hip.y-sh.y;                       // 앉으면 엉덩이가 어깨에 가까워짐
+    if(d.base==null || depth>d.base) d.base=depth; // 서 있는 깊이 기준(적응형)
+    if(d.base<0.12) d.base=0.12;
+    const downTh=d.base*0.68, upTh=d.base*0.87;
+    if(d.state===0 && depth<downTh) d.state=1;     // 내려감
+    else if(d.state===1 && depth>upTh){ d.state=0; act(r,Math.max(0.45,Math.min(1,0.45+vel(hip.y,prev.hip.y)*1.4)),now); }
+  } else if(CFG.id==="motion-cycle"){
+    const diff=lm[25].y-lm[26].y;                 // 무릎 번갈아 들기(페달링)
+    if(d.state===0 && diff>0.07){d.state=1; act(r,Math.min(1,vel(lm[26].y,prev.rk)*2),now);}
+    else if(d.state===1 && diff<-0.07){d.state=0; act(r,Math.min(1,vel(lm[25].y,prev.lk)*2),now);}
+  } else if(CFG.id==="motion-rowing"){
+    const X=rowingReach(lm);
+    if(X==null) return;
+    if(d.state===0 && X>0.62){ d.state=1; d.peak=X; }          // 양팔 앞으로 쭉 뻗기
+    else if(d.state===1){
+      if(X>d.peak) d.peak=X;
+      if(X<0.44){ d.state=0; act(r,Math.max(0.45,Math.min(1,0.55+(d.peak-X)*0.6)),now); } // 가슴으로 당기기 → 스트로크
+    }
+  } else { // running: 무릎/팔 흔들기/바운스
+    const diff=lm[25].y-lm[26].y;
+    const armDiff=lm[15].y-lm[16].y;
+    const bounce=vel(hip.y,prev.hip.y);
+    if(d.state===0 && (diff>0.07||armDiff>0.14)){d.state=1; act(r,Math.min(1,0.5+bounce),now);}
+    else if(d.state===1 && (diff<-0.07||armDiff<-0.14)){d.state=0; act(r,Math.min(1,0.5+bounce),now);}
+    else if(bounce>0.9 && now-r.lastAct>420){ act(r,0.7,now); } // 점프 바운스
+  }
+}
+$("#camBtn").onclick=startCamera;
+$("#keyBtn").onclick=()=>{$("#status").textContent="⌨️ 키보드·터치 모드: 동작 키를 빠르게 연타하세요!"; startRace();};
+drawIdle();
+// 검증용 훅 (로컬 Playwright 검증에서만 사용)
+window.__motion={get race(){return race;},get racers(){return racers;},get opt(){return opt;},act,useItem,grantItem,rowingReach,ITEMS};
+</script>
+</body>
+</html>
