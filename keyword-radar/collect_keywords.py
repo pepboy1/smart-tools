@@ -844,8 +844,8 @@ def extract_news_phrases(articles: list[dict], topic: str, stats: dict) -> None:
             pn = norm_kw(ph)
             if topic_toks and not any(tk and tk in pn for tk in topic_toks):
                 continue
-            if pn == topic_norm:
-                continue        # 주제어 그 자체(예: '운세'·'가전')는 너무 넓어서 뉴스 씨앗으로 쓰지 않는다
+            if pn == topic_norm and len(topic_toks) == 1:
+                continue        # 한 단어 주제어 그 자체(예: '운세'·'가전')는 너무 넓어서 뉴스 씨앗으로 쓰지 않는다
             rec = stats.get(pn)
             if rec is None:
                 rec = {"phrase": ph, "titles": set(), "topics": {}, "latest": art["pub"], "sample": art["title"]}

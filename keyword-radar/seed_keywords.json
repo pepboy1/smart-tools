@@ -211,6 +211,82 @@
       {
         "query": "취업",
         "category": "교육/취업"
+      },
+      {
+        "query": "연말정산 환급금",
+        "category": "금융/정책"
+      },
+      {
+        "query": "연말정산 간소화",
+        "category": "금융/정책"
+      },
+      {
+        "query": "근로장려금",
+        "category": "금융/정책"
+      },
+      {
+        "query": "기초연금",
+        "category": "금융/정책"
+      },
+      {
+        "query": "건강보험료",
+        "category": "금융/정책"
+      },
+      {
+        "query": "최저임금",
+        "category": "금융/정책"
+      },
+      {
+        "query": "환율",
+        "category": "금융/정책"
+      },
+      {
+        "query": "설날 기차표",
+        "category": "여행/방송"
+      },
+      {
+        "query": "설날 배송",
+        "category": "생활/정보"
+      },
+      {
+        "query": "겨울방학 체험학습",
+        "category": "교육/취업"
+      },
+      {
+        "query": "신년운세",
+        "category": "생활/정보"
+      },
+      {
+        "query": "해돋이 시간",
+        "category": "여행/방송"
+      },
+      {
+        "query": "넷플릭스 신작",
+        "category": "여행/방송"
+      },
+      {
+        "query": "드라마 편성표",
+        "category": "여행/방송"
+      },
+      {
+        "query": "겨울 여행지",
+        "category": "여행/방송"
+      },
+      {
+        "query": "스키장 개장",
+        "category": "여행/방송"
+      },
+      {
+        "query": "연말 시상식",
+        "category": "여행/방송"
+      },
+      {
+        "query": "편의점 할인",
+        "category": "맛집/요리"
+      },
+      {
+        "query": "송년회",
+        "category": "생활/정보"
       }
     ]
   },
