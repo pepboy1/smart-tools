@@ -1,31 +1,31 @@
 {
- "generated_at": "2026-12-27T13:29:12+09:00",
+ "generated_at": "2026-12-27T13:48:57+09:00",
  "source": "naver_api",
- "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = NAVER API HUB 블로그 검색 total · 경쟁률 = 문서수 ÷ 월 검색량 · 선발 = 월 검색량 300~50,000회 범위의 복합·소형(롱테일) 키워드 중심 · 복합어 = 2어절 이상·기능성 접미어(방법·후기·비교·추천·가격·주의사항…)·7자 이상 롱테일 · 목적 = 카테고리+키워드 패턴 자동 분류(homepan 홈판·핫이슈 / shopping 쇼핑커넥트 / info 정보·검색) · 등급 = 오늘 실측 분포 백분위(상위 10% S+ · 25% S · 50% A · 75% B · 나머지 C)",
+ "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = NAVER API HUB 블로그 검색 total · 경쟁률 = 문서수 ÷ 월 검색량 · 선발 = 월 검색량 300~50,000회 범위의 복합·소형(롱테일) 키워드 중심 · 복합어 = 2어절 이상·기능성 접미어(방법·후기·비교·추천·가격·주의사항…)·7자 이상 롱테일 · 목적 = 카테고리+키워드 패턴 자동 분류(homepan 홈판·핫이슈 / shopping 쇼핑커넥트 / info 정보·검색) · 스캔 = 후보 280개를 블로그 검색(display=10, sort=sim)으로 측정해 문서수와 상위 10개 글 제목 일치(titleMatchCount 0~10, 태그·공백 제거 후 정확 포함·titleMatchRate) 및 최근 90일 글 수(top10FreshCount)를 함께 기록 · 알짜 선발 = 스캔 측정치에서 ratio 오름차순 → titleMatchCount 오름차순(제목 빈틈 우선) 상위 150개(ratio ≤ 5.0가 충분하면 그 안에서만, 부족하면 titleMatchCount ≤ 3 포함해 채움) · 등급 = 오늘 실측 분포 백분위(상위 10% S+ · 25% S · 50% A · 75% B · 나머지 C)",
  "grade_method": "percentile",
  "grade_basis": {
   "method": "percentile",
-  "n": 140,
+  "n": 150,
   "rule": "경쟁률 오름차순 — 상위 10% S+ 천종산삼 · 상위 25% S 산삼 · 상위 50% A 영지 · 상위 75% B 더덕 · 나머지 C 도라지",
   "cuts": {
-   "S+": 5.7374,
-   "S": 12.2072,
-   "A": 35.7221,
-   "B": 103.5485
+   "S+": 2.4095,
+   "S": 7.0895,
+   "A": 13.2006,
+   "B": 26.172
   },
   "by_grade": {
-   "S+": 14,
-   "S": 21,
-   "A": 35,
-   "B": 35,
-   "C": 35
+   "S+": 15,
+   "S": 23,
+   "A": 37,
+   "B": 38,
+   "C": 37
   }
  },
  "thresholds": {
-  "S+": 5.7374,
-  "S": 12.2072,
-  "A": 35.7221,
-  "B": 103.5485
+  "S+": 2.4095,
+  "S": 7.0895,
+  "A": 13.2006,
+  "B": 26.172
  },
  "fixed_thresholds": {
   "S+": 0.05,
@@ -36,7 +36,8 @@
  "seed_count": 155,
  "min_monthly_volume": 300,
  "max_monthly_volume": 50000,
- "max_keywords": 140,
+ "max_keywords": 150,
+ "scan_keywords": 280,
  "selection": {
   "strategy": "compound_longtail",
   "band": [
@@ -49,39 +50,39 @@
     "min": 300,
     "max": 5000,
     "share": 0.5,
-    "selected": 70
+    "selected": 140
    },
    {
     "name": "중형",
     "min": 5000,
     "max": 15000,
     "share": 0.3,
-    "selected": 42
+    "selected": 84
    },
    {
     "name": "중대형",
     "min": 15000,
     "max": 30000,
     "share": 0.15,
-    "selected": 21
+    "selected": 42
    },
    {
     "name": "상한",
     "min": 30000,
     "max": 50000,
     "share": 0.05,
-    "selected": 7
+    "selected": 14
    }
   ],
   "compound_share_target": 0.85,
-  "pool_total": 6063,
-  "pool_in_band": 5923,
-  "pool_compound": 2986,
+  "pool_total": 6069,
+  "pool_in_band": 5929,
+  "pool_compound": 2992,
   "pool_plain": 2596,
   "pool_plain_too_short": 120,
   "pool_non_hangul": 221,
   "pool_over_cap": 140,
-  "compound_selected": 120,
+  "compound_selected": 238,
   "derived_selected": 1,
   "fallback_over_cap": 0,
   "tier_edges": [
@@ -92,26 +93,66 @@
    50000
   ],
   "by_tier": [
-   70,
+   140,
+   84,
    42,
-   21,
-   7
+   14
   ]
+ },
+ "alza": {
+  "strategy": "alza_ratio_titlegap",
+  "rule": "ratio_cut_plus_title_gap",
+  "measured": 280,
+  "final": 150,
+  "ratio_cut": 5.0,
+  "title_gap_max": 3,
+  "title_gap_added": 55,
+  "dropped": 130,
+  "measured_counts": {
+   "total": 280,
+   "ratio_le_1": 5,
+   "ratio_le_2": 12,
+   "ratio_le_5": 27,
+   "title_match_le_2": 45,
+   "title_match_le_3": 66,
+   "title_match_avg": 6.08,
+   "ratio_min": 0.1468,
+   "ratio_median": 39.2472,
+   "ratio_max": 7774.1155
+  },
+  "final_counts": {
+   "total": 150,
+   "ratio_le_1": 5,
+   "ratio_le_2": 12,
+   "ratio_le_5": 27,
+   "title_match_le_2": 45,
+   "title_match_le_3": 66,
+   "title_match_avg": 4.97,
+   "ratio_min": 0.1468,
+   "ratio_median": 13.236,
+   "ratio_max": 2610.4014
+  }
  },
  "expansion": {
   "enabled": true,
   "suffixes": [
    "후기",
    "비교",
-   "방법",
    "가격",
-   "추천"
+   "방법",
+   "단점",
+   "기준",
+   "보조금",
+   "설치",
+   "추천",
+   "차이",
+   "정리"
   ],
-  "base_count": 16,
-  "combos_requested": 80,
-  "measured": 80,
-  "candidate_added": 11,
-  "calls": 16,
+  "base_count": 28,
+  "combos_requested": 308,
+  "measured": 308,
+  "candidate_added": 17,
+  "calls": 62,
   "errors": 0
  },
  "expansions": {
@@ -127,19 +168,49 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "복권 방법",
-    "monthlySearches": 15
-   },
-   {
     "suffix": "가격",
     "keyword": "복권 가격",
     "monthlySearches": 500
    },
    {
+    "suffix": "방법",
+    "keyword": "복권 방법",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "단점",
+    "keyword": "복권 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "복권 기준",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "복권 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "복권 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "복권 추천",
     "monthlySearches": 45
+   },
+   {
+    "suffix": "차이",
+    "keyword": "복권 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "복권 정리",
+    "monthlySearches": 10
    }
   ],
   "오메가3": [
@@ -154,19 +225,49 @@
     "monthlySearches": 150
    },
    {
-    "suffix": "방법",
-    "keyword": "오메가3 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "오메가3 가격",
     "monthlySearches": 280
    },
    {
+    "suffix": "방법",
+    "keyword": "오메가3 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "오메가3 단점",
+    "monthlySearches": 60
+   },
+   {
+    "suffix": "기준",
+    "keyword": "오메가3 기준",
+    "monthlySearches": 25
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "오메가3 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "오메가3 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "오메가3 추천",
     "monthlySearches": 18810
+   },
+   {
+    "suffix": "차이",
+    "keyword": "오메가3 차이",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "정리",
+    "keyword": "오메가3 정리",
+    "monthlySearches": 10
    }
   ],
   "파파존스": [
@@ -181,19 +282,49 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "파파존스 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "파파존스 가격",
     "monthlySearches": 150
    },
    {
+    "suffix": "방법",
+    "keyword": "파파존스 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "파파존스 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "파파존스 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "파파존스 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "파파존스 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "파파존스 추천",
     "monthlySearches": 620
+   },
+   {
+    "suffix": "차이",
+    "keyword": "파파존스 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "파파존스 정리",
+    "monthlySearches": 10
    }
   ],
   "지그재그": [
@@ -208,19 +339,49 @@
     "monthlySearches": 10
    },
    {
+    "suffix": "가격",
+    "keyword": "지그재그 가격",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "방법",
     "keyword": "지그재그 방법",
     "monthlySearches": 10
    },
    {
-    "suffix": "가격",
-    "keyword": "지그재그 가격",
+    "suffix": "단점",
+    "keyword": "지그재그 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "지그재그 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "지그재그 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "지그재그 설치",
     "monthlySearches": 10
    },
    {
     "suffix": "추천",
     "keyword": "지그재그 추천",
     "monthlySearches": 80
+   },
+   {
+    "suffix": "차이",
+    "keyword": "지그재그 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "지그재그 정리",
+    "monthlySearches": 10
    }
   ],
   "포르쉐": [
@@ -235,19 +396,49 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "포르쉐 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "포르쉐 가격",
     "monthlySearches": 2800
    },
    {
+    "suffix": "방법",
+    "keyword": "포르쉐 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "포르쉐 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "포르쉐 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "포르쉐 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "포르쉐 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "포르쉐 추천",
     "monthlySearches": 15
+   },
+   {
+    "suffix": "차이",
+    "keyword": "포르쉐 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "포르쉐 정리",
+    "monthlySearches": 10
    }
   ],
   "이투스": [
@@ -262,18 +453,48 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "이투스 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "이투스 가격",
     "monthlySearches": 480
    },
    {
+    "suffix": "방법",
+    "keyword": "이투스 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "이투스 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "이투스 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "이투스 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "이투스 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "이투스 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "이투스 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "이투스 정리",
     "monthlySearches": 10
    }
   ],
@@ -289,19 +510,49 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "로또 방법",
-    "monthlySearches": 200
-   },
-   {
     "suffix": "가격",
     "keyword": "로또 가격",
     "monthlySearches": 1340
    },
    {
+    "suffix": "방법",
+    "keyword": "로또 방법",
+    "monthlySearches": 200
+   },
+   {
+    "suffix": "단점",
+    "keyword": "로또 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "로또 기준",
+    "monthlySearches": 105
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "로또 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "로또 설치",
+    "monthlySearches": 15
+   },
+   {
     "suffix": "추천",
     "keyword": "로또 추천",
     "monthlySearches": 70
+   },
+   {
+    "suffix": "차이",
+    "keyword": "로또 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "로또 정리",
+    "monthlySearches": 10
    }
   ],
   "이비인후과": [
@@ -316,19 +567,49 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "이비인후과 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "이비인후과 가격",
     "monthlySearches": 65
    },
    {
+    "suffix": "방법",
+    "keyword": "이비인후과 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "이비인후과 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "이비인후과 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "이비인후과 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "이비인후과 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "이비인후과 추천",
     "monthlySearches": 430
+   },
+   {
+    "suffix": "차이",
+    "keyword": "이비인후과 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "이비인후과 정리",
+    "monthlySearches": 10
    }
   ],
   "도미노피자": [
@@ -343,19 +624,49 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "도미노피자 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "도미노피자 가격",
     "monthlySearches": 890
    },
    {
+    "suffix": "방법",
+    "keyword": "도미노피자 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "도미노피자 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "도미노피자 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "도미노피자 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "도미노피자 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "도미노피자 추천",
     "monthlySearches": 4640
+   },
+   {
+    "suffix": "차이",
+    "keyword": "도미노피자 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "도미노피자 정리",
+    "monthlySearches": 10
    }
   ],
   "다이소": [
@@ -370,19 +681,49 @@
     "monthlySearches": 15
    },
    {
-    "suffix": "방법",
-    "keyword": "다이소 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "다이소 가격",
     "monthlySearches": 170
    },
    {
+    "suffix": "방법",
+    "keyword": "다이소 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "다이소 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "다이소 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "다이소 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "다이소 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "다이소 추천",
     "monthlySearches": 2320
+   },
+   {
+    "suffix": "차이",
+    "keyword": "다이소 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "다이소 정리",
+    "monthlySearches": 330
    }
   ],
   "현대해상": [
@@ -397,18 +738,48 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "현대해상 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "현대해상 가격",
     "monthlySearches": 10
    },
    {
+    "suffix": "방법",
+    "keyword": "현대해상 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "현대해상 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "현대해상 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "현대해상 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "현대해상 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "현대해상 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "현대해상 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "현대해상 정리",
     "monthlySearches": 10
    }
   ],
@@ -424,18 +795,48 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "알바몬 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "알바몬 가격",
     "monthlySearches": 10
    },
    {
+    "suffix": "방법",
+    "keyword": "알바몬 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "알바몬 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "알바몬 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "알바몬 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "알바몬 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "알바몬 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "알바몬 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "알바몬 정리",
     "monthlySearches": 10
    }
   ],
@@ -451,19 +852,49 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "문화누리카드 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "문화누리카드 가격",
     "monthlySearches": 15
    },
    {
+    "suffix": "방법",
+    "keyword": "문화누리카드 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "문화누리카드 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "문화누리카드 기준",
+    "monthlySearches": 25
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "문화누리카드 보조금",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "설치",
+    "keyword": "문화누리카드 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "문화누리카드 추천",
     "monthlySearches": 50
+   },
+   {
+    "suffix": "차이",
+    "keyword": "문화누리카드 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "문화누리카드 정리",
+    "monthlySearches": 10
    }
   ],
   "A형독감": [
@@ -478,18 +909,48 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "A형독감 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "A형독감 가격",
     "monthlySearches": 60
    },
    {
+    "suffix": "방법",
+    "keyword": "A형독감 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "A형독감 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "A형독감 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "A형독감 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "A형독감 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "A형독감 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "A형독감 차이",
+    "monthlySearches": 90
+   },
+   {
+    "suffix": "정리",
+    "keyword": "A형독감 정리",
     "monthlySearches": 10
    }
   ],
@@ -505,19 +966,49 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "횟집 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "횟집 가격",
     "monthlySearches": 45
    },
    {
+    "suffix": "방법",
+    "keyword": "횟집 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "횟집 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "횟집 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "횟집 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "횟집 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "횟집 추천",
     "monthlySearches": 900
+   },
+   {
+    "suffix": "차이",
+    "keyword": "횟집 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "횟집 정리",
+    "monthlySearches": 10
    }
   ],
   "빽다방": [
@@ -532,19 +1023,733 @@
     "monthlySearches": 10
    },
    {
-    "suffix": "방법",
-    "keyword": "빽다방 방법",
-    "monthlySearches": 10
-   },
-   {
     "suffix": "가격",
     "keyword": "빽다방 가격",
     "monthlySearches": 800
    },
    {
+    "suffix": "방법",
+    "keyword": "빽다방 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "빽다방 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "빽다방 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "빽다방 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "빽다방 설치",
+    "monthlySearches": 10
+   },
+   {
     "suffix": "추천",
     "keyword": "빽다방 추천",
     "monthlySearches": 460
+   },
+   {
+    "suffix": "차이",
+    "keyword": "빽다방 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "빽다방 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "자동차보험": [
+   {
+    "suffix": "후기",
+    "keyword": "자동차보험 후기",
+    "monthlySearches": 25
+   },
+   {
+    "suffix": "비교",
+    "keyword": "자동차보험 비교",
+    "monthlySearches": 61700
+   },
+   {
+    "suffix": "가격",
+    "keyword": "자동차보험 가격",
+    "monthlySearches": 320
+   },
+   {
+    "suffix": "방법",
+    "keyword": "자동차보험 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "자동차보험 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "자동차보험 기준",
+    "monthlySearches": 25
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "자동차보험 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "자동차보험 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "자동차보험 추천",
+    "monthlySearches": 1950
+   },
+   {
+    "suffix": "차이",
+    "keyword": "자동차보험 차이",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "정리",
+    "keyword": "자동차보험 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "한능검": [
+   {
+    "suffix": "후기",
+    "keyword": "한능검 후기",
+    "monthlySearches": 530
+   },
+   {
+    "suffix": "비교",
+    "keyword": "한능검 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "한능검 가격",
+    "monthlySearches": 460
+   },
+   {
+    "suffix": "방법",
+    "keyword": "한능검 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "한능검 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "한능검 기준",
+    "monthlySearches": 75
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "한능검 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "한능검 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "한능검 추천",
+    "monthlySearches": 35
+   },
+   {
+    "suffix": "차이",
+    "keyword": "한능검 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "한능검 정리",
+    "monthlySearches": 130
+   }
+  ],
+  "동행복권": [
+   {
+    "suffix": "후기",
+    "keyword": "동행복권 후기",
+    "monthlySearches": 20
+   },
+   {
+    "suffix": "비교",
+    "keyword": "동행복권 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "동행복권 가격",
+    "monthlySearches": 25
+   },
+   {
+    "suffix": "방법",
+    "keyword": "동행복권 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "동행복권 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "동행복권 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "동행복권 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "동행복권 설치",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "추천",
+    "keyword": "동행복권 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "동행복권 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "동행복권 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "내과": [
+   {
+    "suffix": "후기",
+    "keyword": "내과 후기",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "비교",
+    "keyword": "내과 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "내과 가격",
+    "monthlySearches": 215
+   },
+   {
+    "suffix": "방법",
+    "keyword": "내과 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "내과 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "내과 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "내과 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "내과 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "내과 추천",
+    "monthlySearches": 490
+   },
+   {
+    "suffix": "차이",
+    "keyword": "내과 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "내과 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "닭볶음탕": [
+   {
+    "suffix": "후기",
+    "keyword": "닭볶음탕 후기",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "비교",
+    "keyword": "닭볶음탕 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "닭볶음탕 가격",
+    "monthlySearches": 125
+   },
+   {
+    "suffix": "방법",
+    "keyword": "닭볶음탕 방법",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "단점",
+    "keyword": "닭볶음탕 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "닭볶음탕 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "닭볶음탕 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "닭볶음탕 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "닭볶음탕 추천",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "차이",
+    "keyword": "닭볶음탕 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "닭볶음탕 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "유니클로": [
+   {
+    "suffix": "후기",
+    "keyword": "유니클로 후기",
+    "monthlySearches": 80
+   },
+   {
+    "suffix": "비교",
+    "keyword": "유니클로 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "유니클로 가격",
+    "monthlySearches": 80
+   },
+   {
+    "suffix": "방법",
+    "keyword": "유니클로 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "유니클로 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "유니클로 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "유니클로 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "유니클로 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "유니클로 추천",
+    "monthlySearches": 700
+   },
+   {
+    "suffix": "차이",
+    "keyword": "유니클로 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "유니클로 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "DB손해보험": [
+   {
+    "suffix": "후기",
+    "keyword": "DB손해보험 후기",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "비교",
+    "keyword": "DB손해보험 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "DB손해보험 가격",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "방법",
+    "keyword": "DB손해보험 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "DB손해보험 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "DB손해보험 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "DB손해보험 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "DB손해보험 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "DB손해보험 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "DB손해보험 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "DB손해보험 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "잡코리아": [
+   {
+    "suffix": "후기",
+    "keyword": "잡코리아 후기",
+    "monthlySearches": 30
+   },
+   {
+    "suffix": "비교",
+    "keyword": "잡코리아 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "잡코리아 가격",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "방법",
+    "keyword": "잡코리아 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "잡코리아 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "잡코리아 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "잡코리아 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "잡코리아 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "잡코리아 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "잡코리아 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "잡코리아 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "복지로": [
+   {
+    "suffix": "후기",
+    "keyword": "복지로 후기",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "비교",
+    "keyword": "복지로 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "복지로 가격",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "방법",
+    "keyword": "복지로 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "복지로 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "복지로 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "복지로 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "복지로 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "복지로 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "복지로 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "복지로 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "병원": [
+   {
+    "suffix": "후기",
+    "keyword": "병원 후기",
+    "monthlySearches": 360
+   },
+   {
+    "suffix": "비교",
+    "keyword": "병원 비교",
+    "monthlySearches": 100
+   },
+   {
+    "suffix": "가격",
+    "keyword": "병원 가격",
+    "monthlySearches": 100
+   },
+   {
+    "suffix": "방법",
+    "keyword": "병원 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "병원 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "병원 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "병원 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "병원 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "병원 추천",
+    "monthlySearches": 110
+   },
+   {
+    "suffix": "차이",
+    "keyword": "병원 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "병원 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "순두부찌개": [
+   {
+    "suffix": "후기",
+    "keyword": "순두부찌개 후기",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "비교",
+    "keyword": "순두부찌개 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "순두부찌개 가격",
+    "monthlySearches": 35
+   },
+   {
+    "suffix": "방법",
+    "keyword": "순두부찌개 방법",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "단점",
+    "keyword": "순두부찌개 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "순두부찌개 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "순두부찌개 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "순두부찌개 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "순두부찌개 추천",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "차이",
+    "keyword": "순두부찌개 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "순두부찌개 정리",
+    "monthlySearches": 10
+   }
+  ],
+  "오아시스마켓": [
+   {
+    "suffix": "후기",
+    "keyword": "오아시스마켓 후기",
+    "monthlySearches": 15
+   },
+   {
+    "suffix": "비교",
+    "keyword": "오아시스마켓 비교",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "가격",
+    "keyword": "오아시스마켓 가격",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "방법",
+    "keyword": "오아시스마켓 방법",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "단점",
+    "keyword": "오아시스마켓 단점",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "기준",
+    "keyword": "오아시스마켓 기준",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "보조금",
+    "keyword": "오아시스마켓 보조금",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "설치",
+    "keyword": "오아시스마켓 설치",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "추천",
+    "keyword": "오아시스마켓 추천",
+    "monthlySearches": 90
+   },
+   {
+    "suffix": "차이",
+    "keyword": "오아시스마켓 차이",
+    "monthlySearches": 10
+   },
+   {
+    "suffix": "정리",
+    "keyword": "오아시스마켓 정리",
+    "monthlySearches": 10
    }
   ]
  },
@@ -635,15 +1840,15 @@
  "signals": {
   "news": {
    "enabled": true,
-   "checked": 6,
-   "recent7d": 4,
+   "checked": 3,
+   "recent7d": 1,
    "errors": 0,
    "window_days": 7,
    "api": "https://naverapihub.apigw.ntruss.com/search/v1/news"
   },
   "trend": {
    "enabled": true,
-   "checked": 26,
+   "checked": 23,
    "rising15": 2,
    "errors": 0,
    "rise_pct": 15.0,
@@ -654,27 +1859,31 @@
   }
  },
  "counts": {
-  "total": 140,
+  "total": 150,
   "by_grade": {
-   "S+": 14,
-   "S": 21,
-   "A": 35,
-   "B": 35,
-   "C": 35
+   "S+": 15,
+   "S": 23,
+   "A": 37,
+   "B": 38,
+   "C": 37
   },
   "by_purpose": {
-   "homepan": 6,
-   "shopping": 42,
-   "info": 92
+   "homepan": 3,
+   "shopping": 31,
+   "info": 116
   },
   "by_band": {
-   "소형": 70,
-   "중형": 42,
-   "중대형": 21,
-   "상한": 7
+   "소형": 58,
+   "중형": 58,
+   "중대형": 25,
+   "상한": 9
   },
-  "compound": 120,
-  "derived": 1
+  "compound": 126,
+  "derived": 1,
+  "titleGap": 66,
+  "ratioLe1": 5,
+  "ratioLe2": 12,
+  "ratioLe5": 27
  },
  "items": [
   {
@@ -687,11 +1896,14 @@
    "docCount": 1811,
    "ratio": 0.1468,
    "grade": "S+",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 7,
    "title": "디비손해보험고객센터 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27",
    "trendDelta": -10.9,
-   "trendRecent": 41.3,
-   "trendPrev": 46.3
+   "trendRecent": 15.4,
+   "trendPrev": 17.2
   },
   {
    "keyword": "윤혜정나비효과",
@@ -703,11 +1915,52 @@
    "docCount": 3814,
    "ratio": 0.481,
    "grade": "S+",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 8,
    "title": "윤혜정나비효과 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27",
    "trendDelta": -19.6,
-   "trendRecent": 24.7,
-   "trendPrev": 30.7
+   "trendRecent": 9.2,
+   "trendPrev": 11.5
+  },
+  {
+   "keyword": "DB손해보험고객센터",
+   "category": "자동차",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·고객센터",
+   "monthlySearches": 44460,
+   "docCount": 28148,
+   "ratio": 0.6331,
+   "grade": "S+",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
+   "title": "DB손해보험고객센터 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -10.1,
+   "trendRecent": 55.6,
+   "trendPrev": 61.8
+  },
+  {
+   "keyword": "삼성화재 다이렉트 고객센터",
+   "category": "자동차",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "어절",
+   "monthlySearches": 16470,
+   "docCount": 12916,
+   "ratio": 0.7842,
+   "grade": "S+",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
+   "title": "삼성화재 다이렉트 고객센터 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -12.2,
+   "trendRecent": 20.2,
+   "trendPrev": 23.1
   },
   {
    "keyword": "메가스터디인강가격",
@@ -716,14 +1969,74 @@
    "compound": true,
    "compoundKind": "접미어·가격",
    "monthlySearches": 17850,
-   "docCount": 15368,
+   "docCount": 15369,
    "ratio": 0.861,
    "grade": "S+",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "메가스터디인강가격 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27",
    "trendDelta": -10.1,
-   "trendRecent": 65.0,
-   "trendPrev": 72.3
+   "trendRecent": 24.2,
+   "trendPrev": 27.0
+  },
+  {
+   "keyword": "EBSI고등",
+   "category": "교육·취업",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 28950,
+   "docCount": 29100,
+   "ratio": 1.0052,
+   "grade": "S+",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "EBSI고등 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -8.6,
+   "trendRecent": 64.0,
+   "trendPrev": 70.0
+  },
+  {
+   "keyword": "볼보XC40",
+   "category": "자동차",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 29910,
+   "docCount": 30219,
+   "ratio": 1.0103,
+   "grade": "S+",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
+   "title": "볼보XC40 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -0.7,
+   "trendRecent": 71.7,
+   "trendPrev": 72.2
+  },
+  {
+   "keyword": "연금복권720당첨번호",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·당첨번호",
+   "monthlySearches": 11240,
+   "docCount": 13155,
+   "ratio": 1.1704,
+   "grade": "S+",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "연금복권720당첨번호 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": 6.9,
+   "trendRecent": 25.9,
+   "trendPrev": 24.2
   },
   {
    "keyword": "로또실수령액계산기",
@@ -732,14 +2045,36 @@
    "compound": true,
    "compoundKind": "접미어·계산기",
    "monthlySearches": 4920,
-   "docCount": 6109,
-   "ratio": 1.2417,
+   "docCount": 6111,
+   "ratio": 1.2421,
    "grade": "S+",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
    "title": "로또실수령액계산기 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27",
    "trendDelta": -0.7,
-   "trendRecent": 17.5,
-   "trendPrev": 17.6
+   "trendRecent": 11.5,
+   "trendPrev": 11.6
+  },
+  {
+   "keyword": "프로토당첨확인",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·확인",
+   "monthlySearches": 2880,
+   "docCount": 3632,
+   "ratio": 1.2611,
+   "grade": "S+",
+   "titleMatchCount": 4,
+   "titleMatchRate": 0.4,
+   "top10FreshCount": 8,
+   "title": "프로토당첨확인 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -21.3,
+   "trendRecent": 5.9,
+   "trendPrev": 7.5
   },
   {
    "keyword": "한국타이어가격표",
@@ -748,14 +2083,55 @@
    "compound": true,
    "compoundKind": "접미어·가격",
    "monthlySearches": 13510,
-   "docCount": 24937,
-   "ratio": 1.8458,
+   "docCount": 24938,
+   "ratio": 1.8459,
    "grade": "S+",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
    "title": "한국타이어가격표 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27",
    "trendDelta": -0.5,
-   "trendRecent": 48.7,
-   "trendPrev": 49.0
+   "trendRecent": 24.4,
+   "trendPrev": 24.6
+  },
+  {
+   "keyword": "속초척산온천",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 12930,
+   "docCount": 23999,
+   "ratio": 1.8561,
+   "grade": "S+",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
+   "title": "속초척산온천 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": 29.2,
+   "trendRecent": 30.7,
+   "trendPrev": 23.8
+  },
+  {
+   "keyword": "로또번호조회",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·조회",
+   "monthlySearches": 20750,
+   "docCount": 42600,
+   "ratio": 2.053,
+   "grade": "S+",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "로또번호조회 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -11.3,
+   "trendRecent": 34.8,
+   "trendPrev": 39.3
   },
   {
    "keyword": "자동차 등록증 재발급",
@@ -764,14 +2140,112 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 16620,
-   "docCount": 37688,
-   "ratio": 2.2676,
+   "docCount": 37689,
+   "ratio": 2.2677,
    "grade": "S+",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
    "title": "자동차 등록증 재발급 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27",
    "trendDelta": -16.3,
-   "trendRecent": 10.2,
-   "trendPrev": 12.1
+   "trendRecent": 25.1,
+   "trendPrev": 30.0
+  },
+  {
+   "keyword": "이비에스고등",
+   "category": "교육·취업",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 5780,
+   "docCount": 13927,
+   "ratio": 2.4095,
+   "grade": "S+",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 7,
+   "title": "이비에스고등 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -16.5,
+   "trendRecent": 8.8,
+   "trendPrev": 10.6
+  },
+  {
+   "keyword": "DB자동차보험고객센터",
+   "category": "자동차",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·고객센터",
+   "monthlySearches": 8810,
+   "docCount": 22718,
+   "ratio": 2.5787,
+   "grade": "S",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "DB자동차보험고객센터 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": 1.0,
+   "trendRecent": 17.8,
+   "trendPrev": 17.7
+  },
+  {
+   "keyword": "역대로또당첨번호",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·당첨번호",
+   "monthlySearches": 12680,
+   "docCount": 34996,
+   "ratio": 2.7599,
+   "grade": "S",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
+   "title": "역대로또당첨번호 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -13.0,
+   "trendRecent": 23.2,
+   "trendPrev": 26.7
+  },
+  {
+   "keyword": "주휴수당조건",
+   "category": "교육·취업",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·조건",
+   "monthlySearches": 35690,
+   "docCount": 107683,
+   "ratio": 3.0172,
+   "grade": "S",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
+   "title": "주휴수당조건 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -26.5,
+   "trendRecent": 49.9,
+   "trendPrev": 67.9
+  },
+  {
+   "keyword": "엠베스트중등가격",
+   "category": "교육·취업",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·가격",
+   "monthlySearches": 2620,
+   "docCount": 8238,
+   "ratio": 3.1443,
+   "grade": "S",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 10,
+   "title": "엠베스트중등가격 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27",
+   "trendDelta": -16.3,
+   "trendRecent": 5.2,
+   "trendPrev": 6.2
   },
   {
    "keyword": "흑염소진액",
@@ -782,12 +2256,31 @@
    "monthlySearches": 29840,
    "docCount": 100800,
    "ratio": 3.378,
-   "grade": "S+",
+   "grade": "S",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "흑염소진액 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27",
    "trendDelta": 2.7,
-   "trendRecent": 21.8,
-   "trendPrev": 21.2
+   "trendRecent": 57.5,
+   "trendPrev": 56.0
+  },
+  {
+   "keyword": "건강보험 자격득실 확인서 발급",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "어절",
+   "monthlySearches": 23410,
+   "docCount": 83996,
+   "ratio": 3.588,
+   "grade": "S",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
+   "title": "건강보험 자격득실 확인서 발급 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "좋은책신사고",
@@ -798,12 +2291,28 @@
    "monthlySearches": 13590,
    "docCount": 48904,
    "ratio": 3.5985,
-   "grade": "S+",
+   "grade": "S",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
    "title": "좋은책신사고 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -2.9,
-   "trendRecent": 9.3,
-   "trendPrev": 9.5
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "내신등급계산기",
+   "category": "교육·취업",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·계산기",
+   "monthlySearches": 7230,
+   "docCount": 27972,
+   "ratio": 3.8689,
+   "grade": "S",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
+   "title": "내신등급계산기 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "정년퇴직선물",
@@ -812,14 +2321,46 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 13610,
-   "docCount": 57708,
-   "ratio": 4.2401,
-   "grade": "S+",
+   "docCount": 57709,
+   "ratio": 4.2402,
+   "grade": "S",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
    "title": "정년퇴직선물 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -8.3,
-   "trendRecent": 10.7,
-   "trendPrev": 11.7
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "DB생명고객센터",
+   "category": "자동차",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·고객센터",
+   "monthlySearches": 4340,
+   "docCount": 19024,
+   "ratio": 4.3834,
+   "grade": "S",
+   "titleMatchCount": 4,
+   "titleMatchRate": 0.4,
+   "top10FreshCount": 10,
+   "title": "DB생명고객센터 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "꼬막양념장",
+   "category": "맛집·카페",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·양념",
+   "monthlySearches": 21950,
+   "docCount": 102836,
+   "ratio": 4.685,
+   "grade": "S",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "꼬막양념장 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "로또복권당첨번호",
@@ -828,14 +2369,14 @@
    "compound": true,
    "compoundKind": "접미어·당첨번호",
    "monthlySearches": 47150,
-   "docCount": 235184,
+   "docCount": 235185,
    "ratio": 4.988,
-   "grade": "S+",
+   "grade": "S",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "로또복권당첨번호 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -4.0,
-   "trendRecent": 32.7,
-   "trendPrev": 34.1
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "이석증치료법",
@@ -844,14 +2385,14 @@
    "compound": true,
    "compoundKind": "접미어·치료",
    "monthlySearches": 13860,
-   "docCount": 78992,
-   "ratio": 5.6993,
-   "grade": "S+",
+   "docCount": 79148,
+   "ratio": 5.7105,
+   "grade": "S",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
    "title": "이석증치료법 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -8.3,
-   "trendRecent": 14.6,
-   "trendPrev": 15.9
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "기립성저혈압",
@@ -860,14 +2401,14 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 24360,
-   "docCount": 139460,
-   "ratio": 5.725,
-   "grade": "S+",
+   "docCount": 139459,
+   "ratio": 5.7249,
+   "grade": "S",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
    "title": "기립성저혈압 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -20.6,
-   "trendRecent": 18.1,
-   "trendPrev": 22.7
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "문화누리사용처",
@@ -876,14 +2417,14 @@
    "compound": true,
    "compoundKind": "접미어·사용처",
    "monthlySearches": 14850,
-   "docCount": 85098,
-   "ratio": 5.7305,
-   "grade": "S+",
+   "docCount": 85105,
+   "ratio": 5.731,
+   "grade": "S",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
    "title": "문화누리사용처 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": 15.3,
-   "trendRecent": 19.6,
-   "trendPrev": 17.0
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "원숭이띠운세",
@@ -892,14 +2433,14 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 44810,
-   "docCount": 257092,
-   "ratio": 5.7374,
-   "grade": "S+",
+   "docCount": 257100,
+   "ratio": 5.7376,
+   "grade": "S",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
    "title": "원숭이띠운세 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -6.4,
-   "trendRecent": 50.5,
-   "trendPrev": 54.0
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "가족관계증명서 인터넷 발급",
@@ -908,14 +2449,46 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 25190,
-   "docCount": 150276,
-   "ratio": 5.9657,
+   "docCount": 150273,
+   "ratio": 5.9656,
    "grade": "S",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
    "title": "가족관계증명서 인터넷 발급 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -24.8,
-   "trendRecent": 19.3,
-   "trendPrev": 25.6
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "쇼그렌증후군",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 13440,
+   "docCount": 82882,
+   "ratio": 6.1668,
+   "grade": "S",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "쇼그렌증후군 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "KB다이렉트",
+   "category": "자동차",
+   "purpose": "shopping",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 13000,
+   "docCount": 85223,
+   "ratio": 6.5556,
+   "grade": "S",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
+   "title": "KB다이렉트 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "문경가볼만한곳",
@@ -924,14 +2497,30 @@
    "compound": true,
    "compoundKind": "접미어·가볼만한곳",
    "monthlySearches": 25270,
-   "docCount": 165726,
-   "ratio": 6.5582,
+   "docCount": 165727,
+   "ratio": 6.5583,
    "grade": "S",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "문경가볼만한곳 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": 12.4,
-   "trendRecent": 52.7,
-   "trendPrev": 46.9
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "파킨슨병초기증상",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·증상",
+   "monthlySearches": 13010,
+   "docCount": 89337,
+   "ratio": 6.8668,
+   "grade": "S",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "파킨슨병초기증상 — 꼭 알아야 할 주의사항 한 번에 정리",
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "루원시티맛집",
@@ -940,14 +2529,62 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 14540,
-   "docCount": 102386,
-   "ratio": 7.0417,
+   "docCount": 102388,
+   "ratio": 7.0418,
    "grade": "S",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
    "title": "루원시티맛집 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -10.1,
-   "trendRecent": 27.1,
-   "trendPrev": 30.1
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "인스파이어맛집",
+   "category": "맛집·카페",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·맛집",
+   "monthlySearches": 9920,
+   "docCount": 70328,
+   "ratio": 7.0895,
+   "grade": "S",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "인스파이어맛집 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "문화누리카드가맹점",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·가맹점",
+   "monthlySearches": 8860,
+   "docCount": 64795,
+   "ratio": 7.3132,
+   "grade": "A",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
+   "title": "문화누리카드가맹점 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "운서역맛집",
+   "category": "맛집·카페",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·맛집",
+   "monthlySearches": 9430,
+   "docCount": 70978,
+   "ratio": 7.5268,
+   "grade": "A",
+   "titleMatchCount": 4,
+   "titleMatchRate": 0.4,
+   "top10FreshCount": 10,
+   "title": "운서역맛집 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "국가장학금 신청 기간",
@@ -956,14 +2593,86 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 16240,
-   "docCount": 122670,
-   "ratio": 7.5536,
-   "grade": "S",
+   "docCount": 122677,
+   "ratio": 7.554,
+   "grade": "A",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
    "title": "국가장학금 신청 기간 — 준비물부터 순서까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "마니또선물",
+   "category": "쇼핑·할인",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·선물",
+   "monthlySearches": 9840,
+   "docCount": 82572,
+   "ratio": 8.3915,
+   "grade": "A",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
+   "title": "마니또선물 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "뇌졸중전조증상",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·증상",
+   "monthlySearches": 13410,
+   "docCount": 114669,
+   "ratio": 8.551,
+   "grade": "A",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "뇌졸중전조증상 — 꼭 알아야 할 주의사항 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "당진가볼만한곳",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·가볼만한곳",
+   "monthlySearches": 22770,
+   "docCount": 196211,
+   "ratio": 8.6171,
+   "grade": "A",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "당진가볼만한곳 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "연말정산모의계산",
+   "category": "생활·정보",
+   "purpose": "homepan",
+   "compound": true,
+   "compoundKind": "접미어·계산",
+   "monthlySearches": 2660,
+   "docCount": 23337,
+   "ratio": 8.7733,
+   "grade": "A",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
+   "title": "연말정산모의계산 왜 난리일까? 지금 알아야 할 3가지",
    "checkedAt": "2026-12-27",
-   "trendDelta": -6.2,
-   "trendRecent": 19.1,
-   "trendPrev": 20.4
+   "newsRecent7d": false,
+   "newsCount7d": 0,
+   "newsLatestDate": "",
+   "newsSampleTitle": "",
+   "newsTotal": 588,
+   "trendDelta": 13.9,
+   "trendRecent": 12.6,
+   "trendPrev": 11.0
   },
   {
    "keyword": "한능검기출문제",
@@ -972,14 +2681,14 @@
    "compound": true,
    "compoundKind": "접미어·기출문제",
    "monthlySearches": 8120,
-   "docCount": 73678,
-   "ratio": 9.0736,
-   "grade": "S",
+   "docCount": 73683,
+   "ratio": 9.0743,
+   "grade": "A",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 10,
    "title": "한능검기출문제 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -76.9,
-   "trendRecent": 2.9,
-   "trendPrev": 12.5
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "치매전조증상",
@@ -990,12 +2699,12 @@
    "monthlySearches": 4570,
    "docCount": 41899,
    "ratio": 9.1683,
-   "grade": "S",
+   "grade": "A",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "치매전조증상 — 꼭 알아야 할 주의사항 한 번에 정리",
-   "checkedAt": "2026-12-27",
-   "trendDelta": -3.8,
-   "trendRecent": 8.1,
-   "trendPrev": 8.4
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "자동차보험료비교견적사이트",
@@ -1006,7 +2715,10 @@
    "monthlySearches": 48300,
    "docCount": 493231,
    "ratio": 10.2118,
-   "grade": "S",
+   "grade": "A",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
    "title": "자동차보험료비교견적사이트 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1019,7 +2731,10 @@
    "monthlySearches": 4240,
    "docCount": 43934,
    "ratio": 10.3618,
-   "grade": "S",
+   "grade": "A",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
    "title": "감포가볼만한곳 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1030,9 +2745,12 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 13960,
-   "docCount": 145061,
-   "ratio": 10.3912,
-   "grade": "S",
+   "docCount": 145062,
+   "ratio": 10.3913,
+   "grade": "A",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
    "title": "류마티스내과 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1043,9 +2761,12 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 11790,
-   "docCount": 122708,
-   "ratio": 10.4078,
-   "grade": "S",
+   "docCount": 122710,
+   "ratio": 10.408,
+   "grade": "A",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "운전면허 갱신 기간 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1056,9 +2777,12 @@
    "compound": true,
    "compoundKind": "접미어·통증",
    "monthlySearches": 27570,
-   "docCount": 287329,
-   "ratio": 10.4218,
-   "grade": "S",
+   "docCount": 287331,
+   "ratio": 10.4219,
+   "grade": "A",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "왼쪽가슴통증 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1069,9 +2793,12 @@
    "compound": true,
    "compoundKind": "접미어·갈만한곳",
    "monthlySearches": 24390,
-   "docCount": 256854,
-   "ratio": 10.5311,
-   "grade": "S",
+   "docCount": 256860,
+   "ratio": 10.5314,
+   "grade": "A",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "영종도갈만한곳 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1082,9 +2809,12 @@
    "compound": true,
    "compoundKind": "접미어·가볼만한곳",
    "monthlySearches": 12130,
-   "docCount": 128652,
-   "ratio": 10.6061,
-   "grade": "S",
+   "docCount": 128655,
+   "ratio": 10.6063,
+   "grade": "A",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
    "title": "영천가볼만한곳 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1095,9 +2825,12 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 14960,
-   "docCount": 159374,
-   "ratio": 10.6533,
-   "grade": "S",
+   "docCount": 159380,
+   "ratio": 10.6537,
+   "grade": "A",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
    "title": "증명사진규격 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1108,9 +2841,12 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 14310,
-   "docCount": 155248,
-   "ratio": 10.8489,
-   "grade": "S",
+   "docCount": 155255,
+   "ratio": 10.8494,
+   "grade": "A",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
    "title": "한국사능력검정시험 일정 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1121,10 +2857,77 @@
    "compound": true,
    "compoundKind": "접미어·차이",
    "monthlySearches": 14690,
-   "docCount": 161499,
-   "ratio": 10.9938,
-   "grade": "S",
+   "docCount": 161502,
+   "ratio": 10.994,
+   "grade": "A",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
    "title": "인천차이나타운맛집 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "공인중개사합격률",
+   "category": "교육·취업",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·합격률",
+   "monthlySearches": 6450,
+   "docCount": 73015,
+   "ratio": 11.3202,
+   "grade": "A",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
+   "title": "공인중개사합격률 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "유니클로매장",
+   "category": "쇼핑·할인",
+   "purpose": "shopping",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 23510,
+   "docCount": 269199,
+   "ratio": 11.4504,
+   "grade": "A",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "유니클로매장 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "춘천가볼만한곳",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·가볼만한곳",
+   "monthlySearches": 44780,
+   "docCount": 518105,
+   "ratio": 11.57,
+   "grade": "A",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
+   "title": "춘천가볼만한곳 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "캐스퍼전기차가격",
+   "category": "자동차",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·가격",
+   "monthlySearches": 3380,
+   "docCount": 39315,
+   "ratio": 11.6317,
+   "grade": "A",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 10,
+   "title": "캐스퍼전기차가격 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1134,10 +2937,45 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 14140,
-   "docCount": 164873,
-   "ratio": 11.66,
-   "grade": "S",
+   "docCount": 164874,
+   "ratio": 11.6601,
+   "grade": "A",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
    "title": "바디드라이어 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "독감예방접종",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 43540,
+   "docCount": 512901,
+   "ratio": 11.78,
+   "grade": "A",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "독감예방접종 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "송내역맛집",
+   "category": "맛집·카페",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·맛집",
+   "monthlySearches": 9300,
+   "docCount": 110103,
+   "ratio": 11.839,
+   "grade": "A",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "송내역맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1147,9 +2985,12 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 23650,
-   "docCount": 284215,
-   "ratio": 12.0175,
-   "grade": "S",
+   "docCount": 284217,
+   "ratio": 12.0176,
+   "grade": "A",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
    "title": "소세지 야채 볶음 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1162,7 +3003,10 @@
    "monthlySearches": 4620,
    "docCount": 56015,
    "ratio": 12.1245,
-   "grade": "S",
+   "grade": "A",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
    "title": "학익동맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1173,9 +3017,12 @@
    "compound": true,
    "compoundKind": "접미어·계산기",
    "monthlySearches": 13170,
-   "docCount": 159855,
-   "ratio": 12.1378,
-   "grade": "S",
+   "docCount": 159882,
+   "ratio": 12.1399,
+   "grade": "A",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
    "title": "연말정산계산기 왜 난리일까? 지금 알아야 할 3가지",
    "checkedAt": "2026-12-27",
    "newsRecent7d": true,
@@ -1184,8 +3031,8 @@
    "newsSampleTitle": "2026 연말정산 기간 미리보기…환급금 조회",
    "newsTotal": 2509,
    "trendDelta": 7.4,
-   "trendRecent": 34.6,
-   "trendPrev": 32.2
+   "trendRecent": 65.9,
+   "trendPrev": 61.4
   },
   {
    "keyword": "송도트리플스트리트맛집",
@@ -1194,9 +3041,12 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 11630,
-   "docCount": 141970,
-   "ratio": 12.2072,
-   "grade": "S",
+   "docCount": 141972,
+   "ratio": 12.2074,
+   "grade": "A",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
    "title": "송도트리플스트리트맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1207,10 +3057,29 @@
    "compound": true,
    "compoundKind": "접미어·조회",
    "monthlySearches": 4210,
-   "docCount": 51756,
-   "ratio": 12.2936,
+   "docCount": 51760,
+   "ratio": 12.2945,
    "grade": "A",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
    "title": "로또당첨조회 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "추암촛대바위",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 4310,
+   "docCount": 53474,
+   "ratio": 12.407,
+   "grade": "A",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
+   "title": "추암촛대바위 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1223,6 +3092,9 @@
    "docCount": 55636,
    "ratio": 12.5025,
    "grade": "A",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 10,
    "title": "옥련동맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1233,10 +3105,45 @@
    "compound": true,
    "compoundKind": "접미어·계산",
    "monthlySearches": 7580,
-   "docCount": 95370,
-   "ratio": 12.5818,
+   "docCount": 95380,
+   "ratio": 12.5831,
    "grade": "A",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
    "title": "주휴수당계산법 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "메가커피창업비용",
+   "category": "쇼핑·할인",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·비용",
+   "monthlySearches": 4190,
+   "docCount": 52726,
+   "ratio": 12.5838,
+   "grade": "A",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
+   "title": "메가커피창업비용 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "을왕리맛집",
+   "category": "맛집·카페",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·맛집",
+   "monthlySearches": 21750,
+   "docCount": 278933,
+   "ratio": 12.8245,
+   "grade": "A",
+   "titleMatchCount": 4,
+   "titleMatchRate": 0.4,
+   "top10FreshCount": 10,
+   "title": "을왕리맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1246,9 +3153,12 @@
    "compound": true,
    "compoundKind": "접미어·교체",
    "monthlySearches": 11890,
-   "docCount": 156959,
-   "ratio": 13.2009,
+   "docCount": 156955,
+   "ratio": 13.2006,
    "grade": "A",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "미션오일교체주기 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1261,8 +3171,27 @@
    "monthlySearches": 4670,
    "docCount": 61812,
    "ratio": 13.236,
-   "grade": "A",
+   "grade": "B",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 10,
    "title": "청천동맛집 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "잠실정형외과",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 4290,
+   "docCount": 56987,
+   "ratio": 13.2837,
+   "grade": "B",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "잠실정형외과 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1274,8 +3203,27 @@
    "monthlySearches": 4610,
    "docCount": 61277,
    "ratio": 13.2922,
-   "grade": "A",
+   "grade": "B",
+   "titleMatchCount": 4,
+   "titleMatchRate": 0.4,
+   "top10FreshCount": 10,
    "title": "영종하늘도시맛집 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "유니클로가방",
+   "category": "쇼핑·할인",
+   "purpose": "shopping",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 10200,
+   "docCount": 135707,
+   "ratio": 13.3046,
+   "grade": "B",
+   "titleMatchCount": 4,
+   "titleMatchRate": 0.4,
+   "top10FreshCount": 10,
+   "title": "유니클로가방 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1285,10 +3233,29 @@
    "compound": true,
    "compoundKind": "접미어·당첨번호",
    "monthlySearches": 4680,
-   "docCount": 63422,
-   "ratio": 13.5517,
-   "grade": "A",
+   "docCount": 63426,
+   "ratio": 13.5526,
+   "grade": "B",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
    "title": "로또회차별당첨번호 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "이번주로또당첨번호",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·당첨번호",
+   "monthlySearches": 10160,
+   "docCount": 137846,
+   "ratio": 13.5675,
+   "grade": "B",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
+   "title": "이번주로또당첨번호 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1300,7 +3267,10 @@
    "monthlySearches": 4510,
    "docCount": 62924,
    "ratio": 13.9521,
-   "grade": "A",
+   "grade": "B",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
    "title": "서창동맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1311,10 +3281,29 @@
    "compound": true,
    "compoundKind": "접미어·일정",
    "monthlySearches": 3500,
-   "docCount": 49417,
-   "ratio": 14.1191,
-   "grade": "A",
+   "docCount": 49421,
+   "ratio": 14.1203,
+   "grade": "B",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "한능검일정 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "중성지방낮추는법",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·낮추는법",
+   "monthlySearches": 12860,
+   "docCount": 186208,
+   "ratio": 14.4796,
+   "grade": "B",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "중성지방낮추는법 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1324,10 +3313,45 @@
    "compound": true,
    "compoundKind": "접미어·증상",
    "monthlySearches": 14490,
-   "docCount": 210520,
-   "ratio": 14.5286,
-   "grade": "A",
+   "docCount": 210521,
+   "ratio": 14.5287,
+   "grade": "B",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "통풍초기증상 — 꼭 알아야 할 주의사항 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "호랑이띠운세",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 14570,
+   "docCount": 213024,
+   "ratio": 14.6207,
+   "grade": "B",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "호랑이띠운세 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "주안역맛집",
+   "category": "맛집·카페",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·맛집",
+   "monthlySearches": 9940,
+   "docCount": 145377,
+   "ratio": 14.6255,
+   "grade": "B",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "주안역맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1337,19 +3361,54 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4830,
-   "docCount": 70754,
-   "ratio": 14.6489,
-   "grade": "A",
+   "docCount": 70764,
+   "ratio": 14.6509,
+   "grade": "B",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "무료신년운세 왜 난리일까? 지금 알아야 할 3가지",
    "checkedAt": "2026-12-27",
    "newsRecent7d": false,
    "newsCount7d": 0,
    "newsLatestDate": "",
    "newsSampleTitle": "",
-   "newsTotal": 7184,
+   "newsTotal": 7185,
    "trendDelta": 18.3,
-   "trendRecent": 12.7,
-   "trendPrev": 10.7
+   "trendRecent": 24.2,
+   "trendPrev": 20.4
+  },
+  {
+   "keyword": "폐렴증상",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·증상",
+   "monthlySearches": 43640,
+   "docCount": 644919,
+   "ratio": 14.7782,
+   "grade": "B",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 10,
+   "title": "폐렴증상 — 꼭 알아야 할 주의사항 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "구인구직사이트",
+   "category": "교육·취업",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "롱테일",
+   "monthlySearches": 23260,
+   "docCount": 358208,
+   "ratio": 15.4002,
+   "grade": "B",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
+   "title": "구인구직사이트 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "거제도가볼만한곳",
@@ -1358,9 +3417,12 @@
    "compound": true,
    "compoundKind": "접미어·가볼만한곳",
    "monthlySearches": 23770,
-   "docCount": 373883,
-   "ratio": 15.7292,
-   "grade": "A",
+   "docCount": 373889,
+   "ratio": 15.7294,
+   "grade": "B",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "거제도가볼만한곳 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1371,10 +3433,29 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 8360,
-   "docCount": 133329,
-   "ratio": 15.9484,
-   "grade": "A",
+   "docCount": 133331,
+   "ratio": 15.9487,
+   "grade": "B",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "공인중개사 시험 일정 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "검단신도시맛집",
+   "category": "맛집·카페",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·맛집",
+   "monthlySearches": 9300,
+   "docCount": 149702,
+   "ratio": 16.097,
+   "grade": "B",
+   "titleMatchCount": 4,
+   "titleMatchRate": 0.4,
+   "top10FreshCount": 10,
+   "title": "검단신도시맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1384,10 +3465,45 @@
    "compound": true,
    "compoundKind": "접미어·교체",
    "monthlySearches": 4680,
-   "docCount": 75348,
-   "ratio": 16.1,
-   "grade": "A",
+   "docCount": 75347,
+   "ratio": 16.0998,
+   "grade": "B",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "와이퍼교체주기 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "와이퍼 교체 방법",
+   "category": "자동차",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "어절",
+   "monthlySearches": 9870,
+   "docCount": 168729,
+   "ratio": 17.0951,
+   "grade": "B",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "와이퍼 교체 방법 — 준비물부터 순서까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "펠리세이드가격",
+   "category": "자동차",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·가격",
+   "monthlySearches": 4180,
+   "docCount": 71729,
+   "ratio": 17.16,
+   "grade": "B",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 9,
+   "title": "펠리세이드가격 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1397,9 +3513,12 @@
    "compound": true,
    "compoundKind": "접미어·증상",
    "monthlySearches": 14530,
-   "docCount": 261158,
-   "ratio": 17.9737,
-   "grade": "A",
+   "docCount": 261160,
+   "ratio": 17.9738,
+   "grade": "B",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
    "title": "족저근막염증상 — 꼭 알아야 할 주의사항 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1410,10 +3529,45 @@
    "compound": true,
    "compoundKind": "접미어·발급",
    "monthlySearches": 13730,
-   "docCount": 248781,
-   "ratio": 18.1195,
-   "grade": "A",
+   "docCount": 248793,
+   "ratio": 18.1204,
+   "grade": "B",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "건강보험자격확인서발급 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "혈변원인",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·원인",
+   "monthlySearches": 12880,
+   "docCount": 235503,
+   "ratio": 18.2844,
+   "grade": "B",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
+   "title": "혈변원인 — 꼭 알아야 할 주의사항 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "파킨슨병증상",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·증상",
+   "monthlySearches": 13670,
+   "docCount": 255539,
+   "ratio": 18.6934,
+   "grade": "B",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
+   "title": "파킨슨병증상 — 꼭 알아야 할 주의사항 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1423,9 +3577,12 @@
    "compound": true,
    "compoundKind": "접미어·증상",
    "monthlySearches": 28130,
-   "docCount": 527505,
-   "ratio": 18.7524,
-   "grade": "A",
+   "docCount": 527509,
+   "ratio": 18.7525,
+   "grade": "B",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
    "title": "고지혈증증상 — 꼭 알아야 할 주의사항 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -1438,8 +3595,59 @@
    "monthlySearches": 4650,
    "docCount": 87474,
    "ratio": 18.8116,
-   "grade": "A",
+   "grade": "B",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
    "title": "인천삼산동맛집 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "가정용전기차충전기설치",
+   "category": "자동차",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·설치",
+   "monthlySearches": 3160,
+   "docCount": 60811,
+   "ratio": 19.244,
+   "grade": "B",
+   "titleMatchCount": 9,
+   "titleMatchRate": 0.9,
+   "top10FreshCount": 10,
+   "title": "가정용전기차충전기설치 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "영천맛집",
+   "category": "맛집·카페",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·맛집",
+   "monthlySearches": 15980,
+   "docCount": 321256,
+   "ratio": 20.1036,
+   "grade": "B",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 10,
+   "title": "영천맛집 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "40대남자생일선물",
+   "category": "쇼핑·할인",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·선물",
+   "monthlySearches": 3670,
+   "docCount": 73991,
+   "ratio": 20.161,
+   "grade": "B",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "40대남자생일선물 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1449,10 +3657,45 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 4480,
-   "docCount": 90802,
-   "ratio": 20.2683,
-   "grade": "A",
+   "docCount": 90806,
+   "ratio": 20.2692,
+   "grade": "B",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "중학교입학선물 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "사회복지사1급기출문제",
+   "category": "교육·취업",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·기출문제",
+   "monthlySearches": 2880,
+   "docCount": 59069,
+   "ratio": 20.5101,
+   "grade": "B",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
+   "title": "사회복지사1급기출문제 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "공인중개사시험",
+   "category": "교육·취업",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "롱테일",
+   "monthlySearches": 25900,
+   "docCount": 558430,
+   "ratio": 21.561,
+   "grade": "B",
+   "titleMatchCount": 10,
+   "titleMatchRate": 1.0,
+   "top10FreshCount": 10,
+   "title": "공인중개사시험 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1462,140 +3705,77 @@
    "compound": true,
    "compoundKind": "접미어·방법",
    "monthlySearches": 13050,
-   "docCount": 282443,
-   "ratio": 21.6431,
-   "grade": "A",
+   "docCount": 282462,
+   "ratio": 21.6446,
+   "grade": "B",
+   "titleMatchCount": 8,
+   "titleMatchRate": 0.8,
+   "top10FreshCount": 10,
    "title": "퇴직연금수령방법 — 준비물부터 순서까지 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "코나가격",
-   "category": "자동차",
+   "keyword": "올리브영 세일 기간",
+   "category": "쇼핑·할인",
    "purpose": "shopping",
    "compound": true,
-   "compoundKind": "접미어·가격",
-   "monthlySearches": 18030,
-   "docCount": 411708,
-   "ratio": 22.8346,
-   "grade": "A",
-   "title": "코나가격 추천 비교, 살까 말까 후기 정리",
+   "compoundKind": "어절",
+   "monthlySearches": 10230,
+   "docCount": 223254,
+   "ratio": 21.8235,
+   "grade": "B",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
+   "title": "올리브영 세일 기간 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "주안맛집",
+   "keyword": "운서동맛집",
    "category": "맛집·카페",
    "purpose": "info",
    "compound": true,
    "compoundKind": "접미어·맛집",
-   "monthlySearches": 12090,
-   "docCount": 278386,
-   "ratio": 23.0261,
-   "grade": "A",
-   "title": "주안맛집 방법·주의사항, 한 번에 정리",
+   "monthlySearches": 3490,
+   "docCount": 76754,
+   "ratio": 21.9926,
+   "grade": "B",
+   "titleMatchCount": 5,
+   "titleMatchRate": 0.5,
+   "top10FreshCount": 10,
+   "title": "운서동맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "상견례선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 22800,
-   "docCount": 547166,
-   "ratio": 23.9985,
-   "grade": "A",
-   "title": "상견례선물 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "저혈압증상",
-   "category": "건강·의학",
+   "keyword": "공인중개사시험난이도",
+   "category": "교육·취업",
    "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·증상",
-   "monthlySearches": 14350,
-   "docCount": 354848,
-   "ratio": 24.7281,
-   "grade": "A",
-   "title": "저혈압증상 — 꼭 알아야 할 주의사항 한 번에 정리",
+   "compoundKind": "접미어·난이도",
+   "monthlySearches": 2490,
+   "docCount": 55272,
+   "ratio": 22.1976,
+   "grade": "B",
+   "titleMatchCount": 6,
+   "titleMatchRate": 0.6,
+   "top10FreshCount": 10,
+   "title": "공인중개사시험난이도 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "소득세계산기",
-   "category": "생활·정보",
+   "keyword": "공인중개사시험합격률",
+   "category": "교육·취업",
    "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·계산기",
-   "monthlySearches": 13620,
-   "docCount": 340385,
-   "ratio": 24.9916,
-   "grade": "A",
-   "title": "소득세계산기 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "고등어김치찜",
-   "category": "맛집·카페",
-   "purpose": "info",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 11930,
-   "docCount": 301110,
-   "ratio": 25.2397,
-   "grade": "A",
-   "title": "고등어김치찜 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "미생물음식물처리기",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·음식",
-   "monthlySearches": 4880,
-   "docCount": 138057,
-   "ratio": 28.2904,
-   "grade": "A",
-   "title": "미생물음식물처리기 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "당뇨전단계관리",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·관리",
-   "monthlySearches": 4770,
-   "docCount": 135140,
-   "ratio": 28.3312,
-   "grade": "A",
-   "title": "당뇨전단계관리 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "국내기차여행",
-   "category": "생활·정보",
-   "purpose": "info",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 26680,
-   "docCount": 759456,
-   "ratio": 28.4654,
-   "grade": "A",
-   "title": "국내기차여행 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "중성지방수치",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·수치",
-   "monthlySearches": 14410,
-   "docCount": 414575,
-   "ratio": 28.77,
-   "grade": "A",
-   "title": "중성지방수치 — 꼭 알아야 할 주의사항 한 번에 정리",
+   "compoundKind": "접미어·합격률",
+   "monthlySearches": 2180,
+   "docCount": 57055,
+   "ratio": 26.172,
+   "grade": "B",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "공인중개사시험합격률 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1605,62 +3785,29 @@
    "compound": true,
    "compoundKind": "접미어·일정",
    "monthlySearches": 38350,
-   "docCount": 1143710,
-   "ratio": 29.8229,
-   "grade": "A",
+   "docCount": 1143739,
+   "ratio": 29.8237,
+   "grade": "C",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "한국사시험일정 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "30대남자생일선물",
-   "category": "맛집·카페",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 4800,
-   "docCount": 161169,
-   "ratio": 33.5769,
-   "grade": "A",
-   "title": "30대남자생일선물 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "채용건강검진",
-   "category": "건강·의학",
+   "keyword": "나혼자레벨업",
+   "category": "교육·취업",
    "purpose": "info",
    "compound": false,
    "compoundKind": "",
-   "monthlySearches": 4970,
-   "docCount": 173218,
-   "ratio": 34.8527,
-   "grade": "A",
-   "title": "채용건강검진 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "사회복지사1급응시자격",
-   "category": "교육·취업",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·자격",
-   "monthlySearches": 4600,
-   "docCount": 161862,
-   "ratio": 35.1874,
-   "grade": "A",
-   "title": "사회복지사1급응시자격 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "이태원맛집",
-   "category": "맛집·카페",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·맛집",
-   "monthlySearches": 29830,
-   "docCount": 1065590,
-   "ratio": 35.7221,
-   "grade": "A",
-   "title": "이태원맛집 방법·주의사항, 한 번에 정리",
+   "monthlySearches": 3710,
+   "docCount": 125448,
+   "ratio": 33.8135,
+   "grade": "C",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "나혼자레벨업 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1672,188 +3819,14 @@
    "monthlySearches": 4640,
    "docCount": 179814,
    "ratio": 38.753,
-   "grade": "B",
+   "grade": "C",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "도미노피자 추천, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27",
    "derivedFrom": "도미노피자",
    "derivedSuffix": "추천"
-  },
-  {
-   "keyword": "발뒤꿈치통증",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·통증",
-   "monthlySearches": 14210,
-   "docCount": 573765,
-   "ratio": 40.3776,
-   "grade": "B",
-   "title": "발뒤꿈치통증 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "송년회선물",
-   "category": "쇼핑·할인",
-   "purpose": "homepan",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 4860,
-   "docCount": 196586,
-   "ratio": 40.4498,
-   "grade": "B",
-   "title": "송년회선물 왜 난리일까? 지금 알아야 할 3가지",
-   "checkedAt": "2026-12-27",
-   "newsRecent7d": true,
-   "newsCount7d": 1,
-   "newsLatestDate": "2026-12-27",
-   "newsSampleTitle": "박미희, 故김우중 회장 가사도우미에서 500억 매출 CEO…\"송년회 선물은...",
-   "newsTotal": 7882,
-   "trendDelta": -55.1,
-   "trendRecent": 4.8,
-   "trendPrev": 10.7
-  },
-  {
-   "keyword": "오메가3효능",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·효능",
-   "monthlySearches": 25820,
-   "docCount": 1048788,
-   "ratio": 40.6192,
-   "grade": "B",
-   "title": "오메가3효능 — 꼭 알아야 할 주의사항 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "아킬레스건통증",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·통증",
-   "monthlySearches": 4490,
-   "docCount": 182857,
-   "ratio": 40.7254,
-   "grade": "B",
-   "title": "아킬레스건통증 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "음식물분쇄기",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·음식",
-   "monthlySearches": 14390,
-   "docCount": 586892,
-   "ratio": 40.7847,
-   "grade": "B",
-   "title": "음식물분쇄기 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "파킨슨병원인",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·원인",
-   "monthlySearches": 4910,
-   "docCount": 203174,
-   "ratio": 41.3796,
-   "grade": "B",
-   "title": "파킨슨병원인 — 꼭 알아야 할 주의사항 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "테슬라모델Y가격",
-   "category": "자동차",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·가격",
-   "monthlySearches": 4790,
-   "docCount": 202202,
-   "ratio": 42.2134,
-   "grade": "B",
-   "title": "테슬라모델Y가격 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "콜레스테롤수치",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·수치",
-   "monthlySearches": 44560,
-   "docCount": 1918500,
-   "ratio": 43.0543,
-   "grade": "B",
-   "title": "콜레스테롤수치 — 꼭 알아야 할 주의사항 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "로또번호추천",
-   "category": "생활·정보",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·추천",
-   "monthlySearches": 4850,
-   "docCount": 212397,
-   "ratio": 43.7932,
-   "grade": "B",
-   "title": "로또번호추천, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "두통없애는법",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 4670,
-   "docCount": 205590,
-   "ratio": 44.0236,
-   "grade": "B",
-   "title": "두통없애는법 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "로또예상번호",
-   "category": "생활·정보",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·예상번호",
-   "monthlySearches": 4420,
-   "docCount": 194625,
-   "ratio": 44.0328,
-   "grade": "B",
-   "title": "로또예상번호 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "족저근막염치료방법",
-   "category": "건강·의학",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·방법",
-   "monthlySearches": 4570,
-   "docCount": 203811,
-   "ratio": 44.5976,
-   "grade": "B",
-   "title": "족저근막염치료방법 — 준비물부터 순서까지 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "집들이선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 46500,
-   "docCount": 2109684,
-   "ratio": 45.3695,
-   "grade": "B",
-   "title": "집들이선물 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
   },
   {
    "keyword": "60대여성선물",
@@ -1862,23 +3835,13 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 4480,
-   "docCount": 213993,
-   "ratio": 47.7663,
-   "grade": "B",
+   "docCount": 213994,
+   "ratio": 47.7665,
+   "grade": "C",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "60대여성선물 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "사회복지사2급자격증취득방법",
-   "category": "교육·취업",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·방법",
-   "monthlySearches": 7690,
-   "docCount": 375807,
-   "ratio": 48.8696,
-   "grade": "B",
-   "title": "사회복지사2급자격증취득방법 — 준비물부터 순서까지 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1888,44 +3851,13 @@
    "compound": true,
    "compoundKind": "접미어·수치",
    "monthlySearches": 4490,
-   "docCount": 234205,
-   "ratio": 52.1615,
-   "grade": "B",
+   "docCount": 234206,
+   "ratio": 52.1617,
+   "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "총콜레스테롤수치 — 꼭 알아야 할 주의사항 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "연말선물추천",
-   "category": "쇼핑·할인",
-   "purpose": "homepan",
-   "compound": true,
-   "compoundKind": "접미어·추천",
-   "monthlySearches": 25990,
-   "docCount": 1455143,
-   "ratio": 55.9886,
-   "grade": "B",
-   "title": "연말선물추천 왜 난리일까? 지금 알아야 할 3가지",
-   "checkedAt": "2026-12-27",
-   "newsRecent7d": false,
-   "newsCount7d": 0,
-   "newsLatestDate": "",
-   "newsSampleTitle": "",
-   "newsTotal": 21787,
-   "trendDelta": -9.3,
-   "trendRecent": 62.9,
-   "trendPrev": 69.3
-  },
-  {
-   "keyword": "인천가볼만한곳",
-   "category": "맛집·카페",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·가볼만한곳",
-   "monthlySearches": 41280,
-   "docCount": 2386850,
-   "ratio": 57.821,
-   "grade": "B",
-   "title": "인천가볼만한곳 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1935,49 +3867,61 @@
    "compound": true,
    "compoundKind": "접미어·자격",
    "monthlySearches": 20270,
-   "docCount": 1174830,
-   "ratio": 57.9591,
-   "grade": "B",
+   "docCount": 1174843,
+   "ratio": 57.9597,
+   "grade": "C",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "사회복지사자격증 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "레이가격",
+   "keyword": "엔진오일 교환 비용",
    "category": "자동차",
    "purpose": "shopping",
    "compound": true,
-   "compoundKind": "접미어·가격",
-   "monthlySearches": 27010,
-   "docCount": 1597005,
-   "ratio": 59.1264,
-   "grade": "B",
-   "title": "레이가격 추천 비교, 살까 말까 후기 정리",
+   "compoundKind": "어절",
+   "monthlySearches": 11710,
+   "docCount": 712983,
+   "ratio": 60.8867,
+   "grade": "C",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "엔진오일 교환 비용 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "일주일식단표",
-   "category": "맛집·카페",
-   "purpose": "info",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 4050,
-   "docCount": 259768,
-   "ratio": 64.1402,
-   "grade": "B",
-   "title": "일주일식단표 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "토익책추천",
+   "keyword": "한국사능력시험일정",
    "category": "교육·취업",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·일정",
+   "monthlySearches": 6910,
+   "docCount": 466019,
+   "ratio": 67.4412,
+   "grade": "C",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "한국사능력시험일정 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "복권구매시간",
+   "category": "생활·정보",
    "purpose": "shopping",
    "compound": true,
-   "compoundKind": "접미어·추천",
-   "monthlySearches": 3160,
-   "docCount": 205405,
-   "ratio": 65.0016,
-   "grade": "B",
-   "title": "토익책추천, 살까 말까 후기 정리",
+   "compoundKind": "접미어·시간",
+   "monthlySearches": 3020,
+   "docCount": 205987,
+   "ratio": 68.2076,
+   "grade": "C",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "복권구매시간 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -1987,10 +3931,61 @@
    "compound": true,
    "compoundKind": "접미어·교체",
    "monthlySearches": 4510,
-   "docCount": 308830,
-   "ratio": 68.4767,
-   "grade": "B",
+   "docCount": 308832,
+   "ratio": 68.4772,
+   "grade": "C",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
    "title": "브레이크오일교체비용 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "여권사진사이즈",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·사이즈",
+   "monthlySearches": 3130,
+   "docCount": 218130,
+   "ratio": 69.6901,
+   "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "여권사진사이즈 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "문화카드사용처",
+   "category": "생활·정보",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·사용처",
+   "monthlySearches": 3600,
+   "docCount": 256366,
+   "ratio": 71.2128,
+   "grade": "C",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "문화카드사용처 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "LDL낮추기",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": false,
+   "compoundKind": "",
+   "monthlySearches": 4560,
+   "docCount": 330209,
+   "ratio": 72.4143,
+   "grade": "C",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "LDL낮추기 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2000,96 +3995,45 @@
    "compound": true,
    "compoundKind": "접미어·가격",
    "monthlySearches": 13710,
-   "docCount": 1024594,
-   "ratio": 74.7333,
-   "grade": "B",
+   "docCount": 1024608,
+   "ratio": 74.7344,
+   "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "테슬라가격 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "증명사진사이즈",
-   "category": "생활·정보",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·사이즈",
-   "monthlySearches": 3690,
-   "docCount": 276261,
-   "ratio": 74.8675,
-   "grade": "B",
-   "title": "증명사진사이즈 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "연말선물",
-   "category": "쇼핑·할인",
-   "purpose": "homepan",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 29090,
-   "docCount": 2480231,
-   "ratio": 85.2606,
-   "grade": "B",
-   "title": "연말선물 왜 난리일까? 지금 알아야 할 3가지",
-   "checkedAt": "2026-12-27",
-   "newsRecent7d": true,
-   "newsCount7d": 2,
-   "newsLatestDate": "2026-12-27",
-   "newsSampleTitle": "[단독]이찬원, 트로트 가수 최초 '2027 KBS 카운트다운' MC 출격",
-   "newsTotal": 344384,
-   "trendDelta": -3.0,
-   "trendRecent": 69.5,
-   "trendPrev": 71.7
-  },
-  {
-   "keyword": "개업선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 13830,
-   "docCount": 1221390,
-   "ratio": 88.3145,
-   "grade": "B",
-   "title": "개업선물 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "전기차충전기",
-   "category": "자동차",
+   "keyword": "인천조개구이",
+   "category": "맛집·카페",
    "purpose": "info",
    "compound": false,
    "compoundKind": "",
-   "monthlySearches": 14310,
-   "docCount": 1291043,
-   "ratio": 90.2196,
-   "grade": "B",
-   "title": "전기차충전기 방법·주의사항, 한 번에 정리",
+   "monthlySearches": 3390,
+   "docCount": 279922,
+   "ratio": 82.5729,
+   "grade": "C",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "인천조개구이 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "결혼기념일선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 13530,
-   "docCount": 1289961,
-   "ratio": 95.3408,
-   "grade": "B",
-   "title": "결혼기념일선물 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "오른쪽어깨통증",
+   "keyword": "대상포진원인",
    "category": "건강·의학",
    "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·통증",
-   "monthlySearches": 4690,
-   "docCount": 447300,
-   "ratio": 95.3731,
-   "grade": "B",
-   "title": "오른쪽어깨통증 방법·주의사항, 한 번에 정리",
+   "compoundKind": "접미어·원인",
+   "monthlySearches": 3810,
+   "docCount": 362981,
+   "ratio": 95.2706,
+   "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "대상포진원인 — 꼭 알아야 할 주의사항 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2101,21 +4045,11 @@
    "monthlySearches": 4650,
    "docCount": 463169,
    "ratio": 99.6062,
-   "grade": "B",
+   "grade": "C",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
    "title": "류마티스증상 — 꼭 알아야 할 주의사항 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "자동차배터리교체비용",
-   "category": "자동차",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·교체",
-   "monthlySearches": 4790,
-   "docCount": 477759,
-   "ratio": 99.7409,
-   "grade": "B",
-   "title": "자동차배터리교체비용 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2125,36 +4059,13 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 11020,
-   "docCount": 1114982,
-   "ratio": 101.178,
-   "grade": "B",
-   "title": "인천공항맛집 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "자동차보험다이렉트비교",
-   "category": "자동차",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·비교",
-   "monthlySearches": 4820,
-   "docCount": 499104,
-   "ratio": 103.5485,
-   "grade": "B",
-   "title": "자동차보험다이렉트비교 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "임산부선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 10890,
-   "docCount": 1130577,
-   "ratio": 103.8179,
+   "docCount": 1114994,
+   "ratio": 101.1791,
    "grade": "C",
-   "title": "임산부선물 추천 비교, 살까 말까 후기 정리",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "인천공항맛집 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2164,44 +4075,13 @@
    "compound": true,
    "compoundKind": "접미어·치료",
    "monthlySearches": 4640,
-   "docCount": 482182,
-   "ratio": 103.9185,
+   "docCount": 482188,
+   "ratio": 103.9198,
    "grade": "C",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "뇌경색치료 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "연말정산환급금",
-   "category": "생활·정보",
-   "purpose": "homepan",
-   "compound": true,
-   "compoundKind": "접미어·환급금",
-   "monthlySearches": 3850,
-   "docCount": 406445,
-   "ratio": 105.5701,
-   "grade": "C",
-   "title": "연말정산환급금 왜 난리일까? 지금 알아야 할 3가지",
-   "checkedAt": "2026-12-27",
-   "newsRecent7d": true,
-   "newsCount7d": 3,
-   "newsLatestDate": "2026-12-26",
-   "newsSampleTitle": "기초생활수급자 연말정산 환급금, 받으면 생계급여 깎이나?",
-   "newsTotal": 8425,
-   "trendDelta": -11.1,
-   "trendRecent": 61.9,
-   "trendPrev": 69.6
-  },
-  {
-   "keyword": "부모님생신선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 4920,
-   "docCount": 537402,
-   "ratio": 109.228,
-   "grade": "C",
-   "title": "부모님생신선물 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2211,10 +4091,29 @@
    "compound": true,
    "compoundKind": "접미어·가격",
    "monthlySearches": 4750,
-   "docCount": 528422,
-   "ratio": 111.2467,
+   "docCount": 528430,
+   "ratio": 111.2484,
    "grade": "C",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
    "title": "테슬라전기차가격 추천 비교, 살까 말까 후기 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "초등학생선물",
+   "category": "쇼핑·할인",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·선물",
+   "monthlySearches": 10010,
+   "docCount": 1211715,
+   "ratio": 121.0504,
+   "grade": "C",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "초등학생선물 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2227,59 +4126,26 @@
    "docCount": 547445,
    "ratio": 123.5767,
    "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "티볼리가격 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "개인연금추천",
-   "category": "생활·정보",
+   "keyword": "자동차다이렉트보험비교",
+   "category": "자동차",
    "purpose": "shopping",
    "compound": true,
-   "compoundKind": "접미어·추천",
-   "monthlySearches": 3620,
-   "docCount": 519317,
-   "ratio": 143.4577,
+   "compoundKind": "접미어·비교",
+   "monthlySearches": 3220,
+   "docCount": 499105,
+   "ratio": 155.0016,
    "grade": "C",
-   "title": "개인연금추천, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "바디드라이기",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 4880,
-   "docCount": 710890,
-   "ratio": 145.6742,
-   "grade": "C",
-   "title": "바디드라이기 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "음식물쓰레기처리기",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·음식",
-   "monthlySearches": 4370,
-   "docCount": 668484,
-   "ratio": 152.9712,
-   "grade": "C",
-   "title": "음식물쓰레기처리기 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "가을여행지추천",
-   "category": "생활·정보",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·추천",
-   "monthlySearches": 13760,
-   "docCount": 2245645,
-   "ratio": 163.2009,
-   "grade": "C",
-   "title": "가을여행지추천, 살까 말까 후기 정리",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "자동차다이렉트보험비교 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2289,36 +4155,13 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 4270,
-   "docCount": 738961,
-   "ratio": 173.0588,
+   "docCount": 738974,
+   "ratio": 173.0618,
    "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "하늘도시맛집 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "사회복지사2급자격증",
-   "category": "교육·취업",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·자격",
-   "monthlySearches": 3120,
-   "docCount": 569923,
-   "ratio": 182.6676,
-   "grade": "C",
-   "title": "사회복지사2급자격증 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "타이어교체",
-   "category": "자동차",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·교체",
-   "monthlySearches": 12200,
-   "docCount": 2250744,
-   "ratio": 184.4872,
-   "grade": "C",
-   "title": "타이어교체 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2328,9 +4171,12 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 3820,
-   "docCount": 707464,
-   "ratio": 185.2,
+   "docCount": 707478,
+   "ratio": 185.2037,
    "grade": "C",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
    "title": "인천공항식당 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
@@ -2341,62 +4187,29 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 3160,
-   "docCount": 587046,
-   "ratio": 185.7741,
+   "docCount": 587052,
+   "ratio": 185.7759,
    "grade": "C",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
    "title": "사회복지사 자격증 취득 방법 — 준비물부터 순서까지 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "타이어교체비용",
-   "category": "자동차",
+   "keyword": "잡채만들기",
+   "category": "맛집·카페",
    "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·교체",
-   "monthlySearches": 4830,
-   "docCount": 902732,
-   "ratio": 186.901,
+   "compoundKind": "접미어·만들기",
+   "monthlySearches": 8840,
+   "docCount": 1706097,
+   "ratio": 192.9974,
    "grade": "C",
-   "title": "타이어교체비용 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "백화점상품권",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 4510,
-   "docCount": 1029812,
-   "ratio": 228.3397,
-   "grade": "C",
-   "title": "백화점상품권 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "평생교육사자격증",
-   "category": "교육·취업",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·자격",
-   "monthlySearches": 4280,
-   "docCount": 988821,
-   "ratio": 231.0329,
-   "grade": "C",
-   "title": "평생교육사자격증 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "3월모의고사",
-   "category": "교육·취업",
-   "purpose": "info",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 4670,
-   "docCount": 1115751,
-   "ratio": 238.9188,
-   "grade": "C",
-   "title": "3월모의고사 방법·주의사항, 한 번에 정리",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "잡채만들기 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2406,49 +4219,45 @@
    "compound": true,
    "compoundKind": "접미어·교체",
    "monthlySearches": 3770,
-   "docCount": 1064292,
-   "ratio": 282.3056,
+   "docCount": 1064327,
+   "ratio": 282.3149,
    "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "싱크대배수구교체 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "서울근교여행",
-   "category": "생활·정보",
-   "purpose": "info",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 4480,
-   "docCount": 1289667,
-   "ratio": 287.8721,
-   "grade": "C",
-   "title": "서울근교여행 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "엔진오일교체",
-   "category": "자동차",
-   "purpose": "info",
-   "compound": true,
-   "compoundKind": "접미어·교체",
-   "monthlySearches": 4850,
-   "docCount": 1532464,
-   "ratio": 315.972,
-   "grade": "C",
-   "title": "엔진오일교체 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "앱테크추천",
+   "keyword": "국가공인자격증",
    "category": "교육·취업",
-   "purpose": "shopping",
+   "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·추천",
-   "monthlySearches": 3280,
-   "docCount": 1109265,
-   "ratio": 338.1905,
+   "compoundKind": "접미어·자격",
+   "monthlySearches": 2960,
+   "docCount": 925308,
+   "ratio": 312.6041,
    "grade": "C",
-   "title": "앱테크추천, 살까 말까 후기 정리",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "국가공인자격증 방법·주의사항, 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "심혈관질환증상",
+   "category": "건강·의학",
+   "purpose": "info",
+   "compound": true,
+   "compoundKind": "접미어·증상",
+   "monthlySearches": 4170,
+   "docCount": 1431828,
+   "ratio": 343.364,
+   "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
+   "title": "심혈관질환증상 — 꼭 알아야 할 주의사항 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2458,23 +4267,13 @@
    "compound": true,
    "compoundKind": "접미어·양념",
    "monthlySearches": 4190,
-   "docCount": 1516250,
-   "ratio": 361.8735,
+   "docCount": 1516267,
+   "ratio": 361.8776,
    "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "배추김치양념 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "올리브오일추천",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·추천",
-   "monthlySearches": 4800,
-   "docCount": 1773393,
-   "ratio": 369.4569,
-   "grade": "C",
-   "title": "올리브오일추천, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2484,75 +4283,29 @@
    "compound": true,
    "compoundKind": "접미어·가격",
    "monthlySearches": 4560,
-   "docCount": 1689184,
-   "ratio": 370.4351,
+   "docCount": 1689187,
+   "ratio": 370.4357,
    "grade": "C",
+   "titleMatchCount": 3,
+   "titleMatchRate": 0.3,
+   "top10FreshCount": 10,
    "title": "엔진오일가격 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "임신선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 4670,
-   "docCount": 1810265,
-   "ratio": 387.637,
-   "grade": "C",
-   "title": "임신선물 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "인강추천",
-   "category": "교육·취업",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·추천",
-   "monthlySearches": 3240,
-   "docCount": 1304203,
-   "ratio": 402.5318,
-   "grade": "C",
-   "title": "인강추천, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "혈압에좋은음식",
-   "category": "건강·의학",
+   "keyword": "12월가볼만한곳",
+   "category": "생활·정보",
    "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·음식",
-   "monthlySearches": 4860,
-   "docCount": 2442369,
-   "ratio": 502.5451,
+   "compoundKind": "접미어·가볼만한곳",
+   "monthlySearches": 9600,
+   "docCount": 4077769,
+   "ratio": 424.7676,
    "grade": "C",
-   "title": "혈압에좋은음식 방법·주의사항, 한 번에 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "자동차보험료",
-   "category": "자동차",
-   "purpose": "shopping",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 4990,
-   "docCount": 2670404,
-   "ratio": 535.1511,
-   "grade": "C",
-   "title": "자동차보험료 추천 비교, 살까 말까 후기 정리",
-   "checkedAt": "2026-12-27"
-  },
-  {
-   "keyword": "여자친구선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
-   "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 4730,
-   "docCount": 2833672,
-   "ratio": 599.085,
-   "grade": "C",
-   "title": "여자친구선물 추천 비교, 살까 말까 후기 정리",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "12월가볼만한곳 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
@@ -2562,49 +4315,61 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 4420,
-   "docCount": 2772680,
-   "ratio": 627.3032,
+   "docCount": 2772697,
+   "ratio": 627.307,
    "grade": "C",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
    "title": "남자친구선물 추천 비교, 살까 말까 후기 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "한국사자격증",
-   "category": "교육·취업",
+   "keyword": "반찬레시피",
+   "category": "맛집·카페",
    "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·자격",
-   "monthlySearches": 3810,
-   "docCount": 2686136,
-   "ratio": 705.0226,
+   "compoundKind": "접미어·레시피",
+   "monthlySearches": 4140,
+   "docCount": 3091320,
+   "ratio": 746.6957,
    "grade": "C",
-   "title": "한국사자격증 방법·주의사항, 한 번에 정리",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "반찬레시피 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "만원선물",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
+   "keyword": "12월에가볼만한곳",
+   "category": "생활·정보",
+   "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·선물",
-   "monthlySearches": 4970,
-   "docCount": 4260318,
-   "ratio": 857.2068,
+   "compoundKind": "접미어·가볼만한곳",
+   "monthlySearches": 3020,
+   "docCount": 4077740,
+   "ratio": 1350.245,
    "grade": "C",
-   "title": "만원선물 추천 비교, 살까 말까 후기 정리",
+   "titleMatchCount": 0,
+   "titleMatchRate": 0.0,
+   "top10FreshCount": 10,
+   "title": "12월에가볼만한곳 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   },
   {
-   "keyword": "선물세트",
-   "category": "쇼핑·할인",
-   "purpose": "shopping",
+   "keyword": "요즘가볼만한곳",
+   "category": "생활·정보",
+   "purpose": "info",
    "compound": true,
-   "compoundKind": "접미어·선물세트",
-   "monthlySearches": 10270,
-   "docCount": 9117885,
-   "ratio": 887.8174,
+   "compoundKind": "접미어·가볼만한곳",
+   "monthlySearches": 3510,
+   "docCount": 9162509,
+   "ratio": 2610.4014,
    "grade": "C",
-   "title": "선물세트 추천 비교, 살까 말까 후기 정리",
+   "titleMatchCount": 1,
+   "titleMatchRate": 0.1,
+   "top10FreshCount": 10,
+   "title": "요즘가볼만한곳 방법·주의사항, 한 번에 정리",
    "checkedAt": "2026-12-27"
   }
  ]
