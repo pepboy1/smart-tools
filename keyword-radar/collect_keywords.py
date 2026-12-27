@@ -4,15 +4,21 @@
 
 흐름
   1) 네이버 검색광고 '키워드도구'(keywordstool)  → 월 검색량(PC + 모바일)과 연관 키워드
-  2) 네이버 검색 OpenAPI '블로그 검색'            → 발행 문서수(total)
+  2) 블로그 검색 API                              → 발행 문서수(total)
+     - 기본값: NAVER API HUB(네이버 클라우드 플랫폼) https://naverapihub.apigw.ntruss.com/search/v1/blog
+       (헤더 X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY)
+     - NAVER_SEARCH_API_MODE=developers: 기존 네이버 개발자센터 openapi.naver.com
+       (헤더 X-Naver-Client-Id / X-Naver-Client-Secret, 2027-06-30 지원 종료 예정)
   3) 경쟁률 = 발행 문서수 ÷ 월 검색량 → S+ / S / A / B / C 등급
   4) keyword-radar/keywords.json 으로 저장 (index.html이 자동으로 실측 데이터로 전환)
 
 필요한 환경변수(둘 다 무료)
   - 네이버 검색광고: NAVER_AD_API_KEY(엑세스라이선스) · NAVER_AD_SECRET_KEY(비밀키) · NAVER_AD_CUSTOMER_ID
     (짧은 이름 API_KEY · SECRET_KEY · CUSTOMER_ID 도 인식)
-  - 네이버 개발자센터: NAVER_CLIENT_ID · NAVER_CLIENT_SECRET
+  - NAVER API HUB(기본): NAVER_CLIENT_ID · NAVER_CLIENT_SECRET
+    — ncloud NAVER API HUB의 Client ID / Client Secret
     (짧은 이름 CLIENT_ID · CLIENT_SECRET 도 인식)
+  - 선택: NAVER_SEARCH_API_MODE = hub(기본값) | developers(기존 개발자센터 키 호환)
 
 키가 없으면 아무것도 하지 않고 정상 종료(exit 0)한다 — 자동 실행에서 실패 메일이 가지 않도록.
 표준 라이브러리만 사용한다.
@@ -43,7 +49,10 @@ DEFAULT_OUT = HERE / "keywords.json"
 
 AD_BASE = "https://api.searchad.naver.com"
 AD_PATH = "/keywordstool"
-BLOG_API = "https://openapi.naver.com/v1/search/blog.json"
+# NAVER API HUB(네이버 클라우드 플랫폼) — 2026-07-31 이후 신규 발급 키의 기본 경로
+BLOG_API_HUB = "https://naverapihub.apigw.ntruss.com/search/v1/blog"
+# 기존 네이버 개발자센터 — NAVER_SEARCH_API_MODE=developers 일 때만 사용
+BLOG_API_DEVELOPERS = "https://openapi.naver.com/v1/search/blog.json"
 KST = timezone(timedelta(hours=9))
 
 THRESHOLDS = [("S+", 0.02), ("S", 0.10), ("A", 0.25), ("B", 0.60)]
@@ -55,6 +64,14 @@ def env_first(*names: str) -> str:
         if v and v.strip():
             return v.strip()
     return ""
+
+
+def search_api_mode() -> str:
+    """NAVER_SEARCH_API_MODE: 'hub'(기본값, NAVER API HUB) | 'developers'(기존 개발자센터)."""
+    mode = env_first("NAVER_SEARCH_API_MODE").lower()
+    if mode in ("developers", "developer", "dev", "legacy", "openapi"):
+        return "developers"
+    return "hub"
 
 
 def grade_of(ratio: float) -> str:
@@ -121,16 +138,24 @@ def fetch_keywordstool(hints: list[str], ad_key: str, ad_secret: str, customer_i
     return data.get("keywordList") or []
 
 
-def fetch_blog_total(keyword: str, client_id: str, client_secret: str) -> int:
-    q = urllib.parse.urlencode({"query": keyword, "display": 1, "start": 1, "sort": "sim"})
-    req = urllib.request.Request(
-        f"{BLOG_API}?{q}",
-        headers={
+def fetch_blog_total(keyword: str, client_id: str, client_secret: str, mode: str = "hub") -> int:
+    if mode == "developers":
+        q = urllib.parse.urlencode({"query": keyword, "display": 1, "start": 1, "sort": "sim"})
+        url = f"{BLOG_API_DEVELOPERS}?{q}"
+        headers = {
             "X-Naver-Client-Id": client_id,
             "X-Naver-Client-Secret": client_secret,
-        },
-        method="GET",
-    )
+        }
+        label = "네이버 개발자센터 검색 OpenAPI"
+    else:
+        q = urllib.parse.urlencode({"query": keyword, "display": 1, "start": 1, "sort": "sim", "format": "json"})
+        url = f"{BLOG_API_HUB}?{q}"
+        headers = {
+            "X-NCP-APIGW-API-KEY-ID": client_id,
+            "X-NCP-APIGW-API-KEY": client_secret,
+        }
+        label = "NAVER API HUB 블로그 검색"
+    req = urllib.request.Request(url, headers=headers, method="GET")
     for attempt in range(2):
         try:
             data = http_json(req)
@@ -140,7 +165,7 @@ def fetch_blog_total(keyword: str, client_id: str, client_secret: str) -> int:
                 time.sleep(1.5)
                 continue
             body = e.read().decode("utf-8", "replace")[:500]
-            raise RuntimeError(f"네이버 검색 OpenAPI 오류 HTTP {e.code}: {body}") from e
+            raise RuntimeError(f"{label} 오류 HTTP {e.code}: {body}") from e
     return 0
 
 
@@ -172,6 +197,7 @@ def main(argv=None) -> int:
     customer_id = env_first("NAVER_AD_CUSTOMER_ID", "CUSTOMER_ID")
     client_id = env_first("NAVER_CLIENT_ID", "CLIENT_ID")
     client_secret = env_first("NAVER_CLIENT_SECRET", "CLIENT_SECRET")
+    api_mode = search_api_mode()
 
     missing = [name for name, val in [
         ("NAVER_AD_API_KEY", ad_key), ("NAVER_AD_SECRET_KEY", ad_secret),
@@ -182,6 +208,8 @@ def main(argv=None) -> int:
         print("[건너뜀] 무료 API 키가 아직 등록되지 않았습니다: " + ", ".join(missing))
         print("         keyword-radar/README_API_SETUP.md 를 참고해 GitHub Secrets에 넣어 주세요.")
         return 0
+
+    print("블로그 검색 API 모드: " + ("developers (네이버 개발자센터, openapi.naver.com)" if api_mode == "developers" else "hub (NAVER API HUB, naverapihub.apigw.ntruss.com)"))
 
     seeds_doc = json.loads(Path(args.seeds).read_text(encoding="utf-8"))
     min_volume = args.min_volume if args.min_volume is not None else int(seeds_doc.get("min_monthly_volume", 300))
@@ -224,7 +252,7 @@ def main(argv=None) -> int:
 
     print(f"검색광고 키워드도구: {ad_calls}회 호출 · 후보 {len(candidates)}개 (월 검색량 {min_volume:,} 이상, 상위 {max_keywords}개)")
 
-    # ---- 2) 네이버 검색 OpenAPI 블로그 total ----
+    # ---- 2) 블로그 검색 total (기본: NAVER API HUB) ----
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
     year = now.year
@@ -234,7 +262,7 @@ def main(argv=None) -> int:
     for n, monthly in candidates:
         kw = display_by_norm[n]
         try:
-            docs = fetch_blog_total(kw, client_id, client_secret)
+            docs = fetch_blog_total(kw, client_id, client_secret, api_mode)
             blog_calls += 1
         except Exception as e:  # 한 건 실패가 전체를 막지 않게
             errors += 1
@@ -266,7 +294,7 @@ def main(argv=None) -> int:
     out = {
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
         "source": "naver_api",
-        "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = 네이버 검색 OpenAPI 블로그 검색 total · 경쟁률 = 문서수 ÷ 월 검색량",
+        "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = " + ("네이버 개발자센터 검색 OpenAPI 블로그 검색" if api_mode == "developers" else "NAVER API HUB 블로그 검색") + " total · 경쟁률 = 문서수 ÷ 월 검색량",
         "thresholds": {"S+": 0.02, "S": 0.10, "A": 0.25, "B": 0.60},
         "seed_count": sum(len(c.get("seeds", [])) for c in seeds_doc.get("categories", [])),
         "min_monthly_volume": min_volume,

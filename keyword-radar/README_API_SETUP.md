@@ -14,8 +14,8 @@
 | `NAVER_AD_API_KEY` | 네이버 검색광고 — **엑세스라이선스** | `keywordstool` 월 검색량 조회 |
 | `NAVER_AD_SECRET_KEY` | 네이버 검색광고 — **비밀키** | 요청 서명(HMAC-SHA256) 생성 |
 | `NAVER_AD_CUSTOMER_ID` | 네이버 검색광고 — **CUSTOMER_ID**(광고주 번호) | `X-Customer` 헤더 |
-| `NAVER_CLIENT_ID` | 네이버 개발자센터 — 애플리케이션 **Client ID** | 블로그 검색 OpenAPI |
-| `NAVER_CLIENT_SECRET` | 네이버 개발자센터 — **Client Secret** | 블로그 검색 OpenAPI |
+| `NAVER_CLIENT_ID` | NAVER API HUB(네이버 클라우드 플랫폼) — **Client ID** | 블로그 검색(NAVER API HUB) |
+| `NAVER_CLIENT_SECRET` | NAVER API HUB(네이버 클라우드 플랫폼) — **Client Secret** | 블로그 검색(NAVER API HUB) |
 
 (짧은 이름 `API_KEY`, `SECRET_KEY`, `CUSTOMER_ID`, `CLIENT_ID`, `CLIENT_SECRET`으로 넣어도 스크립트·워크플로가 똑같이 인식합니다.)
 
@@ -34,13 +34,17 @@
 
 ---
 
-## 3. 네이버 개발자센터 키 2개 받기
+## 3. NAVER API HUB(ncloud) 키 2개 받기
 
-1. https://developers.naver.com 에 로그인합니다.
-2. **Application → 애플리케이션 등록**을 누릅니다.
-3. 애플리케이션 이름(예: `빈집 키워드 레이더`), 사용 API에서 **검색**을 선택합니다.
-4. 환경은 **WEB**으로 설정하고 웹 서비스 URL에 `https://pepboy1.github.io/smart-tools/`를 적습니다.
-5. 등록 후 **Client ID** → `NAVER_CLIENT_ID`, **Client Secret** → `NAVER_CLIENT_SECRET` 로 적어 둡니다.
+> 2026-07-31 이후 신규 발급되는 블로그 검색 키는 **네이버 클라우드 플랫폼(NAVER API HUB)** 에서 발급합니다. (기본값 `NAVER_SEARCH_API_MODE=hub`)
+
+1. https://www.ncloud.com 에 로그인 → **콘솔**에 접속합니다.
+2. **Menu → All Services → Application Services → NAVER API HUB** 로 들어갑니다.
+3. **Subscription → `[서비스 이용 신청]`** 을 누르고 약관에 동의합니다.
+4. **Application → `[Application 등록]`** → **NAVER 검색** → **블로그**를 선택 → 이름을 입력(영문·숫자·`-`, 20자 이내) → 완료합니다.
+5. **`[인증 정보]`** 에서 **Client ID** → `NAVER_CLIENT_ID`, **Client Secret** → `NAVER_CLIENT_SECRET` 로 적어 둡니다.
+
+> 기존 네이버 개발자센터 키(2026-07-31 이전 발급, 2027-06-30 지원 종료 예정)를 계속 쓸 때는 GitHub Secrets에 `NAVER_SEARCH_API_MODE=developers` 를 하나 더 추가하면 기존 `openapi.naver.com` 방식으로 그대로 동작합니다. 기본값은 `hub`라서 새 키만 있으면 이 값은 넣지 않아도 됩니다.
 
 ---
 
@@ -58,6 +62,7 @@
    | `NAVER_CLIENT_SECRET` | 3번에서 받은 Client Secret |
 
    *(짧은 이름 5개로 넣어도 됩니다: `API_KEY`, `SECRET_KEY`, `CUSTOMER_ID`, `CLIENT_ID`, `CLIENT_SECRET`.)*
+   *(기존 개발자센터 키를 계속 쓸 때만 선택으로 `NAVER_SEARCH_API_MODE` = `developers` 를 추가합니다. 기본값 `hub`는 NAVER API HUB를 씁니다.)*
 
 ---
 
@@ -109,6 +114,7 @@ export NAVER_AD_SECRET_KEY="..."
 export NAVER_AD_CUSTOMER_ID="..."
 export NAVER_CLIENT_ID="..."
 export NAVER_CLIENT_SECRET="..."
+# 기존 개발자센터 키를 쓸 때만: export NAVER_SEARCH_API_MODE="developers"
 
 python3 keyword-radar/collect_keywords.py --max-keywords 5 --out /tmp/keywords_test.json
 ```
@@ -120,9 +126,10 @@ python3 keyword-radar/collect_keywords.py --max-keywords 5 --out /tmp/keywords_t
 ## 9. 계산 방식과 주의할 점
 
 - **월 검색량** = 검색광고 키워드도구의 `monthlyPcQcCnt + monthlyMobileQcCnt`. 10 미만은 API가 `"< 10"` 문자열을 주므로 보수적으로 5로 계산합니다.
-- **발행 문서수** = 네이버 검색 OpenAPI 블로그 검색의 `total`.
+- **발행 문서수** = NAVER API HUB 블로그 검색의 `total`(기본값 · `NAVER_SEARCH_API_MODE=developers`이면 네이버 개발자센터 OpenAPI의 `total`).
 - **경쟁률** = 발행 문서수 ÷ 월 검색량. 낮을수록 빈집.
 - **등급**: `S+` 0.02 미만 · `S` 0.10 미만 · `A` 0.25 미만 · `B` 0.60 미만 · `C` 그 이상.
 - 검색광고 API는 공백을 지워 집계하므로 씨앗 키워드는 공백을 지워 보내고, 표시는 원래 띄어쓰기로 합니다. 연관 키워드는 API가 돌려준 형태(공백 없음) 그대로 표시됩니다.
 - 네이버 블로그 `total`은 띄어쓰기·시점·필터에 따라 달라질 수 있습니다. 빈집 판정 전에 사이트의 **네이버 검색 확인** 버튼으로 실제 문서를 한 번 확인하세요.
 - 수집 데이터는 참고용이며, 네이버 각 서비스 이용약관·API 호출 정책을 지켜 사용하세요. 과도한 호출이나 재판매는 하지 않습니다.
+- 블로그 검색은 NAVER API HUB의 **일일 호출 한도 25,000회** 안에서 동작합니다.
