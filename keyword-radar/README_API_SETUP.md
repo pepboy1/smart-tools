@@ -1,4 +1,4 @@
-# 빈집 키워드 레이더 — 네이버 무료 API 연결 가이드 (약 5분)
+# 키워드 심마니 — 네이버 무료 API 연결 가이드 (약 5분)
 
 `keyword-radar/index.html`은 **지금도 바로 동작**합니다. 다만 API를 연결하기 전까지는 목록에 **`예시 데이터 · API 연결 전`** 배지가 붙고, 가상의 예시 수치가 보입니다.
 아래 무료 키 5개를 GitHub Secrets에 한 번만 넣어 두면, GitHub Actions가 **실제 월 검색량·발행 문서수**로 `keyword-radar/keywords.json`을 갱신하고 사이트 배지가 **`실측 데이터 · 네이버 API`**로 바뀝니다.
@@ -75,13 +75,13 @@
 3. `keyword-radar/github-actions/keyword-radar-update.yml` 내용을 전부 복사해 붙여넣기
 4. **Commit changes** (Commit directly to the `main` branch)
 
-이러면 **Actions** 탭 왼쪽 목록에 **빈집 키워드 레이더 데이터 갱신**이 나타납니다.
+이러면 **Actions** 탭 왼쪽 목록에 **키워드 심마니 데이터 갱신**이 나타납니다.
 
 ---
 
 ## 6. 처음 한 번 수동 실행하기
 
-1. https://github.com/pepboy1/smart-tools → **Actions** 탭 → 왼쪽에서 **빈집 키워드 레이더 데이터 갱신** 선택.
+1. https://github.com/pepboy1/smart-tools → **Actions** 탭 → 왼쪽에서 **키워드 심마니 데이터 갱신** 선택.
 2. **Run workflow** → Branch `main` → 초록색 **Run workflow** 버튼.
 3. 1~2분 뒤 초록 체크가 뜨면 `keyword-radar/keywords.json`이 커밋되고, 사이트(https://pepboy1.github.io/smart-tools/keyword-radar/)가 새로고침하면 배지가 **`실측 데이터 · 네이버 API … 갱신`**으로 바뀝니다. (Pages 반영에 몇 분 더 걸릴 수 있어요.)
 
@@ -128,10 +128,10 @@ python3 keyword-radar/collect_keywords.py --max-keywords 5 --out /tmp/keywords_t
 - **월 검색량** = 검색광고 키워드도구의 `monthlyPcQcCnt + monthlyMobileQcCnt`. 10 미만은 API가 `"< 10"` 문자열을 주므로 보수적으로 5로 계산합니다.
 - **발행 문서수** = NAVER API HUB 블로그 검색의 `total`(기본값 · `NAVER_SEARCH_API_MODE=developers`이면 네이버 개발자센터 OpenAPI의 `total`).
 - **후보 선발**: 월 검색량 1,000~50,000회(중소형) 구간을 로그 4구간(1,000–2,659 / 2,659–7,071 / 7,071–18,803 / 18,803–50,000)으로 나눠 비중 30·30·25·15%만큼, 카테고리를 돌아가며 긴 롱테일부터 고릅니다. 같은 구간에서는 공백 제외 글자 수가 긴 키워드 → 검색량 작은 순입니다. 공백 제외 4자 이하의 넓은 1단어 키워드와 5만 초과 대형 키워드는 자리가 남을 때만 보충합니다. (`seed_keywords.json`의 `min_monthly_volume`·`max_keywords`·`volume_band`로 조정 가능)
-- **정렬**: 최종 목록은 경쟁률 오름차순(빈집이 위) — 동률이면 검색량 큰 순입니다.
-- **경쟁률** = 발행 문서수 ÷ 월 검색량. 낮을수록 빈집.
+- **정렬**: 최종 목록은 경쟁률 오름차순(꿀키워드가 위) — 동률이면 검색량 큰 순입니다.
+- **경쟁률** = 발행 문서수 ÷ 월 검색량. 낮을수록 꿀키워드(저경쟁).
 - **등급**: `S+` 0.02 미만 · `S` 0.10 미만 · `A` 0.25 미만 · `B` 0.60 미만 · `C` 그 이상.
 - 검색광고 API는 공백을 지워 집계하므로 씨앗 키워드는 공백을 지워 보내고, 표시는 원래 띄어쓰기로 합니다. 연관 키워드는 API가 돌려준 형태(공백 없음) 그대로 표시됩니다.
-- 네이버 블로그 `total`은 띄어쓰기·시점·필터에 따라 달라질 수 있습니다. 빈집 판정 전에 사이트의 **네이버 검색 확인** 버튼으로 실제 문서를 한 번 확인하세요.
+- 네이버 블로그 `total`은 띄어쓰기·시점·필터에 따라 달라질 수 있습니다. 꿀키워드 판정 전에 사이트의 **네이버 검색 확인** 버튼으로 실제 문서를 한 번 확인하세요.
 - 수집 데이터는 참고용이며, 네이버 각 서비스 이용약관·API 호출 정책을 지켜 사용하세요. 과도한 호출이나 재판매는 하지 않습니다.
 - 블로그 검색은 NAVER API HUB의 **일일 호출 한도 25,000회** 안에서 동작합니다.

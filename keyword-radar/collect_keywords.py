@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""빈집 키워드 레이더 — 네이버 무료 API 데이터 수집 스크립트.
+"""키워드 심마니 — 네이버 무료 API 데이터 수집 스크립트.
 
 흐름
   1) 네이버 검색광고 '키워드도구'(keywordstool)  → 월 검색량(PC + 모바일)과 연관 키워드
@@ -23,11 +23,11 @@
 키가 없으면 아무것도 하지 않고 정상 종료(exit 0)한다 — 자동 실행에서 실패 메일이 가지 않도록.
 표준 라이브러리만 사용한다.
 
-선발 방식(빈집 탐지)
+선발 방식(꿀키워드 탐지)
   - 검색량 상위만 자르지 않고, 중소형 검색량 구간(기본 1,000~50,000회)을 로그 4구간으로 나눠
     카테고리별 라운드로빈으로 균형 있게 선발한다(같은 구간이면 긴 롱테일 우선).
   - 공백 제외 4자 이하의 광범위한 1단어 키워드와 구간 밖 대형 키워드는 자리가 남을 때만 보충한다.
-  - 블로그 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산한 뒤 경쟁률 오름차순(빈집이 위로)으로 저장한다.
+  - 블로그 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산한 뒤 경쟁률 오름차순(꿀키워드가 위로)으로 저장한다.
 
 사용 예:
   python3 keyword-radar/collect_keywords.py
@@ -345,7 +345,7 @@ def select_balanced(cands: list[dict], max_keywords: int, min_volume: int,
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="빈집 키워드 레이더 데이터 수집(네이버 무료 API)")
+    ap = argparse.ArgumentParser(description="키워드 심마니 데이터 수집(네이버 무료 API)")
     ap.add_argument("--seeds", default=str(DEFAULT_SEEDS))
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--max-keywords", type=int, default=None, help="블로그 문서수를 조회할 최대 키워드 수")
@@ -486,7 +486,7 @@ def main(argv=None) -> int:
         print("수집된 키워드가 없어 keywords.json을 바꾸지 않습니다.", file=sys.stderr)
         return 1
 
-    # 빈집(경쟁률 낮은) 순으로 정렬 — 동률이면 월 검색량 큰 순
+    # 꿀키워드(경쟁률 낮은) 순으로 정렬 — 동률이면 월 검색량 큰 순
     items.sort(key=lambda it: (it["ratio"], -it["monthlySearches"], it["docCount"], it["keyword"]))
 
     by_grade = {g: 0 for g in ["S+", "S", "A", "B", "C"]}
