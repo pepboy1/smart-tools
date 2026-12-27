@@ -24,10 +24,13 @@
 표준 라이브러리만 사용한다.
 
 선발 방식(꿀키워드 탐지)
-  - 검색량 상위만 자르지 않고, 중소형 검색량 구간(기본 1,000~50,000회)을 로그 4구간으로 나눠
-    카테고리별 라운드로빈으로 균형 있게 선발한다(같은 구간이면 긴 롱테일 우선).
-  - 공백 제외 4자 이하의 광범위한 1단어 키워드와 구간 밖 대형 키워드는 자리가 남을 때만 보충한다.
+  - 검색량 상위만 자르지 않고, 월 검색량 구간(기본 1,000~10,000,000회)을 로그 5구간으로 나눠
+    카테고리별 라운드로빈으로 균형 있게 선발한다.
+    · 하위 2구간(약 4만 회 미만): 긴 롱테일 우선(공백 제외 4자 이하의 넓은 1단어는 뒤로 미룸).
+    · 상위 3구간(약 4만 회 이상): 검색량 큰 순(브랜드·포털·모델명 — 실측상 경쟁률이 낮은 쪽).
+  - 구간 밖 키워드는 자리가 남을 때만 보충한다.
   - 블로그 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산한 뒤 경쟁률 오름차순(꿀키워드가 위로)으로 저장한다.
+  - 키워드마다 목적을 자동 태깅한다: homepan(홈판·핫이슈) / shopping(쇼핑커넥트) / info(정보·검색).
 
 사용 예:
   python3 keyword-radar/collect_keywords.py
@@ -61,13 +64,48 @@ BLOG_API_HUB = "https://naverapihub.apigw.ntruss.com/search/v1/blog"
 BLOG_API_DEVELOPERS = "https://openapi.naver.com/v1/search/blog.json"
 KST = timezone(timedelta(hours=9))
 
-THRESHOLDS = [("S+", 0.02), ("S", 0.10), ("A", 0.25), ("B", 0.60)]
+# 경쟁률(문서수 ÷ 월 검색량) 등급 — 실제 네이버 데이터 분포에 맞춰 보정(2026-12-27)
+THRESHOLDS = [("S+", 0.05), ("S", 0.15), ("A", 0.40), ("B", 1.00)]
 
-# 후보 선발 기본값 — 대형 1단어 키워드 편중을 막고 중소형 롱테일을 고르게 훑는다.
+# 후보 선발 기본값 — 검색량을 로그 5구간으로 나눠 카테고리별로 균형 있게 훑는다.
 DEFAULT_MAX_KEYWORDS = 140
-DEFAULT_BAND = (1000, 50000)                  # 중소형 월 검색량 구간(하한, 상한)
-DEFAULT_TIER_SHARES = (0.30, 0.30, 0.25, 0.15)  # 구간(로그 4등분)별 선발 비중
-MIN_SPECIFIC_CHARS = 5                        # 공백 제외 글자 수가 이보다 짧으면 광범위 키워드로 뒤로 미룸
+DEFAULT_BAND = (1000, 10000000)                    # 월 검색량 구간(하한, 상한)
+DEFAULT_TIER_SHARES = (0.15, 0.15, 0.25, 0.25, 0.20)  # 구간(로그 5등분)별 선발 비중
+VOLUME_FIRST_TIERS = 3                           # 상위 3구간(약 4만 회 이상)은 검색량 큰 순
+MIN_SPECIFIC_CHARS = 5                           # 하위 구간에서 공백 제외 4자 이하의 넓은 1단어는 뒤로 미룸
+
+# 목적 분류(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색) — 카테고리 + 키워드 패턴 기반 자동 태깅
+PURPOSE_KEYS = ("homepan", "shopping", "info")
+HOMEPAN_PATTERNS = (
+    "크리스마스", "연말", "연초", "새해", "설날", "설연휴", "추석", "명절", "연휴", "휴가", "방학", "개학",
+    "수능", "개봉", "출시", "신작", "컴백", "시즌", "티저", "예고편", "예매", "축제", "페스티벌", "콘서트",
+    "전시", "공연", "드라마", "영화", "예능", "아이돌", "배우", "가수", "월드컵", "올림픽", "환율", "금리",
+    "날씨", "한파", "폭염", "태풍", "장마", "미세먼지", "선거", "논란", "화제", "트렌드", "인기", "유행",
+    "블랙프라이데이", "송년", "신년", "카운트다운", "해맞이", "해돋이", "벚꽃", "단풍", "연말정산", "정미년", "병오년",
+)
+SHOPPING_PATTERNS = (
+    "추천", "가격", "비교", "후기", "리뷰", "할인", "세일", "쿠폰", "단가", "최저가", "가성비", "구매", "판매",
+    "배송", "반품", "교환", "견적", "보험료", "다이렉트", "요금제", "신차", "중고", "시세", "렌탈", "구독", "특가",
+    "공동구매", "체험단", "선물세트", "세트", "선물", "싸게", "가격대", "출고", "할부", "리스",
+)
+CAR_SHOPPING_PATTERNS = (
+    "보험", "다이렉트", "견적", "신차", "중고", "시세", "할부", "리스", "렌트", "출고",
+    "EV", "아이오닉", "폴스타", "테슬라", "BYD", "GV", "쏘렌토", "싼타페", "스포티지", "투싼",
+    "셀토스", "그랜저", "카니발", "팰리세이드", "아르카나", "콜레오스",
+)
+
+
+def purpose_of(keyword: str, category: str) -> str:
+    """목적 자동 분류: homepan(홈판·핫이슈) / shopping(쇼핑커넥트) / info(정보·검색)."""
+    kc = "".join(str(keyword or "").split())
+    ku = kc.upper()
+    if any(p in kc for p in HOMEPAN_PATTERNS):
+        return "homepan"
+    if category == "쇼핑·할인" or any(p in kc for p in SHOPPING_PATTERNS):
+        return "shopping"
+    if category == "자동차" and any(p in ku for p in CAR_SHOPPING_PATTERNS):
+        return "shopping"
+    return "info"
 
 
 def env_first(*names: str) -> str:
@@ -208,7 +246,7 @@ def char_len(kw: str) -> int:
 
 
 def build_volume_tiers(band_lo: int, band_hi: int, n: int = 4) -> list[tuple[int, int]]:
-    """band_lo~band_hi를 로그 스케일로 n개 구간으로 나눈다(기본 1,000→2,659 / 7,071 / 18,803 / 50,000)."""
+    """band_lo~band_hi를 로그 스케일로 n개 구간으로 나눈다(기본 5구간 1,000→6,310 / 39,811 / 251,189 / 1,584,893 / 10,000,000)."""
     if band_hi <= band_lo:
         return [(band_lo, band_lo + 1)]
     step = (band_hi / band_lo) ** (1.0 / n)
@@ -221,16 +259,19 @@ def build_volume_tiers(band_lo: int, band_hi: int, n: int = 4) -> list[tuple[int
 def select_balanced(cands: list[dict], max_keywords: int, min_volume: int,
                     category_order: list[str], band: tuple[int, int] = DEFAULT_BAND,
                     shares: tuple[float, ...] = DEFAULT_TIER_SHARES) -> tuple[list[dict], dict]:
-    """중소형 검색량 구간의 롱테일 후보를 검색량 구간·카테고리별로 균형 있게 선발한다.
+    """검색량 구간·카테고리별로 균형 있게 후보를 선발한다.
 
     cands: [{"n": 정규화 키워드, "kw": 표시 키워드, "volume": 월 검색량, "category": 카테고리}, ...]
-    1) 구간별 비중(shares)만큼, 구간 안에서 카테고리를 한 개씩 돌아가며(라운드로빈) 긴 롱테일 우선으로 선발
-    2) 자리가 남으면 다른 구간의 남은 롱테일로 보충
-    3) 그래도 남으면 구간 안의 짧은(광범위) 키워드 → 저검색량 구간 → 고검색량 구간 순으로 보충
+    1) 구간별 비중(shares)만큼, 구간 안에서 카테고리를 한 개씩 돌아가며(라운드로빈) 선발
+       · 하위 구간: 긴 롱테일(공백 제외 글자 수 큰 것) 우선 · 같은 길이면 검색량 작은 순
+       · 상위 구간(VOLUME_FIRST_TIERS): 검색량 큰 순(브랜드·포털·모델명 — 실측상 경쟁률이 낮은 쪽)
+    2) 자리가 남으면 다른 구간의 남은 후보로 보충
+    3) 그래도 남으면 하위 구간의 짧은(광범위) 키워드 → 저검색량 구간 → 상한 초과 구간 순으로 보충
     """
     band_lo = max(int(min_volume), int(band[0]))
     band_hi = max(int(band[1]), band_lo + 1)
     tiers = build_volume_tiers(band_lo, band_hi, len(shares))
+    volume_first_from = max(0, len(tiers) - VOLUME_FIRST_TIERS)
 
     cats = list(category_order)
     for c in cands:
@@ -247,22 +288,25 @@ def select_balanced(cands: list[dict], max_keywords: int, min_volume: int,
         if v < min_volume:
             continue
         if band_lo <= v < band_hi:
-            if char_len(c["kw"]) >= MIN_SPECIFIC_CHARS:
-                ti = next(i for i, (lo, hi) in enumerate(tiers) if lo <= v < hi)
+            ti = next(i for i, (lo, hi) in enumerate(tiers) if lo <= v < hi)
+            if ti >= volume_first_from or char_len(c["kw"]) >= MIN_SPECIFIC_CHARS:
                 tier_queues[ti].setdefault(c["category"], []).append(c)
             else:
                 in_band_short.append(c)   # 홍대·한우·김치 같은 넓은 1단어는 뒤로 미룸
         elif v < band_lo:
             below_band.append(c)
         else:
-            above_band.append(c)          # 5만 초과 대형 키워드
+            above_band.append(c)          # 상한(기본 1,000만) 초과 키워드
 
     def longtail_key(c: dict):
         return (-char_len(c["kw"]), int(c["volume"]), c["kw"])
 
-    for qd in tier_queues:
+    for ti, qd in enumerate(tier_queues):
         for q in qd.values():
-            q.sort(key=longtail_key)
+            if ti >= volume_first_from:
+                q.sort(key=lambda c: (-int(c["volume"]), -char_len(c["kw"]), c["kw"]))
+            else:
+                q.sort(key=longtail_key)
     in_band_short.sort(key=lambda c: (char_len(c["kw"]), int(c["volume"]), c["kw"]))
     below_band.sort(key=lambda c: (-char_len(c["kw"]), -int(c["volume"]), c["kw"]))
     above_band.sort(key=longtail_key)
@@ -330,12 +374,12 @@ def select_balanced(cands: list[dict], max_keywords: int, min_volume: int,
             picked.add(c["n"])
             selected.append(c)
 
-    in_band_selected = sum(1 for c in selected
-                           if band_lo <= int(c["volume"]) < band_hi and char_len(c["kw"]) >= MIN_SPECIFIC_CHARS)
+    in_band_selected = sum(1 for c in selected if band_lo <= int(c["volume"]) < band_hi)
     summary = {
-        "strategy": "longtail_balanced",
+        "strategy": "volume_tier_balanced",
         "band": [band_lo, band_hi],
         "tier_edges": [t[0] for t in tiers] + [tiers[-1][1]],
+        "tier_order": ["volume_desc" if i >= volume_first_from else "longtail_first" for i in range(len(tiers))],
         "candidate_pool": len(cands),
         "in_band_selected": in_band_selected,
         "fallback_selected": len(selected) - in_band_selected,
@@ -448,7 +492,7 @@ def main(argv=None) -> int:
     print(f"검색광고 키워드도구: {ad_calls}회 호출 · 전체 후보 {len(pool)}개(월 검색량 {min_volume:,} 이상)"
           + (f" · 실패 {ad_errors}묶음" if ad_errors else ""))
     print(f"균형 선발 {len(candidates)}개 — 검색량 구간 {sel_summary['band'][0]:,}~{sel_summary['band'][1]:,} "
-          f"롱테일 {sel_summary['in_band_selected']}개(구간별 {sel_summary['by_tier']}), 구간 밖 보충 {sel_summary['fallback_selected']}개")
+          f"구간별 {sel_summary['by_tier']} · 구간 밖 보충 {sel_summary['fallback_selected']}개")
 
     # ---- 2) 블로그 검색 total (기본: NAVER API HUB) ----
     now = datetime.now(KST)
@@ -468,9 +512,11 @@ def main(argv=None) -> int:
             print(f"  ! '{kw}' 문서수 조회 실패: {e}", file=sys.stderr)
             continue
         ratio = docs / monthly
+        purpose = purpose_of(kw, cand["category"])
         items.append({
             "keyword": kw,
             "category": cand["category"],
+            "purpose": purpose,
             "monthlySearches": monthly,
             "docCount": docs,
             "ratio": round(ratio, 4),
@@ -490,25 +536,27 @@ def main(argv=None) -> int:
     items.sort(key=lambda it: (it["ratio"], -it["monthlySearches"], it["docCount"], it["keyword"]))
 
     by_grade = {g: 0 for g in ["S+", "S", "A", "B", "C"]}
+    by_purpose = {p: 0 for p in PURPOSE_KEYS}
     for it in items:
         by_grade[it["grade"]] += 1
+        by_purpose[it["purpose"]] += 1
 
     out = {
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
         "source": "naver_api",
-        "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = " + ("네이버 개발자센터 검색 OpenAPI 블로그 검색" if api_mode == "developers" else "NAVER API HUB 블로그 검색") + " total · 경쟁률 = 문서수 ÷ 월 검색량",
-        "thresholds": {"S+": 0.02, "S": 0.10, "A": 0.25, "B": 0.60},
+        "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = " + ("네이버 개발자센터 검색 OpenAPI 블로그 검색" if api_mode == "developers" else "NAVER API HUB 블로그 검색") + " total · 경쟁률 = 문서수 ÷ 월 검색량 · 목적 = 카테고리+키워드 패턴 자동 분류(homepan 홈판·핫이슈 / shopping 쇼핑커넥트 / info 정보·검색)",
+        "thresholds": {g: t for g, t in THRESHOLDS},
         "seed_count": sum(len(c.get("seeds", [])) for c in seeds_doc.get("categories", [])),
         "min_monthly_volume": min_volume,
         "max_keywords": max_keywords,
         "selection": sel_summary,
-        "counts": {"total": len(items), "by_grade": by_grade},
+        "counts": {"total": len(items), "by_grade": by_grade, "by_purpose": by_purpose},
         "items": items,
     }
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"저장 완료: {out_path} · {len(items)}개 · 등급 {by_grade}" + (f" · 실패 {errors}건" if errors else ""))
+    print(f"저장 완료: {out_path} · {len(items)}개 · 등급 {by_grade} · 목적 {by_purpose}" + (f" · 실패 {errors}건" if errors else ""))
     return 0
 
 
