@@ -31,8 +31,9 @@
   - 복합검색어를 우선 선발한다: 2어절 이상(공백 포함) · 기능성 접미어(방법·후기·비교·추천·가격·단점·
     주의사항·효능·부작용·정상수치…) 포함 · 7자 이상의 구체 롱테일.
     구간별 목표의 약 85%(compound_share)는 복합검색어로 채우고, 나머지는 단일어로 채운다.
-  - 검색량 구간 비중: 소형 300~5,000(55%) · 중형 5,000~30,000(35%) · 상한 30,000~50,000(10%).
+  - 검색량 구간 비중: 소형 300~5,000(50%) · 중형 5,000~15,000(30%) · 중대형 15,000~30,000(15%) · 상한 30,000~50,000(5%).
     구간 안에서는 카테고리를 한 개씩 돌아가며(라운드로빈) 선발한다.
+  - 복합어가 모자라 채우는 단일어는 3자 이상 구체어만 — 2자 이하 넓은 단어(복지·과일·외과 등) 제외.
   - 중형·대형 머리 키워드(예: 콜레스테롤·무신사)에 '후기·비교·방법·가격·추천'을 붙인 조합을 검색광고
     API로 실측 조회해 후보에 더하고, 실측 결과는 keywords.json의 expansions에 담아 카드의
     '복합 키워드 확장 칩'에 보여 준다.
@@ -83,11 +84,13 @@ DEFAULT_MAX_KEYWORDS = 140
 DEFAULT_MIN_VOLUME = 300
 DEFAULT_MAX_VOLUME = 50000
 DEFAULT_BANDS = [
-    {"name": "소형", "min": 300, "max": 5000, "share": 0.55},
-    {"name": "중형", "min": 5000, "max": 30000, "share": 0.35},
-    {"name": "상한", "min": 30000, "max": 50000, "share": 0.10},
+    {"name": "소형", "min": 300, "max": 5000, "share": 0.50},
+    {"name": "중형", "min": 5000, "max": 15000, "share": 0.30},
+    {"name": "중대형", "min": 15000, "max": 30000, "share": 0.15},
+    {"name": "상한", "min": 30000, "max": 50000, "share": 0.05},
 ]
 DEFAULT_COMPOUND_SHARE = 0.85          # 구간 목표 중 복합검색어 몫(나머지는 단일어로 채움)
+MIN_PLAIN_CHARS = 3                     # 단일어 보충은 3자 이상만('복지·과잉·외과' 같은 2자 넓은 단어 제외)
 DEFAULT_EXPANSION_SUFFIXES = ["후기", "비교", "방법", "가격", "추천"]
 DEFAULT_EXPANSION_BASES = 20
 
@@ -106,7 +109,7 @@ COMPOUND_SUFFIXES = (
     "이유", "총정리", "절차", "신청서", "양식", "차단", "제거", "청소", "관리", "섭취",
     "먹는법", "고르는법", "낮추는법", "높이는법", "갈만한곳", "가볼만한곳", "당첨번호",
     "당첨확인", "예상번호", "실수령액", "판매사이트", "학점은행제", "환급금", "지원금",
-    "사이즈", "택배", "양념", "음식",
+    "사이즈", "택배", "양념", "음식", "처리기",
 )
 
 # 목적 분류(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색) — 카테고리 + 키워드 패턴 기반 자동 태깅
@@ -238,6 +241,8 @@ def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
             return f"{kw} 지금 알아야 할 3가지"
         return f"{kw} 왜 난리일까? 지금 알아야 할 3가지"
     if purpose == "shopping":
+        if "추천" in nk:   # 이미 '추천'이 붙은 복합어는 같은 말이 겹치지 않게
+            return f"{kw}, 살까 말까 후기 정리"
         return f"{kw} 추천 비교, 살까 말까 후기 정리"
     if any(h in nk for h in TITLE_METHOD_HINTS):
         return f"{kw} — 준비물부터 순서까지 한 번에 정리"
@@ -422,8 +427,8 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
 
     cands: [{"n": 정규화 키워드, "kw": 표시 키워드, "volume": 월 검색량, "category": 카테고리}, ...]
     1) 월 검색량 min_volume~max_volume(기본 300~50,000회)만 사용 — 초대형 단일 브랜드·포털어 제외
-    2) 구간(기본 소형 300~5,000 / 중형 5,000~30,000 / 상한 30,000~50,000) 비중만큼 채운다
-       · 구간 목표의 compound_share(기본 85%)는 복합검색어로, 나머지는 단일어로 채움(모자라면 서로 보충)
+    2) 구간(기본 소형 300~5,000 / 중형 5,000~15,000 / 중대형 15,000~30,000 / 상한 30,000~50,000) 비중만큼 채운다
+       · 구간 목표의 compound_share(기본 85%)는 복합검색어로, 나머지는 3자 이상 단일어로 채움(모자라면 서로 보충)
        · 구간 안에서 카테고리를 한 개씩 돌아가며(라운드로빈) 선발
        · 복합검색어 정렬: 강한 복합어(어절·접미어) → 구체 롱테일 → 검색량 큰 순
     3) 자리가 남으면 남은 구간 후보 → 상한 초과 후보(복합어 우선·상한에 가까운 순)로 보충
@@ -445,19 +450,26 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
     band_comp: list[dict[str, list[dict]]] = [dict() for _ in bands]
     band_plain: list[dict[str, list[dict]]] = [dict() for _ in bands]
     rest_in: list[dict] = []
+    plain_too_short = 0
     for c in in_range:
         v = int(c["volume"])
         bi = next((i for i, b in enumerate(bands) if int(b["min"]) <= v < int(b["max"])), None)
         if bi is None:
             rest_in.append(c)
             continue
-        (band_comp[bi] if c["compound"] else band_plain[bi]).setdefault(c["category"], []).append(c)
+        if c["compound"]:
+            band_comp[bi].setdefault(c["category"], []).append(c)
+        elif char_len(c["kw"]) >= MIN_PLAIN_CHARS:
+            band_plain[bi].setdefault(c["category"], []).append(c)
+        else:
+            plain_too_short += 1   # 2자 이하 넓은 단일어(복지·과일·외과·부기 등)는 넣지 않음
 
     def comp_key(c: dict):
         return (-int(c["compoundScore"]), -int(c["volume"]), c["kw"])
 
     def plain_key(c: dict):
-        return (-int(c["volume"]), c["kw"])
+        # 단일어 보충: 긴(구체적인) 단어 우선 → 검색량 큰 순
+        return (-char_len(c["kw"]), -int(c["volume"]), c["kw"])
 
     for bi in range(len(bands)):
         for q in band_comp[bi].values():
@@ -465,7 +477,7 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
         for q in band_plain[bi].values():
             q.sort(key=plain_key)
     rest_in_comp = sorted([c for c in rest_in if c["compound"]], key=comp_key)
-    rest_in_plain = sorted([c for c in rest_in if not c["compound"]], key=plain_key)
+    rest_in_plain = sorted([c for c in rest_in if not c["compound"] and char_len(c["kw"]) >= MIN_PLAIN_CHARS], key=plain_key)
     over_comp = sorted([c for c in over_cap if c["compound"]], key=lambda c: (-int(c["compoundScore"]), int(c["volume"]), c["kw"]))
     over_plain = sorted([c for c in over_cap if not c["compound"]], key=lambda c: (int(c["volume"]), c["kw"]))
 
@@ -570,7 +582,8 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
         "pool_total": len(cands),
         "pool_in_band": len(in_range),
         "pool_compound": sum(1 for c in in_range if c["compound"]),
-        "pool_plain": sum(1 for c in in_range if not c["compound"]),
+        "pool_plain": sum(1 for c in in_range if not c["compound"] and char_len(c["kw"]) >= MIN_PLAIN_CHARS),
+        "pool_plain_too_short": plain_too_short,
         "pool_over_cap": len(over_cap),
         "compound_selected": sum(1 for c in selected if c["compound"]),
         "derived_selected": sum(1 for c in selected if c.get("derived_from")),

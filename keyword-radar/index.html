@@ -812,7 +812,7 @@
     '이유', '총정리', '절차', '신청서', '양식', '차단', '제거', '청소', '관리', '섭취',
     '먹는법', '고르는법', '낮추는법', '높이는법', '갈만한곳', '가볼만한곳', '당첨번호',
     '당첨확인', '예상번호', '실수령액', '판매사이트', '학점은행제', '환급금', '지원금',
-    '사이즈', '택배', '양념', '음식'];
+    '사이즈', '택배', '양념', '처리기', '음식'];
   function normKey(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toUpperCase(); }
   function compoundInfo(keyword) {
     var kw = String(keyword == null ? '' : keyword).trim();
@@ -1312,7 +1312,7 @@
       if (nk.indexOf('총정리') !== -1) return k + ' 지금 알아야 할 3가지';
       return k + ' 왜 난리일까? 지금 알아야 할 3가지';
     }
-    if (purpose === 'shopping') return k + ' 추천 비교, 살까 말까 후기 정리';
+    if (purpose === 'shopping') return (nk.indexOf('추천') !== -1) ? (k + ', 살까 말까 후기 정리') : (k + ' 추천 비교, 살까 말까 후기 정리');
     if (hasAny(nk, TITLE_METHOD_HINTS)) return k + ' — 준비물부터 순서까지 한 번에 정리';
     if (hasAny(nk, TITLE_CARE_HINTS)) return k + ' — 꼭 알아야 할 주의사항 한 번에 정리';
     return k + ' 방법·주의사항, 한 번에 정리';

@@ -3,9 +3,10 @@
   "min_monthly_volume": 300,
   "max_monthly_volume": 50000,
   "volume_bands": [
-    { "name": "소형", "min": 300, "max": 5000, "share": 0.55 },
-    { "name": "중형", "min": 5000, "max": 30000, "share": 0.35 },
-    { "name": "상한", "min": 30000, "max": 50000, "share": 0.10 }
+    { "name": "소형", "min": 300, "max": 5000, "share": 0.50 },
+    { "name": "중형", "min": 5000, "max": 15000, "share": 0.30 },
+    { "name": "중대형", "min": 15000, "max": 30000, "share": 0.15 },
+    { "name": "상한", "min": 30000, "max": 50000, "share": 0.05 }
   ],
   "max_keywords": 140,
   "compound_share": 0.85,
