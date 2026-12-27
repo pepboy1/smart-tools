@@ -15,7 +15,7 @@ name: 빈집 키워드 레이더 데이터 갱신
 # 기존 네이버 개발자센터 키를 계속 쓸 때만 secrets에 NAVER_SEARCH_API_MODE=developers 를 추가한다.
 on:
   workflow_dispatch:
-   schedule:
+  schedule:
      - cron: "0 0 * * *"   # 09:00 KST (UTC 00:00)
 
 permissions:
