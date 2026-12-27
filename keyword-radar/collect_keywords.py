@@ -984,7 +984,7 @@ def main(argv=None) -> int:
 
     # ---- 2b) 뉴스·검색어트렌드 시그널 (선별 호출 · 실패해도 수집은 계속) ----
     trend_end = (now - timedelta(days=1)).date()
-    trend_start = (trend_end - timedelta(days=29)).date()
+    trend_start = trend_end - timedelta(days=29)
     signals = {
         "news": {"enabled": True, "checked": 0, "recent7d": 0, "errors": 0, "window_days": NEWS_WINDOW_DAYS,
                  "api": NEWS_API_HUB},
