@@ -23,6 +23,12 @@
 키가 없으면 아무것도 하지 않고 정상 종료(exit 0)한다 — 자동 실행에서 실패 메일이 가지 않도록.
 표준 라이브러리만 사용한다.
 
+선발 방식(빈집 탐지)
+  - 검색량 상위만 자르지 않고, 중소형 검색량 구간(기본 1,000~50,000회)을 로그 4구간으로 나눠
+    카테고리별 라운드로빈으로 균형 있게 선발한다(같은 구간이면 긴 롱테일 우선).
+  - 공백 제외 4자 이하의 광범위한 1단어 키워드와 구간 밖 대형 키워드는 자리가 남을 때만 보충한다.
+  - 블로그 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산한 뒤 경쟁률 오름차순(빈집이 위로)으로 저장한다.
+
 사용 예:
   python3 keyword-radar/collect_keywords.py
   python3 keyword-radar/collect_keywords.py --max-keywords 40 --min-volume 500
@@ -56,6 +62,12 @@ BLOG_API_DEVELOPERS = "https://openapi.naver.com/v1/search/blog.json"
 KST = timezone(timedelta(hours=9))
 
 THRESHOLDS = [("S+", 0.02), ("S", 0.10), ("A", 0.25), ("B", 0.60)]
+
+# 후보 선발 기본값 — 대형 1단어 키워드 편중을 막고 중소형 롱테일을 고르게 훑는다.
+DEFAULT_MAX_KEYWORDS = 140
+DEFAULT_BAND = (1000, 50000)                  # 중소형 월 검색량 구간(하한, 상한)
+DEFAULT_TIER_SHARES = (0.30, 0.30, 0.25, 0.15)  # 구간(로그 4등분)별 선발 비중
+MIN_SPECIFIC_CHARS = 5                        # 공백 제외 글자 수가 이보다 짧으면 광범위 키워드로 뒤로 미룸
 
 
 def env_first(*names: str) -> str:
@@ -169,11 +181,18 @@ def fetch_blog_total(keyword: str, client_id: str, client_secret: str, mode: str
     return 0
 
 
+# 맛집·카페 카테고리에서 '레시피'류(~만드는 법·양념·보관)와 '장소'류(~맛집)를 구분하는 단서
+RECIPE_HINTS = ("레시피", "만들기", "만드는", "조리", "양념", "김치", "절임", "보관", "손질",
+                "끓이", "굽기", "반죽", "비율", "재료", "담그는")
+
+
 def title_for(keyword: str, category: str, year: int) -> str:
     if category == "건강·의학":
         return f"{keyword} — 언제·어떻게가 중요한 이유와 주의할 점"
     if category == "맛집·카페":
-        return f"{keyword} — 실패 없이 만드는 황금 비율과 보관 팁"
+        if any(h in keyword for h in RECIPE_HINTS):
+            return f"{keyword} — 실패 없이 만드는 황금 비율과 보관 팁"
+        return f"{keyword} — 고르는 기준과 놓치기 쉬운 포인트"
     if category == "쇼핑·할인":
         return f"{keyword} — 지금 사기 전에 꼭 비교해야 할 기준"
     if category == "자동차":
@@ -181,6 +200,148 @@ def title_for(keyword: str, category: str, year: int) -> str:
     if category == "교육·취업":
         return f"{keyword} — 일정·자격·서류까지 한 번에 정리"
     return f"{keyword} 총정리 — {year} 최신 정보와 꼭 알아야 할 포인트"
+
+
+def char_len(kw: str) -> int:
+    """공백을 뺀 글자 수 — 길수록 구체적인 롱테일로 본다."""
+    return len("".join(str(kw).split()))
+
+
+def build_volume_tiers(band_lo: int, band_hi: int, n: int = 4) -> list[tuple[int, int]]:
+    """band_lo~band_hi를 로그 스케일로 n개 구간으로 나눈다(기본 1,000→2,659 / 7,071 / 18,803 / 50,000)."""
+    if band_hi <= band_lo:
+        return [(band_lo, band_lo + 1)]
+    step = (band_hi / band_lo) ** (1.0 / n)
+    edges = [int(round(band_lo * (step ** i))) for i in range(n + 1)]
+    edges[0] = band_lo
+    edges[-1] = band_hi
+    return [(edges[i], edges[i + 1]) for i in range(n)]
+
+
+def select_balanced(cands: list[dict], max_keywords: int, min_volume: int,
+                    category_order: list[str], band: tuple[int, int] = DEFAULT_BAND,
+                    shares: tuple[float, ...] = DEFAULT_TIER_SHARES) -> tuple[list[dict], dict]:
+    """중소형 검색량 구간의 롱테일 후보를 검색량 구간·카테고리별로 균형 있게 선발한다.
+
+    cands: [{"n": 정규화 키워드, "kw": 표시 키워드, "volume": 월 검색량, "category": 카테고리}, ...]
+    1) 구간별 비중(shares)만큼, 구간 안에서 카테고리를 한 개씩 돌아가며(라운드로빈) 긴 롱테일 우선으로 선발
+    2) 자리가 남으면 다른 구간의 남은 롱테일로 보충
+    3) 그래도 남으면 구간 안의 짧은(광범위) 키워드 → 저검색량 구간 → 고검색량 구간 순으로 보충
+    """
+    band_lo = max(int(min_volume), int(band[0]))
+    band_hi = max(int(band[1]), band_lo + 1)
+    tiers = build_volume_tiers(band_lo, band_hi, len(shares))
+
+    cats = list(category_order)
+    for c in cands:
+        if c["category"] not in cats:
+            cats.append(c["category"])
+
+    tier_queues: list[dict[str, list[dict]]] = [dict() for _ in tiers]
+    in_band_short: list[dict] = []
+    below_band: list[dict] = []
+    above_band: list[dict] = []
+
+    for c in cands:
+        v = int(c["volume"])
+        if v < min_volume:
+            continue
+        if band_lo <= v < band_hi:
+            if char_len(c["kw"]) >= MIN_SPECIFIC_CHARS:
+                ti = next(i for i, (lo, hi) in enumerate(tiers) if lo <= v < hi)
+                tier_queues[ti].setdefault(c["category"], []).append(c)
+            else:
+                in_band_short.append(c)   # 홍대·한우·김치 같은 넓은 1단어는 뒤로 미룸
+        elif v < band_lo:
+            below_band.append(c)
+        else:
+            above_band.append(c)          # 5만 초과 대형 키워드
+
+    def longtail_key(c: dict):
+        return (-char_len(c["kw"]), int(c["volume"]), c["kw"])
+
+    for qd in tier_queues:
+        for q in qd.values():
+            q.sort(key=longtail_key)
+    in_band_short.sort(key=lambda c: (char_len(c["kw"]), int(c["volume"]), c["kw"]))
+    below_band.sort(key=lambda c: (-char_len(c["kw"]), -int(c["volume"]), c["kw"]))
+    above_band.sort(key=longtail_key)
+
+    picked: set[str] = set()
+    selected: list[dict] = []
+
+    def drain_queue(qd: dict[str, list[dict]], limit: int) -> int:
+        """카테고리를 한 개씩 돌아가며 limit개까지 채운다. 남은 큐는 제자리에서 갱신."""
+        pos = {cat: 0 for cat in cats}
+        added = 0
+        while added < limit:
+            moved = False
+            for cat in cats:
+                if added >= limit:
+                    break
+                q = qd.get(cat) or []
+                i = pos[cat]
+                if i >= len(q):
+                    continue
+                pos[cat] = i + 1
+                c = q[i]
+                if c["n"] in picked:
+                    continue
+                picked.add(c["n"])
+                selected.append(c)
+                added += 1
+                moved = True
+            if not moved:
+                break
+        for cat in list(qd.keys()):
+            qd[cat] = qd[cat][pos.get(cat, 0):]
+        return added
+
+    # 1) 구간별 목표량
+    targets = [int(round(max_keywords * s)) for s in shares]
+    while sum(targets) < max_keywords:
+        for i in sorted(range(len(targets)), key=lambda i: -shares[i]):
+            if sum(targets) >= max_keywords:
+                break
+            targets[i] += 1
+    while sum(targets) > max_keywords:
+        for i in sorted(range(len(targets)), key=lambda i: -targets[i]):
+            if sum(targets) <= max_keywords:
+                break
+            if targets[i] > 0:
+                targets[i] -= 1
+    for ti, target in enumerate(targets):
+        if target > 0:
+            drain_queue(tier_queues[ti], target)
+
+    # 2) 남은 자리: 구간 순서대로 남은 롱테일 후보로 마저 채움
+    for ti in range(len(tiers)):
+        if len(selected) >= max_keywords:
+            break
+        drain_queue(tier_queues[ti], max_keywords - len(selected))
+
+    # 3) 그래도 남으면: 구간 내 짧은(광범위) 키워드 → 저검색량 → 고검색량
+    for extra in (in_band_short, below_band, above_band):
+        for c in extra:
+            if len(selected) >= max_keywords:
+                break
+            if c["n"] in picked:
+                continue
+            picked.add(c["n"])
+            selected.append(c)
+
+    in_band_selected = sum(1 for c in selected
+                           if band_lo <= int(c["volume"]) < band_hi and char_len(c["kw"]) >= MIN_SPECIFIC_CHARS)
+    summary = {
+        "strategy": "longtail_balanced",
+        "band": [band_lo, band_hi],
+        "tier_edges": [t[0] for t in tiers] + [tiers[-1][1]],
+        "candidate_pool": len(cands),
+        "in_band_selected": in_band_selected,
+        "fallback_selected": len(selected) - in_band_selected,
+        "by_tier": [sum(1 for c in selected if lo <= int(c["volume"]) < hi) for lo, hi in tiers],
+    }
+    return selected, summary
 
 
 def main(argv=None) -> int:
@@ -212,24 +373,35 @@ def main(argv=None) -> int:
     print("블로그 검색 API 모드: " + ("developers (네이버 개발자센터, openapi.naver.com)" if api_mode == "developers" else "hub (NAVER API HUB, naverapihub.apigw.ntruss.com)"))
 
     seeds_doc = json.loads(Path(args.seeds).read_text(encoding="utf-8"))
-    min_volume = args.min_volume if args.min_volume is not None else int(seeds_doc.get("min_monthly_volume", 300))
-    max_keywords = args.max_keywords if args.max_keywords is not None else int(seeds_doc.get("max_keywords", 80))
+    min_volume = args.min_volume if args.min_volume is not None else int(seeds_doc.get("min_monthly_volume", 500))
+    max_keywords = args.max_keywords if args.max_keywords is not None else int(seeds_doc.get("max_keywords", DEFAULT_MAX_KEYWORDS))
 
     # ---- 1) 검색광고 키워드도구: 씨앗 키워드 + 연관 키워드 ----
     display_by_norm: dict[str, str] = {}
-    cat_by_norm: dict[str, str] = {}
+    seed_cat_by_norm: dict[str, str] = {}
     volume_by_norm: dict[str, int] = {}
+    cat_votes: dict[str, dict[str, int]] = {}
+    category_order: list[str] = []
     ad_calls = 0
+    ad_errors = 0
 
     for cat in seeds_doc.get("categories", []):
         cname = cat.get("name") or "기타"
+        if cname not in category_order:
+            category_order.append(cname)
         seeds = [s for s in cat.get("seeds", []) if str(s).strip()]
         for s in seeds:
-            display_by_norm.setdefault(norm_kw(s), str(s).strip())
-            cat_by_norm.setdefault(norm_kw(s), cname)
+            n = norm_kw(s)
+            display_by_norm.setdefault(n, str(s).strip())
+            seed_cat_by_norm.setdefault(n, cname)
         for i in range(0, len(seeds), 5):
             batch = seeds[i:i + 5]
-            rows = fetch_keywordstool(batch, ad_key, ad_secret, customer_id)
+            try:
+                rows = fetch_keywordstool(batch, ad_key, ad_secret, customer_id)
+            except Exception as e:  # 씨앗 한 묶음 실패가 전체를 막지 않게
+                ad_errors += 1
+                print(f"  ! '{cname}' 씨앗 묶음 조회 실패({', '.join(batch)}): {e}", file=sys.stderr)
+                continue
             ad_calls += 1
             for row in rows:
                 rk = str(row.get("relKeyword") or "").strip()
@@ -239,18 +411,44 @@ def main(argv=None) -> int:
                 monthly = parse_count(row.get("monthlyPcQcCnt")) + parse_count(row.get("monthlyMobileQcCnt"))
                 if n not in display_by_norm:
                     display_by_norm[n] = rk
-                cat_by_norm.setdefault(n, cname)
+                votes = cat_votes.setdefault(n, {})
+                votes[cname] = votes.get(cname, 0) + 1
                 # 같은 키워드가 다른 씨앗에서 더 큰 검색량으로 나오면 큰 값 사용
                 if monthly > volume_by_norm.get(n, -1):
                     volume_by_norm[n] = monthly
             time.sleep(0.15)
 
-    candidates = [(n, volume_by_norm.get(n, 0)) for n in display_by_norm]
-    candidates = [c for c in candidates if c[1] >= min_volume]
-    candidates.sort(key=lambda c: (-c[1], display_by_norm[c[0]]))
-    candidates = candidates[:max_keywords]
+    cat_rank = {c: i for i, c in enumerate(category_order)}
 
-    print(f"검색광고 키워드도구: {ad_calls}회 호출 · 후보 {len(candidates)}개 (월 검색량 {min_volume:,} 이상, 상위 {max_keywords}개)")
+    def category_of(n: str) -> str:
+        # 씨앗 그 자체면 선언한 카테고리, 연관 키워드는 가장 많이 연결된 카테고리(동점이면 먼저 선언된 쪽)
+        if n in seed_cat_by_norm:
+            return seed_cat_by_norm[n]
+        votes = cat_votes.get(n) or {}
+        if not votes:
+            return "기타"
+        return sorted(votes.items(), key=lambda kv: (-kv[1], cat_rank.get(kv[0], 999), kv[0]))[0][0]
+
+    pool = [{
+        "n": n,
+        "kw": display_by_norm[n],
+        "volume": volume_by_norm.get(n, 0),
+        "category": category_of(n),
+    } for n in display_by_norm]
+    pool = [c for c in pool if c["volume"] >= min_volume]
+
+    if not pool:
+        print("[중단] 검색광고 API에서 후보 키워드를 하나도 받지 못했습니다. 키·권한·호출 한도를 확인해 주세요.", file=sys.stderr)
+        return 1
+
+    band_cfg = seeds_doc.get("volume_band") or list(DEFAULT_BAND)
+    band = (int(band_cfg[0]), int(band_cfg[1]))
+    candidates, sel_summary = select_balanced(pool, max_keywords, min_volume, category_order, band)
+
+    print(f"검색광고 키워드도구: {ad_calls}회 호출 · 전체 후보 {len(pool)}개(월 검색량 {min_volume:,} 이상)"
+          + (f" · 실패 {ad_errors}묶음" if ad_errors else ""))
+    print(f"균형 선발 {len(candidates)}개 — 검색량 구간 {sel_summary['band'][0]:,}~{sel_summary['band'][1]:,} "
+          f"롱테일 {sel_summary['in_band_selected']}개(구간별 {sel_summary['by_tier']}), 구간 밖 보충 {sel_summary['fallback_selected']}개")
 
     # ---- 2) 블로그 검색 total (기본: NAVER API HUB) ----
     now = datetime.now(KST)
@@ -259,8 +457,9 @@ def main(argv=None) -> int:
     items = []
     blog_calls = 0
     errors = 0
-    for n, monthly in candidates:
-        kw = display_by_norm[n]
+    for cand in candidates:
+        kw = cand["kw"]
+        monthly = int(cand["volume"])
         try:
             docs = fetch_blog_total(kw, client_id, client_secret, api_mode)
             blog_calls += 1
@@ -271,12 +470,12 @@ def main(argv=None) -> int:
         ratio = docs / monthly
         items.append({
             "keyword": kw,
-            "category": cat_by_norm.get(n, "기타"),
+            "category": cand["category"],
             "monthlySearches": monthly,
             "docCount": docs,
             "ratio": round(ratio, 4),
             "grade": grade_of(ratio),
-            "title": title_for(kw, cat_by_norm.get(n, "기타"), year),
+            "title": title_for(kw, cand["category"], year),
             "checkedAt": today,
         })
         if blog_calls % 10 == 0:
@@ -286,6 +485,9 @@ def main(argv=None) -> int:
     if not items:
         print("수집된 키워드가 없어 keywords.json을 바꾸지 않습니다.", file=sys.stderr)
         return 1
+
+    # 빈집(경쟁률 낮은) 순으로 정렬 — 동률이면 월 검색량 큰 순
+    items.sort(key=lambda it: (it["ratio"], -it["monthlySearches"], it["docCount"], it["keyword"]))
 
     by_grade = {g: 0 for g in ["S+", "S", "A", "B", "C"]}
     for it in items:
@@ -298,6 +500,8 @@ def main(argv=None) -> int:
         "thresholds": {"S+": 0.02, "S": 0.10, "A": 0.25, "B": 0.60},
         "seed_count": sum(len(c.get("seeds", [])) for c in seeds_doc.get("categories", [])),
         "min_monthly_volume": min_volume,
+        "max_keywords": max_keywords,
+        "selection": sel_summary,
         "counts": {"total": len(items), "by_grade": by_grade},
         "items": items,
     }
