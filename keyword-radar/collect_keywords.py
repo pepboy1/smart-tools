@@ -83,7 +83,8 @@ BLOG_API_HUB = "https://naverapihub.apigw.ntruss.com/search/v1/blog"
 BLOG_API_DEVELOPERS = "https://openapi.naver.com/v1/search/blog.json"
 # NAVER API HUB 뉴스 검색·검색어트렌드(데이터랩) — 같은 NAVER_CLIENT_ID/SECRET 키로 호출
 NEWS_API_HUB = "https://naverapihub.apigw.ntruss.com/search/v1/news"
-DATALAB_API_HUB = "https://naverapihub.apigw.ntruss.com/datalab/v1/search"
+# 검색어트렌드(데이터랩) — NAVER API HUB 경로는 /search-trend/v1/search (구 개발자센터 /v1/datalab/search 아님)
+DATALAB_API_HUB = "https://naverapihub.apigw.ntruss.com/search-trend/v1/search"
 NEWS_WINDOW_DAYS = 7          # 최근 7일 내 뉴스가 있으면 '📰 최신이슈'
 NEWS_CHECK_MAX = 30           # 뉴스 조회는 homepan(홈판·핫이슈) 키워드에만, 최대 30개
 TREND_RISE_PCT = 15.0         # 최근 7일 평균이 직전 7일 평균보다 +15%↑ 면 '📈 급상승'
@@ -152,6 +153,9 @@ EXPIRED_SEASON_RULES = (
     (("발렌타인", "발렌타인데이"), (2, 16), (1, 15)),
     (("화이트데이",), (3, 16), (2, 15)),
     (("어버이날", "스승의날"), (5, 17), (4, 10)),
+    # 음력 명절 — 유효 기간을 넓게 잡음: 추석은 8/15~10/19 유효, 설날은 12/15~2/20 유효
+    (("추석",), (10, 20), (8, 14)),
+    (("설날", "설연휴"), (2, 21), (12, 14)),
 )
 SHOPPING_PATTERNS = (
     "추천", "가격", "비교", "후기", "리뷰", "할인", "세일", "쿠폰", "단가", "최저가", "가성비", "구매", "판매",
@@ -170,12 +174,20 @@ TITLE_CARE_HINTS = ("수치", "효능", "부작용", "증상", "원인", "시간
 
 
 def is_expired_season(keyword: str, today) -> str:
-    """지난 시즌 키워드면 그 시즌 단어를, 아니면 ''을 돌려준다 (today는 KST datetime — 월·일만 사용)."""
+    """지난 시즌 키워드면 그 시즌 단어를, 아니면 ''을 돌려준다 (today는 KST datetime — 월·일만 사용).
+
+    제외 기간 (시작, 끝): 시작 > 끝이면 연말을 넘어가는 구간(예: 12/26~10/31 → md>=12/26 또는 md<=10/31),
+    시작 <= 끝이면 그 안(예: 설날 2/21~12/14).
+    """
     kc = "".join(str(keyword or "").split())
     md = (today.month, today.day)
     for terms, start, end in EXPIRED_SEASON_RULES:
         if any(t in kc for t in terms):
-            if md >= start or md <= end:
+            if start <= end:
+                expired = start <= md <= end
+            else:
+                expired = md >= start or md <= end
+            if expired:
                 return terms[0]
     return ""
 
@@ -1076,7 +1088,7 @@ def main(argv=None) -> int:
             "by_term": season_hits,
             "rules": [{"terms": list(t), "exclude_from": f"{s[0]:02d}-{s[1]:02d}", "exclude_to": f"{e[0]:02d}-{e[1]:02d}"}
                       for t, s, e in EXPIRED_SEASON_RULES],
-            "note": "지난 시즌 키워드는 KST 오늘 날짜 기준으로 자동 제외 — 예: 크리스마스·성탄절·산타·루돌프·크리스마스트리 12/26~10/31. 수능은 연중 정보성 검색이 꾸준해 자동 제외하지 않음.",
+            "note": "지난 시즌 키워드는 KST 오늘 날짜 기준으로 자동 제외 — 예: 크리스마스·성탄절·산타·루돌프·크리스마스트리 12/26~10/31, 추석 10/20~8/14, 설날 2/21~12/14. 수능은 연중 정보성 검색이 꾸준해 자동 제외하지 않음.",
         },
         "signals": signals,
         "counts": {
