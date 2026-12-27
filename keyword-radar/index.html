@@ -1174,10 +1174,21 @@
     shopping: ['추천', '비교', '가격', '후기', '할인'],
     info: ['방법', '주의사항', '후기', '비교']
   };
+  var EXP_EXTRA_SUFFIXES = ['후기', '비교', '방법', '가격', '추천', '주의사항', '효능', '부작용', '정리'];
   function expansionList(it) {
     var k = String(it.keyword || '').trim();
     if (!k) return [];
+    var nk = normKey(k);
     var sfx = EXP_SUFFIX_BY_PURPOSE[it.purpose] || EXP_SUFFIX_BY_PURPOSE.info;
+    var want = sfx.length;
+    var pool = sfx.concat(EXP_EXTRA_SUFFIXES);
+    var picked = [];
+    for (var i = 0; i < pool.length && picked.length < want; i++) {
+      var s = pool[i];
+      if (picked.indexOf(s) !== -1) continue;
+      if (nk.indexOf(normKey(s)) !== -1) continue;   // 이미 그 꼬리가 붙은 키워드는 건너뜀 ('방법 방법' 방지)
+      picked.push(s);
+    }
     var measured = {};
     var arr = state.expansions ? state.expansions[normKey(k)] : null;
     if (arr && arr.length) {
@@ -1185,7 +1196,7 @@
         if (x && x.suffix != null && x.monthlySearches != null) measured[normKey(x.suffix)] = Number(x.monthlySearches);
       });
     }
-    return sfx.map(function (s) {
+    return picked.map(function (s) {
       var vol = measured[normKey(s)];
       return { suffix: s, keyword: k + ' ' + s, volume: (vol != null && isFinite(vol) ? vol : null) };
     });
