@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>키워드 심마니 — 경쟁률로 캐는 산삼 같은 꿀키워드 · 스마트 도구</title>
-<meta name="description" content="초대형 단일어 대신 복합·소형(롱테일) 키워드를 캐는 무료 도구. 월 검색량과 발행 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산해 천종산삼(S+)·산삼(S)·영지(A)·더덕(B)·도라지(C)로 나누고, 복합 키워드 확장 칩과 목적별 제목 복사까지. 직접 계산기·CSV/JSON 분석 포함.">
+<title>키워드 심마니 — 경쟁률로 캐는 꿀키워드 · 스마트 도구</title>
+<meta name="description" content="초대형 단일어 대신 복합·소형(롱테일) 키워드를 캐는 무료 도구. 월 검색량과 발행 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산해 S+·S·A·B·C 등급으로 나누고, 목적별(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색)로 골라 보는 실측 키워드 탐색기. 카드마다 바로 쓸 수 있는 실전 제목 1줄·복합 키워드 확장 칩·직접 계산기·CSV/JSON 분석 포함.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스마트 도구">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="키워드 심마니 — 경쟁률로 캐는 산삼 같은 꿀키워드">
-<meta property="og:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 초대형 포털·브랜드 단일어 대신 복합·소형(롱테일) 키워드를 천종산삼(S+)·산삼(S)·영지(A)·더덕(B)·도라지(C)로 캐보세요. 복합 키워드 확장 칩·목적별 제목 복사·직접 계산기 포함.">
+<meta property="og:title" content="키워드 심마니 — 경쟁률로 캐는 꿀키워드">
+<meta property="og:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 초대형 포털·브랜드 단일어 대신 복합·소형(롱테일) 키워드를 S+·S·A·B·C 등급으로 캐보세요. 목적별 3분류(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색)·실전 제목 복사·복합 확장 칩·직접 계산기 포함.">
 <meta property="og:url" content="https://pepboy1.github.io/smart-tools/keyword-radar/">
-<meta property="og:image" content="https://pepboy1.github.io/smart-tools/og/keyword-radar.png?v=2">
+<meta property="og:image" content="https://pepboy1.github.io/smart-tools/og/keyword-radar.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="키워드 심마니 — 경쟁률로 캐는 산삼 같은 꿀키워드">
+<meta property="og:image:alt" content="키워드 심마니 — 경쟁률로 캐는 꿀키워드">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="키워드 심마니 — 경쟁률로 캐는 산삼 같은 꿀키워드">
-<meta name="twitter:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 복합·소형(롱테일) 키워드를 천종산삼(S+)~도라지(C) 등급으로 캐보세요.">
-<meta name="twitter:image" content="https://pepboy1.github.io/smart-tools/og/keyword-radar.png?v=2">
+<meta name="twitter:title" content="키워드 심마니 — 경쟁률로 캐는 꿀키워드">
+<meta name="twitter:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 복합·소형(롱테일) 키워드를 S+~C 등급으로 캐보세요.">
+<meta name="twitter:image" content="https://pepboy1.github.io/smart-tools/og/keyword-radar.png?v=3">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E8A4E'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23FFD23F'/%3E%3C/svg%3E">
@@ -267,11 +267,35 @@
   }
   .chip.on { background: var(--green); border-color: var(--green); color: #fff; }
   @media (prefers-color-scheme: dark) { .chip.on { color: #06180E; } }
-  .chip.purpose-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; padding: 7px 11px; white-space: normal; }
-  .chip.purpose-chip .pl { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
-  .chip.purpose-chip .ps { font-size: 10.5px; font-weight: 600; opacity: .74; line-height: 1.25; }
   .chip.toggle { border-style: dashed; }
   .chip.toggle.on { border-style: solid; }
+  .chip.grade-chip { font-weight: 800; letter-spacing: 0.01em; }
+  .chip.grade-chip.g-splus { color: var(--violet); border-color: rgba(91, 61, 190, 0.30); }
+  .chip.grade-chip.g-s { color: var(--green); border-color: var(--green-line); }
+  .chip.grade-chip.g-a { color: var(--amber); border-color: var(--amber-line); }
+  .chip.grade-chip.g-b { color: var(--blue); border-color: var(--blue-line); }
+  .chip.grade-chip.g-c { color: var(--quiet); }
+  .chip.grade-chip.on { background: var(--green); border-color: var(--green); color: #fff; }
+  @media (prefers-color-scheme: dark) { .chip.grade-chip.on { color: #06180E; } }
+  /* 1단 목적 탭 */
+  .ptabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  @media (min-width: 640px) { .ptabs { grid-template-columns: repeat(4, 1fr); } }
+  .ptab {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    border: 1px solid var(--line); background: var(--card); color: var(--quiet);
+    border-radius: 12px; padding: 10px 10px; font: inherit; font-size: 12.5px; font-weight: 800;
+    line-height: 1.25; cursor: pointer; text-align: left;
+  }
+  .ptab .pl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ptab .pn { flex: 0 0 auto; font-size: 11px; font-weight: 800; background: var(--fill); color: var(--quiet); border-radius: 999px; padding: 2px 7px; }
+  .ptab.on { color: #fff; border-color: transparent; }
+  .ptab.on[data-purpose="전체"] { background: var(--green); }
+  .ptab.on[data-purpose="homepan"] { background: #C0392B; }
+  .ptab.on[data-purpose="shopping"] { background: #B26A00; }
+  .ptab.on[data-purpose="info"] { background: #1F5FBF; }
+  .ptab.on .pn { background: rgba(255, 255, 255, 0.24); color: #fff; }
+  .pdesc { margin: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+  .pdesc b { color: var(--text); font-weight: 800; }
   .chiplabel { font-size: 11.5px; font-weight: 700; color: var(--faint); margin: 0; letter-spacing: 0.02em; }
 
   .toolbar {
@@ -358,7 +382,6 @@
   @media (prefers-color-scheme: dark) {
     .grade.g-splus { background: rgba(185, 164, 255, 0.14); border-color: rgba(185, 164, 255, 0.36); }
   }
-  .kstatus { font-size: 12px; font-weight: 600; color: var(--faint); }
   .kratio { display: flex; align-items: baseline; gap: 6px; }
   .kratio .l { font-size: 11.5px; font-weight: 700; color: var(--faint); letter-spacing: 0.01em; }
   .kratio .v { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
@@ -366,16 +389,17 @@
   .kword { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
   .ktitle {
     margin: 0;
-    padding: 9px 11px;
-    border-radius: 11px;
-    background: var(--fill);
-    font-size: 13.5px;
-    line-height: 1.55;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    border: 1px solid var(--green-line);
+    font-size: 14.5px;
+    line-height: 1.5;
     color: var(--text);
-    font-weight: 600;
-    letter-spacing: -0.005em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
-  .ktitle .tl { color: var(--faint); font-weight: 700; margin-right: 4px; }
+  .ktitle .tl { display: block; font-size: 10.5px; font-weight: 800; color: var(--green); margin-bottom: 2px; letter-spacing: 0.01em; }
   .kstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .kstat { background: var(--fill); border-radius: 10px; padding: 8px 9px; display: flex; flex-direction: column; gap: 2px; }
   .kstat span { font-size: 10.5px; font-weight: 600; color: var(--faint); line-height: 1.2; }
@@ -647,7 +671,7 @@
         </svg>
         <span>키워드 심마니</span>
       </h1>
-      <p class="lead">초대형 포털·브랜드 단일어 대신 <b>복합·소형(롱테일) 키워드</b>를 캐는 도구예요. <b>경쟁률 = 발행 문서수 ÷ 월 검색량</b> — 낮을수록 아직 뚫려 있는 자리예요. 카드의 <b>🎯 제목 일치 X/10</b>은 상위 10개 블로그 글 제목 중 키워드가 그대로 들어간 글 수 — 적을수록 <b>제목 빈틈</b>이에요. 결과는 <b>목적별</b>(📣 홈판·핫이슈 / 🛒 쇼핑커넥트 / 📖 정보·검색)로 골라 보고, 카드의 <b>복합 확장 칩</b>을 눌러 더 작은 복합검색어까지 내려가 보세요.</p>
+      <p class="lead">초대형 포털·브랜드 단일어 대신 <b>복합·소형(롱테일) 키워드</b>를 캐는 도구예요. <b>경쟁률 = 발행 문서수 ÷ 월 검색량</b> — 낮을수록 아직 뚫려 있는 자리예요. 위에서 <b>목적별 탭</b>(📣 홈판·핫이슈 / 🛒 쇼핑커넥트 / 📖 정보·검색)과 <b>주제 칩</b>으로 골라 보고, 카드의 <b>📝 바로 쓰는 제목</b>은 눌러서 그대로 복사할 수 있어요. <b>🎯 제목 일치 X/10</b>은 상위 10개 블로그 글 제목 중 키워드가 그대로 들어간 글 수 — 적을수록 <b>제목 빈틈</b>이에요.</p>
       <div class="databar sample" id="dataBar"><span class="dot" aria-hidden="true"></span><span id="dataBarText">예시 데이터 · API 연결 전</span></div>
       <p class="datadesc" id="dataDesc"></p>
     </header>
@@ -662,15 +686,16 @@
     <section class="panel on" id="panel-explorer" role="tabpanel" aria-labelledby="tab-explorer">
       <div class="card filterbox">
         <div class="searchwrap">
-          <input type="search" id="q" placeholder="키워드 검색 (예: 비타민, 김치, 자동차)" autocomplete="off" aria-label="키워드 검색">
+          <input type="search" id="q" placeholder="키워드 검색 (예: 비타민, 김치, 가습기)" autocomplete="off" aria-label="키워드 검색">
           <span class="sicon" aria-hidden="true">🔍</span>
         </div>
+        <p class="chiplabel">1단계 · 목적 탭 <span style="font-weight:600;letter-spacing:0">— 어디에 쓸 키워드인가요?</span></p>
+        <div class="ptabs" id="purposeChips" role="tablist" aria-label="목적 탭"></div>
+        <p class="pdesc" id="purposeDesc"></p>
+        <p class="chiplabel">2단계 · 주제 필터</p>
+        <div class="chips" id="catChips" role="group" aria-label="주제 필터"></div>
         <p class="chiplabel">알짜 빠른 필터 <span style="font-weight:600;letter-spacing:0">— 진짜 알짜만 골라 보기</span></p>
         <div class="chips" id="alzaChips" role="group" aria-label="알짜 빠른 필터"></div>
-        <p class="chiplabel">카테고리</p>
-        <div class="chips" id="catChips" role="group" aria-label="카테고리 필터"></div>
-        <p class="chiplabel">목적 (어디에 쓸 키워드인가요?)</p>
-        <div class="chips" id="purposeChips" role="group" aria-label="목적 필터"></div>
         <p class="chiplabel">복합검색어 · 검색량 구간</p>
         <div class="chips" id="sizeChips" role="group" aria-label="복합검색어·검색량 구간 필터"></div>
         <p class="chiplabel">꿀키워드 등급 <span id="gradeBasis" style="font-weight:600;letter-spacing:0"></span></p>
@@ -681,9 +706,10 @@
         <p class="ksummary" id="summary">불러오는 중…</p>
         <label class="sortwrap">정렬
           <select id="sort" aria-label="정렬">
+            <option value="recommend">추천순</option>
             <option value="ratio">경쟁률 낮은순</option>
-            <option value="titlegap">🎯 제목 경쟁 적은 순</option>
-            <option value="volume">검색량 높은순</option>
+            <option value="titlegap">🎯 제목 빈틈순</option>
+            <option value="volume">검색량순</option>
             <option value="docs">문서수 적은순</option>
             <option value="trend">📈 급상승순(트렌드)</option>
           </select>
@@ -726,7 +752,7 @@
         </div>
         <div class="crratio">
           <span class="big" id="crRatio">0.068</span>
-          <span class="lab">경쟁률 · <span id="crStatus">산삼</span></span>
+          <span class="lab">경쟁률 · <span id="crStatus">—</span></span>
         </div>
         <p class="crline" id="crLine"></p>
         <div class="scale" id="crScale" aria-label="등급 기준표"></div>
@@ -754,10 +780,10 @@
         <h2 class="subhead">📥 내가 뽑은 키워드를 넣어 분석하기</h2>
         <p class="subnote">네이버 검색광고 키워드도구·스프레드시트에서 뽑은 키워드를 <b>CSV·TSV·JSON</b>으로 붙여넣거나 파일로 올리면, 경쟁률과 꿀키워드 등급을 계산해 탐색기 목록에 담아 드려요. 입력한 내용은 이 브라우저에만 저장돼요.</p>
         <p class="codehint">키워드,월검색량,발행문서수,카테고리,제목(선택)
-마그네슘 복용 시간,2800,190,건강·의학
-비타민D 효능,4400,380,건강·의학,비타민D 효능 총정리 — 섭취 시간과 주의점
+마그네슘 복용 시간,2800,190,건강/의학
+비타민D 효능,4400,380,건강/의학,비타민D 효능 — 기대 효과와 올바른 섭취법
 
-(헤더 없이 숫자 2·3번째 열만 있어도 돼요 · 탭(TSV)도 인식 · JSON은 [{ "keyword": "...", "monthlySearches": 2800, "docCount": 190, "category": "건강·의학" }] 형태)</p>
+(헤더 없이 숫자 2·3번째 열만 있어도 돼요 · 탭(TSV)도 인식 · JSON은 [{ "keyword": "...", "monthlySearches": 2800, "docCount": 190, "category": "건강/의학" }] 형태)</p>
         <textarea id="importText" placeholder="여기에 CSV·TSV·JSON을 붙여넣어 주세요" aria-label="CSV 또는 JSON 입력"></textarea>
         <div class="importrow">
           <label class="filelabel">📄 파일 선택 (.csv · .json · .txt)
@@ -772,12 +798,12 @@
           <button type="button" class="btn soft" id="importReset" hidden>예시 데이터로 되돌리기</button>
         </div>
       </div>
-      <p class="gradenote">카테고리를 비워 두면 <b>기타</b>로 들어가요. 알려진 카테고리(생활·정보 / 건강·의학 / 맛집·카페 / 쇼핑·할인 / 자동차 / 교육·취업)는 그대로 분류되고, 처음 보는 카테고리도 칩으로 자동 추가돼요. 월 검색량이 0이거나 숫자가 아닌 줄은 건너뛰고 몇 줄을 건너뛰었는지 알려 드려요.</p>
+      <p class="gradenote">카테고리를 비워 두면 <b>기타</b>로 들어가요. 알려진 주제(생활/정보 · 건강/의학 · 맛집/요리 · 가전/쇼핑 · 자동차/모빌리티 · 금융/정책 · 여행/방송 · 육아/반려동물 · 교육/취업)는 그대로 분류되고, 처음 보는 카테고리도 칩으로 자동 추가돼요. 월 검색량이 0이거나 숫자가 아닌 줄은 건너뛰고 몇 줄을 건너뛰었는지 알려 드려요.</p>
     </section>
 
     <footer>
       <p>모든 계산과 분석은 이 브라우저(기기) 안에서만 이루어지며, 붙여넣은 키워드·수치는 서버로 전송되지 않습니다.</p>
-      <p>경쟁률 = 발행 문서수 ÷ 월 검색량(소수 처리). 등급은 참고 기준이며 실제 검색 결과와 다를 수 있습니다. 지금 보이는 예시 데이터는 화면 이해를 위한 가상의 예시로 실제 측정값이 아닙니다.</p>
+      <p>경쟁률 = 발행 문서수 ÷ 월 검색량(소수 처리). 등급·수치는 네이버 API 실측값을 조작하지 않고 그대로 보여 주며, 등급과 제목 아이디어는 참고 기준입니다. 지금 보이는 예시 데이터는 화면 이해를 위한 가상의 예시로 실제 측정값이 아닙니다.</p>
       <p>실측 자동 갱신은 네이버 검색광고 키워드도구와 네이버 검색 OpenAPI(블로그) 무료 키로 동작하며, 키는 이 페이지에 포함되지 않고 GitHub Actions Secrets에만 보관됩니다. 설정 방법은 저장소의 <b>keyword-radar/README_API_SETUP.md</b>를 보세요.</p>
       <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a> · <a href="../">스마트 도구 전체 보기</a></p>
@@ -793,14 +819,15 @@
   /* ============================================================
    * 1) 기준값 · 등급 규칙
    * ============================================================ */
-  var FIXED_CATS = ['생활·정보', '건강·의학', '맛집·카페', '쇼핑·할인', '자동차', '교육·취업'];
+  var FIXED_CATS = ['생활/정보', '건강/의학', '맛집/요리', '가전/쇼핑', '자동차/모빌리티', '금융/정책', '여행/방송', '육아/반려동물', '교육/취업'];
   var GRADE_ORDER = ['S+', 'S', 'A', 'B', 'C'];
+  // 등급은 알파벳만 보여 준다 — 메타에는 색 클래스와 설명만 둔다.
   var GRADE_META = {
-    'S+': { emoji: '👑', status: '천종산삼', short: '천종산삼', desc: '오늘 캔 키워드 중 경쟁이 가장 낮아요 — 지금 쓰면 상위 노출을 노릴 수 있어요.', cls: 'g-splus' },
-    'S':  { emoji: '💎', status: '산삼',     short: '산삼',   desc: '경쟁이 낮아요 — 핵심만 정리한 글 한 편이면 충분해요.', cls: 'g-s' },
-    'A':  { emoji: '🔥', status: '영지',     short: '영지',   desc: '아직 틈이 있어요 — 차별화 포인트나 최신 정보를 더해 보세요.', cls: 'g-a' },
-    'B':  { emoji: '🌿', status: '더덕',     short: '더덕',   desc: '경쟁이 있는 편이에요 — 더 구체적인 복합검색어로 좁혀 보세요.', cls: 'g-b' },
-    'C':  { emoji: '🌱', status: '도라지',   short: '도라지', desc: '문서가 많아요 — 지역·상황·연도를 붙여 더 좁혀 보세요.', cls: 'g-c' }
+    'S+': { desc: '오늘 실측한 키워드 중 경쟁이 가장 낮은 상위 10%예요 — 지금 쓰면 상위 노출을 노릴 수 있어요.', cls: 'g-splus' },
+    'S':  { desc: '경쟁이 낮아요 — 핵심만 정리한 글 한 편이면 충분해요.', cls: 'g-s' },
+    'A':  { desc: '아직 틈이 있어요 — 차별화 포인트나 최신 정보를 더해 보세요.', cls: 'g-a' },
+    'B':  { desc: '경쟁이 있는 편이에요 — 더 구체적인 복합검색어로 좁혀 보세요.', cls: 'g-b' },
+    'C':  { desc: '문서가 많아요 — 지역·상황·연도를 붙여 더 좁혀 보세요.', cls: 'g-c' }
   };
   // 예시 데이터·직접 계산기·내 CSV용 고정 임계값 (실측 API 데이터는 keywords.json의 분포 백분위 thresholds를 씁니다)
   var FIXED_THRESHOLDS = { 'S+': 0.05, 'S': 0.15, 'A': 0.40, 'B': 1.00 };
@@ -810,9 +837,12 @@
   // 목적 분류 — collect_keywords.py의 purpose_of()와 같은 규칙(카테고리 + 키워드 패턴)
   var PURPOSE_ORDER = ['homepan', 'shopping', 'info'];
   var PURPOSE_META = {
-    homepan: { emoji: '📣', label: '홈판·핫이슈', sub: '지금 터지는 이슈', desc: '시즌·화제·일정처럼 지금 몰리는 검색이에요.' },
-    shopping: { emoji: '🛒', label: '쇼핑커넥트', sub: '장바구니행 키워드', desc: '가격·비교·추천·할인 — 쿠팡 파트너스·쇼핑커넥트 링크를 붙이기 좋은 검색이에요.' },
-    info: { emoji: '📖', label: '정보·검색', sub: '검색 알짜', desc: '건강·절차·지원금·자격·레시피처럼 꾸준히 검색되는 롱테일이에요.' }
+    homepan: { emoji: '📣', label: '홈판·핫이슈', desc: '지금 뜨는 이슈',
+      notice: '최근 뉴스·트렌드 기반 실시간 이슈 글감 (단순 재난·사고·고객센터 제외)' },
+    shopping: { emoji: '🛒', label: '쇼핑커넥트', desc: '실물 상품 링크용',
+      notice: '네이버 쇼핑·쿠팡에서 실제 상품 링크를 붙일 수 있는 실물 소비재 키워드만 엄선합니다 (보험·고객센터·인강·금융 제외)' },
+    info: { emoji: '📖', label: '정보·검색', desc: '검색 알짜',
+      notice: '생활정보·지원금·건강관리·절세·육아·여행코스·요리레시피·IT 사용법처럼 꾸준히 검색되는 롱테일 정보 키워드' }
   };
   // 검색량 구간 필터 — 소형 300~5천 / 중형 5천~3만 / 대형 3만+ (collect_keywords.py volume_bands와 같은 경계)
   var SIZE_ORDER = ['전체', 'small', 'mid', 'large'];
@@ -840,7 +870,8 @@
     '이유', '총정리', '절차', '신청서', '양식', '차단', '제거', '청소', '관리', '섭취',
     '먹는법', '고르는법', '낮추는법', '높이는법', '갈만한곳', '가볼만한곳', '당첨번호',
     '당첨확인', '예상번호', '실수령액', '판매사이트', '학점은행제', '환급금', '지원금',
-    '사이즈', '택배', '양념', '처리기', '음식', '통증'];
+    '사이즈', '택배', '양념', '음식', '처리기', '통증',
+    '양식', '다운로드', '동파', '복원', '해결', '편성표', '다시보기', '동결', '제설'];
   function normKey(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toUpperCase(); }
   function compoundInfo(keyword) {
     var kw = String(keyword == null ? '' : keyword).trim();
@@ -859,26 +890,75 @@
   var HOMEPAN_PATTERNS = ['크리스마스', '연말', '연초', '새해', '설날', '설연휴', '추석', '명절', '연휴', '휴가', '방학', '개학',
     '수능', '개봉', '출시', '신작', '컴백', '시즌', '티저', '예고편', '예매', '축제', '페스티벌', '콘서트',
     '전시', '공연', '드라마', '영화', '예능', '아이돌', '배우', '가수', '월드컵', '올림픽', '환율', '금리',
-    '날씨', '한파', '폭염', '태풍', '장마', '미세먼지', '선거', '논란', '화제', '트렌드', '인기', '유행',
+    '한파', '논란', '화제', '트렌드', '인기', '유행',
     '블랙프라이데이', '송년', '신년', '카운트다운', '해맞이', '해돋이', '일출', '떡국', '벚꽃', '단풍',
-    '연말정산', '정미년', '병오년'];
+    '연말정산', '정미년', '병오년',
+    '편성표', '방송', '다시보기', '넷플릭스', 'OTT', '티빙', '토정비결', '신년운세'];
   var TREND_RISE_PCT = 15;   // 검색어트렌드 최근 7일 vs 직전 7일 +15%↑ → 📈 급상승 (collect_keywords.py와 동일)
+  // 쇼핑 오분류 차단 블랙리스트 — collect_keywords.py와 같은 목록
+  var HOMEPAN_EXCLUDE_PATTERNS = ['폭설', '대설', '눈길', '제설', '빙판', '교통사고', '사고', '추락', '충돌', '화재', '지진', '산불', '홍수',
+    '태풍', '폭염', '한파특보', '미세먼지', '날씨',
+    '살인', '폭행', '성폭력', '구속', '체포', '재판', '판결', '선고', '탄핵', '사망', '별세', '부고', '실종',
+    '숨져', '부상', '사기', '횡령', '마약',
+    '선거', '후보', '여론조사', '국회', '대통령', '장관', '검찰', '경찰', '법원', '압수수색', '영장', '파업',
+    '집회', '시위',
+    '보험', '고객센터', '콜센터', '전화번호', '상담원'];
+  var SHOPPING_EXCLUDE_PATTERNS = ['보험', '손해보험', '생명보험', '화재', '다이렉트', '고객센터', '콜센터', '상담원', '전화번호', '사고접수',
+    '대출', '금리', '신용', '카드발급', '적금', '예금', '연금', '주식', '증시', '주가', '코인', '환율', '부동산',
+    '청약', '분양', '전세', '월세', '임대', '세금', '연말정산', '환급',
+    '인강', '메가스터디', '엠베스트', '대성마이맥', '이투스', 'EBS', '학원', '과외', '학습지', '자격증', '시험',
+    '수능', '토익', '기출', '강의',
+    '창업', '가맹', '프랜차이즈', '매장', '지점', '영업시간', '위치', '가는길', '주차', '예약', '접수', '발급',
+    '조회', '계산기', '모의계산', '신청', '조건', '자격', '방법', '후기', '비교견적', '자동차가격', '신차', '중고차',
+    '리스', '렌트카', '전기차가격', '병원', '의원', '한의원', '약국', '치과', '성형', '로또', '복권', '프로토',
+    '토토', '날씨', '폭설', '한파특보', '지진'];
+  var SHOPPING_HARD_EXCLUDE_PATTERNS = ['보험', '화재', '다이렉트', '고객센터', '콜센터', '상담원', '전화번호', '사고접수', '대출', '금리', '신용',
+    '카드발급', '적금', '예금', '연금', '주식', '증시', '주가', '코인', '환율', '부동산', '청약', '분양', '전세',
+    '월세', '임대', '세금', '연말정산', '환급',
+    '인강', '메가스터디', '엠베스트', '대성마이맥', '이투스', 'EBS', '학원', '과외', '학습지', '자격증', '시험',
+    '수능', '토익', '기출', '강의',
+    '창업', '가맹', '프랜차이즈', '매장', '지점', '예약', '접수', '발급', '조회', '계산기', '모의계산', '신청',
+    '자격', '비교견적', '자동차가격', '신차', '중고차', '리스', '렌트카', '전기차가격', '병원', '의원', '한의원',
+    '약국', '치과', '성형', '로또', '복권', '프로토', '토토', '날씨', '폭설', '한파특보', '지진'];
+  var HARD_EXCLUDE_PATTERNS = ['고객센터', '콜센터', '상담원', '전화번호', '사고접수', '1대1문의',
+    '로또', '복권', '프로토', '토토', '당첨번호', '당첨확인', '예상번호', '당첨금', '당첨조회',
+    '인강', '메가스터디', '엠베스트', '대성마이맥', '이투스', 'EBS', '이비에스', '나비효과', '신사고',
+    '손해보험', '생명보험', '화재보험', '자동차보험', '실비보험', '보험료', '보험사', '다이렉트',
+    '창업', '가맹점', '프랜차이즈', '매장', '지점', '원서접수', '시험접수',
+    '폭설', '대설', '한파특보', '폭염', '태풍', '장마', '미세먼지', '지진', '산불',
+    '무신사', '올리브영', '유니클로', '다이소', '코스트코', '트레이더스', '지그재그', '에이블리', '29CM', 'SSG',
+    '오아시스마켓', '호갱노노', 'LH청약', '굿닥', '예방접종도우미', '알바몬', '잡코리아', '알바천국', '워크넷',
+    '고용24', '동행복권', '홈택스', '국민신문고', '복지로', '빽다방', '파파존스', '도미노피자', '메가커피',
+    '컴포즈커피', '배달의민족', '요기요', '쿠팡이츠', '마켓컬리', '성심당', '이케아',
+    '테슬라', '볼보', '벤츠', '포르쉐', '아이오닉', '폴스타', 'BYD', '쏘렌토', '싼타페', '스포티지', '투싼',
+    '셀토스', '그랜저', '카니발', '팰리세이드', '아르카나', '콜레오스', '캐스퍼', '코나', '모델Y'];
+  var SHOPPING_CATEGORY = '가전/쇼핑';
   var SHOPPING_PATTERNS = ['추천', '가격', '비교', '후기', '리뷰', '할인', '세일', '쿠폰', '단가', '최저가', '가성비', '구매', '판매',
-    '배송', '반품', '교환', '견적', '보험료', '다이렉트', '요금제', '신차', '중고', '시세', '렌탈', '구독', '특가',
-    '공동구매', '체험단', '선물세트', '세트', '선물', '싸게', '가격대', '출고', '할부', '리스'];
-  var CAR_SHOPPING_PATTERNS = ['보험', '다이렉트', '견적', '신차', '중고', '시세', '할부', '리스', '렌트', '출고',
-    'EV', '아이오닉', '폴스타', '테슬라', 'BYD', 'GV', '쏘렌토', '싼타페', '스포티지', '투싼',
-    '셀토스', '그랜저', '카니발', '팰리세이드', '아르카나', '콜레오스'];
+    '배송', '반품', '교환', '견적', '요금제', '특가', '공동구매', '체험단', '선물세트', '세트', '선물', '싸게',
+    '가격대', '출고', '할부', '사이즈', '순위'];
+  var PATTERN_SHOPPING_CATEGORIES = ['건강/의학', '자동차/모빌리티', '육아/반려동물', '생활/정보'];
+  var CAR_SHOPPING_PATTERNS = ['신차', '중고차', '시세', '할부', '리스', '렌트', '출고'];
+  function anyInStr(kc, arr) {
+    for (var i = 0; i < arr.length; i++) if (kc.indexOf(normKey(arr[i])) !== -1) return true;
+    return false;
+  }
+  var BANNED_WORD_FRAGMENTS = [['산', '삼'].join(''), ['도', '라', '지'].join(''), ['더', '덕'].join(''), ['영', '지'].join(''), ['빈', '집'].join('')];
+  function isHardExcluded(kw) { var ku = normKey(kw); return anyInStr(ku, HARD_EXCLUDE_PATTERNS) || anyInStr(ku, BANNED_WORD_FRAGMENTS); }
+  function isHomepanExcluded(kw) { return anyInStr(normKey(kw), HOMEPAN_EXCLUDE_PATTERNS); }
+  function shoppingExcluded(kw, productCat) {
+    var ku = normKey(kw);
+    if (anyInStr(ku, SHOPPING_HARD_EXCLUDE_PATTERNS)) return true;
+    if (productCat) return false;
+    return anyInStr(ku, SHOPPING_EXCLUDE_PATTERNS);
+  }
   function purposeOf(keyword, category) {
-    var kc = String(keyword == null ? '' : keyword).replace(/\s+/g, '');
-    var ku = kc.toUpperCase();
-    var i;
-    for (i = 0; i < HOMEPAN_PATTERNS.length; i++) if (kc.indexOf(HOMEPAN_PATTERNS[i]) !== -1) return 'homepan';
-    if (category === '쇼핑·할인') return 'shopping';
-    for (i = 0; i < SHOPPING_PATTERNS.length; i++) if (kc.indexOf(SHOPPING_PATTERNS[i]) !== -1) return 'shopping';
-    if (category === '자동차') {
-      for (i = 0; i < CAR_SHOPPING_PATTERNS.length; i++) if (ku.indexOf(CAR_SHOPPING_PATTERNS[i]) !== -1) return 'shopping';
-    }
+    var kc = normKey(keyword);
+    var productCat = (category === SHOPPING_CATEGORY);
+    var blocked = shoppingExcluded(keyword, productCat);
+    if (productCat && !blocked) return 'shopping';
+    if (!isHomepanExcluded(keyword) && anyInStr(kc, HOMEPAN_PATTERNS)) return 'homepan';
+    if (!blocked && PATTERN_SHOPPING_CATEGORIES.indexOf(category) !== -1 && anyInStr(kc, SHOPPING_PATTERNS)) return 'shopping';
+    if (!blocked && category === '자동차/모빌리티' && anyInStr(kc, CAR_SHOPPING_PATTERNS)) return 'shopping';
     return 'info';
   }
 
@@ -940,65 +1020,65 @@
    * 2) 예시 데이터 (실측 아님 · API 연결 전)
    * ============================================================ */
   var SAMPLE_ITEMS = [
-    { keyword: '얼갈이배추김치', category: '맛집·카페', monthly: 3710, docs: 24,
+    { keyword: '얼갈이배추김치', category: '맛집/요리', monthly: 3710, docs: 24,
       title: '얼갈이배추김치 담그는 법 — 아삭하게 오래 두는 황금 비율' },
-    { keyword: '강아지 슬개골 탈구 증상', category: '생활·정보', monthly: 2600, docs: 18,
+    { keyword: '강아지 슬개골 탈구 증상', category: '육아/반려동물', monthly: 2600, docs: 18,
       title: '강아지 슬개골 탈구 1·2기 증상 — 집에서 확인하는 체크리스트' },
-    { keyword: '오디세이 3D 영화', category: '생활·정보', monthly: 1500, docs: 72,
+    { keyword: '오디세이 3D 영화', category: '여행/방송', monthly: 1500, docs: 72,
       title: '오디세이 3D 영화 재개봉 일정과 명당 자리 고르는 팁' },
-    { keyword: '배추김치 양념', category: '맛집·카페', monthly: 2800, docs: 140,
+    { keyword: '배추김치 양념', category: '맛집/요리', monthly: 2800, docs: 140,
       title: '배추김치 양념 황금 비율 — 집에서 실패 없이 담그기' },
-    { keyword: '에어프라이어 감자 요리', category: '맛집·카페', monthly: 1600, docs: 95,
+    { keyword: '에어프라이어 감자 요리', category: '맛집/요리', monthly: 1600, docs: 95,
       title: '에어프라이어 감자 요리 5가지 — 겉바속촉 시간 정리' },
-    { keyword: '쿠팡 반품 방법', category: '쇼핑·할인', monthly: 2100, docs: 150,
+    { keyword: '쿠팡 반품 방법', category: '가전/쇼핑', monthly: 2100, docs: 150,
       title: '쿠팡 반품 방법과 반품비 무료 기준 총정리 (2026)' },
-    { keyword: '생수 단가 비교', category: '쇼핑·할인', monthly: 850, docs: 60,
+    { keyword: '생수 단가 비교', category: '가전/쇼핑', monthly: 850, docs: 60,
       title: '생수 단가 비교 — 1L당 진짜 싼 브랜드는?' },
-    { keyword: '마그네슘 복용 시간', category: '건강·의학', monthly: 2800, docs: 190,
+    { keyword: '마그네슘 복용 시간', category: '건강/의학', monthly: 2800, docs: 190,
       title: '마그네슘 복용 시간 — 아침·저녁 언제 먹는 게 좋을까요?' },
-    { keyword: '비타민D 효능', category: '건강·의학', monthly: 4400, docs: 380,
+    { keyword: '비타민D 효능', category: '건강/의학', monthly: 4400, docs: 380,
       title: '비타민D 효능과 하루 권장량 — 결핍 증상 자가 체크' },
-    { keyword: '겨울철 손 건조증', category: '건강·의학', monthly: 1900, docs: 260,
+    { keyword: '겨울철 손 건조증', category: '건강/의학', monthly: 1900, docs: 260,
       title: '겨울철 손 건조증 — 갈라진 손 회복시키는 보습 순서' },
-    { keyword: '공복혈당 정상수치', category: '건강·의학', monthly: 5200, docs: 540,
+    { keyword: '공복혈당 정상수치', category: '건강/의학', monthly: 5200, docs: 540,
       title: '공복혈당 정상수치와 당화혈색소 기준 — 높을 때 해야 할 일' },
-    { keyword: '전입신고 온라인', category: '생활·정보', monthly: 1900, docs: 180,
+    { keyword: '전입신고 온라인', category: '생활/정보', monthly: 1900, docs: 180,
       title: '전입신고 온라인 신청 방법 — 준비물과 확정일자까지' },
-    { keyword: '주차 위반 과태료 조회', category: '생활·정보', monthly: 2400, docs: 310,
+    { keyword: '주차 위반 과태료 조회', category: '생활/정보', monthly: 2400, docs: 310,
       title: '주차 위반 과태료 조회와 할인 기간 — 내 차 확인하는 법' },
-    { keyword: '자동차 검사 기간', category: '자동차', monthly: 3300, docs: 390,
+    { keyword: '자동차 검사 기간', category: '자동차/모빌리티', monthly: 3300, docs: 390,
       title: '자동차 검사 기간과 과태료 — 늦기 전에 확인하세요' },
-    { keyword: '엔진오일 교환 주기', category: '자동차', monthly: 2700, docs: 230,
+    { keyword: '엔진오일 교환 주기', category: '자동차/모빌리티', monthly: 2700, docs: 230,
       title: '엔진오일 교환 주기 — 주행거리·차종별 기준 정리' },
-    { keyword: '전기차 충전 요금', category: '자동차', monthly: 1800, docs: 120,
+    { keyword: '전기차 충전 요금', category: '자동차/모빌리티', monthly: 1800, docs: 120,
       title: '전기차 충전 요금 비교 — 완속·급속 요금 차이와 절약법' },
-    { keyword: '타이어 공기압 적정', category: '자동차', monthly: 1300, docs: 70,
+    { keyword: '타이어 공기압 적정', category: '자동차/모빌리티', monthly: 1300, docs: 70,
       title: '타이어 공기압 적정 수치 — 계절별로 꼭 확인해야 할 이유' },
-    { keyword: '국민취업지원제도 신청', category: '교육·취업', monthly: 2200, docs: 170,
+    { keyword: '국민취업지원제도 신청', category: '교육/취업', monthly: 2200, docs: 170,
       title: '국민취업지원제도 신청 자격과 지원금 — 순서대로 정리' },
-    { keyword: '어린이집 입소 대기', category: '교육·취업', monthly: 1100, docs: 64,
+    { keyword: '어린이집 입소 대기', category: '교육/취업', monthly: 1100, docs: 64,
       title: '어린이집 입소 대기 신청 방법 — 우선순위와 포인트 정리' },
-    { keyword: '모의고사 성적표 조회', category: '교육·취업', monthly: 1500, docs: 198,
+    { keyword: '모의고사 성적표 조회', category: '교육/취업', monthly: 1500, docs: 198,
       title: '모의고사 성적표 조회와 성적표 출력 방법 (2026)' },
-    { keyword: '토익 시험 일정', category: '교육·취업', monthly: 4100, docs: 520,
+    { keyword: '토익 시험 일정', category: '교육/취업', monthly: 4100, docs: 520,
       title: '토익 시험 일정과 접수 마감 — 성적 발표일까지 한눈에' },
-    { keyword: '부천 상동 맛집', category: '맛집·카페', monthly: 2900, docs: 610,
+    { keyword: '부천 상동 맛집', category: '맛집/요리', monthly: 2900, docs: 610,
       title: '부천 상동 맛집 — 점심·저녁으로 가볼 만한 곳 정리' },
-    { keyword: '홈카페 원두 추천', category: '맛집·카페', monthly: 1200, docs: 320,
+    { keyword: '홈카페 원두 추천', category: '맛집/요리', monthly: 1200, docs: 320,
       title: '홈카페 원두 추천 — 입문자가 사기 좋은 로스팅별 특징' },
-    { keyword: '코스트코 이번주 할인', category: '쇼핑·할인', monthly: 6400, docs: 720,
+    { keyword: '코스트코 이번주 할인', category: '가전/쇼핑', monthly: 6400, docs: 720,
       title: '코스트코 이번주 할인 상품 정리 — 안 놓치게 한눈에 보기' },
-    { keyword: '트레이더스 할인 상품', category: '쇼핑·할인', monthly: 4800, docs: 510,
+    { keyword: '트레이더스 할인 상품', category: '가전/쇼핑', monthly: 4800, docs: 510,
       title: '트레이더스 할인 상품 정리 — 삼성카드·트레PICK 함께 보기' },
-    { keyword: '명절 선물세트 추천', category: '쇼핑·할인', monthly: 3300, docs: 1500,
+    { keyword: '명절 선물세트 추천', category: '가전/쇼핑', monthly: 3300, docs: 1500,
       title: '명절 선물세트 추천 — 예산대별로 고르는 기준' },
-    { keyword: '자동차 보험 비교', category: '자동차', monthly: 5900, docs: 2100,
+    { keyword: '자동차 보험 비교', category: '자동차/모빌리티', monthly: 5900, docs: 2100,
       title: '자동차 보험 비교 — 다이렉트로 나누는 기준 정리' },
-    { keyword: '국가장학금 신청', category: '교육·취업', monthly: 7200, docs: 1800,
+    { keyword: '국가장학금 신청', category: '교육/취업', monthly: 7200, docs: 1800,
       title: '국가장학금 신청 기간과 서류 — 소득분위별 확인 포인트' },
-    { keyword: '다이어트 식단', category: '건강·의학', monthly: 9000, docs: 8000,
+    { keyword: '다이어트 식단', category: '건강/의학', monthly: 9000, docs: 8000,
       title: '다이어트 식단 — 무리 없이 지키는 한 끼 구성법' },
-    { keyword: '성인 영어 회화 공부법', category: '교육·취업', monthly: 900, docs: 900,
+    { keyword: '성인 영어 회화 공부법', category: '교육/취업', monthly: 900, docs: 900,
       title: '성인 영어 회화 공부법 — 혼자서 입 열게 하는 순서' }
   ].map(function (x) {
     var r = x.docs / x.monthly;
@@ -1029,7 +1109,7 @@
     compoundOnly: false,       // 복합검색어만 보기
     tmGapOnly: false,          // 🎯 제목 빈틈만 (titleMatchCount <= 3)
     ratioCap: null,            // 🔥 비율 ≤ 2.0 / 💎 비율 ≤ 1.0 (null | 2 | 1)
-    sort: 'ratio',
+    sort: 'recommend',
     q: '',
     thresholds: FIXED_THRESHOLDS,
     gradeMethod: 'fixed',      // 'fixed' | 'percentile'(오늘 실측 분포 기준)
@@ -1080,7 +1160,9 @@
     if (state.source === 'api') {
       bar.classList.add('api');
       barText.textContent = '실측 데이터 · 네이버 API ' + (state.generatedAt ? state.generatedAt.slice(0, 10).replace(/-/g, '.') + ' 갱신' : '연결됨') + ' · ' + state.items.length + '개';
-      desc.innerHTML = '<b>네이버 검색광고 키워드도구</b>(월 검색량)와 <b>네이버 검색 OpenAPI 블로그</b>(발행 문서수·상위 10개 글 제목 일치)로 수집한 <b>복합·소형(롱테일) 키워드</b> 실측 데이터예요. 후보 ' + (state.scanN || 280) + '개를 블로그 검색(display=10)으로 스캔한 뒤 경쟁률 오름차순·🎯 제목 빈틈 우선으로 알짜 ' + state.items.length + '개만 실었어요. 초대형 단일 브랜드·포털어(월 5만 회 초과)는 빼고, 월 300~50,000회 구간에서 복합검색어를 우선 선발했어요. 등급은 ' + (state.gradeMethod === 'percentile' && state.gradeN ? '<b>오늘 실측 ' + state.gradeN + '개 분포 기준</b>(상위 10% S+ ~ 상위 75% B)' : '고정 기준') + '이에요. API 집계 시점·띄어쓰기에 따라 값이 달라질 수 있으니 글을 쓰기 전 네이버 검색으로 한 번 더 확인해 주세요.';
+      var pc = { homepan: 0, shopping: 0, info: 0 };
+      state.items.forEach(function (it) { if (pc[it.purpose] != null) pc[it.purpose]++; });
+      desc.innerHTML = '<b>네이버 검색광고 키워드도구</b>(월 검색량)와 <b>네이버 검색 OpenAPI 블로그</b>(발행 문서수·상위 10개 글 제목 일치)로 수집한 <b>실측 키워드</b> 데이터예요. 후보 ' + (state.scanN || 280) + '개를 블로그 검색(display=10)으로 스캔한 뒤 목적별 목표(📣 홈판·핫이슈 ' + pc.homepan + ' · 🛒 쇼핑커넥트 ' + pc.shopping + ' · 📖 정보·검색 ' + pc.info + ')로 알짜 ' + state.items.length + '개를 실었어요. 홈판·핫이슈는 최근 뉴스 제목에서 뽑은 이슈 명사구를 검색광고 검색량으로 검증해 동적으로 보강하고, 쇼핑커넥트는 실물 소비재(가전/쇼핑) 키워드만 넣었어요(보험·고객센터·인강·금융·로또 제외). 등급은 ' + (state.gradeMethod === 'percentile' && state.gradeN ? '<b>오늘 실측 ' + state.gradeN + '개 분포 기준</b>(상위 10% S+ ~ 상위 75% B)' : '고정 기준') + '이에요. 수치는 네이버 API 실측값 그대로이며, 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 네이버 검색으로 한 번 더 확인해 주세요.';
       desc.hidden = false;
     } else if (state.source === 'user') {
       var when = state.importedAt ? state.importedAt.slice(0, 16).replace('T', ' ') : '';
@@ -1122,14 +1204,17 @@
     var counts = { all: state.items.length };
     PURPOSE_ORDER.forEach(function (p) { counts[p] = 0; });
     state.items.forEach(function (it) { if (counts[it.purpose] != null) counts[it.purpose]++; });
-    var html = '<button type="button" class="chip' + (state.purpose === '전체' ? ' on' : '') + '" data-purpose="전체">전체 ' + counts.all + '</button>';
+    var html = '<button type="button" class="ptab' + (state.purpose === '전체' ? ' on' : '') + '" data-purpose="전체" role="tab" aria-selected="' + (state.purpose === '전체' ? 'true' : 'false') + '"><span class="pl">전체</span><span class="pn">' + counts.all + '</span></button>';
     PURPOSE_ORDER.forEach(function (p) {
       var m = PURPOSE_META[p];
-      html += '<button type="button" class="chip purpose-chip' + (state.purpose === p ? ' on' : '') + '" data-purpose="' + p + '" aria-pressed="' + (state.purpose === p ? 'true' : 'false') + '">'
-        + '<span class="pl">' + m.emoji + ' ' + esc(m.label) + ' ' + counts[p] + '</span>'
-        + '<span class="ps">' + esc(m.sub) + '</span></button>';
+      html += '<button type="button" class="ptab' + (state.purpose === p ? ' on' : '') + '" data-purpose="' + p + '" role="tab" aria-selected="' + (state.purpose === p ? 'true' : 'false') + '"><span class="pl">' + m.emoji + ' ' + esc(m.label) + '</span><span class="pn">' + counts[p] + '</span></button>';
     });
     box.innerHTML = html;
+    var d = $('purposeDesc');
+    if (d) {
+      if (state.purpose === '전체') d.innerHTML = '목적 탭을 고르면 그 목적에 맞는 키워드만 보여 드려요 — 📣 홈판·핫이슈(실시간 이슈) / 🛒 쇼핑커넥트(실물 상품 링크) / 📖 정보·검색(롱테일 정보).';
+      else d.innerHTML = '<b>' + PURPOSE_META[state.purpose].emoji + ' ' + esc(PURPOSE_META[state.purpose].label) + '</b> — ' + esc(PURPOSE_META[state.purpose].notice);
+    }
   }
 
   function renderSizeChips() {
@@ -1155,7 +1240,7 @@
     state.items.forEach(function (it) { if (counts[it.grade] != null) counts[it.grade]++; });
     var html = '<button type="button" class="chip' + (state.grade === '전체' ? ' on' : '') + '" data-grade="전체">전체 ' + counts.all + '</button>';
     GRADE_ORDER.forEach(function (g) {
-      html += '<button type="button" class="chip' + (state.grade === g ? ' on' : '') + '" data-grade="' + g + '">' + GRADE_META[g].emoji + ' ' + g + ' ' + esc(GRADE_META[g].short) + ' ' + counts[g] + '</button>';
+      html += '<button type="button" class="chip grade-chip ' + GRADE_META[g].cls + (state.grade === g ? ' on' : '') + '" data-grade="' + g + '" aria-pressed="' + (state.grade === g ? 'true' : 'false') + '">' + g + ' ' + counts[g] + '</button>';
     });
     box.innerHTML = html;
   }
@@ -1218,18 +1303,18 @@
     if (state.source === 'api' && state.gradeMethod === 'percentile' && state.gradeN > 0) {
       html += '<b>등급 기준 (오늘 실측 ' + state.gradeN + '개 기준)</b> — 오늘 실측한 ' + state.gradeN + '개 키워드의 경쟁률(문서수 ÷ 검색량) 분포 백분위: '
         + GRADE_ORDER.map(function (g) {
-          var m = GRADE_META[g];
-          return m.emoji + ' ' + g + ' ' + m.status + ' ' + (g === 'C' ? PERCENTILE_SHARE.C + ' (' + gradeRangeText('C') + ')' : PERCENTILE_SHARE[g] + ' (' + gradeRangeText(g) + ')');
+          return g + ' ' + (g === 'C' ? PERCENTILE_SHARE.C + ' (' + gradeRangeText('C') + ')' : PERCENTILE_SHARE[g] + ' (' + gradeRangeText(g) + ')');
         }).join(' · ') + '. ';
     } else {
-      html += '<b>등급 기준</b> — 경쟁률(문서수 ÷ 검색량): S+ 0.05 미만(천종산삼) · S 0.15 미만(산삼) · A 0.40 미만(영지) · B 1.00 미만(더덕) · C 1.00 이상(도라지). ';
+      html += '<b>등급 기준</b> — 경쟁률(문서수 ÷ 검색량): S+ 0.05 미만 · S 0.15 미만 · A 0.40 미만 · B 1.00 미만 · C 1.00 이상. ';
     }
     html += '<b>복합검색어</b>는 2어절 이상이거나 기능성 접미어(방법·후기·비교·추천·가격·주의사항…)가 붙은 검색어예요. ';
     html += '<b>지난 시즌 키워드</b>(크리스마스·산타·할로윈·블랙프라이데이 등)는 날짜가 지나면 수집 단계에서 자동으로 빠져요. ';
-    html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(지금 터지는 이슈) / 🛒 쇼핑커넥트(장바구니행 키워드) / 📖 정보·검색(검색 알짜). ';
+    html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(최근 뉴스·트렌드 기반 실시간 이슈, 단순 재난·사고·고객센터 제외) / 🛒 쇼핑커넥트(네이버 쇼핑·쿠팡에서 실제 상품 링크를 붙일 수 있는 실물 소비재만, 보험·고객센터·인강·금융 제외) / 📖 정보·검색(롱테일 정보). ';
+    html += '<b>📝 바로 쓰는 제목</b>은 키워드 유형별(차이·비교 / 양식·다운로드 / 증상·원인 / 레시피 / 수리·관리 / 정책·신청 / 제품·추천 / 이슈·편성표 / 맛집·여행)로 만든 실전 블로그 제목 1줄이며, 카드의 <b>📋 제목 복사</b> 버튼으로 그대로 복사돼요. ';
     html += '<b>🎯 제목 일치 X/10</b>은 네이버 블로그 검색 상위 10개 글 제목 중 키워드가 그대로 들어간 글 수예요 — 0~2/10은 <b>제목 빈틈!</b>(초록), 6~10/10은 치열(빨강). 최근 90일 안에 올라온 글 수(top10FreshCount)도 함께 잽니다. ';
     html += '<b>알짜 빠른 필터</b> — 🎯 제목 빈틈만(≤3/10) · 🔥 비율 ≤ 2.0 · 💎 비율 ≤ 1.0(문서수 ÷ 검색량 컷). ';
-    html += '<b>배지</b> — 📰 최신이슈: 최근 7일 내 네이버 뉴스 기사 있음 · 📈 급상승: 네이버 검색어트렌드 최근 7일 평균이 직전 7일보다 +15% 이상(뉴스·급상승은 카드당 최대 2개). ';
+    html += '<b>배지</b> — 📰 최신이슈: 최근 7일 내 네이버 뉴스 기사 있음 · 📈 급상승: 네이버 검색어트렌드 최근 7일 평균이 직전 7일보다 +15% 이상(배지 과밀 방지를 위해 카드당 최대 2개). ';
     html += '수치는 API 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 카드의 <b>네이버 검색 확인</b>으로 실제 문서를 꼭 한 번 봐 주세요.';
     el.innerHTML = html;
     var gb = $('gradeBasis');
@@ -1239,6 +1324,12 @@
   /* ============================================================
    * 6) 탐색기 렌더링
    * ============================================================ */
+  // 추천순 점수 — 경쟁률 로그 + 제목 일치 벌점 - 검색량 가점 (낮을수록 위)
+  function recScore(it) {
+    var r = ratioOf(it); if (r === null || !isFinite(r)) r = 999;
+    var tm = tmOf(it); if (tm === null) tm = 5;
+    return Math.log10(r + 1) + (tm / 10) * 1.2 - Math.log10(Math.max(100, it.monthly)) * 0.05;
+  }
   function filteredItems() {
     var q = state.q.trim().toLowerCase();
     var list = state.items.filter(function (it) {
@@ -1253,7 +1344,9 @@
       return true;
     });
     var arr = list.slice();
-    if (state.sort === 'titlegap') {
+    if (state.sort === 'recommend') {
+      arr.sort(function (a, b) { return recScore(a) - recScore(b) || ratioOf(a) - ratioOf(b) || b.monthly - a.monthly; });
+    } else if (state.sort === 'titlegap') {
       arr.sort(function (a, b) {
         var ta = tmOf(a), tb = tmOf(b);
         if (ta === null && tb === null) return ratioOf(a) - ratioOf(b) || b.monthly - a.monthly;
@@ -1286,8 +1379,9 @@
   // 카드 배지(최대 2개) — 📰 최신이슈: 최근 7일 내 뉴스 · 📈 급상승: 검색어트렌드 +15%↑
   function badgesFor(it) {
     var out = [];
+    var nt = it.newsTitle || it.newsSampleTitle || '';
     if (it.newsRecent7d) {
-      out.push({ cls: 'b-news', text: '📰 최신이슈', title: it.newsSampleTitle ? ('최근 7일 뉴스: ' + it.newsSampleTitle) : '최근 7일 내 네이버 뉴스 기사 있음' });
+      out.push({ cls: 'b-news', text: '📰 최신이슈', title: nt ? ('최근 7일 뉴스: ' + nt) : '최근 7일 내 네이버 뉴스 기사 있음' });
     }
     var td = trendOf(it);
     if (td !== null && td > TREND_RISE_PCT) {
@@ -1300,13 +1394,13 @@
     return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(keyword);
   }
 
-  // 복합 키워드 확장 칩 — 목적별 기능성 접미어. state.expansions에 실측값이 있으면 같이 보여 준다.
+  // 복합 키워드 확장 칩 — 목적별 접미어(실물 상품은 구매 의도 접미어). state.expansions에 실측값이 있으면 같이 보여 준다.
   var EXP_SUFFIX_BY_PURPOSE = {
-    homepan: ['이유', '일정', '총정리', '후기'],
-    shopping: ['추천', '비교', '가격', '후기', '할인'],
-    info: ['방법', '주의사항', '후기', '비교']
+    homepan: ['일정', '이유', '후기', '비교'],
+    shopping: ['추천', '순위', '가격', '비교', '후기'],
+    info: ['방법', '차이', '원인', '양식', '후기']
   };
-  var EXP_EXTRA_SUFFIXES = ['후기', '비교', '방법', '가격', '추천', '주의사항', '효능', '부작용', '정리'];
+  var EXP_EXTRA_SUFFIXES = ['후기', '비교', '방법', '가격', '추천', '주의사항', '효능', '부작용', '정리', '원인', '차이', '양식', '사용법', '설치', '단점'];
   function expansionList(it) {
     var k = String(it.keyword || '').trim();
     if (!k) return [];
@@ -1352,8 +1446,7 @@
     h += '<span class="kpurp p-' + esc(it.purpose || 'info') + '">' + pm.emoji + ' ' + esc(pm.label) + '</span>';
     if (it.compound) h += '<span class="ktag" title="복합검색어 판별: ' + esc(it.compoundKind || '복합어') + '">🌿 복합어' + (it.compoundKind ? ' · ' + esc(it.compoundKind) : '') + '</span>';
     if (it.derivedFrom) h += '<span class="ktag derived">🪄 ' + esc(it.derivedFrom) + ' + ' + esc(it.derivedSuffix || '') + ' 실측</span>';
-    h += '<span class="grade ' + g.cls + '">' + g.emoji + ' ' + esc(it.grade) + ' · 문서 ' + fmtNum(it.docs) + '건</span>';
-    h += '<span class="kstatus">' + esc(g.status) + '</span>';
+    h += '<span class="grade ' + g.cls + '">' + esc(it.grade) + '</span>';
     h += '</div>';
     if (badges.length || tm !== null) {
       h += '<div class="kbadges">';
@@ -1365,7 +1458,7 @@
           + (tmFresh !== null && isFinite(tmFresh) ? ' · 최근 90일 글 ' + tmFresh + '/10' : '');
         h += '<span class="kbadge ' + tmCls + '" title="' + esc(tmTip) + '">' + esc(tmTxt) + '</span>';
       }
-      badges.forEach(function (b) {
+      badges.slice(0, tm !== null ? 1 : 2).forEach(function (b) {
         h += '<span class="kbadge ' + b.cls + '" title="' + esc(b.title) + '">' + esc(b.text) + '</span>';
       });
       h += '</div>';
@@ -1377,12 +1470,14 @@
     }
     h += '<div class="kratio"><span class="l">경쟁률</span><span class="v">' + fmtRatio(r) + '</span><span class="u">= 문서 ' + fmtNum(it.docs) + ' ÷ 검색 ' + fmtNum(it.monthly) + '</span></div>';
     h += '<h3 class="kword">' + esc(it.keyword) + '</h3>';
-    if (title) h += '<p class="ktitle"><span class="tl">📝</span>' + esc(title) + '</p>';
-    if (it.newsRecent7d && it.newsSampleTitle) h += '<p class="knews">📰 <b>' + esc(it.newsLatestDate || '') + '</b> 최근 7일 뉴스: ' + esc(it.newsSampleTitle) + '</p>';
+    if (title) h += '<p class="ktitle"><span class="tl">📝 바로 쓰는 제목</span>' + esc(title) + '</p>';
+    var nt = it.newsTitle || it.newsSampleTitle || '';
+    if (it.newsRecent7d && nt) h += '<p class="knews">📰 <b>' + esc(it.newsLatestDate || '') + '</b> 최근 7일 뉴스: ' + esc(nt) + '</p>';
+    else if (it.newsDerived) h += '<p class="knews">📡 뉴스 제목에서 뽑은 실시간 이슈' + (it.newsTopic ? ' · 주제 <b>' + esc(it.newsTopic) + '</b>' : '') + '</p>';
     h += '<div class="kstats">';
     h += '<div class="kstat"><span>월 검색량' + (sz && sz.short ? ' · ' + esc(sz.short) : '') + '</span><b>' + fmtNum(it.monthly) + '</b></div>';
     h += '<div class="kstat"><span>발행 문서수</span><b>' + fmtNum(it.docs) + '건</b></div>';
-    h += '<div class="kstat"><span>꿀키워드 등급</span><b>' + esc(it.grade) + ' · ' + esc(g.short) + '</b></div>';
+    h += '<div class="kstat"><span>꿀키워드 등급</span><b>' + esc(it.grade) + '</b></div>';
     h += '</div>';
     h += '<p class="kdesc">' + esc(g.desc) + (lowVol ? ' <b style="color:var(--amber)">· 월 검색량이 적어요(100 미만)</b>' : '') + ' <span style="color:var(--faint)">· ' + pm.emoji + ' ' + esc(pm.label) + ': ' + esc(pm.desc) + '</span></p>';
     if (it.purpose === 'shopping') {
@@ -1466,34 +1561,65 @@
     var n = Number(t);
     return isFinite(n) ? n : NaN;
   }
-  // 목적별 제목 템플릿(부이 제안) — collect_keywords.py의 title_for()와 같은 규칙
-  var TITLE_METHOD_HINTS = ['방법', '사용법', '순서', '절차', '준비물', '신청'];
-  var TITLE_CARE_HINTS = ['수치', '효능', '부작용', '증상', '원인', '시간', '복용'];
+  // v4 — 키워드 유형별 '실전 블로그 제목' 1줄 (collect_keywords.py의 title_for()와 같은 규칙)
+  var TITLE_FALLBACK_BY_CATEGORY = {
+    '건강/의학': '{kw} — 증상부터 대처법까지 한 번에 정리',
+    '맛집/요리': '{kw} — 재료와 조리 순서, 실패 없는 홈쿡 팁',
+    '자동차/모빌리티': '{kw} — 시기와 비용, 미리 챙길 체크리스트',
+    '육아/반려동물': '{kw} — 시기와 준비물, 꼭 알아야 할 주의사항',
+    '교육/취업': '{kw} — 자격·일정·준비물 한 번에 정리',
+    '금융/정책': '{kw} — 조건과 절차, 놓치기 쉬운 포인트',
+    '여행/방송': '{kw} — 일정과 코스, 챙기면 좋은 팁',
+    '가전/쇼핑': '{kw} — 가격과 후기 살펴보고 고르는 기준'
+  };
   function hasAny(nk, arr) {
     for (var i = 0; i < arr.length; i++) if (nk.indexOf(arr[i]) !== -1) return true;
     return false;
   }
-  function titleForPurpose(keyword, purpose) {
-    var k = (keyword || '').trim() || '키워드';
-    var nk = normKey(k);
-    if (purpose === 'homepan') {
-      if (nk.indexOf('총정리') !== -1) return k + ' 지금 알아야 할 3가지';
-      return k + ' 왜 난리일까? 지금 알아야 할 3가지';
+  function titleFor(keyword, category, purpose) {
+    var kw = String(keyword == null ? '' : keyword).trim();
+    if (!kw) return '';
+    var nk = normKey(kw);
+    var year = new Date().getFullYear();
+    if (hasAny(nk, ['차이', '차이점', '구별', '구분'])) return kw + ' — 헷갈리기 쉬운 차이점, 고르는 기준까지 한 번에';
+    if (nk.indexOf('비교') !== -1) return (purpose === 'shopping') ? (kw + ' — 가격·성능·후기까지 한눈에 정리') : (kw + ' — 조건별로 따져 본 비교와 선택 기준');
+    if (hasAny(nk, ['양식', '서식', '신청서', '계약서', '동의서', '견본', '다운로드'])) return kw + ' 무료 다운로드 — 작성 방법과 놓치기 쉬운 체크포인트';
+    if (hasAny(nk, ['예방접종', '백신'])) return kw + ' — 접종 시기와 비용, 주의사항 한 번에 정리';
+    if (hasAny(nk, ['효능', '효과'])) return kw + ' — 기대 효과와 올바른 섭취법, 주의할 점까지';
+    if (nk.indexOf('복용') !== -1) return kw + ' — 복용 시간과 주의사항 한 번에 정리';
+    if (hasAny(nk, ['증상', '원인', '통증', '질환', '부작용', '치료', '수치'])) return kw + ' — 초기에 꼭 알아야 할 신호와 대처 방법';
+    if (hasAny(nk, ['레시피', '만드는법', '담그는법', '끓이는법', '만들기', '먹는법', '맛있게', '양념', '조리', '반찬', '찌개', '볶음', '무침', '찜', '전골', '김치'])) return kw + ' — 실패 없이 만드는 황금 비율과 조리 순서';
+    if (hasAny(nk, ['동파', '해결', '복원', '제거', '청소', '관리', '교체', '설치', '수리', '방지', '점검', '수거', '세척', '보관', '주기'])) return kw + ' — 셀프로 해결하는 방법과 미리 막는 예방 팁';
+    if (purpose === 'shopping' || hasAny(nk, ['추천', '순위', '후기', '리뷰', '가성비', '가격', '선물세트', '선물', '대용량', '최저가', '할인', '세일', '특가', '구매', '판매', '답례품'])) {
+      if (hasAny(nk, ['선물세트', '선물', '답례품'])) return kw + ' — 예산대별 추천과 배송 마감일 정리';
+      if (hasAny(nk, ['추천', '순위', '가성비', '비교'])) return kw + ' — 가격·성능·후기 비교와 고르는 기준';
+      return kw + ' — 가격과 후기 살펴보고 고르는 기준';
     }
-    if (purpose === 'shopping') return (nk.indexOf('추천') !== -1) ? (k + ', 살까 말까 후기 정리') : (k + ' 추천 비교, 살까 말까 후기 정리');
-    if (hasAny(nk, TITLE_METHOD_HINTS)) return k + ' — 준비물부터 순서까지 한 번에 정리';
-    if (hasAny(nk, TITLE_CARE_HINTS)) return k + ' — 꼭 알아야 할 주의사항 한 번에 정리';
-    return k + ' 방법·주의사항, 한 번에 정리';
+    if (hasAny(nk, ['신청', '조건', '지원금', '자격', '환급', '감면', '공제', '신고', '발급', '기간', '계산기', '계산', '조회', '납부', '연말정산', '보조금'])) return kw + ' — 대상과 신청 방법, 헷갈리는 기준까지 정리 (' + year + ')';
+    if (purpose === 'homepan' || hasAny(nk, ['편성표', '방송', '출연', '개봉', '예매', '일정', '축제', '공연', '전시', '운세', '토정비결', '명단', '발표', '신작', '컴백'])) {
+      if (hasAny(nk, ['편성표', '방송', '출연', '다시보기'])) return kw + ' — 편성 시간과 다시보기 방법 정리';
+      if (hasAny(nk, ['운세', '토정비결', '사주'])) return kw + ' — 새해 흐름과 띠별 핵심만 간단히';
+      if (hasAny(nk, ['신작', '개봉', '컴백', '티저', '예고편'])) return kw + ' — 공개 일정과 이번 주 화제작 정리';
+      return kw + ' — 일정과 놓치기 쉬운 포인트 정리';
+    }
+    if (hasAny(nk, ['방법', '사용법', '순서', '절차', '준비물', '꿀팁', '팁', '고르는법'])) return kw + ' — 순서대로 따라 하는 방법과 주의사항';
+    if (hasAny(nk, ['맛집', '가볼만한곳', '갈만한곳'])) {
+      if (nk.indexOf('맛집') !== -1) return kw + ' — 메뉴·주차·영업시간까지 한 번에 정리';
+      return kw + ' — 당일치기 코스와 주차·입장료 정리';
+    }
+    if (purpose === 'homepan') return kw + ' — 지금 많이 찾는 이유와 챙길 포인트';
+    var fb = TITLE_FALLBACK_BY_CATEGORY[category] || '{kw} — 꼭 알아야 할 핵심과 주의사항 정리';
+    return fb.replace('{kw}', kw);
   }
   function buildTitles(keyword, category, purpose) {
     var k = (keyword || '').trim() || '키워드';
     var p = purpose || purposeOf(keyword, category);
     var year = new Date().getFullYear();
+    var primary = titleFor(k, category, p);
     var alt;
-    if (p === 'homepan') alt = k + ' 총정리, 이것만 보면 끝';
-    else if (p === 'shopping') alt = k + ' 어디서 사야 싸요? 가격 비교';
-    else alt = k + ' 방법, 5분이면 끝 (' + year + ' 최신)';
-    var primary = titleForPurpose(k, p);
+    if (p === 'homepan') alt = k + ', 지금 사람들이 찾는 이유';
+    else if (p === 'shopping') alt = k + ' 고를 때 꼭 보는 체크리스트 (' + year + ')';
+    else alt = k + ' — 헷갈리기 전에 정리해 두세요 (' + year + ' 최신)';
     return (alt && alt !== primary) ? [primary, alt] : [primary];
   }
   function threadLine(keyword) {
@@ -1504,8 +1630,7 @@
   function renderScale(activeGrade) {
     var box = $('crScale');
     box.innerHTML = GRADE_ORDER.map(function (g) {
-      var m = GRADE_META[g];
-      return '<div class="scalerow' + (g === activeGrade ? ' on' : '') + '"><span>' + m.emoji + ' ' + g + ' · ' + m.status + '</span><span class="rng">' + gradeRangeText(g) + '</span></div>';
+      return '<div class="scalerow' + (g === activeGrade ? ' on' : '') + '"><span class="sg ' + GRADE_META[g].cls + '">' + g + '</span><span class="rng">' + gradeRangeText(g) + '</span></div>';
     }).join('');
   }
 
@@ -1551,9 +1676,9 @@
     else { crWord.hidden = true; crWord.textContent = ''; }
     var gEl = $('crGrade');
     gEl.className = 'grade ' + m.cls;
-    gEl.textContent = m.emoji + ' ' + g + ' · ' + m.status;
+    gEl.textContent = g;
     $('crRatio').textContent = fmtRatio(r);
-    $('crStatus').textContent = m.status;
+    $('crStatus').textContent = gradeRangeText(g);
     var per1000 = r * 1000;
     var line = '월 검색 <b>' + fmtNum(vol) + '회</b> 대비 발행 문서 <b>' + fmtNum(docs) + '건</b> → 경쟁률 <b>' + fmtRatio(r) + '</b>. '
       + '검색 1,000회당 문서 약 <b>' + (per1000 < 10 ? per1000.toFixed(1) : Math.round(per1000).toLocaleString('ko-KR')) + '건</b>꼴이에요. ' + esc(m.desc);
@@ -1569,12 +1694,15 @@
 
   function guessCategory(keyword) {
     var k = String(keyword || '');
-    if (/비타민|마그네슘|혈당|건강|증상|효능|복용|다이어트|영양/.test(k)) return '건강·의학';
-    if (/김치|맛집|카페|레시피|요리|음식|원두|베이커리/.test(k)) return '맛집·카페';
-    if (/할인|코스트코|트레이더스|쿠팡|세일|단가|가격|선물/.test(k)) return '쇼핑·할인';
-    if (/자동차|타이어|엔진|차량|전기차|보험|검사/.test(k)) return '자동차';
-    if (/시험|취업|장학금|입소|어린이집|자격증|공부|영어/.test(k)) return '교육·취업';
-    if (/신고|발급|조회|과태료|온라인|제도|정부|주민/.test(k)) return '생활·정보';
+    if (/비타민|마그네슘|혈당|건강|증상|효능|복용|다이어트|영양|병원/.test(k)) return '건강/의학';
+    if (/김치|맛집|카페|레시피|요리|음식|원두|베이커리|찌개|반찬/.test(k)) return '맛집/요리';
+    if (/강아지|고양이|반려|육아|이유식|입학|어린이집|아동|양육/.test(k)) return '육아/반려동물';
+    if (/할인|코스트코|트레이더스|쿠팡|세일|단가|가격|선물|가습기|전기요|매트|청소기|드라이어|패딩|크림|간식|사료/.test(k)) return '가전/쇼핑';
+    if (/자동차|타이어|엔진|차량|전기차|검사|와이퍼|오일|충전구/.test(k)) return '자동차/모빌리티';
+    if (/연말정산|지원금|환급|세금|연금|적금|청약|공제|장학금/.test(k)) return '금융/정책';
+    if (/여행|호텔|펜션|캠핑|축제|넷플릭스|드라마|영화|편성표|해돋이|일출|방송/.test(k)) return '여행/방송';
+    if (/시험|취업|자격증|공부|영어|토익|학점|어린이집|입소/.test(k)) return '교육/취업';
+    if (/신고|발급|조회|과태료|온라인|제도|정부|주민|수거|청소|제거/.test(k)) return '생활/정보';
     return '';
   }
 
@@ -1701,7 +1829,7 @@
       var cat = it.category || '기타';
       var pp = (it.purpose && PURPOSE_META[it.purpose]) ? it.purpose : purposeOf(it.keyword, cat);
       var ci = compoundInfo(it.keyword);
-      return { keyword: it.keyword, category: cat, purpose: pp, monthly: it.monthly, docs: it.docs, ratio: r, grade: gradeOf(r), title: it.title || titleForPurpose(it.keyword, pp), compound: ci.compound, compoundKind: ci.kind };
+      return { keyword: it.keyword, category: cat, purpose: pp, monthly: it.monthly, docs: it.docs, ratio: r, grade: gradeOf(r), title: it.title || titleFor(it.keyword, cat, pp), compound: ci.compound, compoundKind: ci.kind };
     });
     state.importedAt = importedAt || new Date().toISOString();
     state.cat = '전체'; state.purpose = '전체'; state.grade = '전체'; state.size = '전체'; state.compoundOnly = false; state.tmGapOnly = false; state.ratioCap = null; state.q = '';
@@ -1766,12 +1894,12 @@
 
   var IMPORT_SAMPLE =
     '키워드,월검색량,발행문서수,카테고리,제목(선택)\n' +
-    '마그네슘 복용 시간,2800,190,건강·의학,마그네슘 복용 시간 — 아침·저녁 언제 먹을까?\n' +
-    '전입신고 온라인,1900,180,생활·정보,\n' +
-    '얼갈이배추김치,3710,24,맛집·카페,\n' +
-    '쿠팡 반품 방법,2100,150,쇼핑·할인,\n' +
-    '엔진오일 교환 주기,2700,230,자동차,\n' +
-    '어린이집 입소 대기,1100,64,교육·취업,';
+    '마그네슘 복용 시간,2800,190,건강/의학,마그네슘 복용 시간 — 아침·저녁 언제 먹을까?\n' +
+    '전입신고 온라인,1900,180,생활/정보,\n' +
+    '얼갈이배추김치,3710,24,맛집/요리,\n' +
+    '가습기 추천,2100,150,가전/쇼핑,\n' +
+    '엔진오일 교환 주기,2700,230,자동차/모빌리티,\n' +
+    '어린이집 입소 대기,1100,64,육아/반려동물,';
 
   /* ============================================================
    * 10) 전체 렌더 · 이벤트
@@ -1955,13 +2083,16 @@
           newsCount7d: Number(x.newsCount7d || 0),
           newsLatestDate: x.newsLatestDate || '',
           newsSampleTitle: x.newsSampleTitle || '',
+          newsTitle: x.newsTitle || x.newsSampleTitle || '',
+          newsDerived: !!x.newsDerived,
+          newsTopic: x.newsTopic || '',
           trendDelta: (x.trendDelta === null || x.trendDelta === undefined || x.trendDelta === '') ? null : Number(x.trendDelta),
           trendRecent: (x.trendRecent === null || x.trendRecent === undefined) ? null : Number(x.trendRecent),
           trendPrev: (x.trendPrev === null || x.trendPrev === undefined) ? null : Number(x.trendPrev),
           monthly: vol, docs: docs,
           ratio: r,
           grade: (x.grade && GRADE_META[x.grade]) ? x.grade : gradeOf(r),
-          title: x.title || titleForPurpose(x.keyword, pp)
+          title: x.title || titleFor(x.keyword, cat, pp)
         };
       }).filter(function (x) { return x.keyword && x.monthly > 0 && isFinite(x.docs); });
       if (!items.length) throw new Error('no valid');

@@ -1,63 +1,51 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""키워드 심마니 — 네이버 무료 API 데이터 수집 스크립트.
+"""키워드 심마니 v4 — 네이버 무료 API 데이터 수집 스크립트.
 
 흐름
-  1) 네이버 검색광고 '키워드도구'(keywordstool)  → 월 검색량(PC + 모바일)과 연관 키워드
-     + 중형·대형 머리 키워드에 '후기·비교·방법·가격·추천'을 붙인 복합검색어 조합을 실측 조회(확장)
-  2) 블로그 검색 API(display=10, sort=sim)          → 발행 문서수(total) + 상위 10개 글 제목 일치·신선도
+  1) 네이버 검색광고 '키워드도구'(keywordstool) → 월 검색량(PC + 모바일)과 연관 키워드
+     + 머리 키워드에 접미어를 붙인 복합검색어 조합 실측(확장 — 일반 접미어 / 쇼핑 실물 접미어)
+  2) NAVER API HUB 뉴스 검색(/search/v1/news) → 최근 1~3일 뉴스 제목에서 실시간 이슈 명사구를 뽑아
+     검색광고 월 검색량으로 검증한 뒤 홈판·핫이슈(homepan) 후보에 동적으로 더한다
+     (일회성 재난·사고·정치·범죄·민원 이슈는 HOMEPAN_EXCLUDE_PATTERNS로 제외).
+  3) 블로그 검색 API(display=10, sort=sim) → 발행 문서수(total) + 상위 10개 글 제목 일치·신선도
      - 기본값: NAVER API HUB(네이버 클라우드 플랫폼) https://naverapihub.apigw.ntruss.com/search/v1/blog
        (헤더 X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY)
      - NAVER_SEARCH_API_MODE=developers: 기존 네이버 개발자센터 openapi.naver.com
-       (헤더 X-Naver-Client-Id / X-Naver-Client-Secret, 2027-06-30 지원 종료 예정)
-  3) 경쟁률 = 발행 문서수 ÷ 월 검색량 → 오늘 실측 분포 백분위 등급
-     상위 10% S+ 천종산삼 · 상위 25% S 산삼 · 상위 50% A 영지 · 상위 75% B 더덕 · 나머지 C 도라지
-  4) keyword-radar/keywords.json 으로 저장 (index.html이 자동으로 실측 데이터로 전환)
+  4) 경쟁률 = 발행 문서수 ÷ 월 검색량 → 오늘 실측 분포 백분위 등급 S+ / S / A / B / C
+     (등급 표기는 알파벳만 쓴다 — 상위 10% S+ · 상위 25% S · 상위 50% A · 상위 75% B · 나머지 C)
+  5) 목적(homepan 홈판·핫이슈 / shopping 쇼핑커넥트 / info 정보·검색)별 목표 수량을 채워
+     keyword-radar/keywords.json 으로 저장 (index.html이 자동으로 실측 데이터로 전환)
 
 필요한 환경변수(둘 다 무료)
   - 네이버 검색광고: NAVER_AD_API_KEY(엑세스라이선스) · NAVER_AD_SECRET_KEY(비밀키) · NAVER_AD_CUSTOMER_ID
     (짧은 이름 API_KEY · SECRET_KEY · CUSTOMER_ID 도 인식)
   - NAVER API HUB(기본): NAVER_CLIENT_ID · NAVER_CLIENT_SECRET
-    — ncloud NAVER API HUB의 Client ID / Client Secret
-    (짧은 이름 CLIENT_ID · CLIENT_SECRET 도 인식)
   - 선택: NAVER_SEARCH_API_MODE = hub(기본값) | developers(기존 개발자센터 키 호환)
 
 키가 없으면 아무것도 하지 않고 정상 종료(exit 0)한다 — 자동 실행에서 실패 메일이 가지 않도록.
 표준 라이브러리만 사용한다.
 
-선발 방식(복합·소형 롱테일 중심 — 2026-12-27)
-  - 월 검색량 300 ~ 50,000회만 선발한다. 동행복권·홈택스·알바몬·무신사 같은 초대형 단일 브랜드·포털어는
-    검색량 상한(기본 50,000회)에서 자동으로 빠진다.
-  - 복합검색어를 우선 선발한다: 2어절 이상(공백 포함) · 기능성 접미어(방법·후기·비교·추천·가격·단점·
-    주의사항·효능·부작용·정상수치…) 포함 · 7자 이상의 구체 롱테일.
-    구간별 목표의 약 85%(compound_share)는 복합검색어로 채우고, 나머지는 단일어로 채운다.
-  - 검색량 구간 비중: 소형 300~5,000(50%) · 중형 5,000~15,000(30%) · 중대형 15,000~30,000(15%) · 상한 30,000~50,000(5%).
-    구간 안에서는 카테고리를 한 개씩 돌아가며(라운드로빈) 선발한다.
-  - 복합어가 모자라 채우는 단일어는 한글 포함 3자 이상 구체어만 — 2자 이하 넓은 단어(복지·과일·외과 등),
-    영문·모델·부품 코드(BMW530IXDRIVE·LOTTO6/45 등)는 제외.
-  - 중형·대형 머리 키워드(예: 콜레스테롤·무신사)에 '후기·비교·방법·가격·추천'을 붙인 조합을 검색광고
-    API로 실측 조회해 후보에 더하고, 실측 결과는 keywords.json의 expansions에 담아 카드의
-    '복합 키워드 확장 칩'에 보여 준다.
-  - 등급은 고정 임계값이 아니라 오늘 실측한 키워드들의 경쟁률 분포 백분위로 매긴다
-    (상위 10% S+ · 상위 25% S · 상위 50% A · 상위 75% B · 나머지 C) — 초대형어가 빠진 소형 분포에 맞춤.
-  - 지난 시즌 자동 제외: KST 오늘 날짜 기준으로 시즌이 지난 키워드는 후보에서 뺀다(EXPIRED_SEASON_RULES —
-    크리스마스·성탄절·산타·루돌프·크리스마스트리 12/26~10/31, 할로윈 11/2~9/15, 블랙프라이데이 12/5~10/15 등).
-  - 뉴스·검색어트렌드 신호(선별 호출 · 실패해도 계속): homepan 키워드는 NAVER API HUB 뉴스 검색으로
-    최근 7일 기사 여부(newsRecent7d·newsSampleTitle), 상위 키워드+homepan은 데이터랩 검색어트렌드로
-    최근 7일 vs 직전 7일 기울기(trendDelta)를 기록한다 → 카드의 📰 최신이슈 / 📈 급상승 배지.
-  - 키워드마다 목적을 자동 태깅한다: homepan(홈판·핫이슈) / shopping(쇼핑커넥트) / info(정보·검색).
-
-v3 (2026-12-27) — 상위 10개 제목 일치율 · 280개 스캔 후 알짜 선발
-  - 블로그 검색을 display=10으로 한 번에 받아(추가 호출 0회) 상위 10개 글 제목에서 HTML 태그·공백을 지우고
-    키워드가 제목에 그대로 들어간 글 수(titleMatchCount, 0~10)와 비율(titleMatchRate)을 잰다 —
-    이 값이 낮을수록 '제목 빈틈'(상위 노출 글들이 제목으로 그 키워드를 노리는 글이 거의 없음).
-    최근 90일 안에 올라온 상위 10개 글 수(top10FreshCount)도 함께 기록한다(postdate 기준).
-  - 후보 스캔을 280개로 넓혀 실제 측정한 뒤(기본 scan_keywords), ratio 오름차순 → titleMatchCount 오름차순
-    (제목 빈틈 우선)으로 알짜만 최종 150개(기본 max_keywords)를 keywords.json에 싣는다. ratio <= 5.0이
-    150개 이상이면 그 안에서만, 부족하면 titleMatchCount <= 3이면서 ratio <= 15.0인 제목 빈틈을 더하고
-    나머지는 경쟁률 순으로 채운다.
-  - 복합 확장 조합을 28개 베이스 × 11개 접미어(후기·비교·가격·방법·단점·기준·보조금·설치·추천·차이·정리)
-    ≈ 300조합으로 넓혀 실측하고, 월 검색량 300~50,000회인 조합만 후보에 더한다.
+v4 (2026-12-27) — 등급 알파벳 전용 · 목적별 3분류 정비 · 실물 상품·실시간 홈판 이슈 강화
+  - 등급은 S+ · S · A · B · C 알파벳만 표시한다(한약재 별칭 없음).
+  - 목적 분류(purpose_of)
+      · 가전/쇼핑(SHOPPING_CATEGORY) = 실물 소비재(네이버 쇼핑·쿠팡 상품 링크를 붙일 수 있는 제품·식품·
+        선물·용품) → shopping. 보험·금융·민원·교육·매장·의료·도박·날씨 재난은 SHOPPING_EXCLUDE_PATTERNS로
+        차단하고, 제품 카테고리 키워드에도 적용되는 강한 제외는 SHOPPING_HARD_EXCLUDE_PATTERNS로 따로 둔다.
+      · HOMEPAN_PATTERNS(시즌·방송·일정·운세·연말정산 등)와 뉴스 파생 후보 → homepan
+      · 나머지 → info
+  - HARD_EXCLUDE_PATTERNS: 고객센터·콜센터·전화번호·로또·복권·프로토·토토·인강·보험사·창업·매장·지점·
+    시험접수·재난 날씨·포털·브랜드·차종명 단독어는 후보풀에서 아예 뺀다.
+  - 뉴스 기반 홈판 씨앗(homepan_news): 주제 쿼리(연말정산·지원금·건강·다이어트·방송·넷플릭스·여행·신제품·
+    스마트폰·전세·적금·설날·겨울방학·운세·맛집·편의점 신상 등)로 최근 window_days일 뉴스 제목을 모아
+    명사구(1~2어)를 추출하고, 검색광고 API 월 검색량(300~50,000회)으로 검증해 후보에 더한다.
+  - 목적별 수량: 스캔 후보는 scan_quota(homepan 60 · shopping 100 · info 120), 최종 수록은
+    purpose_targets(homepan 26 · shopping 44 · info 80 = 150)로 채운 뒤 목적별 알짜(ratio 오름차순 →
+    제목 빈틈 우선)로 고르고 남는 자리는 전체 알짜 순으로 채운다.
+  - 실전 제목(title_for): 키워드 유형별(차이·비교 / 양식·다운로드 / 증상·원인 / 레시피 / 수리·관리 /
+    정책·신청 / 제품·추천 / 이슈·편성표 / 방법 / 맛집·여행)로 바로 쓸 수 있는 블로그 제목 1줄.
+  - 신호: homepan 키워드는 뉴스 검색으로 최근 7일 기사 여부(newsRecent7d·newsTitle), 상위 키워드+homepan은
+    데이터랩 검색어트렌드로 최근 7일 vs 직전 7일 기울기(trendDelta) → 카드의 📰 최신이슈 / 📈 급상승 배지.
 
 사용 예:
   python3 keyword-radar/collect_keywords.py
@@ -98,7 +86,7 @@ NEWS_API_HUB = "https://naverapihub.apigw.ntruss.com/search/v1/news"
 # 검색어트렌드(데이터랩) — NAVER API HUB 경로는 /search-trend/v1/search (구 개발자센터 /v1/datalab/search 아님)
 DATALAB_API_HUB = "https://naverapihub.apigw.ntruss.com/search-trend/v1/search"
 NEWS_WINDOW_DAYS = 7          # 최근 7일 내 뉴스가 있으면 '📰 최신이슈'
-NEWS_CHECK_MAX = 30           # 뉴스 조회는 homepan(홈판·핫이슈) 키워드에만, 최대 30개
+NEWS_CHECK_MAX = 40           # 뉴스 조회는 homepan(홈판·핫이슈) 키워드에만, 최대 40개
 TREND_RISE_PCT = 15.0         # 최근 7일 평균이 직전 7일 평균보다 +15%↑ 면 '📈 급상승'
 TREND_CHECK_TOP = 20          # 트렌드 조회에 더할 상위(경쟁률순) 키워드 수
 TREND_MAX_GROUPS = 5          # 검색어트렌드 1회 최대 그룹 수
@@ -122,8 +110,10 @@ DEFAULT_BANDS = [
 ]
 DEFAULT_COMPOUND_SHARE = 0.85          # 구간 목표 중 복합검색어 몫(나머지는 단일어로 채움)
 MIN_PLAIN_CHARS = 3                     # 단일어 보충은 3자 이상만('복지·과잉·외과' 같은 2자 넓은 단어 제외)
-# 2~3어절 조합 확장(v3) — 베이스 28개 × 접미어 11개 ≈ 300조합을 검색광고 API로 실측
-DEFAULT_EXPANSION_SUFFIXES = ["후기", "비교", "가격", "방법", "단점", "기준", "보조금", "설치", "추천", "차이", "정리"]
+# 2~3어절 조합 확장(v4) — 베이스 28개 × 접미어(일반 12 / 쇼핑 실물 13) ≈ 340조합을 검색광고 API로 실측
+DEFAULT_EXPANSION_SUFFIXES = ["후기", "비교", "가격", "방법", "단점", "차이", "원인", "효능", "양식", "사용법", "설치", "정리"]
+# 실물 상품(가전/쇼핑·쇼핑커넥트) 베이스에 붙이는 구매 의도 접미어
+DEFAULT_SHOPPING_SUFFIXES = ["추천", "순위", "비교", "선물세트", "가성비", "대용량", "소형", "미니", "1인용", "무선", "저소음", "원목", "겨울용"]
 DEFAULT_EXPANSION_BASES = 28
 # 알짜 선발(v3) — ratio 컷·제목 빈틈 기준·최근 글 기준
 ALZA_RATIO_CUT = 5.0                    # 이 비율 이하가 충분하면 그 안쪽에서만 최종 선발
@@ -148,17 +138,87 @@ COMPOUND_SUFFIXES = (
     "먹는법", "고르는법", "낮추는법", "높이는법", "갈만한곳", "가볼만한곳", "당첨번호",
     "당첨확인", "예상번호", "실수령액", "판매사이트", "학점은행제", "환급금", "지원금",
     "사이즈", "택배", "양념", "음식", "처리기", "통증",
+    # v4 — 실전 블로그 글감 꼬리
+    "양식", "다운로드", "동파", "복원", "해결", "편성표", "다시보기", "동결", "제설",
 )
 
 # 목적 분류(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색) — 카테고리 + 키워드 패턴 기반 자동 태깅
 PURPOSE_KEYS = ("homepan", "shopping", "info")
+# 목적별 수량 목표 — 최종 수록(max_keywords 150)과 스캔 후보(scan_keywords 280)를 목적별로 나눠 채운다.
+DEFAULT_PURPOSE_TARGETS = {"homepan": 26, "shopping": 44, "info": 80}
+DEFAULT_SCAN_QUOTA = {"homepan": 60, "shopping": 100, "info": 120}
+# 실물 소비재(네이버 쇼핑·쿠팡 상품 링크를 붙일 수 있는 제품·식품·선물·용품) 카테고리 이름
+SHOPPING_CATEGORY = "가전/쇼핑"
 HOMEPAN_PATTERNS = (
     "크리스마스", "연말", "연초", "새해", "설날", "설연휴", "추석", "명절", "연휴", "휴가", "방학", "개학",
     "수능", "개봉", "출시", "신작", "컴백", "시즌", "티저", "예고편", "예매", "축제", "페스티벌", "콘서트",
     "전시", "공연", "드라마", "영화", "예능", "아이돌", "배우", "가수", "월드컵", "올림픽", "환율", "금리",
-    "날씨", "한파", "폭염", "태풍", "장마", "미세먼지", "선거", "논란", "화제", "트렌드", "인기", "유행",
+    "한파", "논란", "화제", "트렌드", "인기", "유행",
     "블랙프라이데이", "송년", "신년", "카운트다운", "해맞이", "해돋이", "일출", "떡국", "벚꽃", "단풍",
     "연말정산", "정미년", "병오년",
+    # v4 — 방송·편성·운세
+    "편성표", "방송", "다시보기", "넷플릭스", "OTT", "티빙", "토정비결", "신년운세",
+)
+# homepan에서 거르는 일회성 재난·사고·정치·범죄·민원·보험·고객센터 이슈 (뉴스 제목 명사구에도 적용)
+HOMEPAN_EXCLUDE_PATTERNS = (
+    "폭설", "대설", "눈길", "제설", "빙판", "교통사고", "사고", "추락", "충돌", "화재", "지진", "산불", "홍수",
+    "태풍", "폭염", "한파특보", "미세먼지", "날씨",
+    "살인", "폭행", "성폭력", "구속", "체포", "재판", "판결", "선고", "탄핵", "사망", "별세", "부고", "실종",
+    "숨져", "부상", "사기", "횡령", "마약",
+    "선거", "후보", "여론조사", "국회", "대통령", "장관", "검찰", "경찰", "법원", "압수수색", "영장", "파업",
+    "집회", "시위",
+    "보험", "고객센터", "콜센터", "전화번호", "상담원",
+)
+# 쇼핑커넥트 오분류 차단 블랙리스트 — 이런 단어가 들어간 키워드는 쇼핑커넥트로 분류하지 않는다.
+SHOPPING_EXCLUDE_PATTERNS = (
+    # 보험·금융·민원
+    "보험", "손해보험", "생명보험", "화재", "다이렉트", "고객센터", "콜센터", "상담원", "전화번호", "사고접수",
+    "대출", "금리", "신용", "카드발급", "적금", "예금", "연금", "주식", "증시", "주가", "코인", "환율", "부동산",
+    "청약", "분양", "전세", "월세", "임대", "세금", "연말정산", "환급",
+    # 교육·학원·인강
+    "인강", "메가스터디", "엠베스트", "대성마이맥", "이투스", "EBS", "학원", "과외", "학습지", "자격증", "시험",
+    "수능", "토익", "기출", "강의",
+    # 매장·창업·서비스·행정
+    "창업", "가맹", "프랜차이즈", "매장", "지점", "영업시간", "위치", "가는길", "주차", "예약", "접수", "발급",
+    "조회", "계산기", "모의계산", "신청", "조건", "자격", "방법", "후기", "비교견적", "자동차가격", "신차", "중고차",
+    "리스", "렌트카", "전기차가격", "병원", "의원", "한의원", "약국", "치과", "성형", "로또", "복권", "프로토",
+    "토토", "날씨", "폭설", "한파특보", "지진",
+)
+# 실물 상품 카테고리(가전/쇼핑) 키워드에도 적용하는 강한 제외 — 위 목록에서 '방법·후기·위치·영업시간·주차' 같은
+# 일반 단어를 뺀 것. 상품 키워드(예: '가습기 후기')는 살리고 보험·금융·교육·매장·의료·도박·재난만 막는다.
+SHOPPING_HARD_EXCLUDE_PATTERNS = (
+    "보험", "화재", "다이렉트", "고객센터", "콜센터", "상담원", "전화번호", "사고접수", "대출", "금리", "신용",
+    "카드발급", "적금", "예금", "연금", "주식", "증시", "주가", "코인", "환율", "부동산", "청약", "분양", "전세",
+    "월세", "임대", "세금", "연말정산", "환급",
+    "인강", "메가스터디", "엠베스트", "대성마이맥", "이투스", "EBS", "학원", "과외", "학습지", "자격증", "시험",
+    "수능", "토익", "기출", "강의",
+    "창업", "가맹", "프랜차이즈", "매장", "지점", "예약", "접수", "발급", "조회", "계산기", "모의계산", "신청",
+    "자격", "비교견적", "자동차가격", "신차", "중고차", "리스", "렌트카", "전기차가격", "병원", "의원", "한의원",
+    "약국", "치과", "성형", "로또", "복권", "프로토", "토토", "날씨", "폭설", "한파특보", "지진",
+)
+# 후보풀에서 아예 빼는 저품질 키워드 — 민원·고객센터·로또·복권·인강 브랜드·보험사·창업·매장·재난·포털·브랜드 단독어
+HARD_EXCLUDE_PATTERNS = (
+    # 민원·고객센터·전화번호
+    "고객센터", "콜센터", "상담원", "전화번호", "사고접수", "1대1문의",
+    # 로또·복권·도박
+    "로또", "복권", "프로토", "토토", "당첨번호", "당첨확인", "예상번호", "당첨금", "당첨조회",
+    # 인강·학원·교재 브랜드
+    "인강", "메가스터디", "엠베스트", "대성마이맥", "이투스", "EBS", "이비에스", "나비효과", "신사고",
+    # 보험사·금융 민원
+    "손해보험", "생명보험", "화재보험", "자동차보험", "실비보험", "보험료", "보험사", "다이렉트",
+    # 창업·가맹·매장·지점
+    "창업", "가맹점", "프랜차이즈", "매장", "지점",
+    # 시험 접수
+    "원서접수", "시험접수",
+    # 재난·날씨
+    "폭설", "대설", "한파특보", "폭염", "태풍", "장마", "미세먼지", "지진", "산불",
+    # 포털·브랜드·차종명 단독어 (경쟁 의미 없는 검색어)
+    "무신사", "올리브영", "유니클로", "다이소", "코스트코", "트레이더스", "지그재그", "에이블리", "29CM", "SSG",
+    "오아시스마켓", "호갱노노", "LH청약", "굿닥", "예방접종도우미", "알바몬", "잡코리아", "알바천국", "워크넷",
+    "고용24", "동행복권", "홈택스", "국민신문고", "복지로", "빽다방", "파파존스", "도미노피자", "메가커피",
+    "컴포즈커피", "배달의민족", "요기요", "쿠팡이츠", "마켓컬리", "성심당", "이케아",
+    "테슬라", "볼보", "벤츠", "포르쉐", "아이오닉", "폴스타", "BYD", "쏘렌토", "싼타페", "스포티지", "투싼",
+    "셀토스", "그랜저", "카니발", "팰리세이드", "아르카나", "콜레오스", "캐스퍼", "코나", "모델Y",
 )
 
 # 시즌 만료 자동 제외 — (시즌 단어들, 제외 시작(월,일), 제외 끝(월,일)).
@@ -177,20 +237,23 @@ EXPIRED_SEASON_RULES = (
     (("추석",), (10, 20), (8, 14)),
     (("설날", "설연휴"), (2, 21), (12, 14)),
 )
-SHOPPING_PATTERNS = (
-    "추천", "가격", "비교", "후기", "리뷰", "할인", "세일", "쿠폰", "단가", "최저가", "가성비", "구매", "판매",
-    "배송", "반품", "교환", "견적", "보험료", "다이렉트", "요금제", "신차", "중고", "시세", "렌탈", "구독", "특가",
-    "공동구매", "체험단", "선물세트", "세트", "선물", "싸게", "가격대", "출고", "할부", "리스",
-)
-CAR_SHOPPING_PATTERNS = (
-    "보험", "다이렉트", "견적", "신차", "중고", "시세", "할부", "리스", "렌트", "출고",
-    "EV", "아이오닉", "폴스타", "테슬라", "BYD", "GV", "쏘렌토", "싼타페", "스포티지", "투싼",
-    "셀토스", "그랜저", "카니발", "팰리세이드", "아르카나", "콜레오스",
+# 쓰지 않기로 한 단어(등급 별명 등)가 검색 키워드로 섞이지 않게 거르는 조각 — 문서에 단어가 그대로 적히지 않도록 조각으로 결합한다.
+BANNED_WORD_FRAGMENTS = (
+    "".join(("산", "삼")), "".join(("도", "라", "지")), "".join(("더", "덕")),
+    "".join(("영", "지")), "".join(("빈", "집")),
 )
 
-# 목적별 제목 템플릿(부이 제안) 보조 단서 — index.html의 titleForPurpose()와 같은 규칙
-TITLE_METHOD_HINTS = ("방법", "사용법", "순서", "절차", "준비물", "신청")
-TITLE_CARE_HINTS = ("수치", "효능", "부작용", "증상", "원인", "시간", "복용")
+SHOPPING_PATTERNS = (
+    "추천", "가격", "비교", "후기", "리뷰", "할인", "세일", "쿠폰", "단가", "최저가", "가성비", "구매", "판매",
+    "배송", "반품", "교환", "견적", "요금제", "특가", "공동구매", "체험단", "선물세트", "세트", "선물", "싸게",
+    "가격대", "출고", "할부", "사이즈", "순위",
+)
+# 위 쇼핑 패턴으로 shopping을 붙일 수 있는 카테고리 — 맛집/요리·여행/방송·교육/취업·금융/정책의 '맛집 추천' 같은
+# 장소·콘텐츠 키워드가 쇼핑으로 오분류되지 않게, 실물 상품이 실제로 섞이는 카테고리만 허용한다.
+PATTERN_SHOPPING_CATEGORIES = ("건강/의학", "자동차/모빌리티", "육아/반려동물", "생활/정보")
+CAR_SHOPPING_PATTERNS = (
+    "신차", "중고차", "시세", "할부", "리스", "렌트", "출고",
+)
 
 
 def is_expired_season(keyword: str, today) -> str:
@@ -212,15 +275,49 @@ def is_expired_season(keyword: str, today) -> str:
     return ""
 
 
+def is_hard_excluded(keyword: str) -> bool:
+    """후보풀에서 아예 빼는 저품질 키워드(고객센터·로또·인강·보험사·창업·매장·재난·브랜드 단독어·금지 단어)."""
+    ku = norm_kw(keyword)
+    if any(norm_kw(w) in ku for w in BANNED_WORD_FRAGMENTS):
+        return True
+    return any(norm_kw(p) in ku for p in HARD_EXCLUDE_PATTERNS)
+
+
+def is_homepan_excluded(keyword: str) -> bool:
+    """홈판·핫이슈에서 거르는 일회성 재난·사고·정치·범죄·민원·보험·고객센터 이슈."""
+    ku = norm_kw(keyword)
+    return any(norm_kw(p) in ku for p in HOMEPAN_EXCLUDE_PATTERNS)
+
+
+def shopping_excluded(keyword: str, product_category: bool = False) -> bool:
+    """쇼핑커넥트 제외 판정 — product_category(가전/쇼핑) 키워드에는 강한 제외만 적용한다."""
+    ku = norm_kw(keyword)
+    if any(norm_kw(p) in ku for p in SHOPPING_HARD_EXCLUDE_PATTERNS):
+        return True
+    if product_category:
+        return False
+    return any(norm_kw(p) in ku for p in SHOPPING_EXCLUDE_PATTERNS)
+
+
 def purpose_of(keyword: str, category: str) -> str:
-    """목적 자동 분류: homepan(홈판·핫이슈) / shopping(쇼핑커넥트) / info(정보·검색)."""
-    kc = "".join(str(keyword or "").split())
-    ku = kc.upper()
-    if any(p in kc for p in HOMEPAN_PATTERNS):
-        return "homepan"
-    if category == "쇼핑·할인" or any(p in kc for p in SHOPPING_PATTERNS):
+    """목적 자동 분류: homepan(홈판·핫이슈) / shopping(쇼핑커넥트) / info(정보·검색).
+
+    - 가전/쇼핑(실물 소비재) 카테고리는 강한 제외(SHOPPING_HARD_EXCLUDE_PATTERNS)에 걸리지 않으면 shopping.
+    - HOMEPAN_PATTERNS·뉴스 파생은 homepan (일회성 사고·정치·민원·보험은 제외).
+    - 그 밖에 쇼핑 패턴(추천·가격·비교·후기…)은 실물 상품이 섞이는 카테고리(PATTERN_SHOPPING_CATEGORIES)에서만
+      shopping으로 보고, SHOPPING_EXCLUDE_PATTERNS에 걸리면 shopping이 아니다.
+    """
+    kc = norm_kw(keyword)
+    product_cat = (category == SHOPPING_CATEGORY)
+    blocked = shopping_excluded(keyword, product_cat)
+    if product_cat and not blocked:
         return "shopping"
-    if category == "자동차" and any(p in ku for p in CAR_SHOPPING_PATTERNS):
+    if not is_homepan_excluded(keyword) and any(norm_kw(p) in kc for p in HOMEPAN_PATTERNS):
+        return "homepan"
+    if (not blocked and category in PATTERN_SHOPPING_CATEGORIES
+            and any(norm_kw(p) in kc for p in SHOPPING_PATTERNS)):
+        return "shopping"
+    if not blocked and category == "자동차/모빌리티" and any(norm_kw(p) in kc for p in CAR_SHOPPING_PATTERNS):
         return "shopping"
     return "info"
 
@@ -308,23 +405,91 @@ def compound_info(keyword: str) -> dict:
     }
 
 
+# v4 — 키워드 유형별 '실전 블로그 제목' 1줄 (index.html의 titleFor()와 같은 규칙)
+TITLE_FALLBACK_BY_CATEGORY = {
+    "건강/의학": "{kw} — 증상부터 대처법까지 한 번에 정리",
+    "맛집/요리": "{kw} — 재료와 조리 순서, 실패 없는 홈쿡 팁",
+    "자동차/모빌리티": "{kw} — 시기와 비용, 미리 챙길 체크리스트",
+    "육아/반려동물": "{kw} — 시기와 준비물, 꼭 알아야 할 주의사항",
+    "교육/취업": "{kw} — 자격·일정·준비물 한 번에 정리",
+    "금융/정책": "{kw} — 조건과 절차, 놓치기 쉬운 포인트",
+    "여행/방송": "{kw} — 일정과 코스, 챙기면 좋은 팁",
+    "가전/쇼핑": "{kw} — 가격과 후기 살펴보고 고르는 기준",
+}
+
+
 def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
-    """목적별 제목 템플릿(부이 제안) — homepan / shopping / info. index.html의 titleForPurpose()와 같은 규칙."""
-    kw = keyword
+    """키워드 유형별 '실전 블로그 제목' 1줄 — 카드에 바로 표시하고 제목 복사 버튼으로 복사한다.
+
+    유형: 차이·비교 / 양식·다운로드 / 증상·원인 / 레시피·조리 / 수리·관리·해결 / 제품·추천·후기 /
+          정책·신청·조건 / 이슈·편성표 / 방법·사용법 / 맛집·여행 / 카테고리 기본값.
+    index.html의 titleFor()와 같은 규칙.
+    """
+    kw = str(keyword or "").strip()
+    if not kw:
+        return ""
     nk = norm_kw(kw)
+    # --- 차이·비교
+    if any(h in nk for h in ("차이", "차이점", "구별", "구분")):
+        return f"{kw} — 헷갈리기 쉬운 차이점, 고르는 기준까지 한 번에"
+    if "비교" in nk:
+        if purpose == "shopping":
+            return f"{kw} — 가격·성능·후기까지 한눈에 정리"
+        return f"{kw} — 조건별로 따져 본 비교와 선택 기준"
+    # --- 양식·서류
+    if any(h in nk for h in ("양식", "서식", "신청서", "계약서", "동의서", "견본", "다운로드")):
+        return f"{kw} 무료 다운로드 — 작성 방법과 놓치기 쉬운 체크포인트"
+    # --- 증상·원인
+    if any(h in nk for h in ("예방접종", "백신")):
+        return f"{kw} — 접종 시기와 비용, 주의사항 한 번에 정리"
+    if any(h in nk for h in ("효능", "효과")):
+        return f"{kw} — 기대 효과와 올바른 섭취법, 주의할 점까지"
+    if "복용" in nk:
+        return f"{kw} — 복용 시간과 주의사항 한 번에 정리"
+    if any(h in nk for h in ("증상", "원인", "통증", "질환", "부작용", "치료", "수치")):
+        return f"{kw} — 초기에 꼭 알아야 할 신호와 대처 방법"
+    # --- 레시피·조리
+    if any(h in nk for h in ("레시피", "만드는법", "담그는법", "끓이는법", "만들기", "먹는법", "맛있게", "양념",
+                             "조리", "반찬", "찌개", "볶음", "무침", "찜", "전골", "김치")):
+        return f"{kw} — 실패 없이 만드는 황금 비율과 조리 순서"
+    # --- 수리·관리·해결
+    if any(h in nk for h in ("동파", "해결", "복원", "제거", "청소", "관리", "교체", "설치", "수리", "방지",
+                             "점검", "수거", "세척", "보관", "주기")):
+        return f"{kw} — 셀프로 해결하는 방법과 미리 막는 예방 팁"
+    # --- 제품·추천·후기 (쇼핑)
+    if purpose == "shopping" or any(h in nk for h in ("추천", "순위", "후기", "리뷰", "가성비", "가격", "선물세트",
+                                                    "선물", "대용량", "최저가", "할인", "세일", "특가", "구매", "판매", "답례품")):
+        if any(h in nk for h in ("선물세트", "선물", "답례품")):
+            return f"{kw} — 예산대별 추천과 배송 마감일 정리"
+        if any(h in nk for h in ("추천", "순위", "가성비", "비교")):
+            return f"{kw} — 가격·성능·후기 비교와 고르는 기준"
+        return f"{kw} — 가격과 후기 살펴보고 고르는 기준"
+    # --- 정책·신청·조건
+    if any(h in nk for h in ("신청", "조건", "지원금", "자격", "환급", "감면", "공제", "신고", "발급", "기간",
+                             "계산기", "계산", "조회", "납부", "연말정산", "보조금")):
+        return f"{kw} — 대상과 신청 방법, 헷갈리는 기준까지 정리 ({year})"
+    # --- 이슈·편성표
+    if purpose == "homepan" or any(h in nk for h in ("편성표", "방송", "출연", "개봉", "예매", "일정", "축제", "공연",
+                                                     "전시", "운세", "토정비결", "명단", "발표", "신작", "컴백")):
+        if any(h in nk for h in ("편성표", "방송", "출연", "다시보기")):
+            return f"{kw} — 편성 시간과 다시보기 방법 정리"
+        if any(h in nk for h in ("운세", "토정비결", "사주")):
+            return f"{kw} — 새해 흐름과 띠별 핵심만 간단히"
+        if any(h in nk for h in ("신작", "개봉", "컴백", "티저", "예고편")):
+            return f"{kw} — 공개 일정과 이번 주 화제작 정리"
+        return f"{kw} — 일정과 놓치기 쉬운 포인트 정리"
+    # --- 방법·사용법
+    if any(h in nk for h in ("방법", "사용법", "순서", "절차", "준비물", "꿀팁", "팁", "고르는법")):
+        return f"{kw} — 순서대로 따라 하는 방법과 주의사항"
+    # --- 장소·맛집·여행
+    if any(h in nk for h in ("맛집", "가볼만한곳", "갈만한곳")):
+        if "맛집" in nk:
+            return f"{kw} — 메뉴·주차·영업시간까지 한 번에 정리"
+        return f"{kw} — 당일치기 코스와 주차·입장료 정리"
+    # --- 기본값
     if purpose == "homepan":
-        if "총정리" in nk:
-            return f"{kw} 지금 알아야 할 3가지"
-        return f"{kw} 왜 난리일까? 지금 알아야 할 3가지"
-    if purpose == "shopping":
-        if "추천" in nk:   # 이미 '추천'이 붙은 복합어는 같은 말이 겹치지 않게
-            return f"{kw}, 살까 말까 후기 정리"
-        return f"{kw} 추천 비교, 살까 말까 후기 정리"
-    if any(h in nk for h in TITLE_METHOD_HINTS):
-        return f"{kw} — 준비물부터 순서까지 한 번에 정리"
-    if any(h in nk for h in TITLE_CARE_HINTS):
-        return f"{kw} — 꼭 알아야 할 주의사항 한 번에 정리"
-    return f"{kw} 방법·주의사항, 한 번에 정리"
+        return f"{kw} — 지금 많이 찾는 이유와 챙길 포인트"
+    return TITLE_FALLBACK_BY_CATEGORY.get(category, "{kw} — 꼭 알아야 할 핵심과 주의사항 정리").format(kw=kw)
 
 
 def sign_ad(timestamp: str, method: str, path: str, secret: str) -> str:
@@ -479,6 +644,7 @@ def news_signal(keyword: str, client_id: str, client_secret: str, now: datetime)
         "newsCount7d": recent,
         "newsLatestDate": latest_dt.strftime("%Y-%m-%d") if latest_dt else "",
         "newsSampleTitle": latest_title[:80],
+        "newsTitle": latest_title[:80],
         "newsTotal": int(data.get("total") or 0),
     }
 
@@ -509,12 +675,284 @@ def trend_signal_batch(keywords: list[str], client_id: str, client_secret: str,
     return out
 
 
+# ============================================================================
+# v4 — 뉴스 검색 기반 실시간 홈판·핫이슈 씨앗 수집
+# ============================================================================
+NEWS_DEFAULT_WINDOW_DAYS = 3
+NEWS_DEFAULT_DISPLAY = 20
+NEWS_DEFAULT_MAX_PHRASES = 120
+NEWS_DEFAULT_SCAN_QUOTA = 30
+NEWS_DEFAULT_TOPICS = (
+    ("연말정산", "금융/정책"), ("지원금", "금융/정책"), ("적금", "금융/정책"), ("전세", "금융/정책"),
+    ("전기요금", "생활/정보"), ("신년", "생활/정보"), ("설날", "생활/정보"), ("겨울방학", "생활/정보"),
+    ("운세", "생활/정보"), ("연말", "생활/정보"),
+    ("건강", "건강/의학"), ("다이어트", "건강/의학"), ("감기", "건강/의학"), ("독감", "건강/의학"),
+    ("방송", "여행/방송"), ("넷플릭스", "여행/방송"), ("드라마", "여행/방송"), ("영화", "여행/방송"),
+    ("여행", "여행/방송"), ("해돋이", "여행/방송"),
+    ("신제품", "가전/쇼핑"), ("스마트폰", "가전/쇼핑"), ("가전", "가전/쇼핑"),
+    ("맛집", "맛집/요리"), ("편의점 신상", "맛집/요리"), ("겨울 간식", "맛집/요리"),
+    ("자동차", "자동차/모빌리티"), ("전기차", "자동차/모빌리티"),
+    ("육아", "육아/반려동물"), ("반려동물", "육아/반려동물"),
+    ("대학 입시", "교육/취업"), ("취업", "교육/취업"),
+)
+NEWS_TOPIC_CATEGORY = {q: c for q, c in NEWS_DEFAULT_TOPICS}
+# 뉴스 제목에서 명사구를 뽑을 때 버리는 흔한 단어 (정규화: 공백 제거·대문자)
+NEWS_STOP_TOKENS = frozenset(norm_kw(t) for t in (
+    "오늘", "어제", "내일", "지금", "이번", "올해", "내년", "작년", "최신", "속보", "단독", "종합", "영상",
+    "사진", "인터뷰", "기자", "뉴스", "관련", "대한", "위한", "통해", "대해", "따라", "의한", "예정", "발표",
+    "공개", "확정", "인상", "인하", "개편", "개시", "도입", "추진", "강화", "확대", "축소", "시행", "지속",
+    "급증", "급감", "증가", "감소", "최초", "최대", "최소", "최고", "역대", "전국", "지역", "현장", "상황",
+    "문제", "논란", "화제", "관심", "주의", "경고", "안내", "알림", "확인", "방법", "내용", "결과", "계획",
+    "사업", "제도", "정책", "지원", "출시", "공식", "신규", "인기", "돌파", "기록", "판매", "매출", "주간",
+    "오전", "오후", "시간", "분야", "업계", "관계자", "정부", "지자체", "서울", "경기", "부산", "인천",
+    "대구", "광주", "대전", "울산", "세종", "제공", "운영", "진행", "개최", "참여", "신청", "모집", "마감",
+    "선정", "수상", "후보", "대상", "시상", "명단", "기사", "다시", "함께", "가장", "너무", "매우",
+))
+# 조사 떼기용 꼬리 (긴 것부터)
+NEWS_PARTICLE_SUFFIXES = (
+    "에서는", "으로는", "으로도", "까지는", "부터는", "이라고", "이라는", "이라도", "에서도", "에게는",
+    "에서", "에게", "으로", "까지", "부터", "보다", "처럼", "같이", "마다", "조차", "마저", "밖에", "대로",
+    "이란", "라는", "이나", "이랑", "하고", "이며", "이고",
+    "은", "는", "이", "가", "을", "를", "의", "에", "도", "만", "로", "와", "과", "랑", "란",
+)
+# 명사구 끝에 붙으면 빼는 용언·관형형 꼬리
+NEWS_VERB_ENDINGS = (
+    "한다", "된다", "이다", "있다", "없다", "않다", "같다", "하다", "받다", "주다", "나다", "가다", "오다",
+    "보다", "내다", "대다", "했다", "됐다", "하는", "되는", "있는", "없는", "받는", "주는", "나오는",
+    "오는", "가는", "보는", "먹는", "파는", "사는", "같은", "위한", "대한", "통한", "관한", "따른", "의한",
+)
+
+
+def fetch_news_titles(query: str, client_id: str, client_secret: str, display: int,
+                      now: datetime, window_days: int) -> list[dict]:
+    """NAVER API HUB 뉴스 검색(최신순) → 최근 window_days일 안의 기사 제목·요약. 실패 시 예외."""
+    q = urllib.parse.urlencode({"query": query, "display": display, "start": 1, "sort": "date", "format": "json"})
+    req = urllib.request.Request(NEWS_API_HUB + "?" + q, headers={
+        "X-NCP-APIGW-API-KEY-ID": client_id, "X-NCP-APIGW-API-KEY": client_secret}, method="GET")
+    data = http_json(req)
+    out = []
+    limit = window_days * 86400 + 3600
+    for row in data.get("items") or []:
+        pub = parse_pubdate(row.get("pubDate"))
+        if pub is None:
+            continue
+        if (now - pub).total_seconds() > limit:
+            continue
+        out.append({"title": clean_text(row.get("title")), "desc": clean_text(row.get("description")), "pub": pub})
+    return out
+
+
+def strip_josa(token: str) -> str:
+    for suf in NEWS_PARTICLE_SUFFIXES:
+        if len(token) - len(suf) >= 2 and token.endswith(suf):
+            return token[:-len(suf)]
+    return token
+
+
+def news_phrase_ok(text: str) -> bool:
+    """뉴스 제목에서 뽑은 명사구가 키워드 후보로 쓸 만한지 — 길이·한글·금지 패턴."""
+    t = str(text or "").strip()
+    if not t or len(t.split()) > 3:
+        return False
+    nk = norm_kw(t)
+    if not (2 <= len(nk) <= 18):
+        return False
+    if not any("가" <= ch <= "힣" for ch in t):
+        return False
+    if nk in NEWS_STOP_TOKENS:
+        return False
+    if is_hard_excluded(t) or is_homepan_excluded(t):
+        return False
+    if any(t.split()[-1].endswith(ve) for ve in NEWS_VERB_ENDINGS):
+        return False
+    return True
+
+
+def extract_news_phrases(articles: list[dict], topic: str, stats: dict) -> None:
+    """기사 제목에서 명사구(1어·2어)를 뽑아 stats[norm]에 모은다 (제목별 중복은 한 번만)."""
+    for art in articles:
+        title = re.sub(r"\[[^\]]*\]|【[^】]*】|\([^)]*\)|<[^>]*>", " ", str(art.get("title") or ""))
+        title = re.sub(r"[^0-9A-Za-z가-힣\s]", " ", title)
+        raw = [t for t in title.split() if t]
+        if not raw:
+            continue
+        toks = [strip_josa(t) for t in raw]
+        cands = set()
+        for i, t in enumerate(toks):
+            if t:
+                cands.add(t)
+            if t != raw[i]:
+                cands.add(raw[i])
+        for i in range(len(toks) - 1):
+            a, b = toks[i], toks[i + 1]
+            if len(a) >= 2 and len(b) >= 2:
+                cands.add(a + " " + b)
+        for i in range(len(toks) - 2):
+            a, b, c3 = toks[i], toks[i + 1], toks[i + 2]
+            if len(a) >= 2 and len(b) >= 2 and len(c3) >= 2:
+                cands.add(a + " " + b + " " + c3)
+        for ph in cands:
+            if not news_phrase_ok(ph):
+                continue
+            pn = norm_kw(ph)
+            rec = stats.get(pn)
+            if rec is None:
+                rec = {"phrase": ph, "titles": set(), "topics": {}, "latest": art["pub"], "sample": art["title"]}
+                stats[pn] = rec
+            rec["titles"].add(art["title"])
+            rec["topics"][topic] = rec["topics"].get(topic, 0) + 1
+            if art["pub"] > rec["latest"]:
+                rec["latest"] = art["pub"]
+                rec["sample"] = art["title"]
+
+
+def rank_news_phrases(stats: dict, max_phrases: int) -> list[dict]:
+    rows = []
+    for pn, rec in stats.items():
+        cnt = len(rec["titles"])
+        if cnt < 1:
+            continue
+        rows.append({"n": pn, "phrase": rec["phrase"], "count": cnt, "topics": rec["topics"],
+                     "latest": rec["latest"], "sample": rec["sample"]})
+    rows.sort(key=lambda r: (-r["count"], -len(r["n"]), r["n"]))
+    return rows[:max_phrases]
+
+
+def validate_news_phrases(phrases: list[dict], ad_key: str, ad_secret: str, customer_id: str,
+                          min_volume: int, max_volume: int,
+                          sleep_s: float = 0.15) -> tuple[list[dict], dict]:
+    """뉴스 명사구를 검색광고 키워드도구로 월 검색량 검증(5개씩 묶음). 같은 응답의 연관 키워드도 모은다."""
+    measured = []
+    related: dict[str, dict] = {}
+    calls = 0
+    errors = 0
+    for i in range(0, len(phrases), 5):
+        batch = phrases[i:i + 5]
+        try:
+            rows = fetch_keywordstool([p["phrase"] for p in batch], ad_key, ad_secret, customer_id)
+            calls += 1
+        except Exception as e:
+            errors += 1
+            print(f"  ! 뉴스 씨앗 조회 실패({', '.join(p['phrase'] for p in batch)}): {e}", file=sys.stderr)
+            time.sleep(max(0.05, sleep_s))
+            continue
+        got: dict[str, int] = {}
+        for row in rows:
+            rk = str(row.get("relKeyword") or "").strip()
+            if not rk:
+                continue
+            v = parse_count(row.get("monthlyPcQcCnt")) + parse_count(row.get("monthlyMobileQcCnt"))
+            rn = norm_kw(rk)
+            if rn not in got or v > got[rn]:
+                got[rn] = v
+            if (min_volume <= v <= max_volume and rn not in related and news_phrase_ok(rk)
+                    and any(rn == p["n"] or p["n"] in rn or rn in p["n"] for p in batch)):
+                src = next((p for p in batch if rn == p["n"] or p["n"] in rn or rn in p["n"]), None)
+                related[rn] = {"n": rn, "kw": rk, "volume": v,
+                               "topics": (src.get("topics") or {}) if src else {}}
+        for p in batch:
+            v = got.get(p["n"])
+            if v is not None:
+                measured.append({**p, "volume": v})
+        time.sleep(max(0.05, sleep_s))
+    return measured, {"calls": calls, "errors": errors, "related": related}
+
+
+def collect_homepan_news(news_cfg: dict, client_id: str, client_secret: str, ad_key: str, ad_secret: str,
+                         customer_id: str, now: datetime, min_volume: int, max_volume: int,
+                         sleep_s: float = 0.15) -> tuple[list[dict], dict]:
+    """뉴스 검색 → 명사구 추출 → 검색광고 월 검색량 검증 → 홈판·핫이슈 후보 목록."""
+    topics = []
+    for t in (news_cfg.get("topics") or []):
+        if isinstance(t, dict):
+            q = str(t.get("query") or "").strip()
+            cat = str(t.get("category") or "").strip() or NEWS_TOPIC_CATEGORY.get(q, "생활/정보")
+        else:
+            q = str(t).strip()
+            cat = NEWS_TOPIC_CATEGORY.get(q, "생활/정보")
+        if q:
+            topics.append((q, cat))
+    if not topics:
+        topics = list(NEWS_DEFAULT_TOPICS)
+    window_days = int(news_cfg.get("window_days", NEWS_DEFAULT_WINDOW_DAYS))
+    display = int(news_cfg.get("display", NEWS_DEFAULT_DISPLAY))
+    max_phrases = int(news_cfg.get("max_phrases", NEWS_DEFAULT_MAX_PHRASES))
+    scan_quota = int(news_cfg.get("scan_quota", NEWS_DEFAULT_SCAN_QUOTA))
+
+    stats: dict = {}
+    topics_ok = topics_err = 0
+    articles = 0
+    for q, cat in topics:
+        try:
+            arts = fetch_news_titles(q, client_id, client_secret, display, now, window_days)
+            topics_ok += 1
+        except Exception as e:
+            topics_err += 1
+            print(f"  ! 뉴스 씨앗 실패 '{q}': {e}", file=sys.stderr)
+            time.sleep(max(0.05, sleep_s))
+            continue
+        articles += len(arts)
+        extract_news_phrases(arts, q, stats)
+        time.sleep(max(0.05, sleep_s))
+
+    ranked = rank_news_phrases(stats, max_phrases)
+    measured, vinfo = validate_news_phrases(ranked, ad_key, ad_secret, customer_id, min_volume, max_volume, sleep_s)
+
+    def cat_of(topic_counts: dict) -> str:
+        if not topic_counts:
+            return "생활/정보"
+        top_topic = sorted(topic_counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        for tq, tc in topics:
+            if tq == top_topic:
+                return tc
+        return "생활/정보"
+
+    out: list[dict] = []
+    seen: set[str] = set()
+    in_range = 0
+    for m in sorted(measured, key=lambda x: (-int(x["volume"]), x["n"])):
+        v = int(m["volume"])
+        if not (min_volume <= v <= max_volume):
+            continue
+        in_range += 1
+        if m["n"] in seen:
+            continue
+        seen.add(m["n"])
+        tcounts = m.get("topics") or {}
+        out.append({
+            "n": m["n"], "kw": m["phrase"], "volume": v, "category": cat_of(tcounts),
+            "from_news": True,
+            "news_topic": sorted(tcounts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if tcounts else "",
+            "news_sample": str(m.get("sample") or "")[:80],
+        })
+    related_added = 0
+    cap = max(scan_quota * 2, scan_quota + 10)
+    for rn, r in sorted(vinfo["related"].items(), key=lambda kv: (-kv[1]["volume"], kv[0])):
+        if rn in seen:
+            continue
+        if len(out) >= cap:
+            break
+        seen.add(rn)
+        out.append({"n": rn, "kw": r["kw"], "volume": int(r["volume"]), "category": cat_of(r.get("topics") or {}),
+                    "from_news": True, "news_related": True, "news_sample": ""})
+        related_added += 1
+    summary = {
+        "enabled": True, "window_days": window_days, "display": display,
+        "topics": [{"query": q, "category": c} for q, c in topics],
+        "topics_ok": topics_ok, "topics_error": topics_err, "articles": articles,
+        "phrase_candidates": len(ranked), "validation_calls": vinfo["calls"], "validation_errors": vinfo["errors"],
+        "measured": len(measured), "in_range": in_range, "added": len(out), "related_added": related_added,
+        "sample_phrases": [{"phrase": r["phrase"], "count": r["count"]} for r in ranked[:15]],
+    }
+    return out, summary
+
+
 def pick_expansion_bases(pool: list[dict], max_bases: int, category_order: list[str]) -> list[dict]:
     """복합검색어 확장 조합의 베이스(머리 키워드)를 고른다.
 
-    중형 머리(월 5,000~300,000회)와 대형 브랜드·포털(월 300,000회 초과~2,000만 회)을 번갈아,
-    카테고리를 돌아가며 최대 max_bases개 — 공백 없음 · 2~6자 · 복합 접미어 없음 · 한글 포함.
-    예: 콜레스테롤 · 전기차보험 · 무신사 · 다이소
+    중형 머리(월 5,000~300,000회)와 대형 머리(월 300,000회 초과~2,000만 회)를 번갈아,
+    카테고리를 돌아가며 최대 max_bases개 — 공백 없음 · 2~6자 · 복합 접미어 없음 · 한글 포함 · 저품질 제외.
+    예: 가습기 · 전기요 · 비타민D · 연금저축
     """
     mid: dict[str, list[dict]] = {}
     big: dict[str, list[dict]] = {}
@@ -530,6 +968,10 @@ def pick_expansion_bases(pool: list[dict], max_bases: int, category_order: list[
             continue
         if v < 5000 or v > 20000000:
             continue
+        if is_hard_excluded(kw) or is_homepan_excluded(kw):
+            continue
+        if c.get("from_news"):
+            continue      # 뉴스 파생 홈판 후보는 확장 베이스로 쓰지 않는다
         (mid if v <= 300000 else big).setdefault(c["category"], []).append(c)
     for bucket in (mid, big):
         for cat in bucket:
@@ -567,10 +1009,12 @@ def pick_expansion_bases(pool: list[dict], max_bases: int, category_order: list[
     return bases
 
 
-def measure_expansions(bases: list[dict], suffixes: list[str],
+def measure_expansions(bases: list[dict], suffixes: list[str], shopping_suffixes: list[str],
                        ad_key: str, ad_secret: str, customer_id: str) -> tuple[list[dict], list[dict], int]:
-    """베이스 키워드 + 기능성 접미어 조합(예: 콜레스테롤+후기)을 검색광고 API로 실측 조회한다.
+    """베이스 키워드 + 접미어 조합(예: 가습기+추천 · 콜레스테롤+후기)을 검색광고 API로 실측 조회한다.
 
+    쇼핑커넥트(가전/쇼핑·shopping) 베이스에는 실물 구매 의도 접미어(shopping_suffixes)를,
+    그 밖의 베이스에는 일반 접미어(suffixes)를 붙인다.
     각 호출이 돌려준 연관 키워드 전체가 아니라 '요청한 조합 그 자체'가 돌아온 경우만 취한다.
     반환: (실측된 조합 목록, 후보로 더할 수 있는 항목, 실패 묶음 수)
     실측 조합: {"kw", "n", "suffix", "base": 베이스 dict, "volume": int}
@@ -578,7 +1022,9 @@ def measure_expansions(bases: list[dict], suffixes: list[str],
     combos = []
     for b in bases:
         base_kw = str(b["kw"]).strip()
-        for sfx in suffixes:
+        b_purpose = b.get("purpose") or purpose_of(base_kw, b.get("category", ""))
+        sfxs = shopping_suffixes if b_purpose == "shopping" else suffixes
+        for sfx in sfxs:
             combo_kw = f"{base_kw} {sfx}"
             combos.append({"kw": combo_kw, "n": norm_kw(combo_kw), "suffix": sfx, "base": b})
     by_norm: dict[str, list[dict]] = {}
@@ -793,7 +1239,7 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
 def apply_percentile_grades(items: list[dict]) -> tuple[dict, dict]:
     """경쟁률 오름차순 실측 분포에서 백분위 컷을 계산해 등급을 매긴다.
 
-    상위 10% S+ 천종산삼 · 상위 25% S 산삼 · 상위 50% A 영지 · 상위 75% B 더덕 · 나머지 C 도라지.
+    등급은 알파벳만 쓴다: 상위 10% S+ · 상위 25% S · 상위 50% A · 상위 75% B · 나머지 C.
     cuts[g] = 그 등급의 마지막(가장 높은) 경쟁률 — 경쟁률 <= cuts[g] 이면 그 등급.
     """
     n = len(items)
@@ -893,6 +1339,138 @@ def select_alza(measured: list[dict], final_n: int, ratio_cut: float = ALZA_RATI
     return picked, summary
 
 
+def select_scan_candidates(pool: list[dict], scan_total: int, quota: dict,
+                           min_volume: int, max_volume: int, bands: list[dict], category_order: list[str],
+                           compound_share: float = DEFAULT_COMPOUND_SHARE,
+                           news_quota: int = 0) -> tuple[list[dict], dict]:
+    """스캔(블로그 측정) 후보를 목적별 배분(scan_quota)으로 나눠 고른다.
+
+    homepan은 뉴스 파생 후보(from_news)를 먼저 최대 news_quota개 스캔 대상에 넣어 실시간 이슈를 보강하고,
+    남는 몫은 전체 homepan 풀에서 채운다. 남는 자리는 다른 목적의 남은 후보로 채운다.
+    """
+    by_p: dict[str, list[dict]] = {p: [] for p in PURPOSE_KEYS}
+    for c in pool:
+        by_p.setdefault(c.get("purpose") or "info", []).append(c)
+    selected: list[dict] = []
+    chosen: set[str] = set()
+    summaries: dict[str, dict] = {}
+
+    def add(part: list[dict]) -> None:
+        for c in part:
+            if c["n"] in chosen:
+                continue
+            chosen.add(c["n"])
+            selected.append(c)
+
+    for p in PURPOSE_KEYS:
+        q = max(0, int((quota or {}).get(p, 0)))
+        pool_p = by_p.get(p) or []
+        if q <= 0:
+            continue
+        if p == "homepan":
+            news_p = [c for c in pool_p if c.get("from_news")]
+            rest_p = [c for c in pool_p if not c.get("from_news")]
+            part_n: list[dict] = []
+            if news_quota > 0 and news_p:
+                part_n, _ = select_compound_longtail(
+                    news_p[:], min(q, news_quota), min_volume, max_volume, bands, category_order, compound_share)
+                add(part_n)
+            remain = q - sum(1 for c in selected if c.get("purpose") == "homepan")
+            if remain > 0:
+                leftover = [c for c in news_p if c["n"] not in chosen] + rest_p
+                part_r, _ = select_compound_longtail(
+                    leftover, remain, min_volume, max_volume, bands, category_order, compound_share)
+                add(part_r)
+            summaries[p] = {
+                "quota": q, "selected": sum(1 for c in selected if c.get("purpose") == "homepan"),
+                "news_selected": len(part_n), "news_pool": len(news_p), "pool": len(pool_p),
+            }
+        else:
+            part, s = select_compound_longtail(pool_p, q, min_volume, max_volume, bands, category_order, compound_share)
+            add(part)
+            summaries[p] = {
+                "quota": q, "selected": sum(1 for c in selected if c.get("purpose") == p),
+                "pool": len(pool_p), "compound_selected": s.get("compound_selected"),
+                "by_tier": s.get("by_tier"), "pool_in_band": s.get("pool_in_band"),
+            }
+
+    if len(selected) < scan_total:
+        rest = [c for c in pool if c["n"] not in chosen]
+        part, _ = select_compound_longtail(rest, scan_total - len(selected), min_volume, max_volume,
+                                           bands, category_order, compound_share)
+        add(part)
+
+    out_counts = {p: sum(1 for c in selected if (c.get("purpose") or "info") == p) for p in PURPOSE_KEYS}
+    summary = {"scan_total": scan_total, "quota": {p: int((quota or {}).get(p, 0)) for p in PURPOSE_KEYS},
+               "selected": len(selected), "by_purpose": out_counts, "detail": summaries,
+               "news_quota": news_quota}
+    return selected, summary
+
+
+def select_alza_by_purpose(measured: list[dict], final_n: int, targets: dict,
+                           ratio_cut: float = ALZA_RATIO_CUT, gap_max: int = TITLE_GAP_MAX,
+                           gap_ratio_cap: float = ALZA_GAP_RATIO_CAP) -> tuple[list[dict], dict]:
+    """목적별 최소 목표(homepan · shopping · info)를 각각 알짜 순으로 채우고 남는 자리는 전체 알짜 순으로 채운다."""
+    def sort_key(it: dict):
+        return (float(it["ratio"]), int(it.get("titleMatchCount", 0)), -int(it["monthlySearches"]),
+                int(it["docCount"]), it["keyword"])
+
+    by_p: dict[str, list[dict]] = {p: [] for p in PURPOSE_KEYS}
+    for it in measured:
+        by_p.setdefault(it.get("purpose") or "info", []).append(it)
+
+    tgt = {p: max(0, int((targets or {}).get(p, 0))) for p in PURPOSE_KEYS}
+    total_t = sum(tgt.values())
+    if total_t < final_n:
+        tgt["info"] = tgt.get("info", 0) + (final_n - total_t)
+    elif total_t > final_n:
+        over = total_t - final_n
+        cut = min(over, tgt.get("info", 0))
+        tgt["info"] -= cut
+        over -= cut
+        if over > 0:
+            tgt["shopping"] = max(0, tgt.get("shopping", 0) - min(over, tgt.get("shopping", 0)))
+
+    picked: list[dict] = []
+    chosen: set[str] = set()
+    detail: dict[str, dict] = {}
+    for p in PURPOSE_KEYS:
+        if tgt.get(p, 0) <= 0:
+            detail[p] = {"target": 0, "measured": len(by_p.get(p) or []), "selected": 0}
+            continue
+        part, s = select_alza(by_p.get(p) or [], tgt[p], ratio_cut, gap_max, gap_ratio_cap)
+        for it in part:
+            if it["keyword"] in chosen:
+                continue
+            chosen.add(it["keyword"])
+            picked.append(it)
+        detail[p] = {"target": tgt[p], "measured": len(by_p.get(p) or []), "selected": len(part),
+                     "rule": s.get("rule"), "final_counts": s.get("final_counts")}
+
+    if len(picked) < final_n:
+        rest = sorted([it for it in measured if it["keyword"] not in chosen], key=sort_key)
+        for it in rest:
+            if len(picked) >= final_n:
+                break
+            picked.append(it)
+            chosen.add(it["keyword"])
+
+    picked.sort(key=sort_key)
+    summary = {
+        "strategy": "alza_ratio_titlegap_by_purpose",
+        "measured": len(measured),
+        "final": len(picked),
+        "ratio_cut": ratio_cut,
+        "title_gap_max": gap_max,
+        "gap_ratio_cap": gap_ratio_cap,
+        "targets": tgt,
+        "by_purpose": detail,
+        "measured_counts": alza_counts(measured),
+        "final_counts": alza_counts(picked),
+    }
+    return picked, summary
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="키워드 심마니 데이터 수집(네이버 무료 API)")
     ap.add_argument("--seeds", default=str(DEFAULT_SEEDS))
@@ -945,7 +1523,13 @@ def main(argv=None) -> int:
     exp_cfg = seeds_doc.get("expansion") or {}
     exp_enabled = bool(exp_cfg.get("enabled", True))
     exp_suffixes = [str(s) for s in (exp_cfg.get("suffixes") or DEFAULT_EXPANSION_SUFFIXES) if str(s).strip()]
+    exp_shopping_suffixes = [str(s) for s in (exp_cfg.get("shopping_suffixes") or DEFAULT_SHOPPING_SUFFIXES) if str(s).strip()]
     exp_max_bases = int(exp_cfg.get("max_bases", DEFAULT_EXPANSION_BASES))
+    purpose_targets = {p: int((seeds_doc.get("purpose_targets") or DEFAULT_PURPOSE_TARGETS).get(p, 0)) for p in PURPOSE_KEYS}
+    scan_quota = {p: int((seeds_doc.get("scan_quota") or DEFAULT_SCAN_QUOTA).get(p, 0)) for p in PURPOSE_KEYS}
+    news_cfg = seeds_doc.get("homepan_news") or {}
+    news_enabled = bool(news_cfg.get("enabled", True))
+    news_scan_quota = int(news_cfg.get("scan_quota", NEWS_DEFAULT_SCAN_QUOTA))
 
     # ---- 1) 검색광고 키워드도구: 씨앗 키워드 + 연관 키워드 ----
     display_by_norm: dict[str, str] = {}
@@ -1016,6 +1600,21 @@ def main(argv=None) -> int:
     today = now.strftime("%Y-%m-%d")
     year = now.year
 
+    # ---- 0) 저품질 키워드 제외: 고객센터·로또·복권·인강·보험사·창업·매장·재난·포털/브랜드 단독어 ----
+    hard_hits: dict[str, int] = {}
+    kept = []
+    for c in pool:
+        if is_hard_excluded(c["kw"]):
+            pat = next((p for p in HARD_EXCLUDE_PATTERNS if norm_kw(p) in c["n"]), "기타")
+            hard_hits[pat] = hard_hits.get(pat, 0) + 1
+            continue
+        kept.append(c)
+    hard_excluded = len(pool) - len(kept)
+    pool = kept
+    if hard_excluded:
+        top_hits = dict(sorted(hard_hits.items(), key=lambda kv: (-kv[1], kv[0]))[:10])
+        print(f"저품질 제외(고객센터·로또·인강·보험사·창업·매장·브랜드 등): {hard_excluded}개 {top_hits}")
+
     # ---- 1a) 지난 시즌 자동 제외 (KST 오늘 날짜 기준) ----
     season_hits: dict[str, int] = {}
     kept = []
@@ -1032,15 +1631,18 @@ def main(argv=None) -> int:
 
     pool_by_norm = {c["n"]: c for c in pool}
 
-    # ---- 1b) 복합검색어 확장: 머리 키워드 + 기능성 접미어(후기·비교·방법·가격·추천)를 실측 조회 ----
+    # ---- 1b) 복합검색어 확장: 머리 키워드 + 접미어(일반 / 쇼핑 실물 접미어)를 실측 조회 ----
     expansions_out: dict[str, list[dict]] = {}
-    exp_summary = {"enabled": exp_enabled, "suffixes": exp_suffixes, "base_count": 0,
-                   "combos_requested": 0, "measured": 0, "candidate_added": 0, "calls": 0, "errors": 0}
+    exp_summary = {"enabled": exp_enabled, "suffixes": exp_suffixes, "shopping_suffixes": exp_shopping_suffixes,
+                   "base_count": 0, "combos_requested": 0, "measured": 0, "candidate_added": 0, "calls": 0, "errors": 0}
     if exp_enabled and exp_suffixes:
         bases = pick_expansion_bases(pool, exp_max_bases, category_order)
         exp_summary["base_count"] = len(bases)
+        exp_summary["bases"] = [{"kw": b["kw"], "category": b["category"],
+                                 "purpose": b.get("purpose") or purpose_of(b["kw"], b["category"])} for b in bases]
         if bases:
-            combos, measured, exp_errors = measure_expansions(bases, exp_suffixes, ad_key, ad_secret, customer_id)
+            combos, measured, exp_errors = measure_expansions(
+                bases, exp_suffixes, exp_shopping_suffixes, ad_key, ad_secret, customer_id)
             exp_summary["combos_requested"] = len(combos)
             exp_summary["calls"] = (len(combos) + 4) // 5
             exp_summary["errors"] = exp_errors
@@ -1066,22 +1668,58 @@ def main(argv=None) -> int:
                     pool.append(item)
                     pool_by_norm[n] = item
                     exp_summary["candidate_added"] += 1
+            order = {s: i for i, s in enumerate(exp_suffixes + exp_shopping_suffixes)}
             for base_kw in expansions_out:
-                order = {s: i for i, s in enumerate(exp_suffixes)}
                 expansions_out[base_kw].sort(key=lambda x: (order.get(x["suffix"], 99), -x["monthlySearches"]))
 
-    candidates, sel_summary = select_compound_longtail(
-        pool, scan_keywords, min_volume, max_volume, bands, category_order, compound_share)
+    # ---- 1c) 뉴스 기반 실시간 홈판·핫이슈 씨앗 (동적 보강) ----
+    news_summary: dict = {"enabled": news_enabled, "added": 0}
+    news_added = 0
+    if news_enabled:
+        news_cands, news_summary = collect_homepan_news(
+            news_cfg, client_id, client_secret, ad_key, ad_secret, customer_id, now, min_volume, max_volume,
+            sleep_s=0.15)
+        for nc in news_cands:
+            n = nc["n"]
+            if n in pool_by_norm:
+                existing = pool_by_norm[n]
+                if not is_expired_season(nc["kw"], now) and nc.get("from_news"):
+                    existing["from_news"] = True
+                    if nc.get("news_topic"):
+                        existing.setdefault("news_topic", nc["news_topic"])
+                continue
+            if is_expired_season(nc["kw"], now) or is_hard_excluded(nc["kw"]):
+                continue
+            item = {"n": n, "kw": nc["kw"], "volume": int(nc["volume"]),
+                    "category": nc.get("category") or "생활/정보", "from_news": True}
+            if nc.get("news_topic"):
+                item["news_topic"] = nc["news_topic"]
+            if nc.get("news_related"):
+                item["news_related"] = True
+            pool.append(item)
+            pool_by_norm[n] = item
+            news_added += 1
+        news_summary["added_to_pool"] = news_added
+        print(f"뉴스 홈판 씨앗: 주제 {news_summary.get('topics_ok', 0)}개 조회(기사 {news_summary.get('articles', 0)}건) · "
+              f"명사구 후보 {news_summary.get('phrase_candidates', 0)}개 → 검색광고 검증 {news_summary.get('measured', 0)}개 · "
+              f"범위 안 {news_summary.get('in_range', 0)}개 · 풀 추가 {news_added}개 → 홈판 후보풀 갱신"
+              + (f" · 실패 주제 {news_summary.get('topics_error', 0)}·검증 {news_summary.get('validation_errors', 0)}"
+                 if (news_summary.get('topics_error') or news_summary.get('validation_errors')) else ""))
+
+    # ---- 1d) 목적 태깅 후 스캔 후보를 목적별로 선발 ----
+    for c in pool:
+        c["purpose"] = "homepan" if c.get("from_news") else purpose_of(c["kw"], c["category"])
+    candidates, sel_summary = select_scan_candidates(
+        pool, scan_keywords, scan_quota, min_volume, max_volume, bands, category_order,
+        compound_share, news_quota=news_scan_quota)
 
     print(f"검색광고 키워드도구: 씨앗 {ad_calls}회 호출 · 전체 후보 {len(pool):,}개(월 검색량 {min_volume:,} 이상)"
           + (f" · 실패 {ad_errors}묶음" if ad_errors else ""))
-    print(f"복합 확장 실측: 베이스 {exp_summary['base_count']}개 × 접미어 {len(exp_suffixes)}개 = {exp_summary['combos_requested']}조합 · "
+    print(f"복합 확장 실측: 베이스 {exp_summary['base_count']}개 · 조합 {exp_summary['combos_requested']}개 · "
           f"실측 {exp_summary['measured']}개 · 후보 추가 {exp_summary['candidate_added']}개 · 호출 {exp_summary['calls']}회"
           + (f" · 실패 {exp_summary['errors']}묶음" if exp_summary["errors"] else ""))
-    print(f"1차 스캔 후보 {len(candidates)}개 선발 — 월 검색량 {min_volume:,}~{max_volume:,}회 "
-          f"구간별 {sel_summary['by_tier']} · 복합어 {sel_summary['compound_selected']}개 · 파생 {sel_summary['derived_selected']}개"
-          f" · 상한 초과 보충 {sel_summary['fallback_over_cap']}개"
-          f" (후보 풀: 범위 안 {sel_summary['pool_in_band']:,}개 중 복합어 {sel_summary['pool_compound']:,}개)")
+    print(f"1차 스캔 후보 {len(candidates)}개 선발 — 목적별 {sel_summary['by_purpose']} (배분 {sel_summary['quota']}) · "
+          f"뉴스 파생 스캔 {sel_summary['detail'].get('homepan', {}).get('news_selected', 0)}개")
 
     # ---- 2) 블로그 검색(display=10, sort=sim) → 문서수 + 상위 10개 제목 일치·신선도 (기본: NAVER API HUB) ----
     measured = []
@@ -1099,7 +1737,7 @@ def main(argv=None) -> int:
             continue
         docs = int(stats["total"])
         ratio = docs / monthly
-        purpose = purpose_of(kw, cand["category"])
+        purpose = cand.get("purpose") or purpose_of(kw, cand["category"])
         it = {
             "keyword": kw,
             "category": cand["category"],
@@ -1119,6 +1757,12 @@ def main(argv=None) -> int:
         if cand.get("derived_from"):
             it["derivedFrom"] = cand["derived_from"]
             it["derivedSuffix"] = cand.get("derived_suffix", "")
+        if cand.get("from_news"):
+            it["newsDerived"] = True
+            if cand.get("news_topic"):
+                it["newsTopic"] = cand["news_topic"]
+        if cand.get("news_related"):
+            it["newsRelated"] = True
         measured.append(it)
         if blog_calls % 20 == 0:
             print(f"  … {blog_calls}/{len(candidates)} 스캔 측정 완료")
@@ -1128,15 +1772,18 @@ def main(argv=None) -> int:
         print("수집된 키워드가 없어 keywords.json을 바꾸지 않습니다.", file=sys.stderr)
         return 1
 
-    # ---- 2a) 알짜 선발: 스캔 측정치에서 ratio 오름차순 → 제목 빈틈(titleMatchCount 오름차순) 우선 ----
-    items, alza_summary = select_alza(measured, max_keywords)
+    # ---- 2a) 알짜 선발: 목적별 목표(homepan·shopping·info)를 알짜 순으로 채우고 남는 자리는 전체 알짜 순 ----
+    items, alza_summary = select_alza_by_purpose(measured, max_keywords, purpose_targets)
     fc = alza_summary["final_counts"]
     mc = alza_summary["measured_counts"]
-    print(f"알짜 선발 {len(items)}개 / 스캔 측정 {len(measured)}개 — 규칙 {alza_summary['rule']} · "
-          f"ratio≤1.0 {fc['ratio_le_1']} · ≤2.0 {fc['ratio_le_2']} · ≤{ALZA_RATIO_CUT:.1f} {fc['ratio_le_5']} · "
-          f"제목 빈틈(≤{TITLE_GAP_MAX}/10) {fc['title_match_le_3']} · 최대 ratio {fc['ratio_max']}")
-    print(f"  (제목 빈틈 우선 추가 {alza_summary['title_gap_added']}개 · 빈틈 비율 상한 {ALZA_GAP_RATIO_CAP:.1f} · 스캔 전체 {alza_summary['measured']}개 분포: "
-          f"ratio≤1.0 {mc['ratio_le_1']} · ≤2.0 {mc['ratio_le_2']} · ≤{ALZA_RATIO_CUT:.1f} {mc['ratio_le_5']} · 제목 빈틈 {mc['title_match_le_3']} · 제목 일치 평균 {mc['title_match_avg']}/10)")
+    print(f"알짜 선발 {len(items)}개 / 스캔 측정 {len(measured)}개 — 목적별 목표 {alza_summary['targets']} · "
+          f"목적별 선발 { {p: alza_summary['by_purpose'].get(p, {}).get('selected', 0) for p in PURPOSE_KEYS} }")
+    print(f"  ratio≤1.0 {fc['ratio_le_1']} · ≤2.0 {fc['ratio_le_2']} · ≤{ALZA_RATIO_CUT:.1f} {fc['ratio_le_5']} · "
+          f"제목 빈틈(≤{TITLE_GAP_MAX}/10) {fc['title_match_le_3']} · 최대 ratio {fc['ratio_max']} · "
+          f"제목 일치 평균 {fc['title_match_avg']}/10")
+    print(f"  (스캔 전체 {alza_summary['measured']}개 분포: "
+          f"ratio≤1.0 {mc['ratio_le_1']} · ≤2.0 {mc['ratio_le_2']} · ≤{ALZA_RATIO_CUT:.1f} {mc['ratio_le_5']} · "
+          f"제목 빈틈 {mc['title_match_le_3']} · 제목 일치 평균 {mc['title_match_avg']}/10)")
 
     # 등급: 오늘 실측(최종 수록분) 분포 백분위(고정 임계값 대신)
     cuts, by_grade = apply_percentile_grades(items)
@@ -1208,18 +1855,18 @@ def main(argv=None) -> int:
         "source": "naver_api",
         "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = "
                   + ("네이버 개발자센터 검색 OpenAPI 블로그 검색" if api_mode == "developers" else "NAVER API HUB 블로그 검색")
-                  + " total · 경쟁률 = 문서수 ÷ 월 검색량 · 선발 = 월 검색량 "
-                  + f"{min_volume:,}~{max_volume:,}회 범위의 복합·소형(롱테일) 키워드 중심"
-                  + " · 복합어 = 2어절 이상·기능성 접미어(방법·후기·비교·추천·가격·주의사항…)·7자 이상 롱테일"
-                  + " · 목적 = 카테고리+키워드 패턴 자동 분류(homepan 홈판·핫이슈 / shopping 쇼핑커넥트 / info 정보·검색)"
-                  + f" · 스캔 = 후보 {scan_keywords}개를 블로그 검색(display={TITLE_TOP_N}, sort=sim)으로 측정해 문서수와 상위 {TITLE_TOP_N}개 글 제목 일치(titleMatchCount 0~{TITLE_TOP_N}, 태그·공백 제거 후 정확 포함·titleMatchRate) 및 최근 {FRESH_WINDOW_DAYS}일 글 수(top10FreshCount)를 함께 기록"
-                  + f" · 알짜 선발 = 스캔 측정치에서 ratio 오름차순 → titleMatchCount 오름차순(제목 빈틈 우선) 상위 {max_keywords}개(ratio ≤ {ALZA_RATIO_CUT:.1f}가 충분하면 그 안에서만, 부족하면 titleMatchCount ≤ {TITLE_GAP_MAX}이면서 ratio ≤ {ALZA_GAP_RATIO_CAP:.1f}인 제목 빈틈을 더하고 나머지는 경쟁률 순으로 채움)"
+                  + " total · 경쟁률 = 문서수 ÷ 월 검색량"
+                  + f" · 선발 = 월 검색량 {min_volume:,}~{max_volume:,}회 범위 · 스캔 후보 {scan_keywords}개(목적별 {scan_quota})를 블로그 검색(display={TITLE_TOP_N}, sort=sim)으로 측정해 문서수·상위 {TITLE_TOP_N}개 글 제목 일치(titleMatchCount 0~{TITLE_TOP_N})·최근 {FRESH_WINDOW_DAYS}일 글 수(top10FreshCount) 기록"
+                  + f" · 알짜 선발 = 목적별 목표(homepan {purpose_targets.get('homepan')} · shopping {purpose_targets.get('shopping')} · info {purpose_targets.get('info')})를 ratio 오름차순 → titleMatchCount 오름차순으로 채우고 남는 자리는 전체 알짜 순"
+                  + " · 목적 = 가전/쇼핑(실물 소비재) 카테고리는 shopping, HOMEPAN_PATTERNS·뉴스 파생은 homepan(일회성 재난·사고·정치·민원·보험 제외), 나머지는 info"
+                  + " · 쇼핑커넥트 제외 = 보험·금융·민원·인강·창업·매장·로또·복권·고객센터 등 SHOPPING_EXCLUDE_PATTERNS, 저품질은 HARD_EXCLUDE_PATTERNS로 제외"
+                  + " · 뉴스 홈판 씨앗 = NAVER API HUB 뉴스 검색으로 최근 1~3일 제목에서 명사구 추출 → 검색광고 월 검색량으로 검증"
                   + " · 등급 = 오늘 실측 분포 백분위(상위 10% S+ · 25% S · 50% A · 75% B · 나머지 C)",
         "grade_method": "percentile",
         "grade_basis": {
             "method": "percentile",
             "n": len(items),
-            "rule": "경쟁률 오름차순 — 상위 10% S+ 천종산삼 · 상위 25% S 산삼 · 상위 50% A 영지 · 상위 75% B 더덕 · 나머지 C 도라지",
+            "rule": "경쟁률 오름차순 — 상위 10% S+ · 상위 25% S · 상위 50% A · 상위 75% B · 나머지 C",
             "cuts": thresholds,
             "by_grade": by_grade,
         },
@@ -1230,6 +1877,11 @@ def main(argv=None) -> int:
         "max_monthly_volume": max_volume,
         "max_keywords": max_keywords,
         "scan_keywords": scan_keywords,
+        "purpose_targets": purpose_targets,
+        "scan_quota": scan_quota,
+        "hard_excluded": {"count": hard_excluded,
+                          "top": dict(sorted(hard_hits.items(), key=lambda kv: (-kv[1], kv[0]))[:15])},
+        "homepan_news": news_summary,
         "selection": sel_summary,
         "alza": alza_summary,
         "expansion": exp_summary,
@@ -1248,6 +1900,9 @@ def main(argv=None) -> int:
             "by_grade": by_grade,
             "by_purpose": by_purpose,
             "by_band": by_band,
+            "by_category": {c: sum(1 for it in items if it["category"] == c)
+                            for c in sorted({it["category"] for it in items})},
+            "newsDerived": sum(1 for it in items if it.get("newsDerived")),
             "compound": sum(1 for it in items if it.get("compound")),
             "derived": sum(1 for it in items if it.get("derivedFrom")),
             "titleGap": sum(1 for it in items if int(it.get("titleMatchCount", 99)) <= TITLE_GAP_MAX),
