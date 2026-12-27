@@ -204,7 +204,7 @@ SHOPPING_HARD_EXCLUDE_PATTERNS = (
 # '리스'는 자동차 리스를 뜻하므로 구리스·리스키 같은 동음 단어는 제외 판정에서 뺀다.
 SHOPPING_PATTERN_EXCEPTIONS = {"리스": ("구리스", "리스키")}
 # 이 말로 끝나는 키워드는 상품 카테고리여도 쇼핑커넥트로 보지 않는다 (예: '마그네슘음식').
-SHOPPING_SUFFIX_EXCLUDE = ("음식", "세척", "제거", "주기")
+SHOPPING_SUFFIX_EXCLUDE = ("음식", "세척", "제거", "주기", "청소", "요리")
 # 후보풀에서 아예 빼는 저품질 키워드 — 민원·고객센터·로또·복권·인강 브랜드·보험사·창업·매장·재난·포털·브랜드 단독어
 HARD_EXCLUDE_PATTERNS = (
     # 민원·고객센터·전화번호
@@ -899,8 +899,12 @@ def validate_news_phrases(phrases: list[dict], ad_key: str, ad_secret: str, cust
             if (min_volume <= v <= max_volume and rn not in related and news_phrase_ok(rk)
                     and any(rn == p["n"] or p["n"] in rn or rn in p["n"] for p in batch)):
                 src = next((p for p in batch if rn == p["n"] or p["n"] in rn or rn in p["n"]), None)
-                related[rn] = {"n": rn, "kw": rk, "volume": v,
-                               "topics": (src.get("topics") or {}) if src else {}}
+                # 명사구보다 너무 긴 연관어·대학 이름은 다른 주제의 키워드일 수 있어 연관어로 담지 않는다
+                # (예: '대학' → '서영대학교파주캠퍼스' 같은 오수집 방지)
+                if (src and len(rn) <= len(src["n"]) + 4
+                        and not any(x in rn for x in ("대학교", "대학원", "캠퍼스"))):
+                    related[rn] = {"n": rn, "kw": rk, "volume": v,
+                                   "topics": (src.get("topics") or {}) if src else {}}
         for p in batch:
             v = got.get(p["n"])
             if v is not None:
