@@ -1,16 +1,825 @@
 {
- "generated_at": null,
- "source": "sample",
- "note": "아직 네이버 무료 API 키가 연결되지 않아 실측 데이터가 없습니다. 사이트는 예시 데이터로 동작합니다. README_API_SETUP.md를 따라 GitHub Secrets에 키를 넣고 Actions의 '빈집 키워드 레이더 데이터 갱신'을 실행하면 이 파일이 실측 데이터로 바뀝니다.",
+ "generated_at": "2026-12-27T11:52:52+09:00",
+ "source": "naver_api",
+ "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = NAVER API HUB 블로그 검색 total · 경쟁률 = 문서수 ÷ 월 검색량",
+ "thresholds": {
+  "S+": 0.02,
+  "S": 0.1,
+  "A": 0.25,
+  "B": 0.6
+ },
+ "seed_count": 36,
+ "min_monthly_volume": 300,
  "counts": {
-  "total": 0,
+  "total": 80,
   "by_grade": {
    "S+": 0,
    "S": 0,
    "A": 0,
    "B": 0,
-   "C": 0
+   "C": 80
   }
  },
- "items": []
+ "items": [
+  {
+   "keyword": "제주공항",
+   "category": "맛집·카페",
+   "monthlySearches": 289100,
+   "docCount": 3910248,
+   "ratio": 13.5256,
+   "grade": "C",
+   "title": "제주공항 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "토익",
+   "category": "교육·취업",
+   "monthlySearches": 278300,
+   "docCount": 2400046,
+   "ratio": 8.624,
+   "grade": "C",
+   "title": "토익 — 일정·자격·서류까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "크리스마스선물",
+   "category": "쇼핑·할인",
+   "monthlySearches": 233300,
+   "docCount": 3729056,
+   "ratio": 15.984,
+   "grade": "C",
+   "title": "크리스마스선물 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "올리브영 세일",
+   "category": "쇼핑·할인",
+   "monthlySearches": 227800,
+   "docCount": 559547,
+   "ratio": 2.4563,
+   "grade": "C",
+   "title": "올리브영 세일 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "주변맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 209490,
+   "docCount": 19211225,
+   "ratio": 91.7047,
+   "grade": "C",
+   "title": "주변맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "오메가3",
+   "category": "건강·의학",
+   "monthlySearches": 173600,
+   "docCount": 3443364,
+   "ratio": 19.835,
+   "grade": "C",
+   "title": "오메가3 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "KB자동차보험",
+   "category": "자동차",
+   "monthlySearches": 169500,
+   "docCount": 289961,
+   "ratio": 1.7107,
+   "grade": "C",
+   "title": "KB자동차보험 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "칼국수",
+   "category": "맛집·카페",
+   "monthlySearches": 164310,
+   "docCount": 8289391,
+   "ratio": 50.4497,
+   "grade": "C",
+   "title": "칼국수 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "BYD",
+   "category": "자동차",
+   "monthlySearches": 152000,
+   "docCount": 259070,
+   "ratio": 1.7044,
+   "grade": "C",
+   "title": "BYD — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "건강보험 자격득실 확인서",
+   "category": "생활·정보",
+   "monthlySearches": 148500,
+   "docCount": 147034,
+   "ratio": 0.9901,
+   "grade": "C",
+   "title": "건강보험 자격득실 확인서 총정리 — 2026 최신 정보와 꼭 알아야 할 포인트",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "마그네슘",
+   "category": "건강·의학",
+   "monthlySearches": 133600,
+   "docCount": 2339007,
+   "ratio": 17.5075,
+   "grade": "C",
+   "title": "마그네슘 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "국가장학금 신청",
+   "category": "교육·취업",
+   "monthlySearches": 133000,
+   "docCount": 191066,
+   "ratio": 1.4366,
+   "grade": "C",
+   "title": "국가장학금 신청 — 일정·자격·서류까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "자동차보험",
+   "category": "자동차",
+   "monthlySearches": 116500,
+   "docCount": 6437392,
+   "ratio": 55.2566,
+   "grade": "C",
+   "title": "자동차보험 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "토익스피킹",
+   "category": "교육·취업",
+   "monthlySearches": 115800,
+   "docCount": 498236,
+   "ratio": 4.3026,
+   "grade": "C",
+   "title": "토익스피킹 — 일정·자격·서류까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "성수맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 106400,
+   "docCount": 2973501,
+   "ratio": 27.9464,
+   "grade": "C",
+   "title": "성수맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "크리스마스케이크",
+   "category": "맛집·카페",
+   "monthlySearches": 104400,
+   "docCount": 1638714,
+   "ratio": 15.6965,
+   "grade": "C",
+   "title": "크리스마스케이크 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "내주변맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 101790,
+   "docCount": 6945353,
+   "ratio": 68.2322,
+   "grade": "C",
+   "title": "내주변맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "비타민D",
+   "category": "건강·의학",
+   "monthlySearches": 101700,
+   "docCount": 3224208,
+   "ratio": 31.7031,
+   "grade": "C",
+   "title": "비타민D — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "설날",
+   "category": "쇼핑·할인",
+   "monthlySearches": 99700,
+   "docCount": 2961530,
+   "ratio": 29.7044,
+   "grade": "C",
+   "title": "설날 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "오픽",
+   "category": "교육·취업",
+   "monthlySearches": 97600,
+   "docCount": 601036,
+   "ratio": 6.1582,
+   "grade": "C",
+   "title": "오픽 — 일정·자격·서류까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "유산균",
+   "category": "건강·의학",
+   "monthlySearches": 94900,
+   "docCount": 3212222,
+   "ratio": 33.8485,
+   "grade": "C",
+   "title": "유산균 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "내근처맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 91930,
+   "docCount": 15467445,
+   "ratio": 168.2524,
+   "grade": "C",
+   "title": "내근처맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "잠실맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 90600,
+   "docCount": 2345886,
+   "ratio": 25.8928,
+   "grade": "C",
+   "title": "잠실맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "마그네슘효능",
+   "category": "건강·의학",
+   "monthlySearches": 90520,
+   "docCount": 1011989,
+   "ratio": 11.1797,
+   "grade": "C",
+   "title": "마그네슘효능 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "대방어",
+   "category": "맛집·카페",
+   "monthlySearches": 88400,
+   "docCount": 514725,
+   "ratio": 5.8227,
+   "grade": "C",
+   "title": "대방어 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "주민등록등본 발급",
+   "category": "생활·정보",
+   "monthlySearches": 86900,
+   "docCount": 579868,
+   "ratio": 6.6728,
+   "grade": "C",
+   "title": "주민등록등본 발급 총정리 — 2026 최신 정보와 꼭 알아야 할 포인트",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "전기차",
+   "category": "자동차",
+   "monthlySearches": 85400,
+   "docCount": 11449593,
+   "ratio": 134.0702,
+   "grade": "C",
+   "title": "전기차 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "저녁메뉴추천",
+   "category": "맛집·카페",
+   "monthlySearches": 84500,
+   "docCount": 22124163,
+   "ratio": 261.8244,
+   "grade": "C",
+   "title": "저녁메뉴추천 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "영종도맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 78030,
+   "docCount": 705315,
+   "ratio": 9.039,
+   "grade": "C",
+   "title": "영종도맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "BYD전기차",
+   "category": "자동차",
+   "monthlySearches": 77900,
+   "docCount": 194149,
+   "ratio": 2.4923,
+   "grade": "C",
+   "title": "BYD전기차 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "폴스타4",
+   "category": "자동차",
+   "monthlySearches": 74700,
+   "docCount": 50580,
+   "ratio": 0.6771,
+   "grade": "C",
+   "title": "폴스타4 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "소고기",
+   "category": "맛집·카페",
+   "monthlySearches": 71910,
+   "docCount": 15977524,
+   "ratio": 222.1878,
+   "grade": "C",
+   "title": "소고기 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "코스트코 할인",
+   "category": "쇼핑·할인",
+   "monthlySearches": 68600,
+   "docCount": 583573,
+   "ratio": 8.5069,
+   "grade": "C",
+   "title": "코스트코 할인 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "봄동겉절이",
+   "category": "맛집·카페",
+   "monthlySearches": 67240,
+   "docCount": 93358,
+   "ratio": 1.3884,
+   "grade": "C",
+   "title": "봄동겉절이 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "해커스토익",
+   "category": "교육·취업",
+   "monthlySearches": 65500,
+   "docCount": 151364,
+   "ratio": 2.3109,
+   "grade": "C",
+   "title": "해커스토익 — 일정·자격·서류까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "자동차 보험 비교",
+   "category": "자동차",
+   "monthlySearches": 61700,
+   "docCount": 2522793,
+   "ratio": 40.8881,
+   "grade": "C",
+   "title": "자동차 보험 비교 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "자동차검사소",
+   "category": "자동차",
+   "monthlySearches": 61490,
+   "docCount": 686842,
+   "ratio": 11.17,
+   "grade": "C",
+   "title": "자동차검사소 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "절임배추20KG",
+   "category": "맛집·카페",
+   "monthlySearches": 61390,
+   "docCount": 39190,
+   "ratio": 0.6384,
+   "grade": "C",
+   "title": "절임배추20KG — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "김치",
+   "category": "맛집·카페",
+   "monthlySearches": 56420,
+   "docCount": 38510983,
+   "ratio": 682.5768,
+   "grade": "C",
+   "title": "김치 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "백김치레시피",
+   "category": "맛집·카페",
+   "monthlySearches": 55320,
+   "docCount": 81440,
+   "ratio": 1.4722,
+   "grade": "C",
+   "title": "백김치레시피 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "청라맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 53560,
+   "docCount": 603284,
+   "ratio": 11.2637,
+   "grade": "C",
+   "title": "청라맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "토익 시험 일정",
+   "category": "교육·취업",
+   "monthlySearches": 53400,
+   "docCount": 285660,
+   "ratio": 5.3494,
+   "grade": "C",
+   "title": "토익 시험 일정 — 일정·자격·서류까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "한우",
+   "category": "쇼핑·할인",
+   "monthlySearches": 53390,
+   "docCount": 9156688,
+   "ratio": 171.5057,
+   "grade": "C",
+   "title": "한우 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "홍대",
+   "category": "맛집·카페",
+   "monthlySearches": 52960,
+   "docCount": 7901068,
+   "ratio": 149.1894,
+   "grade": "C",
+   "title": "홍대 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "절임배추",
+   "category": "맛집·카페",
+   "monthlySearches": 51760,
+   "docCount": 650790,
+   "ratio": 12.5732,
+   "grade": "C",
+   "title": "절임배추 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "구월동맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 50910,
+   "docCount": 1308443,
+   "ratio": 25.7011,
+   "grade": "C",
+   "title": "구월동맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "당화혈색소",
+   "category": "건강·의학",
+   "monthlySearches": 50720,
+   "docCount": 240859,
+   "ratio": 4.7488,
+   "grade": "C",
+   "title": "당화혈색소 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "킹크랩시세",
+   "category": "맛집·카페",
+   "monthlySearches": 49450,
+   "docCount": 85109,
+   "ratio": 1.7211,
+   "grade": "C",
+   "title": "킹크랩시세 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "크리스마스선물추천",
+   "category": "쇼핑·할인",
+   "monthlySearches": 48370,
+   "docCount": 1921689,
+   "ratio": 39.7289,
+   "grade": "C",
+   "title": "크리스마스선물추천 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "자동차보험료비교견적사이트",
+   "category": "자동차",
+   "monthlySearches": 48300,
+   "docCount": 493237,
+   "ratio": 10.2119,
+   "grade": "C",
+   "title": "자동차보험료비교견적사이트 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "마곡맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 47820,
+   "docCount": 920320,
+   "ratio": 19.2455,
+   "grade": "C",
+   "title": "마곡맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "집들이선물",
+   "category": "쇼핑·할인",
+   "monthlySearches": 46500,
+   "docCount": 2109565,
+   "ratio": 45.367,
+   "grade": "C",
+   "title": "집들이선물 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "자동차검사",
+   "category": "자동차",
+   "monthlySearches": 46400,
+   "docCount": 2510196,
+   "ratio": 54.0991,
+   "grade": "C",
+   "title": "자동차검사 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "오마카세",
+   "category": "맛집·카페",
+   "monthlySearches": 46240,
+   "docCount": 1716588,
+   "ratio": 37.1234,
+   "grade": "C",
+   "title": "오마카세 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "부평맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 45290,
+   "docCount": 1251642,
+   "ratio": 27.6362,
+   "grade": "C",
+   "title": "부평맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "칼국수맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 43670,
+   "docCount": 6534975,
+   "ratio": 149.6445,
+   "grade": "C",
+   "title": "칼국수맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "KB손해보험고객센터",
+   "category": "자동차",
+   "monthlySearches": 43460,
+   "docCount": 32827,
+   "ratio": 0.7553,
+   "grade": "C",
+   "title": "KB손해보험고객센터 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "당뇨초기증상",
+   "category": "건강·의학",
+   "monthlySearches": 43060,
+   "docCount": 1038611,
+   "ratio": 24.1201,
+   "grade": "C",
+   "title": "당뇨초기증상 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "수원스타필드맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 41450,
+   "docCount": 153130,
+   "ratio": 3.6943,
+   "grade": "C",
+   "title": "수원스타필드맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "엔진오일",
+   "category": "자동차",
+   "monthlySearches": 40170,
+   "docCount": 3863200,
+   "ratio": 96.1713,
+   "grade": "C",
+   "title": "엔진오일 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "SUV",
+   "category": "자동차",
+   "monthlySearches": 39400,
+   "docCount": 3674842,
+   "ratio": 93.2701,
+   "grade": "C",
+   "title": "SUV — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "자동차검사예약",
+   "category": "자동차",
+   "monthlySearches": 39400,
+   "docCount": 386278,
+   "ratio": 9.804,
+   "grade": "C",
+   "title": "자동차검사예약 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "당뇨에좋은음식",
+   "category": "건강·의학",
+   "monthlySearches": 38470,
+   "docCount": 2325057,
+   "ratio": 60.4382,
+   "grade": "C",
+   "title": "당뇨에좋은음식 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "한국사시험일정",
+   "category": "교육·취업",
+   "monthlySearches": 38350,
+   "docCount": 1143576,
+   "ratio": 29.8195,
+   "grade": "C",
+   "title": "한국사시험일정 — 일정·자격·서류까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "인천맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 37700,
+   "docCount": 7999144,
+   "ratio": 212.1789,
+   "grade": "C",
+   "title": "인천맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "마그네슘많은음식",
+   "category": "건강·의학",
+   "monthlySearches": 37660,
+   "docCount": 686780,
+   "ratio": 18.2363,
+   "grade": "C",
+   "title": "마그네슘많은음식 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "삼겹살맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 37530,
+   "docCount": 10012053,
+   "ratio": 266.7747,
+   "grade": "C",
+   "title": "삼겹살맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "전기차보조금",
+   "category": "자동차",
+   "monthlySearches": 37280,
+   "docCount": 807188,
+   "ratio": 21.652,
+   "grade": "C",
+   "title": "전기차보조금 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "전기차충전소",
+   "category": "자동차",
+   "monthlySearches": 36850,
+   "docCount": 869630,
+   "ratio": 23.5992,
+   "grade": "C",
+   "title": "전기차충전소 — 놓치면 손해인 기준과 확인 순서",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "성수동",
+   "category": "맛집·카페",
+   "monthlySearches": 36570,
+   "docCount": 4205970,
+   "ratio": 115.0115,
+   "grade": "C",
+   "title": "성수동 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "마그네슘영양제",
+   "category": "건강·의학",
+   "monthlySearches": 36270,
+   "docCount": 1079987,
+   "ratio": 29.7763,
+   "grade": "C",
+   "title": "마그네슘영양제 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "팔보채",
+   "category": "맛집·카페",
+   "monthlySearches": 36120,
+   "docCount": 174628,
+   "ratio": 4.8347,
+   "grade": "C",
+   "title": "팔보채 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "토익접수",
+   "category": "교육·취업",
+   "monthlySearches": 35880,
+   "docCount": 183940,
+   "ratio": 5.1265,
+   "grade": "C",
+   "title": "토익접수 — 일정·자격·서류까지 한 번에 정리",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "부천 맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 35530,
+   "docCount": 1906730,
+   "ratio": 53.6654,
+   "grade": "C",
+   "title": "부천 맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "당화혈색소수치",
+   "category": "건강·의학",
+   "monthlySearches": 34760,
+   "docCount": 169136,
+   "ratio": 4.8658,
+   "grade": "C",
+   "title": "당화혈색소수치 — 언제·어떻게가 중요한 이유와 주의할 점",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "성수동맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 34730,
+   "docCount": 1937294,
+   "ratio": 55.7816,
+   "grade": "C",
+   "title": "성수동맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "감자탕레시피",
+   "category": "맛집·카페",
+   "monthlySearches": 33400,
+   "docCount": 260371,
+   "ratio": 7.7955,
+   "grade": "C",
+   "title": "감자탕레시피 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "결혼식답례품",
+   "category": "쇼핑·할인",
+   "monthlySearches": 31870,
+   "docCount": 490168,
+   "ratio": 15.3802,
+   "grade": "C",
+   "title": "결혼식답례품 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "전포맛집",
+   "category": "맛집·카페",
+   "monthlySearches": 31060,
+   "docCount": 905720,
+   "ratio": 29.1603,
+   "grade": "C",
+   "title": "전포맛집 — 실패 없이 만드는 황금 비율과 보관 팁",
+   "checkedAt": "2026-12-27"
+  },
+  {
+   "keyword": "집들이선물추천",
+   "category": "쇼핑·할인",
+   "monthlySearches": 30840,
+   "docCount": 1530615,
+   "ratio": 49.6308,
+   "grade": "C",
+   "title": "집들이선물추천 — 지금 사기 전에 꼭 비교해야 할 기준",
+   "checkedAt": "2026-12-27"
+  }
+ ]
 }
