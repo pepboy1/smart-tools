@@ -889,8 +889,8 @@
   }
   var HOMEPAN_PATTERNS = ['크리스마스', '연말', '연초', '새해', '설날', '설연휴', '추석', '명절', '연휴', '휴가', '방학', '개학',
     '수능', '개봉', '출시', '신작', '컴백', '시즌', '티저', '예고편', '예매', '축제', '페스티벌', '콘서트',
-    '전시', '공연', '드라마', '영화', '예능', '아이돌', '배우', '가수', '월드컵', '올림픽', '환율', '금리',
-    '한파', '논란', '화제', '트렌드', '인기', '유행',
+    '전시', '공연', '드라마', '영화', '예능', '아이돌', '월드컵', '올림픽', '환율', '금리',
+    '한파', '논란', '화제', '트렌드', '유행',
     '블랙프라이데이', '송년', '신년', '카운트다운', '해맞이', '해돋이', '일출', '떡국', '벚꽃', '단풍',
     '연말정산', '정미년', '병오년',
     '편성표', '방송', '다시보기', '넷플릭스', 'OTT', '티빙', '토정비결', '신년운세'];
@@ -919,7 +919,12 @@
     '수능', '토익', '기출', '강의',
     '창업', '가맹', '프랜차이즈', '매장', '지점', '예약', '접수', '발급', '조회', '계산기', '모의계산', '신청',
     '자격', '비교견적', '자동차가격', '신차', '중고차', '리스', '렌트카', '전기차가격', '병원', '의원', '한의원',
-    '약국', '치과', '성형', '로또', '복권', '프로토', '토토', '날씨', '폭설', '한파특보', '지진'];
+    '약국', '치과', '성형', '로또', '복권', '프로토', '토토', '날씨', '폭설', '한파특보', '지진',
+    '예방접종', '백신', '주사', '비아그라', '보청기', '독감', '폐렴', '대상포진', '변비약', '검진', '시술', '수술',
+    '처방', '임플란트', '틀니', '치료', '면역',
+    '효능', '복용', '부작용', '증상', '원인', '수치', '많은음식', '칼로리', '레시피', '다이어트'];
+  var SHOPPING_PATTERN_EXCEPTIONS = {'리스': ['구리스', '리스키']};
+  var SHOPPING_SUFFIX_EXCLUDE = ['음식'];
   var HARD_EXCLUDE_PATTERNS = ['고객센터', '콜센터', '상담원', '전화번호', '사고접수', '1대1문의',
     '로또', '복권', '프로토', '토토', '당첨번호', '당첨확인', '예상번호', '당첨금', '당첨조회',
     '인강', '메가스터디', '엠베스트', '대성마이맥', '이투스', 'EBS', '이비에스', '나비효과', '신사고',
@@ -936,7 +941,8 @@
   var SHOPPING_PATTERNS = ['추천', '가격', '비교', '후기', '리뷰', '할인', '세일', '쿠폰', '단가', '최저가', '가성비', '구매', '판매',
     '배송', '반품', '교환', '견적', '요금제', '특가', '공동구매', '체험단', '선물세트', '세트', '선물', '싸게',
     '가격대', '출고', '할부', '사이즈', '순위'];
-  var PATTERN_SHOPPING_CATEGORIES = ['건강/의학', '자동차/모빌리티', '육아/반려동물', '생활/정보'];
+  var PATTERN_SHOPPING_CATEGORIES = ['건강/의학', '육아/반려동물'];
+  var HOMEPAN_PATTERN_EXCEPTIONS = {'연휴': ['휴양림']};
   var CAR_SHOPPING_PATTERNS = ['신차', '중고차', '시세', '할부', '리스', '렌트', '출고'];
   function anyInStr(kc, arr) {
     for (var i = 0; i < arr.length; i++) if (kc.indexOf(normKey(arr[i])) !== -1) return true;
@@ -945,18 +951,49 @@
   var BANNED_WORD_FRAGMENTS = [['산', '삼'].join(''), ['도', '라', '지'].join(''), ['더', '덕'].join(''), ['영', '지'].join(''), ['빈', '집'].join('')];
   function isHardExcluded(kw) { var ku = normKey(kw); return anyInStr(ku, HARD_EXCLUDE_PATTERNS) || anyInStr(ku, BANNED_WORD_FRAGMENTS); }
   function isHomepanExcluded(kw) { return anyInStr(normKey(kw), HOMEPAN_EXCLUDE_PATTERNS); }
+  function exclHit(ku, arr) {
+    for (var i = 0; i < arr.length; i++) {
+      var pn = normKey(arr[i]);
+      if (pn && ku.indexOf(pn) !== -1) {
+        var ex = SHOPPING_PATTERN_EXCEPTIONS[arr[i]];
+        if (ex) {
+          var skipped = false;
+          for (var j = 0; j < ex.length; j++) if (ku.indexOf(ex[j]) !== -1) { skipped = true; break; }
+          if (skipped) continue;
+        }
+        return true;
+      }
+    }
+    return false;
+  }
+  function homepanHit(kc) {
+    for (var i = 0; i < HOMEPAN_PATTERNS.length; i++) {
+      var pn = normKey(HOMEPAN_PATTERNS[i]);
+      if (pn && kc.indexOf(pn) !== -1) {
+        var ex = HOMEPAN_PATTERN_EXCEPTIONS[HOMEPAN_PATTERNS[i]];
+        if (ex) {
+          var skipped = false;
+          for (var j = 0; j < ex.length; j++) if (kc.indexOf(ex[j]) !== -1) { skipped = true; break; }
+          if (skipped) continue;
+        }
+        return true;
+      }
+    }
+    return false;
+  }
   function shoppingExcluded(kw, productCat) {
     var ku = normKey(kw);
-    if (anyInStr(ku, SHOPPING_HARD_EXCLUDE_PATTERNS)) return true;
+    for (var i = 0; i < SHOPPING_SUFFIX_EXCLUDE.length; i++) if (ku.slice(-normKey(SHOPPING_SUFFIX_EXCLUDE[i]).length) === normKey(SHOPPING_SUFFIX_EXCLUDE[i])) return true;
+    if (exclHit(ku, SHOPPING_HARD_EXCLUDE_PATTERNS)) return true;
     if (productCat) return false;
-    return anyInStr(ku, SHOPPING_EXCLUDE_PATTERNS);
+    return exclHit(ku, SHOPPING_EXCLUDE_PATTERNS);
   }
   function purposeOf(keyword, category) {
     var kc = normKey(keyword);
     var productCat = (category === SHOPPING_CATEGORY);
     var blocked = shoppingExcluded(keyword, productCat);
     if (productCat && !blocked) return 'shopping';
-    if (!isHomepanExcluded(keyword) && anyInStr(kc, HOMEPAN_PATTERNS)) return 'homepan';
+    if (!isHomepanExcluded(keyword) && homepanHit(kc)) return 'homepan';
     if (!blocked && PATTERN_SHOPPING_CATEGORIES.indexOf(category) !== -1 && anyInStr(kc, SHOPPING_PATTERNS)) return 'shopping';
     if (!blocked && category === '자동차/모빌리티' && anyInStr(kc, CAR_SHOPPING_PATTERNS)) return 'shopping';
     return 'info';

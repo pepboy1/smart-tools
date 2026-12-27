@@ -40,6 +40,9 @@
     "shopping": 100,
     "info": 120
   },
+  "seed_family_quotas": {
+    "shopping": 55
+  },
   "compound_share": 0.85,
   "expansion": {
     "enabled": true,

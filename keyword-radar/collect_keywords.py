@@ -152,8 +152,8 @@ SHOPPING_CATEGORY = "가전/쇼핑"
 HOMEPAN_PATTERNS = (
     "크리스마스", "연말", "연초", "새해", "설날", "설연휴", "추석", "명절", "연휴", "휴가", "방학", "개학",
     "수능", "개봉", "출시", "신작", "컴백", "시즌", "티저", "예고편", "예매", "축제", "페스티벌", "콘서트",
-    "전시", "공연", "드라마", "영화", "예능", "아이돌", "배우", "가수", "월드컵", "올림픽", "환율", "금리",
-    "한파", "논란", "화제", "트렌드", "인기", "유행",
+    "전시", "공연", "드라마", "영화", "예능", "아이돌", "월드컵", "올림픽", "환율", "금리",
+    "한파", "논란", "화제", "트렌드", "유행",
     "블랙프라이데이", "송년", "신년", "카운트다운", "해맞이", "해돋이", "일출", "떡국", "벚꽃", "단풍",
     "연말정산", "정미년", "병오년",
     # v4 — 방송·편성·운세
@@ -195,7 +195,16 @@ SHOPPING_HARD_EXCLUDE_PATTERNS = (
     "창업", "가맹", "프랜차이즈", "매장", "지점", "예약", "접수", "발급", "조회", "계산기", "모의계산", "신청",
     "자격", "비교견적", "자동차가격", "신차", "중고차", "리스", "렌트카", "전기차가격", "병원", "의원", "한의원",
     "약국", "치과", "성형", "로또", "복권", "프로토", "토토", "날씨", "폭설", "한파특보", "지진",
+    # v4.1 — 진료·접종·약 정보는 상품이 아니다
+    "예방접종", "백신", "주사", "비아그라", "보청기", "독감", "폐렴", "대상포진", "변비약", "검진", "시술", "수술",
+    "처방", "임플란트", "틀니", "치료", "면역",
+    # v4.1 — 영양·효능·증상 정보 키워드도 상품 링크용이 아니다
+    "효능", "복용", "부작용", "증상", "원인", "수치", "많은음식", "칼로리", "레시피", "다이어트",
 )
+# '리스'는 자동차 리스를 뜻하므로 구리스·리스키 같은 동음 단어는 제외 판정에서 뺀다.
+SHOPPING_PATTERN_EXCEPTIONS = {"리스": ("구리스", "리스키")}
+# 이 말로 끝나는 키워드는 상품 카테고리여도 쇼핑커넥트로 보지 않는다 (예: '마그네슘음식').
+SHOPPING_SUFFIX_EXCLUDE = ("음식",)
 # 후보풀에서 아예 빼는 저품질 키워드 — 민원·고객센터·로또·복권·인강 브랜드·보험사·창업·매장·재난·포털·브랜드 단독어
 HARD_EXCLUDE_PATTERNS = (
     # 민원·고객센터·전화번호
@@ -248,9 +257,10 @@ SHOPPING_PATTERNS = (
     "배송", "반품", "교환", "견적", "요금제", "특가", "공동구매", "체험단", "선물세트", "세트", "선물", "싸게",
     "가격대", "출고", "할부", "사이즈", "순위",
 )
-# 위 쇼핑 패턴으로 shopping을 붙일 수 있는 카테고리 — 맛집/요리·여행/방송·교육/취업·금융/정책의 '맛집 추천' 같은
-# 장소·콘텐츠 키워드가 쇼핑으로 오분류되지 않게, 실물 상품이 실제로 섞이는 카테고리만 허용한다.
-PATTERN_SHOPPING_CATEGORIES = ("건강/의학", "자동차/모빌리티", "육아/반려동물", "생활/정보")
+# 위 쇼핑 패턴으로 shopping을 붙일 수 있는 카테고리 — 맛집/요리·여행/방송·교육/취업·금융/정책·생활/정보·자동차의
+# 장소·콘텐츠·행정 키워드(맛집 추천·견적서 양식·차량 가격…)가 쇼핑으로 오분류되지 않게, 실물 상품이 실제로 섞이는
+# 카테고리만 허용한다. (실물 상품 씨앗은 가전/쇼핑 카테고리에 모여 있다)
+PATTERN_SHOPPING_CATEGORIES = ("건강/의학", "육아/반려동물")
 CAR_SHOPPING_PATTERNS = (
     "신차", "중고차", "시세", "할부", "리스", "렌트", "출고",
 )
@@ -289,14 +299,42 @@ def is_homepan_excluded(keyword: str) -> bool:
     return any(norm_kw(p) in ku for p in HOMEPAN_EXCLUDE_PATTERNS)
 
 
+def _excl_hit(ku: str, patterns) -> bool:
+    for p in patterns:
+        pn = norm_kw(p)
+        if pn and pn in ku:
+            ex = SHOPPING_PATTERN_EXCEPTIONS.get(p)
+            if ex and any(e in ku for e in ex):
+                continue
+            return True
+    return False
+
+
 def shopping_excluded(keyword: str, product_category: bool = False) -> bool:
     """쇼핑커넥트 제외 판정 — product_category(가전/쇼핑) 키워드에는 강한 제외만 적용한다."""
     ku = norm_kw(keyword)
-    if any(norm_kw(p) in ku for p in SHOPPING_HARD_EXCLUDE_PATTERNS):
+    if any(ku.endswith(norm_kw(x)) for x in SHOPPING_SUFFIX_EXCLUDE):
+        return True
+    if _excl_hit(ku, SHOPPING_HARD_EXCLUDE_PATTERNS):
         return True
     if product_category:
         return False
-    return any(norm_kw(p) in ku for p in SHOPPING_EXCLUDE_PATTERNS)
+    return _excl_hit(ku, SHOPPING_EXCLUDE_PATTERNS)
+
+
+# 부분 문자열 오탐 방지 — 이 단어가 함께 있으면 홈판 패턴으로 보지 않는다 (예: '연휴' ↔ '자연휴양림').
+HOMEPAN_PATTERN_EXCEPTIONS = {"연휴": ("휴양림",)}
+
+
+def homepan_pattern_hit(kc: str) -> bool:
+    for p in HOMEPAN_PATTERNS:
+        pn = norm_kw(p)
+        if pn and pn in kc:
+            ex = HOMEPAN_PATTERN_EXCEPTIONS.get(p)
+            if ex and any(e in kc for e in ex):
+                continue
+            return True
+    return False
 
 
 def purpose_of(keyword: str, category: str) -> str:
@@ -312,7 +350,7 @@ def purpose_of(keyword: str, category: str) -> str:
     blocked = shopping_excluded(keyword, product_cat)
     if product_cat and not blocked:
         return "shopping"
-    if not is_homepan_excluded(keyword) and any(norm_kw(p) in kc for p in HOMEPAN_PATTERNS):
+    if not is_homepan_excluded(keyword) and homepan_pattern_hit(kc):
         return "homepan"
     if (not blocked and category in PATTERN_SHOPPING_CATEGORIES
             and any(norm_kw(p) in kc for p in SHOPPING_PATTERNS)):
@@ -769,7 +807,11 @@ def news_phrase_ok(text: str) -> bool:
 
 
 def extract_news_phrases(articles: list[dict], topic: str, stats: dict) -> None:
-    """기사 제목에서 명사구(1어·2어)를 뽑아 stats[norm]에 모은다 (제목별 중복은 한 번만)."""
+    """기사 제목에서 명사구(1~3어)를 뽑아 stats[norm]에 모은다 (제목별 중복은 한 번만).
+
+    v4.1 — 주제어(토픽)가 들어간 명사구만 남긴다(인물 이름·기관명·일반 명사 오수집 방지) + 숫자가 든 말(날짜 등)은 버린다.
+    """
+    topic_toks = [norm_kw(x) for x in str(topic).split() if x.strip()]
     for art in articles:
         title = re.sub(r"\[[^\]]*\]|【[^】]*】|\([^)]*\)|<[^>]*>", " ", str(art.get("title") or ""))
         title = re.sub(r"[^0-9A-Za-z가-힣\s]", " ", title)
@@ -794,7 +836,11 @@ def extract_news_phrases(articles: list[dict], topic: str, stats: dict) -> None:
         for ph in cands:
             if not news_phrase_ok(ph):
                 continue
+            if any(ch.isdigit() for ch in ph):
+                continue
             pn = norm_kw(ph)
+            if topic_toks and not any(tk and tk in pn for tk in topic_toks):
+                continue
             rec = stats.get(pn)
             if rec is None:
                 rec = {"phrase": ph, "titles": set(), "topics": {}, "latest": art["pub"], "sample": art["title"]}
@@ -1342,11 +1388,12 @@ def select_alza(measured: list[dict], final_n: int, ratio_cut: float = ALZA_RATI
 def select_scan_candidates(pool: list[dict], scan_total: int, quota: dict,
                            min_volume: int, max_volume: int, bands: list[dict], category_order: list[str],
                            compound_share: float = DEFAULT_COMPOUND_SHARE,
-                           news_quota: int = 0) -> tuple[list[dict], dict]:
+                           news_quota: int = 0, seed_family_quota: int = 0) -> tuple[list[dict], dict]:
     """스캔(블로그 측정) 후보를 목적별 배분(scan_quota)으로 나눠 고른다.
 
     homepan은 뉴스 파생 후보(from_news)를 먼저 최대 news_quota개 스캔 대상에 넣어 실시간 이슈를 보강하고,
-    남는 몫은 전체 homepan 풀에서 채운다. 남는 자리는 다른 목적의 남은 후보로 채운다.
+    shopping은 실물 상품 씨앗의 가족(seedFamily — 씨앗으로 시작하는 키워드)을 먼저 최대 seed_family_quota개 넣어
+    가습기·전기요·에어프라이어 같은 실물 상품 키워드가 스캔되게 한다. 남는 몫은 전체 풀에서 채운다.
     """
     by_p: dict[str, list[dict]] = {p: [] for p in PURPOSE_KEYS}
     for c in pool:
@@ -1385,6 +1432,24 @@ def select_scan_candidates(pool: list[dict], scan_total: int, quota: dict,
                 "quota": q, "selected": sum(1 for c in selected if c.get("purpose") == "homepan"),
                 "news_selected": len(part_n), "news_pool": len(news_p), "pool": len(pool_p),
             }
+        elif p == "shopping" and seed_family_quota > 0:
+            fam = [c for c in pool_p if c.get("seedFamily")]
+            rest_p = [c for c in pool_p if not c.get("seedFamily")]
+            part_f: list[dict] = []
+            if fam:
+                part_f, _ = select_compound_longtail(
+                    fam[:], min(q, seed_family_quota), min_volume, max_volume, bands, category_order, compound_share)
+                add(part_f)
+            remain = q - sum(1 for c in selected if c.get("purpose") == "shopping")
+            if remain > 0:
+                leftover = [c for c in fam if c["n"] not in chosen] + rest_p
+                part_r, s = select_compound_longtail(
+                    leftover, remain, min_volume, max_volume, bands, category_order, compound_share)
+                add(part_r)
+            summaries[p] = {
+                "quota": q, "selected": sum(1 for c in selected if c.get("purpose") == "shopping"),
+                "seed_family_selected": len(part_f), "seed_family_pool": len(fam), "pool": len(pool_p),
+            }
         else:
             part, s = select_compound_longtail(pool_p, q, min_volume, max_volume, bands, category_order, compound_share)
             add(part)
@@ -1403,7 +1468,7 @@ def select_scan_candidates(pool: list[dict], scan_total: int, quota: dict,
     out_counts = {p: sum(1 for c in selected if (c.get("purpose") or "info") == p) for p in PURPOSE_KEYS}
     summary = {"scan_total": scan_total, "quota": {p: int((quota or {}).get(p, 0)) for p in PURPOSE_KEYS},
                "selected": len(selected), "by_purpose": out_counts, "detail": summaries,
-               "news_quota": news_quota}
+               "news_quota": news_quota, "seed_family_quota": seed_family_quota}
     return selected, summary
 
 
@@ -1530,6 +1595,11 @@ def main(argv=None) -> int:
     news_cfg = seeds_doc.get("homepan_news") or {}
     news_enabled = bool(news_cfg.get("enabled", True))
     news_scan_quota = int(news_cfg.get("scan_quota", NEWS_DEFAULT_SCAN_QUOTA))
+    seed_family_quota = int((seeds_doc.get("seed_family_quotas") or {}).get("shopping", 0))
+    shop_seed_norms = []
+    for cat_doc in seeds_doc.get("categories", []):
+        if (cat_doc.get("name") or "") == SHOPPING_CATEGORY:
+            shop_seed_norms += [norm_kw(sx) for sx in cat_doc.get("seeds", []) if str(sx).strip()]
 
     # ---- 1) 검색광고 키워드도구: 씨앗 키워드 + 연관 키워드 ----
     display_by_norm: dict[str, str] = {}
@@ -1709,9 +1779,18 @@ def main(argv=None) -> int:
     # ---- 1d) 목적 태깅 후 스캔 후보를 목적별로 선발 ----
     for c in pool:
         c["purpose"] = "homepan" if c.get("from_news") else purpose_of(c["kw"], c["category"])
+    fam_hits = 0
+    for c in pool:
+        if c.get("purpose") == "shopping" and not c.get("from_news"):
+            cn = c["n"]
+            if any(cn == sn or cn.startswith(sn) for sn in shop_seed_norms):
+                c["seedFamily"] = True
+                fam_hits += 1
+    if fam_hits:
+        print(f"쇼핑 실물 씨앗 가족 키워드: {fam_hits}개 (씨앗 {len(shop_seed_norms)}개에서 파생) → 스캔 우선 배분 {seed_family_quota}개")
     candidates, sel_summary = select_scan_candidates(
         pool, scan_keywords, scan_quota, min_volume, max_volume, bands, category_order,
-        compound_share, news_quota=news_scan_quota)
+        compound_share, news_quota=news_scan_quota, seed_family_quota=seed_family_quota)
 
     print(f"검색광고 키워드도구: 씨앗 {ad_calls}회 호출 · 전체 후보 {len(pool):,}개(월 검색량 {min_volume:,} 이상)"
           + (f" · 실패 {ad_errors}묶음" if ad_errors else ""))
