@@ -36,35 +36,100 @@ h1{font-size:clamp(26px,5vw,44px);letter-spacing:-.5px}
 .privacy{margin:12px auto;max-width:820px;background:#10261c;border:1px solid #1f6b4a;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.55}
 .card{background:var(--card);border:1px solid #2a3468;border-radius:18px;padding:16px;margin:12px 0}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
-.lbl{font-weight:700;min-width:92px}
+.lbl{font-weight:700;min-width:64px}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;background:#242e5c;color:var(--ink);font-weight:700}
 button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#10142e}
 button.big{font-size:18px;padding:14px 26px}
 button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .step{background:#101736;border-radius:14px;padding:12px;line-height:1.5}
 .step b{display:inline-block;background:var(--acc);color:#10142e;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;margin-right:6px}
+.hint{color:var(--mut);font-size:13px;font-weight:400}
+#pBtns{display:inline-flex;flex-wrap:wrap;gap:6px}
+#pBtns button{padding:10px 14px}
+#play{display:block;position:relative}
 #stage{position:relative;border-radius:18px;overflow:hidden;border:2px solid #2a3468;background:#000}
 canvas#game{display:block;width:100%;aspect-ratio:16/9}
-#camWrap{position:absolute;right:10px;bottom:10px;width:170px;border-radius:12px;overflow:hidden;border:2px solid #ffffff55;display:none;background:#000}
-#camWrap video{width:100%;display:block;transform:scaleX(-1)}
-#camWrap span{position:absolute;left:6px;top:4px;font-size:11px;background:#000a;padding:2px 7px;border-radius:8px}
-#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#05081acc;text-align:center;padding:20px;z-index:5}
-#overlay .big2{font-size:clamp(40px,9vw,90px);font-weight:900}
-#overlay .res{font-size:clamp(17px,3vw,24px);line-height:1.8;white-space:pre-line}
+#playTools{display:none}
+body.playing #playTools{display:flex;gap:6px;position:absolute;top:6px;right:8px;z-index:30}
+body.playing #playTools button{padding:5px 11px;font-size:13px;border-radius:10px;background:#000000b8;color:#fff;border:1px solid #ffffff44;line-height:1.3}
+#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#05081a99;text-align:center;padding:20px;z-index:5}
+#overlay .big2{font-size:clamp(40px,9vw,90px);font-weight:900;text-shadow:0 2px 12px #000}
+#overlay .res{font-size:clamp(17px,3vw,24px);line-height:1.8;white-space:pre-line;text-shadow:0 2px 8px #000}
 #touch{display:none;gap:10px;margin-top:10px}
 .tbtn{flex:1;padding:18px 6px;font-size:17px;border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none}
 .tbtn small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:3px}
 .note{color:var(--mut);font-size:13.5px;line-height:1.65}
-#status{font-weight:700;color:#ffd76a;min-height:22px}
+#status{font-weight:700;color:#ffd76a;min-height:22px;line-height:1.45}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:14px;line-height:1.6}
-#play{display:block}
-#play:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;padding:8px 8px 14px}
-#play:fullscreen #stage{width:min(100%,calc((100vh - 120px)*16/9))}
 a.hub{display:inline-block;margin:0 0 8px;padding:6px 13px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff12;color:var(--mut);text-decoration:none;font-size:14px;font-weight:700}
 a.hub:hover{color:#fff;border-color:#ffffff66}
 footer a{color:#bcd0ff}
-@media(max-width:640px){#camWrap{width:110px}.lbl{min-width:70px}}
+
+/* ===== 카메라 프리뷰 + 모션 캡처 시각화 ===== */
+#camWrap{position:absolute;right:8px;bottom:8px;width:clamp(150px,23%,260px);border-radius:12px;overflow:hidden;border:2px solid #ffffff66;display:none;background:#000;z-index:7;font-size:10px;box-shadow:0 4px 18px #000a;transition:box-shadow .1s}
+#stage.v2 #camWrap{width:clamp(140px,18%,210px)}
+#stage.v3 #camWrap{width:clamp(120px,15%,185px)}
+#camWrap.big{width:clamp(230px,42%,480px)!important}
+#camWrap.flash{border-color:#6ee7ff;box-shadow:0 0 0 3px #6ee7ffcc,0 0 20px #6ee7ff}
+#camHead{display:flex;align-items:center;gap:4px;background:#000000d8;padding:3px 4px 3px 6px}
+#camBadge{flex:1;font-size:10.5px;font-weight:700;color:#dbe4ff;line-height:1.25;word-break:keep-all}
+#camBadge.ok{color:#7dff9e}
+#camSize{border-radius:6px;padding:1px 6px;font-size:11px;background:#ffffff26;color:#fff;line-height:1.35;flex:0 0 auto}
+#camView{position:relative;line-height:0;background:#000}
+#camView video{width:100%;display:block;transform:scaleX(-1)}
+#camOv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#camFlash{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) scale(1);padding:2px 10px;border-radius:999px;background:#000000d0;color:#ffe27a;font-weight:900;font-size:clamp(12px,16px,20px);white-space:nowrap;opacity:0;border:2px solid #ffd23e;pointer-events:none;line-height:1.3}
+#camFlash.on{opacity:1;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.8)}to{transform:translate(-50%,-50%) scale(1)}}
+#camBars{padding:3px 5px 3px;background:#000000d8;display:none;flex-direction:column;gap:2px}
+#camBars .bar{display:flex;align-items:center;gap:4px;font-size:9.5px;color:#dfe6ff;line-height:1.2}
+#camBars .bar i{flex:0 0 8px;height:8px;border-radius:50%}
+#camBars .bar .tr{flex:1;height:6px;border-radius:3px;background:#ffffff2b;overflow:hidden;min-width:22px}
+#camBars .bar .tr b{display:block;height:100%;width:0;border-radius:3px}
+#camBars .bar .pc{flex:0 0 auto;white-space:nowrap}
+#camShow{display:none;position:absolute;right:8px;bottom:8px;z-index:7;padding:5px 10px;font-size:12px;border-radius:10px;background:#000000c8;color:#fff;border:1px solid #ffffff55;line-height:1.3}
+#stage.camhidden #camShow{display:block}
+#camNote{font-size:8.5px;color:#aab4dd;text-align:center;padding:1px 0 2px;background:#000000d8;line-height:1.3}
+
+/* ===== 로딩 오버레이 ===== */
+#loadOv{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(5,8,26,.9);z-index:8;padding:20px;text-align:center}
+#loadOv.on{display:flex}
+#loadOv .sp{width:46px;height:46px;border-radius:50%;border:5px solid #ffffff33;border-top-color:var(--acc);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loadStep{font-size:clamp(18px,3.2vw,26px);font-weight:900;color:#fff}
+#loadSub{font-size:clamp(13px,2vw,16px);color:var(--mut);line-height:1.5;max-width:560px}
+
+/* ===== 집중(플레이) 모드 ===== */
+body.playing{overflow:hidden;padding:0}
+body.playing .wrap{max-width:none}
+body.playing header,body.playing .privacy,body.playing #setup,body.playing footer{display:none}
+body.playing #play{position:fixed;inset:0;z-index:40;background:#05081a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:38px 4px 6px}
+body.playing #stage{width:min(100vw,calc((100dvh - 116px) * 16 / 9));border-radius:14px}
+body.playing #touch{width:min(100vw,calc((100dvh - 116px) * 16 / 9));margin-top:0}
+body.playing .tbtn{padding:13px 6px;font-size:16px}
+#play:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#05081a;padding:38px 4px 6px;gap:8px}
+#play:fullscreen #stage{width:min(100vw,calc((100dvh - 116px) * 16 / 9));border-radius:14px}
+#play:fullscreen #touch{width:min(100vw,calc((100dvh - 116px) * 16 / 9));margin-top:0}
+@media(max-width:640px){
+  .lbl{min-width:52px}
+  .tbtn{padding:16px 4px;font-size:16px}
+  body.playing .tbtn{padding:14px 4px}
+  #camWrap,#stage.v1 #camWrap{width:128px}
+  #stage.v2 #camWrap{width:112px}
+  #stage.v3 #camWrap{width:104px}
+  #camWrap.big{width:min(68vw,280px)!important}
+  #camHead{padding:2px 3px 2px 5px}
+  #camBadge{font-size:9.5px}
+}
+#rotHint{display:none}
+@media(max-width:640px) and (orientation:portrait){
+  body.playing #play{justify-content:flex-start;padding:42px 0 6px}
+  body.playing #stage,body.playing #touch{width:100vw}
+  body.playing #stage{border-radius:0;border-left:0;border-right:0}
+  body.playing #rotHint{display:block;margin-top:14px;padding:0 18px;color:var(--mut);font-size:13px;text-align:center;line-height:1.5}
+}
 </style>
 </head>
 <body>
@@ -78,8 +143,8 @@ footer a{color:#bcd0ff}
 
 <section class="card" id="setup">
 <div class="steps"><div class="step"><b>1</b>카메라 1~2m 앞, 전신이 보이게 서기</div><div class="step"><b>2</b>왼쪽·오른쪽 무릎 번갈아 들기</div><div class="step"><b>3</b>빠르게 페달링하면 가속!</div></div>
-<div class="row"><span class="lbl">플레이어</span><span id="pBtns"></span>
-<label><input type="checkbox" id="bots" checked> 빈자리는 AI 봇으로 채우기</label></div>
+<div class="row"><span class="lbl">인원</span><span id="pBtns"></span></div>
+<div class="row" id="botsRow"><label><input type="checkbox" id="bots" checked> 🤖 라이벌 봇 2명과 대결 <span class="hint">— 1인용은 화면 분할 없이 한 화면 전체에서 봇 1~2명과 함께 달려요 (끄면 혼자 기록 도전)</span></label></div>
 <div class="row"><span class="lbl">거리</span><span id="dBtns"></span></div>
 <div class="row"><span class="lbl">테마</span><span id="tBtns"></span></div>
 <div class="row">
@@ -87,31 +152,40 @@ footer a{color:#bcd0ff}
 <button class="big" id="keyBtn">⌨️ 키보드·터치로 시작</button>
 <button id="fsBtn">⛶ 전체화면</button>
 </div>
-<p id="status"></p>
+<p id="status" role="status" aria-live="polite"></p>
 <p class="note">동작: 제자리에서 무릎을 번갈아 높이 들어 페달링하세요. 빠를수록 속도 비례로 더 가속합니다.<br>
 🎁 50m마다 '?' 박스를 지나면 아이템을 얻고, <b>양손 만세</b> 동작으로 발동해요 (터보 부스터·순풍·바나나/물폭탄·쉴드). 뒤처진 사람일수록 좋은 아이템 확률이 올라갑니다.<br>
 🔥 연속 동작 콤보가 쌓이면 피버 부스터(1.5배속), 뒤처지면 슬립스트림 추격 보정, 마지막 20% 구간은 막판 스퍼트!<br>
-👨‍👩‍👧 1~3인: 카메라 화면 좌·중·우 구역에 한 명씩 서세요. 솔직히 말씀드리면, 한 대의 카메라로 여러 명을 동시에 인식하는 건 조명·겹침에 따라 정확도가 떨어질 수 있어요. 인식이 불안정하면 키보드(1P=A, 2P=G, 3P=L · 아이템 Q/T/O)나 화면 터치 버튼을 섞어 쓰세요.</p>
+👨‍👩‍👧 <b>1인</b>은 분할 없이 <b>전체화면 한 트랙</b>에서 라이벌 봇과 함께 달리고, <b>2인</b>은 정확히 <b>2분할</b>(1P·2P), <b>3인</b>은 정확히 <b>3분할</b>(1P·2P·3P)이에요. 카메라로 하면 화면에 세로 구역선이 그어지니 구역마다 한 명씩 서세요. 인식이 불안정하면 키보드(1P=A, 2P=G, 3P=L · 아이템 Q/T/O)나 화면 터치 버튼을 섞어 쓰세요.</p>
 </section>
 
 <div id="play">
+<div id="playTools"><button type="button" id="pFsBtn">⛶ 전체화면</button><button type="button" id="exitBtn">✕ 종료</button></div>
 <div id="stage">
 <canvas id="game" width="1280" height="720"></canvas>
-<div id="camWrap"><video id="cam" playsinline muted></video><span>내 모습 (기기 내 처리)</span></div>
+<div id="camWrap">
+<div id="camHead"><span id="camBadge">⚪ 사람 찾는 중…</span><button type="button" id="camSize" title="카메라 프리뷰 크기 바꾸기 (보통 → 크게 → 숨기기)" aria-label="카메라 프리뷰 크기 바꾸기">⤢</button></div>
+<div id="camView"><video id="cam" playsinline muted></video><canvas id="camOv"></canvas><div id="camFlash"></div></div>
+<div id="camBars"></div>
+<div id="camNote">🔒 내 모습 · 기기 안에서만 처리(전송 0)</div>
+</div>
+<button type="button" id="camShow" title="카메라 프리뷰 다시 보이기" aria-label="카메라 프리뷰 다시 보이기">📷 프리뷰 보기</button>
+<div id="loadOv"><div class="sp"></div><div id="loadStep"></div><div id="loadSub"></div></div>
 <div id="overlay"><div class="big2" id="ovBig"></div><div class="res" id="ovRes"></div>
 <div class="row" style="justify-content:center"><button class="big on" id="againBtn" style="display:none">다시 하기</button></div></div>
 </div>
 <div id="touch"></div>
+<p id="rotHint">📱 폰을 가로로 돌리거나 TV로 띄우면 화면이 훨씬 커져요.</p>
 </div>
 <footer>충분한 공간을 두고 무리하지 않는 선에서 즐겨 주세요. TV로 크게 보려면 Smart View·구글 캐스트·HDMI를 쓰세요. 카메라는 게임을 실행하는 기기의 카메라를 사용합니다.<br><a href="../">스마트 도구 다른 도구 보기</a></footer>
 </div>
 
 <script type="module">
 const CFG = {"id": "motion-cycle", "title": "모션 사이클 레이스", "emoji": "🚴", "vehicle": "bike", "action": "제자리에서 무릎을 번갈아 높이 들어 페달링하세요. 빠를수록 속도 비례로 더 가속합니다."};
-// ===== 필수 밸런스 상수 =====
+// ===== 필수 밸런스 상수 (v5 유지) =====
 const COOLDOWN_MS = 220;            // 최소 쿨다운 200~250ms
 const COMBO_WINDOW_MS = 1700;       // 콤보 유지 창(연속 동작)
-const FEVER_MULT = 1.5;             // 피버 부스터 1.4~1.6배속
+const FEVER_MULT = 1.5;             // 피버 부스터 1.5배속
 const FEVER_COMBO = 8, FEVER_MS = 4000;
 const SLIPSTREAM_MIN = 0.15, SLIPSTREAM_MAX = 0.25; // 슬립스트림 +15~25%
 const FINAL_SPURT_RATIO = 0.8;      // 마지막 20% 구간
@@ -131,39 +205,86 @@ const ITEMS = [
 ];
 const COLORS = ["#ff5a5a","#4da3ff","#ffd23e"];
 const NAMES  = ["1P 빨강","2P 파랑","3P 노랑"];
+const BOT_NAMES = ["봇 알파","봇 베타"];
 const KEYS   = ["KeyA","KeyG","KeyL"], ITEM_KEYS = ["KeyQ","KeyT","KeyO"];
+const ACT_INFO = {
+  "motion-squat":  {verb:"스쿼트", flash:"⚡ 스쿼트 +1!", gauge:"스쿼트 깊이"},
+  "motion-cycle":  {verb:"페달",   flash:"⚡ 페달 +1!",   gauge:"무릎 들기"},
+  "motion-rowing": {verb:"로잉",   flash:"⚡ 로잉 +1!",   gauge:"팔 뻗기"},
+  "motion-running":{verb:"달리기", flash:"⚡ 달리기 +1!", gauge:"달리기 강도"}
+};
+const ACT = ACT_INFO[CFG.id] || ACT_INFO["motion-squat"];
 
 let opt = {players:1, dist:250, theme:"day"};
-let racers = [], race = null, raf = 0, lastT = 0;
+let racers = [], race = null, raf = 0, lastT = 0, lastMode = "cam";
+let landmarker=null, camStream=null, camOn=false, camBusy=false, detectRaf=0;
+const cam = {matched:0, matchedAt:0, seen:0, gaugeAt:0, sizeIdx:0};
 const $ = s => document.querySelector(s);
 const cv = $("#game"), ctx = cv.getContext("2d");
+const stage = $("#stage");
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+function viewCount(){ return Math.max(1, Math.min(3, racers.filter(r=>r.human).length || opt.players || 1)); }
+function syncStageClass(){ const n=viewCount(); stage.classList.toggle("v1",n===1); stage.classList.toggle("v2",n===2); stage.classList.toggle("v3",n===3); }
 
 // ---------- 설정 UI ----------
 function btnGroup(el, items, get, set){
   el.innerHTML = "";
   items.forEach(([v,label])=>{
-    const b=document.createElement("button"); b.textContent=label;
+    const b=document.createElement("button"); b.type="button"; b.textContent=label;
     if(get()===v) b.className="on";
     b.onclick=()=>{set(v); btnGroup(el,items,get,set); drawIdle();};
     el.appendChild(b); el.appendChild(document.createTextNode(" "));
   });
 }
-btnGroup($("#pBtns"),[[1,"1인"],[2,"2인"],[3,"3인"]],()=>opt.players,v=>opt.players=v);
+btnGroup($("#pBtns"),[[1,"1인 (전체화면)"],[2,"2인 (2분할)"],[3,"3인 (3분할)"]],()=>opt.players,v=>{opt.players=v; syncPlayersUI();});
 btnGroup($("#dBtns"),DISTANCES.map(d=>[d,d>=1000?"1km":d+"m"]),()=>opt.dist,v=>opt.dist=v);
 btnGroup($("#tBtns"),Object.entries(THEMES).map(([k,t])=>[k,t.name]),()=>opt.theme,v=>opt.theme=v);
-$("#fsBtn").onclick=()=>{const s=$("#play"); if(s.requestFullscreen) s.requestFullscreen(); else if(s.webkitRequestFullscreen) s.webkitRequestFullscreen();};
-$("#againBtn").onclick=()=>{$("#overlay").style.display="none"; race=null; drawIdle(); $("#setup").scrollIntoView({behavior:"smooth"});};
+function syncPlayersUI(){
+  const solo = opt.players===1;
+  $("#botsRow").style.display = solo ? "" : "none";
+  if(!solo) $("#bots").checked=false; else if($("#bots").dataset.was==="1" || $("#bots").dataset.was===undefined) $("#bots").checked=true;
+}
+$("#bots").addEventListener("change", e=>{ $("#bots").dataset.was = e.target.checked ? "1" : "0"; drawIdle(); });
+$("#fsBtn").onclick=()=>requestFs();
+$("#pFsBtn").onclick=()=>requestFs();
+function requestFs(){ const s=$("#play"); if(document.fullscreenElement){ document.exitFullscreen&&document.exitFullscreen(); return; } if(s.requestFullscreen) s.requestFullscreen().catch(()=>{}); else if(s.webkitRequestFullscreen) s.webkitRequestFullscreen(); }
+$("#exitBtn").onclick=()=>exitFocus();
+$("#againBtn").onclick=()=>{
+  $("#overlay").style.display="none"; $("#againBtn").style.display="none";
+  startRace();
+};
+function applyCamSize(){
+  const w=$("#camWrap");
+  const hiddenNow = cam.sizeIdx===2;
+  w.classList.toggle("big", cam.sizeIdx===1);
+  w.style.display = hiddenNow ? "none" : "block";
+  stage.classList.toggle("camhidden", hiddenNow);
+  $("#camSize").textContent = ["⤢","⤡","👁"][cam.sizeIdx];
+  $("#camSize").title = ["보통 크기","크게 보기","숨기기"][cam.sizeIdx];
+  $("#camShow").textContent = "📷 프리뷰 보기";
+}
+$("#camSize").onclick=()=>{ cam.sizeIdx=(cam.sizeIdx+1)%3; applyCamSize(); };
+$("#camShow").onclick=()=>{ cam.sizeIdx=0; applyCamSize(); };
 
 // ---------- 레이서 ----------
 function makeRacers(){
-  const total = $("#bots").checked ? 3 : opt.players;
-  racers = Array.from({length:total},(_,i)=>({
-    i, human:i<opt.players, name:NAMES[i], color:COLORS[i],
-    dist:0, speed:0, phase:Math.random()*6, lastAct:0, combo:0, comboUntil:0,
-    feverUntil:0, boostUntil:0, boostMult:1, slowUntil:0, shield:false,
-    item:null, nextBox:ITEM_BOX_EVERY_M, finished:0, acts:0, msg:"", msgUntil:0,
-    det:{state:0, prev:null, handsUp:false, base:null, peak:0}, botNext:0
-  }));
+  const humans = Math.max(1, Math.min(3, opt.players|0));
+  const wantBots = humans===1 && $("#bots").checked;
+  const bots = wantBots ? 2 : 0;
+  const total = humans + bots;
+  racers = Array.from({length:total},(_,i)=>{
+    const human = i < humans;
+    return {
+      i, human, name: human ? NAMES[i] : (BOT_NAMES[i-humans]||"봇"), color: COLORS[i],
+      dist:0, speed:0, phase:Math.random()*6, lastAct:0, combo:0, comboUntil:0,
+      feverUntil:0, boostUntil:0, boostMult:1, slowUntil:0, shield:false,
+      item:null, nextBox:ITEM_BOX_EVERY_M, finished:0, acts:0, msg:"", msgUntil:0,
+      flashAt:0, flashText:"", gauge:0, gaugeAt:0,
+      det:{state:0, prev:null, handsUp:false, base:null, peak:0, lm:null, seenAt:0}, botNext:0
+    };
+  });
+  syncStageClass();
 }
 function rankOf(r){ return 1 + racers.filter(o=>o.dist>r.dist).length; }
 function leaderDist(){ return Math.max(...racers.map(r=>r.dist)); }
@@ -171,8 +292,8 @@ function say(r,msg,now){ r.msg=msg; r.msgUntil=now+2200; }
 
 // ---------- 동작 1회 = 가속 (속도 비례) ----------
 function act(r, power, now){
-  if(!race || race.state!=="run" || r.finished) return;
-  if(now - r.lastAct < COOLDOWN_MS) return;               // 최소 쿨다운 220ms
+  if(!race || race.state!=="run" || r.finished) return false;
+  if(now - r.lastAct < COOLDOWN_MS) return false;        // 최소 쿨다운 220ms
   const gap = now - r.lastAct; r.lastAct = now; r.acts++;
   const rate = Math.min(1.6, 600/Math.max(gap,COOLDOWN_MS)); // 빠른 동작일수록 속도 비례 가속
   r.combo = (now < r.comboUntil) ? r.combo+1 : 1;
@@ -188,6 +309,8 @@ function act(r, power, now){
   if(now < r.slowUntil) mult *= 0.35;
   r.speed = Math.min(14, r.speed + 1.55*mult);
   r.phase += 1;
+  if(r.human){ r.flashAt = now; r.flashText = ACT.flash; }  // 카메라 프리뷰에 "⚡ +1" 순간 표시
+  return true;
 }
 
 // ---------- 아이템 ----------
@@ -218,18 +341,32 @@ function useItem(r, now){
 // ---------- 레이스 루프 ----------
 function startRace(){
   makeRacers();
-  race = {state:"count", t0:performance.now(), startAt:performance.now()+3000, runStart:0};
+  const now=performance.now();
+  race = {state:"count", t0:now, startAt:now+3200, runStart:0};
   $("#overlay").style.display="flex"; $("#againBtn").style.display="none";
   buildTouch();
   cancelAnimationFrame(raf); lastT = performance.now();
   raf = requestAnimationFrame(loop);
+  if(typeof window!=="undefined" && window.__motion){ /* 훅은 아래에서 정의 */ }
 }
 function loop(now){
   const dt = Math.max(0, Math.min(0.05,(now-lastT)/1000)); lastT = now;
   if(race.state==="count"){
+    // 카메라 모드: 영상이 실제로 뜨고(readyState>=2) 포즈 모델이 준비되기 전엔 카운트다운을 붙잡는다
+    if(lastMode==="cam"){
+      const v=$("#cam");
+      if(!camOn || !landmarker || !v || v.readyState<2){
+        race.startAt = Math.max(race.startAt, now+1200);
+        $("#ovBig").textContent = "📷";
+        $("#ovRes").textContent = "카메라 영상과 모션 인식을 준비하는 중…";
+        draw(now);
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+    }
     const left = Math.ceil((race.startAt-now)/1000);
     $("#ovBig").textContent = left>0 ? Math.min(3,left) : "출발!";
-    $("#ovRes").textContent = CFG.action;
+    $("#ovRes").textContent = CFG.action + (lastMode==="cam" ? "\n📷 카메라 화면에 몸이 다 보이게 서면 관절에 색 점이 그려져요!" : "");
     if(now>=race.startAt){ race.state="run"; race.runStart=now; $("#overlay").style.display="none"; racers.forEach(r=>r.lastAct=now); }
   } else if(race.state==="run"){
     for(const r of racers){
@@ -266,24 +403,43 @@ function finish(now){
   $("#overlay").style.display="flex"; $("#againBtn").style.display="";
 }
 
-// ---------- 그리기 (마리오카트식 분할 화면) ----------
+// ---------- 그리기 (인원수 = 정확한 분할 수) ----------
 function drawIdle(){ if(!race){ makeRacers(); draw(performance.now()); } }
 function draw(now){
   const W=cv.width,H=cv.height,th=THEMES[opt.theme];
-  const n=racers.length||1, vw=W/n;
-  for(let i=0;i<n;i++) drawView(racers[i], i*vw, 0, vw, H, th, now);
+  const n=viewCount(), vw=W/n;
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<n;i++){ const r=racers[i]; if(r) drawView(r, i*vw, 0, vw, H, th, now, n); }
+  // 분할 경계선
+  for(let i=1;i<n;i++){
+    ctx.fillStyle="#00000088"; ctx.fillRect(i*vw-4,0,8,H);
+    ctx.fillStyle="#ffffffdd"; ctx.fillRect(i*vw-1,0,2,H);
+  }
   // 진행 바
   ctx.fillStyle="#00000088"; ctx.fillRect(0,0,W,34);
   ctx.fillStyle="#ffffff33"; ctx.fillRect(70,14,W-140,6);
   for(const r of racers){
     const x=70+(W-140)*Math.min(1,r.dist/opt.dist);
     ctx.fillStyle=r.color; ctx.beginPath(); ctx.arc(x,17,10,0,7); ctx.fill();
-    ctx.font="13px sans-serif"; ctx.textAlign="center"; ctx.fillText(CFG.emoji,x,22);
+    ctx.font="12px sans-serif"; ctx.textAlign="center"; ctx.fillText(r.human?"🏃":"🤖",x,21);
   }
   ctx.fillStyle="#fff"; ctx.font="bold 15px sans-serif"; ctx.textAlign="left";
   ctx.fillText("🏁 "+(opt.dist>=1000?"1km":opt.dist+"m"),10,22);
+  ctx.textAlign="right"; ctx.fillText(n===1?"1인 풀화면":n+"분할",W-10,22);
+  drawStandings();
+  if(camOn) updateCamUI(now);
 }
-function drawView(r,x,y,w,h,th,now){
+function drawStandings(){
+  if(viewCount()!==1 || racers.length<2 || !race) return;
+  const order=[...racers].sort((a,b)=>b.dist-a.dist);
+  const txt = order.map((r,i)=>`${i+1}위 ${r.human?"🙂 ":"🤖 "}${r.name} ${Math.floor(r.dist)}m`).join("  ·  ");
+  ctx.font="bold 15px sans-serif";
+  const tw=Math.min(cv.width-90, ctx.measureText(txt).width+32);
+  const x=(cv.width-tw)/2, y=42;
+  ctx.fillStyle="rgba(0,0,0,.6)"; roundRect(x,y,tw,30,15); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.fillText(txt,x+tw/2,y+21, tw-16);
+}
+function drawView(r,x,y,w,h,th,now,nViews){
   ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
   const horizon=h*0.42;
   const sky=ctx.createLinearGradient(0,0,0,horizon); sky.addColorStop(0,th.sky[0]); sky.addColorStop(1,th.sky[1]);
@@ -320,34 +476,35 @@ function drawView(r,x,y,w,h,th,now){
   // 다른 레이서 (상대 거리)
   for(const o of racers){
     if(o===r) continue;
-    const rel=o.dist-r.dist; if(rel<-15||rel>60) continue;
-    const p=rel>=0?1-rel/70:1, yy=horizon+(h-horizon)*Math.pow(Math.max(0.12,p),2)*0.8;
+    const rel=o.dist-r.dist; if(rel<-30||rel>70) continue;
+    const p=rel>=0?1-rel/70:Math.max(0.5,1+rel/28), yy=horizon+(h-horizon)*Math.pow(Math.max(0.12,p),2)*0.8;
     const ox=cx+(o.i-r.i)*w*0.22*p, s=20+p*54;
     ctx.font=`${s}px sans-serif`; ctx.textAlign="center";
-    ctx.fillText(CFG.emoji,ox,yy);
+    ctx.fillText(o.human?"🏃":"🤖",ox,yy);
     ctx.fillStyle=o.color; ctx.font=`bold ${Math.max(11,s*0.26)}px sans-serif`;
     ctx.fillText(o.name,ox,yy-s*0.95);
   }
   // 내 캐릭터
   const bounce=Math.abs(Math.sin(r.phase*2.2+now/90))* (r.speed>0.5?10:3);
-  const cy=h*0.86-bounce, cs=Math.min(w*0.34,190);
+  const cy=h*0.86-bounce, cs=Math.min(w*0.34, nViews===1?240:190);
   if(now<r.feverUntil){ ctx.fillStyle="#ff7a0033"; ctx.beginPath(); ctx.arc(cx,cy-cs*0.4,cs*0.75,0,7); ctx.fill(); }
   if(r.shield){ ctx.strokeStyle="#6ee7ff"; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(cx,cy-cs*0.4,cs*0.68,0,7); ctx.stroke(); }
   drawVehicle(r,cx,cy,cs,now);
   // HUD
-  ctx.fillStyle="#00000077"; roundRect(x+8,42,Math.min(w-16,250),104,12); ctx.fill();
+  const hudW=Math.min(w-16, nViews===1?300:250);
+  ctx.fillStyle="#00000077"; roundRect(x+8,42,hudW,104,12); ctx.fill();
   ctx.fillStyle=r.color; ctx.font="900 21px sans-serif"; ctx.textAlign="left";
   ctx.fillText(`${r.human?"":"🤖 "}${r.name}  ${rankOf(r)}위`,x+18,70);
   ctx.fillStyle="#fff"; ctx.font="bold 17px sans-serif";
   ctx.fillText(`${Math.floor(r.dist)}m · ${(r.speed*3.6).toFixed(0)}km/h`,x+18,96);
   // 콤보/피버 게이지
-  ctx.fillStyle="#ffffff33"; roundRect(x+18,106,180,12,6); ctx.fill();
+  const barW=Math.min(180,hudW-36);
+  ctx.fillStyle="#ffffff33"; roundRect(x+18,106,barW,12,6); ctx.fill();
   const fp=now<r.feverUntil?1:Math.min(1,r.combo/FEVER_COMBO);
-  ctx.fillStyle=now<r.feverUntil?"#ff7a00":"#ffd23e"; roundRect(x+18,106,180*fp,12,6); ctx.fill();
+  ctx.fillStyle=now<r.feverUntil?"#ff7a00":"#ffd23e"; roundRect(x+18,106,barW*fp,12,6); ctx.fill();
   ctx.fillStyle="#fff"; ctx.font="bold 14px sans-serif";
   ctx.fillText(now<r.feverUntil?"🔥 피버!":`콤보 ${r.combo}/${FEVER_COMBO}`,x+18,136);
-  if(r.item){ ctx.font="26px sans-serif"; ctx.textAlign="right"; ctx.fillText(r.item.icon,x+w-16,74);
-    ctx.font="bold 12px sans-serif"; ctx.fillText("양손 만세!",x+w-16,94); }
+  if(r.item) drawItemHint(r, x, y, w);
   const behind=leaderDist()-r.dist;
   ctx.textAlign="left"; ctx.font="bold 14px sans-serif";
   if(r.dist>=opt.dist*FINAL_SPURT_RATIO && !r.finished){ ctx.fillStyle="#ff5a5a"; ctx.fillText("🏁 막판 스퍼트!",x+18,164); }
@@ -359,6 +516,16 @@ function drawView(r,x,y,w,h,th,now){
   if(r.finished){ ctx.fillStyle="#fff"; ctx.font="900 34px sans-serif"; ctx.textAlign="center"; ctx.fillText("🏁 완주!",cx,h*0.3); }
   ctx.strokeStyle="#ffffff44"; ctx.lineWidth=2; ctx.strokeRect(x+1,y+1,w-2,h-2);
   ctx.restore();
+}
+// 아이템 안내: 노을 테마의 노란 해 위에서도 선명하게 보이도록 어두운 반투명 알약 배경
+function drawItemHint(r, x, y, w){
+  const pillW=142, pillH=54, px=x+w-pillW-10, py=42;
+  ctx.fillStyle="rgba(0,0,0,0.68)"; roundRect(px,py,pillW,pillH,14); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,0.4)"; ctx.lineWidth=2; roundRect(px,py,pillW,pillH,14); ctx.stroke();
+  ctx.textAlign="left";
+  ctx.font="24px sans-serif"; ctx.fillText(r.item.icon, px+12, py+33);
+  ctx.fillStyle="#ffffff"; ctx.font="900 15px sans-serif"; ctx.fillText("양손 만세!", px+44, py+24);
+  ctx.fillStyle="#ffe27a"; ctx.font="bold 12px sans-serif"; ctx.fillText(r.item.name, px+44, py+43, pillW-52);
 }
 function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r);
   ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
@@ -389,8 +556,8 @@ function drawVehicle(r,cx,cy,s,now){
 function buildTouch(){
   const box=$("#touch"); box.innerHTML=""; box.style.display="flex";
   racers.filter(r=>r.human).forEach(r=>{
-    const b=document.createElement("button"); b.className="tbtn"; b.style.background=r.color; b.style.color="#10142e";
-    b.innerHTML=`${CFG.emoji} ${r.name} 동작!<small>연타 또는 ${"AGL"[r.i]} 키 · 아이템은 길게/ ${"QTO"[r.i]} 키</small>`;
+    const b=document.createElement("button"); b.type="button"; b.className="tbtn"; b.style.background=r.color; b.style.color="#10142e";
+    b.innerHTML=`${CFG.emoji} ${r.name} 동작!<small>연타 또는 ${["A","G","L"][r.i]} 키 · 아이템은 길게/ ${"QTO"[r.i]} 키</small>`;
     let t0=0;
     b.addEventListener("pointerdown",e=>{e.preventDefault(); try{b.setPointerCapture(e.pointerId);}catch(_){} t0=performance.now(); act(r,0.85,performance.now());});
     b.addEventListener("pointerup",()=>{ if(performance.now()-t0>450) useItem(r,performance.now()); });
@@ -405,81 +572,152 @@ addEventListener("keydown",e=>{
   });
 });
 
+// ---------- 집중(플레이) 모드 ----------
+function setStatus(t){ const st=$("#status"); if(st) st.textContent=t; }
+function showLoad(step, sub){
+  const o=$("#loadOv"); if(o) o.classList.add("on");
+  const ls=$("#loadStep"); if(ls) ls.textContent=step;
+  const su=$("#loadSub"); if(su) su.textContent=sub||"";
+  setStatus(step);
+}
+function hideLoad(){ const o=$("#loadOv"); if(o) o.classList.remove("on"); }
+function enterFocus(){
+  document.body.classList.add("playing");
+  const p=$("#play");
+  try{ p.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ try{p.scrollIntoView();}catch(_){} }
+}
+function exitFocus(){
+  document.body.classList.remove("playing");
+  cancelAnimationFrame(raf); raf=0; race=null;
+  stopCamera();
+  hideLoad(); $("#overlay").style.display="none"; $("#againBtn").style.display="none";
+  const tb=$("#touch"); tb.style.display="none"; tb.innerHTML="";
+  drawIdle();
+  try{ $("#setup").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){}
+}
+
 // ---------- 카메라 + MediaPipe PoseLandmarker (최대 3인) ----------
-let landmarker=null, camStream=null, detecting=false, camBusy=false;
+function showCamWrap(on){
+  const w=$("#camWrap");
+  if(!on){ w.style.display="none"; stage.classList.remove("camhidden"); return; }
+  applyCamSize();
+}
+function stopCamera(){
+  camOn=false; cancelAnimationFrame(detectRaf); detectRaf=0;
+  if(camStream){ try{camStream.getTracks().forEach(t=>t.stop());}catch(e){} camStream=null; }
+  const v=$("#cam"); if(v){ try{ v.pause(); v.srcObject=null; }catch(e){} }
+  showCamWrap(false);
+  cam.matched=0; cam.seen=0; cam.sizeIdx=0;
+  if(landmarker){ try{ landmarker.close && landmarker.close(); }catch(e){} landmarker=null; }
+  for(const r of racers){ if(r.det) r.det.lm=null; }
+}
+function waitVideoReady(v, timeout){
+  return new Promise(res=>{
+    if(v.readyState>=2) return res(true);
+    let done=false;
+    const fin=ok=>{ if(!done){ done=true; v.removeEventListener("loadeddata",on); v.removeEventListener("canplay",on); clearTimeout(tm); res(ok); } };
+    const on=()=>{ if(v.readyState>=2) fin(true); };
+    const tm=setTimeout(()=>fin(v.readyState>=2), timeout||6000);
+    v.addEventListener("loadeddata", on); v.addEventListener("canplay", on);
+  });
+}
 async function startCamera(){
   if(camBusy) return;
-  const st=$("#status"), btn=$("#camBtn");
-  camBusy=true; btn.disabled=true;
-  st.textContent="카메라와 모션 인식을 준비 중…";
+  const btn=$("#camBtn"); camBusy=true; if(btn) btn.disabled=true;
+  lastMode="cam";
+  enterFocus();                                   // 클릭 즉시 플레이 화면으로 전환(집중 모드 + 스크롤)
+  showLoad("📷 카메라 권한 요청 중…", "브라우저가 카메라 권한을 물으면 '허용'을 눌러 주세요.");
   try{
-    if(camStream){ try{camStream.getTracks().forEach(t=>t.stop());}catch(e){} camStream=null; }
-    camStream = await navigator.mediaDevices.getUserMedia({video:{width:1280,height:720,facingMode:"user"},audio:false});
-    const v=$("#cam"); v.srcObject=camStream; await v.play();
-    $("#camWrap").style.display="block";
+    stopCamera();
+    camStream = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:"user"},audio:false});
+    const v=$("#cam"); v.muted=true; v.srcObject=camStream;
+    try{ await v.play(); }catch(e){}
+    await waitVideoReady(v, 6000);
+    showCamWrap(true);
+    showLoad("🧠 포즈 인식 모델 로딩 중…", "AI가 몸의 관절(어깨·팔꿈치·무릎)을 찾을 준비를 하고 있어요. 처음엔 몇 초 걸려요.");
     const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
     const fileset = await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-    const nP = Math.max(1, Math.min(3, opt.players));
+    const nP = Math.max(1, Math.min(3, opt.players|0));
     const mk = delegate => ({
       baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate},
       runningMode:"VIDEO", numPoses:nP,
       minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5
     });
-    try{ landmarker = await vision.PoseLandmarker.createFromOptions(fileset, mk("GPU")); }
-    catch(eGpu){ landmarker = await vision.PoseLandmarker.createFromOptions(fileset, mk("CPU")); }
-    st.textContent="✅ 카메라 인식 준비 완료! 화면 좌·중·우 구역에 한 명씩 서세요. 아이템은 양손 만세!";
-    camBusy=false; btn.disabled=false;
-    startRace(); detectLoop();
+    let ok=false, lastErr=null;
+    for(const dl of ["GPU","CPU"]){
+      try{ landmarker = await vision.PoseLandmarker.createFromOptions(fileset, mk(dl)); ok=true; break; }
+      catch(e){ lastErr=e; }
+    }
+    if(!ok) throw (lastErr || new Error("pose model init failed"));
+    if($("#cam").readyState<2) await waitVideoReady($("#cam"), 3000);
+    showLoad("✅ 준비 완료!", "카메라 화면에 몸이 보이면 관절에 색 점과 뼈대가 그려져요. 곧 카운트다운이 시작됩니다!");
+    await sleep(450);
+    hideLoad();
+    camBusy=false; if(btn) btn.disabled=false;
+    startDetect();
+    startRace();
   }catch(err){
-    if(camStream){ try{camStream.getTracks().forEach(t=>t.stop());}catch(e){} camStream=null; }
-    landmarker=null; $("#camWrap").style.display="none";
-    camBusy=false; btn.disabled=false;
-    st.textContent="⚠️ 카메라를 쓸 수 없어 키보드·터치 모드로 시작합니다. ("+((err&&err.message)?err.message:String(err))+") 스마트폰은 Chrome 앱에서 카메라를 허용해 주세요.";
+    stopCamera(); hideLoad();
+    camBusy=false; if(btn) btn.disabled=false;
+    lastMode="key";
+    setStatus("⚠️ 카메라를 쓸 수 없어 키보드·터치 모드로 시작합니다. ("+((err&&err.message)?err.message:String(err))+") 스마트폰은 Chrome 앱에서 카메라를 허용해 주세요.");
     startRace();
   }
 }
-function detectLoop(){
-  if(detecting) return; detecting=true;
+function startDetect(){
+  camOn=true;
+  cancelAnimationFrame(detectRaf);
   const v=$("#cam"); let lastVideoTime=-1;
   const step=()=>{
-    if(!landmarker){detecting=false;return;}
+    if(!camOn || !landmarker) return;
+    detectRaf=requestAnimationFrame(step);
+    const now=performance.now();
     if(v.readyState>=2 && v.currentTime!==lastVideoTime){
       lastVideoTime=v.currentTime;
       try{
-        const res=landmarker.detectForVideo(v,performance.now());
-        handlePoses(res.landmarks||[], performance.now());
-      }catch(e){/* 프레임 스킵 */}
+        const res=landmarker.detectForVideo(v, now);
+        handlePoses(res.landmarks||[], now);
+      }catch(e){/* 프레임 스킵 */ }
+    } else {
+      updateCamUI(now);
     }
-    requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  detectRaf=requestAnimationFrame(step);
 }
 // 랜드마크: 11/12 어깨, 13/14 팔꿈치, 15/16 손목, 23/24 엉덩이, 25/26 무릎, 27/28 발목
 function handlePoses(poses, now){
-  if(!race || race.state!=="run") return;
   const humans=racers.filter(r=>r.human);
-  if(!humans.length) return;
-  const list=[...(poses||[])].filter(p=>p&&p[23]&&p[24]);
-  if(!list.length) return;
-  const hx = p => (p[23].x+p[24].x)/2;
-  if(list.length>=humans.length){
-    list.sort((a,b)=>hx(b)-hx(a)); // 거울 화면 기준 좌→우 (원본 카메라 x는 반대)
-    for(let i=0;i<humans.length;i++) detectAction(humans[i],list[i],now);
-    return;
-  }
-  // 인식된 사람이 플레이어 수보다 적으면: 화면 구역(좌·중·우)으로 해당 슬롯에 배정
-  const n=humans.length, used=new Set();
-  for(const lm of list){
-    const cx=Math.min(0.999,Math.max(0,hx(lm)));
-    let slot=n-1-Math.floor(cx*n);
-    if(used.has(slot)){
-      for(let dl=1;dl<n;dl++){
-        if(slot-dl>=0 && !used.has(slot-dl)){ slot-=dl; break; }
-        if(slot+dl<n && !used.has(slot+dl)){ slot+=dl; break; }
+  for(const h of humans) h.det.lm=null;
+  const list=[...(poses||[])].filter(p=>p && p[11] && p[12] && p[23] && p[24]);
+  cam.seen=list.length;
+  if(list.length && humans.length){
+    let matched=0;
+    const hx = p => (p[23].x+p[24].x)/2;
+    if(list.length>=humans.length){
+      list.sort((a,b)=>hx(b)-hx(a)); // 거울 화면 기준 좌→우 (원본 카메라 x는 반대)
+      for(let i=0;i<humans.length;i++){ humans[i].det.lm=list[i]; matched++; }
+    } else {
+      // 인식된 사람이 플레이어 수보다 적으면: 화면 구역(좌·중·우)으로 해당 슬롯에 배정
+      const n=humans.length, used=new Set();
+      for(const lm of list){
+        const cx=Math.min(0.999,Math.max(0,hx(lm)));
+        let slot=n-1-Math.floor(cx*n);
+        if(used.has(slot)){
+          for(let dl=1;dl<n;dl++){
+            if(slot-dl>=0 && !used.has(slot-dl)){ slot-=dl; break; }
+            if(slot+dl<n && !used.has(slot+dl)){ slot+=dl; break; }
+          }
+        }
+        if(!used.has(slot)){ used.add(slot); humans[slot].det.lm=lm; matched++; }
       }
     }
-    if(!used.has(slot)){ used.add(slot); detectAction(humans[slot],lm,now); }
+    cam.matched=matched; cam.matchedAt=now;
+    for(const h of humans){ if(h.det.lm) detectAction(h, h.det.lm, now); }
+  } else {
+    cam.matched=0;
   }
+  updateCamUI(now);
+  drawCamOverlay(now);
 }
 function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
 // 로잉(정면 카메라): 팔꿈치 펴짐 각도 + 손목이 어깨보다 카메라 앞쪽(z)인 정도를 합친 '뻗기' 지표
@@ -507,6 +745,24 @@ function rowingReach(lm){
 }
 function detectAction(r,lm,now){
   const d=r.det, sh=mid(lm[11],lm[12]), hip=mid(lm[23],lm[24]);
+  d.lm=lm; d.seenAt=now;
+  // 현재 측정값 게이지 (프리뷰 미니 바)
+  if(CFG.id==="motion-squat"){
+    const depth=hip.y-sh.y;
+    if(d.base==null || depth>d.base) d.base=depth;     // 서 있는 깊이 기준(적응형)
+    if(d.base<0.12) d.base=0.12;
+    r.gauge = Math.max(0, Math.min(1, (d.base - depth)/(d.base*0.32)));
+  } else if(CFG.id==="motion-cycle"){
+    const diff=lm[25].y-lm[26].y;                     // 무릎 번갈아 들기(페달링)
+    r.gauge = Math.max(0, Math.min(1, Math.abs(diff)/0.12));
+  } else if(CFG.id==="motion-rowing"){
+    const X=rowingReach(lm);
+    r.gauge = X==null ? 0 : Math.max(0, Math.min(1, X));
+  } else {
+    const diff=lm[25].y-lm[26].y, armDiff=lm[15].y-lm[16].y;
+    r.gauge = Math.max(0, Math.min(1, Math.max(Math.abs(diff)/0.12, Math.abs(armDiff)/0.18)));
+  }
+  r.gaugeAt=now; cam.gaugeAt=now;
   // 양손 만세 = 아이템 발동
   const handsUp = lm[15].y<lm[11].y-0.08 && lm[16].y<lm[12].y-0.08;
   if(handsUp && !d.handsUp) useItem(r,now);
@@ -518,8 +774,6 @@ function detectAction(r,lm,now){
   const vel=(a,b)=>Math.abs(a-b)/dt;
   if(CFG.id==="motion-squat"){
     const depth=hip.y-sh.y;                       // 앉으면 엉덩이가 어깨에 가까워짐
-    if(d.base==null || depth>d.base) d.base=depth; // 서 있는 깊이 기준(적응형)
-    if(d.base<0.12) d.base=0.12;
     const downTh=d.base*0.68, upTh=d.base*0.87;
     if(d.state===0 && depth<downTh) d.state=1;     // 내려감
     else if(d.state===1 && depth>upTh){ d.state=0; act(r,Math.max(0.45,Math.min(1,0.45+vel(hip.y,prev.hip.y)*1.4)),now); }
@@ -544,11 +798,96 @@ function detectAction(r,lm,now){
     else if(bounce>0.9 && now-r.lastAct>420){ act(r,0.7,now); } // 점프 바운스
   }
 }
+
+// ---------- 카메라 프리뷰 UI: 상태 배지 + 동작 플래시 + 미니 게이지 ----------
+function updateCamUI(now){
+  const wrap=$("#camWrap"); if(!wrap) return;
+  const badge=$("#camBadge");
+  const n = (now - cam.matchedAt < 1500) ? cam.matched : 0;
+  if(badge){
+    if(n>0){ badge.textContent=`🟢 인식됨 · ${n}명`; badge.className="ok"; }
+    else { badge.textContent="⚪ 사람 찾는 중… (상반신~전신이 보이게 서 주세요)"; badge.className=""; }
+  }
+  // 동작 감지 순간: 가장 최근 "+1" 플래시
+  let fl=null;
+  for(const r of racers){ if(r.human && r.flashAt && now-r.flashAt<850 && (!fl || r.flashAt>fl.flashAt)) fl=r; }
+  const flashEl=$("#camFlash");
+  if(flashEl){
+    if(fl){
+      const pre = racers.filter(r=>r.human).length>1 ? `${fl.i+1}P ` : "";
+      flashEl.textContent = pre + fl.flashText;
+      flashEl.classList.add("on"); wrap.classList.add("flash");
+    } else { flashEl.classList.remove("on"); wrap.classList.remove("flash"); }
+  }
+  // 미니 게이지 바
+  const bars=$("#camBars"); if(!bars) return;
+  const humans=racers.filter(r=>r.human);
+  if(bars.dataset.n !== String(humans.length)){
+    bars.dataset.n=String(humans.length);
+    bars.innerHTML=humans.map(r=>`<div class="bar" data-i="${r.i}"><i style="background:${r.color}"></i><span class="tr"><b style="background:${r.color}"></b></span><span class="pc">${r.name.split(" ")[0]} ${ACT.gauge} 0%</span></div>`).join("");
+  }
+  for(const r of humans){
+    const el=bars.querySelector(`.bar[data-i="${r.i}"]`); if(!el) continue;
+    const g=Math.round((r.gauge||0)*100);
+    el.querySelector("b").style.width=g+"%";
+    el.querySelector(".pc").textContent = `${r.name.split(" ")[0]} ${ACT.gauge} ${g}%`;
+  }
+  bars.style.display = n>0 ? "flex" : "none";
+}
+// 카메라 프리뷰 위 스켈레톤 오버레이 (거울 반전 일치: x' = 1 - x) + 1~3P 구역선
+function drawCamOverlay(now){
+  const oc=$("#camOv"); if(!oc) return;
+  const cw=oc.clientWidth, ch=oc.clientHeight;
+  if(!cw || !ch) return;
+  if(oc.width!==cw || oc.height!==ch){ oc.width=cw; oc.height=ch; }
+  const c2=oc.getContext("2d"); c2.clearRect(0,0,cw,ch);
+  const humans=racers.filter(r=>r.human); const n=humans.length||1;
+  // 구역 구분선
+  if(n>1){
+    c2.setLineDash([6,5]); c2.lineWidth=2; c2.strokeStyle="rgba(255,255,255,.85)";
+    for(let i=1;i<n;i++){ c2.beginPath(); c2.moveTo(cw*i/n,0); c2.lineTo(cw*i/n,ch); c2.stroke(); }
+    c2.setLineDash([]);
+    c2.font="bold 11px sans-serif"; c2.textAlign="center";
+    for(let i=0;i<n;i++){
+      c2.fillStyle="rgba(0,0,0,.6)"; c2.fillRect(cw*i/n+3, 3, 24, 14);
+      c2.fillStyle=COLORS[i]; c2.fillText((i+1)+"P", cw*i/n+15, 14);
+    }
+  }
+  const CONN=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+  for(const r of humans){
+    const lm=r.det.lm; if(!lm) continue;
+    const X=p=>(1-p.x)*cw, Y=p=>p.y*ch;
+    c2.lineCap="round"; c2.lineWidth=Math.max(2, cw*0.012); c2.strokeStyle=r.color;
+    for(const [a,b] of CONN){
+      if(!lm[a]||!lm[b]) continue;
+      c2.beginPath(); c2.moveTo(X(lm[a]),Y(lm[a])); c2.lineTo(X(lm[b]),Y(lm[b])); c2.stroke();
+    }
+    c2.lineWidth=1.5; c2.fillStyle="#ffffff"; c2.strokeStyle=r.color;
+    for(const k of [0,11,12,13,14,15,16,23,24,25,26,27,28]){
+      if(!lm[k]) continue;
+      c2.beginPath(); c2.arc(X(lm[k]),Y(lm[k]),Math.max(2.4,cw*0.014),0,7); c2.fill(); c2.stroke();
+    }
+  }
+}
+
+// ---------- 시작 버튼 ----------
 $("#camBtn").onclick=startCamera;
-$("#keyBtn").onclick=()=>{$("#status").textContent="⌨️ 키보드·터치 모드: 동작 키를 빠르게 연타하세요!"; startRace();};
+$("#keyBtn").onclick=()=>{
+  lastMode="key";
+  enterFocus();
+  hideLoad();
+  setStatus("⌨️ 키보드·터치 모드 준비 완료! 아래 버튼을 연타(또는 A·G·L 키)하세요. 아이템은 길게 누르기(또는 Q·T·O 키).");
+  startRace();
+};
+syncPlayersUI();
 drawIdle();
 // 검증용 훅 (로컬 Playwright 검증에서만 사용)
-window.__motion={get race(){return race;},get racers(){return racers;},get opt(){return opt;},act,useItem,grantItem,rowingReach,ITEMS};
+window.__motion={
+  get race(){return race;}, get racers(){return racers;}, get opt(){return opt;},
+  get views(){return viewCount();}, get cam(){return cam;}, get landmarker(){return landmarker;}, get camOn(){return camOn;},
+  act, useItem, grantItem, rowingReach, detectAction, handlePoses, drawCamOverlay, updateCamUI,
+  startCamera, startRace, exitFocus, enterFocus, drawIdle, THEMES, ITEMS, ACT
+};
 </script>
 </body>
 </html>
