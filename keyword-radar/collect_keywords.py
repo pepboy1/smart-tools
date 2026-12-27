@@ -54,7 +54,8 @@ v3 (2026-12-27) — 상위 10개 제목 일치율 · 280개 스캔 후 알짜 �
     최근 90일 안에 올라온 상위 10개 글 수(top10FreshCount)도 함께 기록한다(postdate 기준).
   - 후보 스캔을 280개로 넓혀 실제 측정한 뒤(기본 scan_keywords), ratio 오름차순 → titleMatchCount 오름차순
     (제목 빈틈 우선)으로 알짜만 최종 150개(기본 max_keywords)를 keywords.json에 싣는다. ratio <= 5.0이
-    150개 이상이면 그 안에서만, 부족하면 titleMatchCount <= 3(제목 빈틈)을 더해 채운다.
+    150개 이상이면 그 안에서만, 부족하면 titleMatchCount <= 3이면서 ratio <= 15.0인 제목 빈틈을 더하고
+    나머지는 경쟁률 순으로 채운다.
   - 복합 확장 조합을 28개 베이스 × 11개 접미어(후기·비교·가격·방법·단점·기준·보조금·설치·추천·차이·정리)
     ≈ 300조합으로 넓혀 실측하고, 월 검색량 300~50,000회인 조합만 후보에 더한다.
 
@@ -127,6 +128,7 @@ DEFAULT_EXPANSION_BASES = 28
 # 알짜 선발(v3) — ratio 컷·제목 빈틈 기준·최근 글 기준
 ALZA_RATIO_CUT = 5.0                    # 이 비율 이하가 충분하면 그 안쪽에서만 최종 선발
 TITLE_GAP_MAX = 3                       # 제목 일치 <= 3/10 이면 '제목 빈틈' (부족할 때 우선 채움)
+ALZA_GAP_RATIO_CAP = ALZA_RATIO_CUT * 3.0  # 제목 빈틈 우선 추가의 상한 비율(15.0) — 너무 고경쟁인 '빈틈'은 건너뜀
 TITLE_TOP_N = 10                        # blog API display — 상위 10개 제목 일치 조사
 FRESH_WINDOW_DAYS = 90                  # top10FreshCount: 최근 90일 안에 올라온 글
 
@@ -835,12 +837,13 @@ def alza_counts(items: list[dict]) -> dict:
 
 
 def select_alza(measured: list[dict], final_n: int, ratio_cut: float = ALZA_RATIO_CUT,
-                gap_max: int = TITLE_GAP_MAX) -> tuple[list[dict], dict]:
+                gap_max: int = TITLE_GAP_MAX, gap_ratio_cap: float = ALZA_GAP_RATIO_CAP) -> tuple[list[dict], dict]:
     """스캔 측정 결과(기본 280개)에서 '알짜'만 골라 최종 수록(기본 150개)한다.
 
     정렬 우선순위: ratio 오름차순 → titleMatchCount 오름차순(제목 빈틈 우선) → 월 검색량 큰 순.
       1) ratio <= ratio_cut(5.0) 인 키워드가 final_n개 이상이면 → 그 안에서 정렬 상위 final_n개만 수록
-      2) 부족하면 → ratio <= ratio_cut 전부 + titleMatchCount <= gap_max(3)인 키워드(제목 빈틈, ratio 순)로 채움
+      2) 부족하면 → ratio <= ratio_cut 전부 + titleMatchCount <= gap_max(3)이면서 ratio <= gap_ratio_cap(15.0)인
+         키워드(제목 빈틈, ratio 순)를 더해 채움 — ratio가 너무 높은 '빈틈'(예: 100배 이상)은 넣지 않는다
       3) 그래도 모자라면 → 정렬 순서대로 마저 채움
     """
     def sort_key(it: dict):
@@ -861,7 +864,7 @@ def select_alza(measured: list[dict], final_n: int, ratio_cut: float = ALZA_RATI
                 break
             if it["keyword"] in chosen:
                 continue
-            if int(it.get("titleMatchCount", 99)) <= gap_max:
+            if int(it.get("titleMatchCount", 99)) <= gap_max and float(it["ratio"]) <= gap_ratio_cap:
                 picked.append(it)
                 chosen.add(it["keyword"])
                 gap_added += 1
@@ -881,6 +884,7 @@ def select_alza(measured: list[dict], final_n: int, ratio_cut: float = ALZA_RATI
         "final": len(picked),
         "ratio_cut": ratio_cut,
         "title_gap_max": gap_max,
+        "gap_ratio_cap": gap_ratio_cap,
         "title_gap_added": gap_added,
         "dropped": max(0, len(measured) - len(picked)),
         "measured_counts": alza_counts(measured),
@@ -1131,8 +1135,8 @@ def main(argv=None) -> int:
     print(f"알짜 선발 {len(items)}개 / 스캔 측정 {len(measured)}개 — 규칙 {alza_summary['rule']} · "
           f"ratio≤1.0 {fc['ratio_le_1']} · ≤2.0 {fc['ratio_le_2']} · ≤{ALZA_RATIO_CUT:.1f} {fc['ratio_le_5']} · "
           f"제목 빈틈(≤{TITLE_GAP_MAX}/10) {fc['title_match_le_3']} · 최대 ratio {fc['ratio_max']}")
-    print(f"  (스캔 전체 {alza_summary['measured']}개 분포: ratio≤1.0 {mc['ratio_le_1']} · ≤2.0 {mc['ratio_le_2']} · "
-          f"≤{ALZA_RATIO_CUT:.1f} {mc['ratio_le_5']} · 제목 빈틈 {mc['title_match_le_3']} · 제목 일치 평균 {mc['title_match_avg']}/10)")
+    print(f"  (제목 빈틈 우선 추가 {alza_summary['title_gap_added']}개 · 빈틈 비율 상한 {ALZA_GAP_RATIO_CAP:.1f} · 스캔 전체 {alza_summary['measured']}개 분포: "
+          f"ratio≤1.0 {mc['ratio_le_1']} · ≤2.0 {mc['ratio_le_2']} · ≤{ALZA_RATIO_CUT:.1f} {mc['ratio_le_5']} · 제목 빈틈 {mc['title_match_le_3']} · 제목 일치 평균 {mc['title_match_avg']}/10)")
 
     # 등급: 오늘 실측(최종 수록분) 분포 백분위(고정 임계값 대신)
     cuts, by_grade = apply_percentile_grades(items)
@@ -1209,7 +1213,7 @@ def main(argv=None) -> int:
                   + " · 복합어 = 2어절 이상·기능성 접미어(방법·후기·비교·추천·가격·주의사항…)·7자 이상 롱테일"
                   + " · 목적 = 카테고리+키워드 패턴 자동 분류(homepan 홈판·핫이슈 / shopping 쇼핑커넥트 / info 정보·검색)"
                   + f" · 스캔 = 후보 {scan_keywords}개를 블로그 검색(display={TITLE_TOP_N}, sort=sim)으로 측정해 문서수와 상위 {TITLE_TOP_N}개 글 제목 일치(titleMatchCount 0~{TITLE_TOP_N}, 태그·공백 제거 후 정확 포함·titleMatchRate) 및 최근 {FRESH_WINDOW_DAYS}일 글 수(top10FreshCount)를 함께 기록"
-                  + f" · 알짜 선발 = 스캔 측정치에서 ratio 오름차순 → titleMatchCount 오름차순(제목 빈틈 우선) 상위 {max_keywords}개(ratio ≤ {ALZA_RATIO_CUT:.1f}가 충분하면 그 안에서만, 부족하면 titleMatchCount ≤ {TITLE_GAP_MAX} 포함해 채움)"
+                  + f" · 알짜 선발 = 스캔 측정치에서 ratio 오름차순 → titleMatchCount 오름차순(제목 빈틈 우선) 상위 {max_keywords}개(ratio ≤ {ALZA_RATIO_CUT:.1f}가 충분하면 그 안에서만, 부족하면 titleMatchCount ≤ {TITLE_GAP_MAX}이면서 ratio ≤ {ALZA_GAP_RATIO_CAP:.1f}인 제목 빈틈을 더하고 나머지는 경쟁률 순으로 채움)"
                   + " · 등급 = 오늘 실측 분포 백분위(상위 10% S+ · 25% S · 50% A · 75% B · 나머지 C)",
         "grade_method": "percentile",
         "grade_basis": {
