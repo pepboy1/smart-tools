@@ -687,9 +687,11 @@ def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
     """v5 — 키워드 유형별 '쓸 제목 1개'(한입 클릭형 실전 블로그 제목).
 
     뻔한 '~ 총정리'를 쓰지 않고 질문·체크포인트·숫자를 앞세운 제목을 만든다.
-    유형: 차이·비교 / 양식·다운로드 / 증상·원인 / 레시피·조리 / 수리·관리 / 제품·추천·후기 /
-          계산기 / 정책·신청·조건 / 이슈·편성표 / 방법·사용법 / 맛집·여행 / 카테고리 기본값.
+    유형: 차이·비교 / 양식·다운로드 / 증상·원인 / 레시피·조리 / 수리·관리 / 제품·추천·후기(쇼핑 전용) /
+          정보 가격·비용 / 계산기 / 정책·신청·조건 / 이슈·편성표 / 방법·사용법 / 맛집·여행 / 카테고리 기본값.
     index.html의 titleFor()와 같은 규칙.
+    v5.2 — 쇼핑형 제목 템플릿('살까 말까'·'가격·성능·후기'·'배송 마감일')은 purpose == 'shopping'에만 붙인다.
+    info(정보·검색) 탭에는 가격·비용·요금 단어가 있어도 정보형 제목만 쓴다.
     """
     kw = str(keyword or "").strip()
     if not kw:
@@ -715,12 +717,18 @@ def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
     if any(h in nk for h in ("증상", "원인", "통증", "질환", "부작용", "치료", "수치")):
         return f"{kw} — 초기 신호와 지금 해야 할 대처"
     # --- 제품·추천·후기 (쇼핑커넥트는 제품명에 '청소·세척' 같은 말이 들어가도 제품 제목으로)
+    #     v5.2 — 쇼핑형 제목('살까 말까'·'가격·성능·후기'·'배송 마감일')은 purpose == 'shopping'에만 붙인다.
+    #     info(정보·검색) 탭 키워드에는 같은 단어가 들어가도 정보형 제목만 쓴다.
     if purpose == "shopping":
         if any(h in nk for h in ("선물세트", "선물", "답례품")):
             return f"{kw} — 예산대별 추천과 배송 마감일 체크"
         if any(h in nk for h in ("추천", "순위", "가성비", "비교")):
             return f"{kw}, 가격·성능·후기 비교와 고르는 기준"
         return f"{kw}, 살까 말까? 가격과 후기 짚어 보기"
+    # --- 정보·검색 — 가격표·가격·비용·요금 정보형 (예: 한국타이어가격표, 대장내시경비용)
+    if purpose == "info" and any(h in nk for h in ("가격표", "가격", "비용", "요금", "시세", "견적", "단가",
+                                                    "출고가", "이용료", "월요금", "수수료")):
+        return f"{kw}, 최신 기준·보는 법과 주의점"
     # --- 레시피·조리
     if any(h in nk for h in ("레시피", "만드는법", "담그는법", "끓이는법", "만들기", "먹는법", "맛있게", "양념",
                              "조리", "반찬", "찌개", "볶음", "무침", "찜", "전골", "김치")):
@@ -729,14 +737,14 @@ def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
     if any(h in nk for h in ("동파", "해결", "복원", "제거", "청소", "관리", "교체", "설치", "수리", "방지",
                              "점검", "수거", "세척", "보관", "주기")):
         return f"{kw} — 셀프로 해결하는 방법과 미리 막는 예방 팁"
-    # --- 추천·후기 (홈판 키워드의 '순위' 같은 말은 이슈 제목으로 보낸다)
-    if purpose != "homepan" and any(h in nk for h in ("추천", "순위", "후기", "리뷰", "가성비", "가격", "선물세트",
-                                                      "선물", "대용량", "최저가", "할인", "세일", "특가", "구매", "판매", "답례품")):
+    # --- 정보·검색의 추천·후기·선물 단어 (홈판 '순위'는 이슈 제목, info에는 쇼핑 문구를 쓰지 않는다)
+    if purpose == "info" and any(h in nk for h in ("추천", "순위", "후기", "리뷰", "가성비", "선물세트",
+                                                    "선물", "대용량", "최저가", "할인", "세일", "특가", "구매", "판매", "답례품")):
         if any(h in nk for h in ("선물세트", "선물", "답례품")):
-            return f"{kw} — 예산대별 추천과 배송 마감일 체크"
+            return f"{kw} — 고르는 기준과 준비 체크리스트"
         if any(h in nk for h in ("추천", "순위", "가성비", "비교")):
-            return f"{kw}, 가격·성능·후기 비교와 고르는 기준"
-        return f"{kw}, 살까 말까? 가격과 후기 짚어 보기"
+            return f"{kw} — 고르는 기준과 비교 포인트"
+        return f"{kw}, 최신 기준·보는 법과 주의점"
     # --- 계산기
     if "계산기" in nk or nk.endswith("계산"):
         return f"{kw}, 내 경우엔 얼마? 계산 기준과 사용법 ({year})"
@@ -765,6 +773,9 @@ def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
     # --- 기본값
     if purpose == "homepan":
         return f"{kw} — 지금 많이 찾는 이유와 챙길 포인트"
+    if purpose == "info" and category == "가전/쇼핑":
+        # v5.2 — 가전/쇼핑 카테고리여도 info(예: 마그네슘많은음식·목도리브랜드)에는 쇼핑형 기본 제목을 쓰지 않는다
+        return f"{kw} — 꼭 알아야 할 핵심과 주의사항"
     return TITLE_FALLBACK_BY_CATEGORY.get(category, "{kw} — 꼭 알아야 할 핵심과 주의사항").format(kw=kw)
 
 

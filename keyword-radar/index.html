@@ -697,12 +697,158 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 160ms ease, transform 160ms ease;
-    z-index: 50;
+    z-index: 200;
     max-width: calc(100vw - 40px);
     text-align: center;
   }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   @media (prefers-color-scheme: dark) { .toast { background: #F4F5F7; color: #111214; } }
+
+  /* ============================================================
+     v5.2 — 📝 초안 + 이미지 팩 모달 (블로그 초안 · CC 이미지 · 썸네일 · AI 그림 프롬프트)
+     ============================================================ */
+  .btn[disabled] { opacity: 0.55; cursor: default; filter: none; }
+  .dmodal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
+  .dmodal[hidden] { display: none; }
+  .dmodal-back { position: absolute; inset: 0; background: rgba(8, 12, 18, 0.58); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .dsheet {
+    position: relative; z-index: 1; display: flex; flex-direction: column;
+    width: 100%; max-width: 720px; max-height: 92vh; max-height: 92dvh;
+    background: var(--ground); border: 1px solid var(--line-strong);
+    border-radius: 22px 22px 0 0; box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.35);
+    overflow: hidden; outline: none;
+  }
+  @media (min-width: 720px) {
+    .dmodal { align-items: center; padding: 24px; }
+    .dsheet { border-radius: 22px; max-height: 88vh; }
+  }
+  .dhead {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    padding: 16px 18px 12px; background: var(--card); border-bottom: 1px solid var(--line);
+  }
+  .dkicker { margin: 0 0 3px; font-size: 11px; font-weight: 800; color: var(--green); letter-spacing: 0.02em; }
+  .dtitle { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .dmeta { margin: 4px 0 0; font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+  .dclose {
+    flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--fill); font-size: 15px; font-weight: 800; cursor: pointer; color: var(--quiet);
+  }
+  .dclose:hover { border-color: var(--green); color: var(--green); }
+  .dbody {
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 14px 16px calc(26px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .dsec {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .dsec-head h3 {
+    margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 6px; line-height: 1.3;
+  }
+  .dnum {
+    display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center;
+    border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 800; flex: 0 0 auto;
+  }
+  .dnote { margin: 2px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--quiet); }
+  .dnotice {
+    margin: 0; padding: 9px 11px; border-radius: 10px;
+    background: var(--amber-bg); border: 1px solid var(--amber-line); color: var(--amber);
+    font-size: 11.5px; line-height: 1.55; font-weight: 700;
+  }
+  .dstyles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .dstyle {
+    min-height: 40px; padding: 6px 5px; border-radius: 10px; border: 1px solid var(--line-strong);
+    background: var(--card); color: var(--quiet); font-size: 11.5px; font-weight: 800; cursor: pointer; line-height: 1.25;
+  }
+  .dstyle.on { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
+  .dstyle-desc { font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+  .dkeybox { border: 1px solid var(--line); border-radius: 11px; background: var(--fill); padding: 0 11px; }
+  .dkeybox summary { cursor: pointer; padding: 9px 0; font-size: 12px; font-weight: 800; color: var(--quiet); list-style: none; }
+  .dkeybox summary::-webkit-details-marker { display: none; }
+  .dkeybox summary::before { content: "▸ "; color: var(--green); }
+  .dkeybox[open] summary::before { content: "▾ "; }
+  .dkey-state { font-weight: 700; color: var(--faint); }
+  .dkey-state.ok { color: var(--green); }
+  .dkeyrow { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding-bottom: 6px; }
+  .dkeyrow input {
+    flex: 1 1 170px; min-width: 0; height: 36px; border-radius: 9px; border: 1px solid var(--line-strong);
+    background: var(--card); color: var(--text); font: inherit; font-size: 12.5px; padding: 0 10px;
+  }
+  .dkeylink { margin: 0 0 9px; font-size: 11px; }
+  .dkeylink a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .dactions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dmsg { margin: 0; font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.5; }
+  .dmsg[hidden] { display: none; }
+  .dmsg.err { color: var(--red); }
+  .dmsg.ok { color: var(--green); }
+  .dout {
+    border: 1px solid var(--green-line); border-radius: 12px; background: var(--green-soft);
+    padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .dout[hidden] { display: none; }
+  .dout-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .dout-lab { font-size: 11.5px; font-weight: 800; color: var(--green); }
+  .dout-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .draft-preview {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+    font-size: 12.5px; line-height: 1.65; color: var(--text); max-height: 320px; overflow-y: auto;
+  }
+  .draft-preview h4 { margin: 0 0 8px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; }
+  .draft-preview h5 { margin: 12px 0 4px; font-size: 13px; font-weight: 800; color: var(--green); line-height: 1.4; }
+  .draft-preview p { margin: 0 0 8px; white-space: pre-wrap; }
+  .draft-preview .dhash { color: var(--blue); font-weight: 700; margin-bottom: 0; }
+  .dsearchrow { display: flex; gap: 6px; }
+  .dsearchrow input {
+    flex: 1 1 auto; min-width: 0; height: 40px; border: 1px solid var(--line-strong); border-radius: 11px;
+    background: var(--fill); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 700; padding: 0 11px;
+  }
+  .dimggrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 560px) { .dimggrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .dimg { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
+  .dimg-ph { aspect-ratio: 4 / 3; background: var(--fill); overflow: hidden; }
+  .dimg-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dimg-meta { padding: 7px 8px 8px; display: flex; flex-direction: column; gap: 4px; }
+  .dimg-title {
+    margin: 0; font-size: 11px; font-weight: 800; line-height: 1.35; color: var(--text);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .dimg-lic {
+    margin: 0; font-size: 10px; font-weight: 600; color: var(--faint); line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .dimg-acts { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+  .dimg-acts .btn { min-height: 30px; padding: 0 7px; font-size: 10.5px; border-radius: 8px; flex: 1 1 auto; }
+  .dloading { grid-column: 1 / -1; margin: 0; padding: 18px 10px; text-align: center; font-size: 12px; font-weight: 700; color: var(--faint); }
+  .dlinks { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .dlinks-lab { width: 100%; font-size: 11px; font-weight: 700; color: var(--faint); }
+  .dlink {
+    display: inline-flex; align-items: center; gap: 3px; border: 1px dashed var(--green-line);
+    background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 6px 10px;
+    font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  }
+  .dlink:hover { border-style: solid; }
+  .dthemes { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dtheme {
+    min-height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--card); color: var(--quiet); font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .dtheme.on { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+  .dthumbwrap { display: flex; justify-content: center; }
+  #thumbCanvas {
+    width: 100%; max-width: 300px; height: auto; aspect-ratio: 1 / 1; border-radius: 14px;
+    border: 1px solid var(--line); box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.35);
+  }
+  .dprompts { display: flex; flex-direction: column; gap: 8px; }
+  .dprompt {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--fill); padding: 10px 11px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .dprompt-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .dprompt-head b { font-size: 12px; font-weight: 800; }
+  .dprompt p { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--quiet); white-space: pre-wrap; word-break: keep-all; }
+  .dfootnote { margin: 0; font-size: 11px; line-height: 1.55; color: var(--faint); }
 
   @media (prefers-reduced-motion: reduce) {
     .toast { transition: none; }
@@ -863,6 +1009,111 @@
       <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p>문의: <a href="mailto:pepboy76@gmail.com">pepboy76@gmail.com</a> · <a href="../">스마트 도구 전체 보기</a></p>
     </footer>
+  </div>
+
+  <!-- ================= v5.2 📝 초안 + 이미지 팩 모달 ================= -->
+  <div class="dmodal" id="draftModal" hidden>
+    <div class="dmodal-back" id="draftBackdrop" aria-hidden="true"></div>
+    <section class="dsheet" id="draftSheet" role="dialog" aria-modal="true" aria-labelledby="draftTitle" tabindex="-1">
+      <header class="dhead">
+        <div class="dhead-txt">
+          <p class="dkicker">📝 초안 + 이미지 팩</p>
+          <h2 class="dtitle" id="draftTitle">키워드</h2>
+          <p class="dmeta" id="draftMeta"></p>
+        </div>
+        <button type="button" class="dclose" id="draftClose" aria-label="닫기">✕</button>
+      </header>
+      <div class="dbody" id="draftBody">
+
+        <!-- ① 블로그 초안 -->
+        <section class="dsec" id="secDraft" aria-labelledby="dSecDraftH">
+          <div class="dsec-head">
+            <h3 id="dSecDraftH"><span class="dnum">1</span> 블로그 초안</h3>
+            <p class="dnote">내 Gemini API 키를 넣으면 바로 생성하고, 키가 없어도 <b>[📋 제미나이 복붙 프롬프트 복사]</b>로 제미나이에 붙여넣어 무료로 초안을 받을 수 있어요.</p>
+          </div>
+          <div class="dstyles" id="draftStyles" role="tablist" aria-label="계정 스타일">
+            <button type="button" class="dstyle on" data-style="info" role="tab" aria-selected="true">📖 정보형</button>
+            <button type="button" class="dstyle" data-style="friendly" role="tab" aria-selected="false">💬 친근한 후기형</button>
+            <button type="button" class="dstyle" data-style="tistory" role="tab" aria-selected="false">📝 티스토리 롱테일형</button>
+          </div>
+          <p class="dstyle-desc" id="draftStyleDesc"></p>
+          <details class="dkeybox" id="geminiKeyBox">
+            <summary>🔑 Gemini API 키 <span class="dkey-state" id="geminiKeyState">· 없음 (복붙 프롬프트 사용)</span></summary>
+            <p class="dnote" style="padding-top:2px">키는 이 브라우저(<b>localStorage</b>)에만 비공개로 저장되고, 이 사이트 서버·GitHub로는 전송되지 않아요. Gemini 호출은 브라우저에서 Google 서버로 바로 나가요. 무료 키는 <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">Google AI Studio ↗</a>에서 발급받아요. 무료 모델 <b>gemini-3.5-flash-lite</b>를 먼저 쓰고, 없거나 붐비면 다음 무료 모델로 자동 재시도해요.</p>
+            <div class="dkeyrow">
+              <input type="password" id="geminiKeyInput" placeholder="AIza... 로 시작하는 Gemini API 키" autocomplete="off" spellcheck="false" aria-label="Gemini API 키">
+              <button type="button" class="btn small" id="geminiKeySave">저장</button>
+              <button type="button" class="btn small soft" id="geminiKeyClear">지우기</button>
+            </div>
+            <p class="dkeylink"><span style="color:var(--faint)">※ 키는 비밀번호처럼 이 기기의 브라우저에만 남아요. 공용 기기에서는 ‘지우기’로 삭제하세요.</span></p>
+          </details>
+          <div class="dactions">
+            <button type="button" class="btn small primary" id="genDraftBtn">✨ Gemini로 초안 생성</button>
+            <button type="button" class="btn small" id="copyPromptBtn">📋 제미나이 복붙 프롬프트 복사</button>
+          </div>
+          <p class="dmsg" id="draftMsg" aria-live="polite" hidden></p>
+          <div class="dout" id="draftOut" hidden>
+            <div class="dout-head">
+              <span class="dout-lab" id="draftModelLab">생성된 초안</span>
+              <div class="dout-btns">
+                <button type="button" class="btn small" id="copyDraftBtn">전체 복사</button>
+                <button type="button" class="btn small primary" id="copyHtmlBtn">HTML 복사(티스토리용)</button>
+              </div>
+            </div>
+            <div class="draft-preview" id="draftPreview"></div>
+          </div>
+        </section>
+
+        <!-- ② CC·무료 이미지 수집 -->
+        <section class="dsec" id="secImages" aria-labelledby="dSecImagesH">
+          <div class="dsec-head">
+            <h3 id="dSecImagesH"><span class="dnum">2</span> CC·무료 이미지 수집</h3>
+          </div>
+          <p class="dnotice">저작권 보호를 위해 CC·무료 재사용 허용 이미지만 수집합니다. 일반 쇼핑몰 상세페이지·남의 블로그 썸네일은 무단 사용 시 경고/저품질 위험이 있습니다.</p>
+          <div class="dsearchrow">
+            <input type="search" id="imgQuery" placeholder="검색어 (한글 또는 English)" autocomplete="off" aria-label="CC 이미지 검색어">
+            <button type="button" class="btn small primary" id="imgSearchBtn">🔍 이미지 검색</button>
+          </div>
+          <p class="dnote" id="imgHint">Wikimedia Commons에서 CC·퍼블릭도메인 이미지를 최대 6장 찾아요. 한글 키워드는 결과가 적을 수 있으니 영문 검색어(예: magnesium)로도 검색해 보세요.</p>
+          <div class="dimggrid" id="imgGrid" aria-live="polite"></div>
+          <p class="dmsg" id="imgMsg" aria-live="polite" hidden></p>
+          <div class="dlinks">
+            <span class="dlinks-lab">결과가 적거나 한국 특화 소재면 바로 검색 →</span>
+            <a class="dlink" id="lnkOpenverse" target="_blank" rel="noopener noreferrer">Openverse CC ↗</a>
+            <a class="dlink" id="lnkPexels" target="_blank" rel="noopener noreferrer">Pexels ↗</a>
+            <a class="dlink" id="lnkUnsplash" target="_blank" rel="noopener noreferrer">Unsplash ↗</a>
+            <a class="dlink" id="lnkGoogleCC" target="_blank" rel="noopener noreferrer">구글 CC 필터 ↗</a>
+          </div>
+        </section>
+
+        <!-- ③ 대표 썸네일 즉시 PNG 저장 -->
+        <section class="dsec" id="secThumb" aria-labelledby="dSecThumbH">
+          <div class="dsec-head">
+            <h3 id="dSecThumbH"><span class="dnum">3</span> 대표 썸네일 즉시 PNG 저장</h3>
+            <p class="dnote">추천 제목 + 키워드 배지로 <b>1080×1080 PNG</b>를 브라우저에서 바로 그려요 (API 키 0개).</p>
+          </div>
+          <div class="dthemes" id="thumbThemes" role="group" aria-label="썸네일 테마">
+            <button type="button" class="dtheme on" data-theme="navy">다크 네이비</button>
+            <button type="button" class="dtheme" data-theme="cream">웜 크림</button>
+            <button type="button" class="dtheme" data-theme="forest">포레스트 그린</button>
+          </div>
+          <div class="dthumbwrap"><canvas id="thumbCanvas" width="1080" height="1080" aria-label="대표 썸네일 미리보기"></canvas></div>
+          <div class="dactions">
+            <button type="button" class="btn small primary" id="thumbSaveBtn">⬇️ 썸네일 PNG 저장 (1080×1080)</button>
+          </div>
+        </section>
+
+        <!-- ④ AI 그림용 프롬프트 3개 -->
+        <section class="dsec" id="secAiPrompts" aria-labelledby="dSecAiH">
+          <div class="dsec-head">
+            <h3 id="dSecAiH"><span class="dnum">4</span> AI 그림용 프롬프트 3개</h3>
+            <p class="dnote">스톡·CC에 없는 한국 특화 소재용이에요. 제미나이·부이(Vooy)에 바로 붙여넣으세요. 모든 프롬프트에 <b>no text, no watermark, 한글 텍스트 절대 금지</b>가 들어 있어요.</p>
+          </div>
+          <div class="dprompts" id="aiPromptList"></div>
+        </section>
+
+      </div>
+    </section>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1405,6 +1656,7 @@
     html += '<b>복합검색어</b>는 2어절 이상이거나 기능성 접미어(방법·후기·비교·추천·가격·주의사항…)가 붙은 검색어예요. ';
     html += '<b>2층 구조</b> — 1층은 2~3단어 실측 코어(월 검색량·문서수·제목 일치율·경쟁률 실측), 2층은 3~5단어 확장 롱테일 소제목 3개(검색광고 API가 4~5단어를 10 미만으로 뭉개므로 검색량을 붙이지 않은 템플릿)예요. ';
     html += '<b>발행 큐 카드</b> — 📌 쓸 제목 1개 · 📑 소제목 3개 · 🧾 근거 한 줄(월 검색량·문서수·경쟁률·제목 일치·트렌드)을 카드마다 담았어요. ';
+    html += '<b>📝 초안·이미지</b> — 카드의 버튼을 누르면 블로그 초안(Gemini BYOK·무료 복붙 프롬프트)·Wikimedia CC/무료 이미지·1080×1080 대표 썸네일 PNG·AI 그림 프롬프트 3개를 한 번에 준비해요. ';
     html += '<b>중복 정규화</b> — 띄어쓰기·조사·어순·유의어·연도·일반 꼬리(추천·후기…)만 다른 키워드는 경쟁률·제목 빈틈이 좋은 대표 1개만 노출하고 나머지는 <b>유사어 N개</b>로 접었어요. 같은 주제(로또·복권 1 · 보험사·고객센터 2 · 연말정산·해돋이·넷플릭스·스키장 2 · 청소기 3)는 탭 도배를 막기 위해 노출 상한을 두었어요. ';
     html += '<b>지난 시즌 키워드</b>(크리스마스·산타·할로윈·블랙프라이데이 등)는 날짜가 지나면 수집 단계에서 자동으로 빠져요. ';
     html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(최근 뉴스·트렌드 기반 실시간 이슈, 단순 재난·사고·고객센터 제외) / 🛒 쇼핑커넥트(네이버 쇼핑·쿠팡에서 실제 상품 링크를 붙일 수 있는 실물 소비재만, 보험·금융·고객센터·콜센터·전화번호·인강·로또·조리법·효능 제외) / 📖 정보·검색(롱테일 정보). ';
@@ -1632,6 +1884,7 @@
       h += '<p class="kdiscl">🛒 쇼핑커넥트 글에는 글 하단에 <b>대가성(수수료) 문구</b> 표기를 권장해요 — 예: “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”</p>';
     }
     h += '<div class="kacts">';
+    h += '<button type="button" class="btn small primary" data-act="open-draft" data-idx="' + idx + '">📝 초안·이미지</button>';
     h += '<button type="button" class="btn small" data-act="copy-word" data-idx="' + idx + '">🔑 키워드 복사</button>';
     h += '<a class="btn small" href="' + esc(naverUrl(it.keyword)) + '" target="_blank" rel="noopener noreferrer">네이버 검색 확인 ↗</a>';
     h += '</div>';
@@ -1735,17 +1988,21 @@
     if (hasAny(nk, ['효능', '효과'])) return kw + ', 얼마나 먹어야 할까? 기대 효과와 주의할 점';
     if (nk.indexOf('복용') !== -1) return kw + ' — 빈속? 식후? 복용 시간과 주의사항';
     if (hasAny(nk, ['증상', '원인', '통증', '질환', '부작용', '치료', '수치'])) return kw + ' — 초기 신호와 지금 해야 할 대처';
+    // v5.2 — 쇼핑형 제목('살까 말까'·'가격·성능·후기'·'배송 마감일')은 purpose === 'shopping'에만 붙인다.
     if (purpose === 'shopping') {
       if (hasAny(nk, ['선물세트', '선물', '답례품'])) return kw + ' — 예산대별 추천과 배송 마감일 체크';
       if (hasAny(nk, ['추천', '순위', '가성비', '비교'])) return kw + ', 가격·성능·후기 비교와 고르는 기준';
       return kw + ', 살까 말까? 가격과 후기 짚어 보기';
     }
+    // v5.2 — 정보·검색(info)의 가격표·가격·비용·요금 키워드는 정보형 제목 (예: 한국타이어가격표)
+    if (purpose === 'info' && hasAny(nk, ['가격표', '가격', '비용', '요금', '시세', '견적', '단가', '출고가', '이용료', '월요금', '수수료'])) return kw + ', 최신 기준·보는 법과 주의점';
     if (hasAny(nk, ['레시피', '만드는법', '담그는법', '끓이는법', '만들기', '먹는법', '맛있게', '양념', '조리', '반찬', '찌개', '볶음', '무침', '찜', '전골', '김치'])) return kw + ' — 실패 없이 만드는 황금 비율과 조리 순서';
     if (hasAny(nk, ['동파', '해결', '복원', '제거', '청소', '관리', '교체', '설치', '수리', '방지', '점검', '수거', '세척', '보관', '주기'])) return kw + ' — 셀프로 해결하는 방법과 미리 막는 예방 팁';
-    if (purpose !== 'homepan' && hasAny(nk, ['추천', '순위', '후기', '리뷰', '가성비', '가격', '선물세트', '선물', '대용량', '최저가', '할인', '세일', '특가', '구매', '판매', '답례품'])) {
-      if (hasAny(nk, ['선물세트', '선물', '답례품'])) return kw + ' — 예산대별 추천과 배송 마감일 체크';
-      if (hasAny(nk, ['추천', '순위', '가성비', '비교'])) return kw + ', 가격·성능·후기 비교와 고르는 기준';
-      return kw + ', 살까 말까? 가격과 후기 짚어 보기';
+    // v5.2 — info의 추천·후기·선물 단어에는 쇼핑 문구 대신 정보형 제목만 (홈판 '순위'는 이슈 제목)
+    if (purpose === 'info' && hasAny(nk, ['추천', '순위', '후기', '리뷰', '가성비', '선물세트', '선물', '대용량', '최저가', '할인', '세일', '특가', '구매', '판매', '답례품'])) {
+      if (hasAny(nk, ['선물세트', '선물', '답례품'])) return kw + ' — 고르는 기준과 준비 체크리스트';
+      if (hasAny(nk, ['추천', '순위', '가성비', '비교'])) return kw + ' — 고르는 기준과 비교 포인트';
+      return kw + ', 최신 기준·보는 법과 주의점';
     }
     if (nk.indexOf('계산기') !== -1 || nk.slice(-2) === '계산') return kw + ', 내 경우엔 얼마? 계산 기준과 사용법 (' + year + ')';
     if (hasAny(nk, ['신청', '조건', '지원금', '자격', '환급', '감면', '공제', '신고', '발급', '기간', '조회', '납부', '연말정산', '보조금'])) return kw + ' — 대상·신청 방법, 놓치면 아쉬운 기준 (' + year + ')';
@@ -1761,6 +2018,7 @@
       return kw + ' — 당일치기 코스와 주차·입장료';
     }
     if (purpose === 'homepan') return kw + ' — 지금 많이 찾는 이유와 챙길 포인트';
+    if (purpose === 'info' && category === '가전/쇼핑') return kw + ' — 꼭 알아야 할 핵심과 주의사항';
     var fb = TITLE_FALLBACK_BY_CATEGORY[category] || '{kw} — 꼭 알아야 할 핵심과 주의사항';
     return fb.replace('{kw}', kw);
   }
@@ -2107,6 +2365,774 @@
     '어린이집 입소 대기,1100,64,육아/반려동물,';
 
   /* ============================================================
+   * 9.5) v5.2 — 📝 초안 + 이미지 팩 모달
+   *   ① 블로그 초안(Gemini BYOK + 무료 복붙 프롬프트) · ② Wikimedia CC·무료 이미지
+   *   ③ 1080×1080 대표 썸네일 PNG(Canvas) · ④ AI 그림용 프롬프트 3개
+   *   ※ 네이버 원격 접속·스크래핑·상세페이지 이미지 무단 수집 없음. 공개 CC API와 검색 링크만 사용.
+   * ============================================================ */
+  var LS_GEMINI_KEY = 'kr_gemini_key_v1';
+  var LS_DRAFT_STYLE = 'kr_draft_style_v1';
+  var LS_THUMB_THEME = 'kr_thumb_theme_v1';
+  // v5.2 — 2026-06-01 gemini-2.0-flash 종료(shutdown) 이후 안정 무료 모델. 실패 시 다음 모델로 자동 재시도.
+  var GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-4-hydrogen'];
+  var DRAFT_STYLES = {
+    info: {
+      label: '정보형',
+      desc: '📖 정보형 — 담백하고 신뢰감 있는 "~해요"체로 핵심 기준·순서·주의점을 소제목 3개에 정리해요.',
+      guide: '정보형: 담백하고 신뢰감 있는 "~해요/~합니다" 체. 과장·감탄·추임새를 줄이고, 핵심 정보를 번호와 소제목으로 정리해 줘. 독자가 바로 쓸 수 있는 기준·순서·주의점 중심으로 써 줘.'
+    },
+    friendly: {
+      label: '친근한 후기형',
+      desc: '💬 친근한 후기형 — 1인칭으로 직접 겪어 본 경험담처럼 "~했어요/~더라고요" 구어체로 공감 가게 써요.',
+      guide: '친근한 후기형: 1인칭으로 직접 겪어 본 경험담처럼 "~했어요/~더라고요" 구어체. 공감 가는 상황 묘사로 시작하고, 구체적인 에피소드와 솔직한 팁을 섞어 써 줘. 과한 광고체·과장은 금지.'
+    },
+    tistory: {
+      label: '티스토리 롱테일형',
+      desc: '📝 티스토리 롱테일형 — 키워드 반복·소제목·체크리스트·FAQ로 검색 유입을 노리는 구조로 써요.',
+      guide: '티스토리 롱테일형: 검색 유입을 노리는 롱테일 구조. 제목·첫 문단·소제목에 키워드를 자연스럽게 반복 노출하고, 소제목 아래에 bullet 체크리스트·비교 포인트·FAQ(자주 묻는 질문 2개)를 넣어 정보 밀도를 높여 줘. 모바일 가독성을 위해 문단은 2~3문장 이내로 짧게.'
+    }
+  };
+  var THUMB_THEMES = {
+    navy: { bg1: '#0A1B33', bg2: '#1A4474', text: '#FFFFFF', sub: 'rgba(255,255,255,0.78)', accent: '#FFD23F', badgeBg: 'rgba(255,255,255,0.16)', badgeLine: 'rgba(255,255,255,0.42)', deco: 'rgba(255,255,255,0.08)', line: 'rgba(255,255,255,0.22)' },
+    cream: { bg1: '#FFF8EC', bg2: '#FFE1B8', text: '#3A2A1A', sub: 'rgba(58,42,26,0.72)', accent: '#C2410C', badgeBg: 'rgba(194,65,12,0.12)', badgeLine: 'rgba(194,65,12,0.46)', deco: 'rgba(194,65,12,0.10)', line: 'rgba(58,42,26,0.20)' },
+    forest: { bg1: '#0B3528', bg2: '#1F6B4A', text: '#FFFFFF', sub: 'rgba(255,255,255,0.78)', accent: '#FFD23F', badgeBg: 'rgba(255,255,255,0.16)', badgeLine: 'rgba(255,255,255,0.42)', deco: 'rgba(255,255,255,0.08)', line: 'rgba(255,255,255,0.22)' }
+  };
+  var IMG_CACHE = {};
+
+  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+
+  var draftUI = {
+    idx: -1, item: null,
+    style: DRAFT_STYLES[lsGet(LS_DRAFT_STYLE)] ? lsGet(LS_DRAFT_STYLE) : 'info',
+    theme: THUMB_THEMES[lsGet(LS_THUMB_THEME)] ? lsGet(LS_THUMB_THEME) : 'navy',
+    images: [], imgReq: 0, genReq: 0,
+    aiPrompts: [], draft: null, draftText: '', draftHtml: '',
+    lastFocus: null
+  };
+
+  function setBusy(btn, busy, label) {
+    if (!btn) return;
+    btn.disabled = !!busy;
+    if (label != null) btn.textContent = label;
+  }
+  function setDraftMsg(msg, cls) {
+    var el = $('draftMsg');
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; el.className = 'dmsg'; return; }
+    el.textContent = msg;
+    el.className = 'dmsg' + (cls ? ' ' + cls : '');
+    el.hidden = false;
+  }
+  function showImgMsg(msg, cls) {
+    var el = $('imgMsg');
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; el.className = 'dmsg'; return; }
+    el.textContent = msg;
+    el.className = 'dmsg' + (cls ? ' ' + cls : '');
+    el.hidden = false;
+  }
+
+  /* ---------- ① 블로그 초안 (Gemini BYOK + 무료 복붙 프롬프트) ---------- */
+  function purposeText(p) { return (PURPOSE_META[p] || PURPOSE_META.info).label; }
+
+  function buildBlogPrompt(it, styleKey) {
+    var st = DRAFT_STYLES[styleKey] || DRAFT_STYLES.info;
+    var subheads = (Array.isArray(it.subheads) && it.subheads.length) ? it.subheads : subheadsFor(it.keyword, it.category, it.purpose);
+    var variants = (Array.isArray(it.variants) ? it.variants : []).map(function (v) { return v && v.keyword; }).filter(Boolean).slice(0, 6);
+    var lines = [];
+    lines.push('너는 네이버 블로그·티스토리 상위 노출에 강한 한국어 콘텐츠 에디터야. 아래 실측 키워드 데이터로 바로 발행할 수 있는 블로그 글 초안을 써 줘.');
+    lines.push('');
+    lines.push('[키워드 데이터]');
+    lines.push('- 핵심 키워드: ' + it.keyword);
+    lines.push('- 카테고리: ' + (it.category || '기타') + ' / 글 목적: ' + purposeText(it.purpose));
+    lines.push('- 월 검색량: ' + fmtNum(it.monthly) + '회 · 발행 문서수: ' + fmtNum(it.docs) + '건 · 경쟁률(문서수÷검색량): ' + fmtRatio(ratioOf(it)) + ' · 등급: ' + it.grade);
+    if (tmOf(it) !== null) lines.push('- 제목 일치: ' + tmOf(it) + '/10 (상위 10개 글 제목 중 키워드가 그대로 들어간 글 수)');
+    if (it.title) lines.push('- 추천 제목: ' + it.title);
+    if (subheads && subheads.length) lines.push('- 추천 소제목 3개: ' + subheads.slice(0, 3).join(' / '));
+    if (variants.length) lines.push('- 유사어(변형 키워드): ' + variants.join(', '));
+    if (it.evidence) lines.push('- 근거: ' + it.evidence);
+    lines.push('');
+    lines.push('[계정 스타일] ' + st.label + ' — ' + st.guide);
+    lines.push('');
+    lines.push('[작성 규칙]');
+    lines.push('1. 제목은 30자 내외, 앞쪽 15자 안에 핵심 키워드를 그대로 넣어 줘. 낚시·과장·"총정리" 남발 금지.');
+    lines.push('2. 구성: 제목 1개 → 도입 3~4문장 → 소제목 3개(각각 본문 3~5문장) → 마무리 2~3문장 → 해시태그 8~10개.');
+    lines.push('3. 소제목 3개는 위 추천 소제목을 참고하되 더 자연스럽게 다듬어도 돼.');
+    lines.push('4. 가격·일정·법령·수치처럼 바뀌거나 확인이 필요한 사실은 단정하지 말고 "확인 필요"라고 표시해. 확인되지 않은 수치를 지어내지 마.');
+    lines.push('5. 키워드를 제목·도입·소제목·본문에 자연스럽게 3~5회 반복하고, 모바일에서 읽기 쉽게 문단을 짧게 끊어 줘.');
+    if (it.purpose === 'shopping') lines.push('6. 글 맨 끝에 "※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." 대가성 표시 문구를 넣어 줘.');
+    lines.push('');
+    lines.push('[출력 형식] 아래 JSON 하나만 출력해(코드블록·설명 없이):');
+    lines.push('{"title":"...","intro":"...","sections":[{"heading":"...","body":"..."},{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"outro":"...","hashtags":["#..."]}');
+    return lines.join('\n');
+  }
+
+  function updateKeyUI() {
+    var key = lsGet(LS_GEMINI_KEY).trim();
+    var st = $('geminiKeyState');
+    if (st) {
+      st.textContent = key ? '· 저장됨 (이 브라우저에만)' : '· 없음 (복붙 프롬프트 사용)';
+      st.className = 'dkey-state' + (key ? ' ok' : '');
+    }
+    var inp = $('geminiKeyInput');
+    if (inp) inp.placeholder = key ? '저장된 키 사용 중 — 바꾸려면 새 키 입력' : 'AIza... 로 시작하는 Gemini API 키';
+    var box = $('geminiKeyBox');
+    if (box) box.open = !key;
+  }
+  function renderStyleUI() {
+    document.querySelectorAll('#draftStyles .dstyle').forEach(function (b) {
+      var on = b.getAttribute('data-style') === draftUI.style;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var d = $('draftStyleDesc');
+    if (d) d.textContent = (DRAFT_STYLES[draftUI.style] || DRAFT_STYLES.info).desc;
+  }
+  function markThemeButtons() {
+    document.querySelectorAll('#thumbThemes .dtheme').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-theme') === draftUI.theme);
+    });
+  }
+
+  function fetchWithTimeout(url, opts, ms) {
+    opts = opts || {};
+    if (typeof AbortController === 'undefined') return fetch(url, opts);
+    var ctrl = new AbortController();
+    var tid = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 15000);
+    opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function (r) { clearTimeout(tid); return r; }, function (e) { clearTimeout(tid); throw e; });
+  }
+
+  function callGemini(key, model, prompt) {
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    var body = {
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.75,
+        maxOutputTokens: 4096,
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: {
+            title: { type: 'STRING' },
+            intro: { type: 'STRING' },
+            sections: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: { heading: { type: 'STRING' }, body: { type: 'STRING' } },
+                required: ['heading', 'body']
+              }
+            },
+            outro: { type: 'STRING' },
+            hashtags: { type: 'ARRAY', items: { type: 'STRING' } }
+          },
+          required: ['title', 'intro', 'sections', 'outro', 'hashtags']
+        }
+      }
+    };
+    return fetchWithTimeout(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(body)
+    }, 60000).then(function (res) {
+      return res.text().then(function (txt) {
+        var j = null;
+        try { j = JSON.parse(txt); } catch (e) {}
+        if (!res.ok) {
+          var msg = (j && j.error && j.error.message) ? j.error.message : ('HTTP ' + res.status + ' ' + res.statusText);
+          var err = new Error(msg);
+          err.status = res.status;
+          err.code = (j && j.error && j.error.status) || '';
+          throw err;
+        }
+        return j;
+      });
+    }, function (netErr) {
+      var e2 = new Error('네트워크 오류로 Gemini에 연결하지 못했어요' + (netErr && netErr.message ? ' (' + netErr.message + ')' : ''));
+      e2.status = 0;
+      throw e2;
+    });
+  }
+  function extractGeminiText(j) {
+    try {
+      var cand = j && j.candidates && j.candidates[0];
+      var parts = (cand && cand.content && cand.content.parts) || [];
+      return parts.map(function (p) { return p.text || ''; }).join('').trim();
+    } catch (e) { return ''; }
+  }
+  function parseDraftJSON(raw) {
+    if (!raw) return null;
+    var s = String(raw).trim();
+    var m = /```(?:json)?\s*([\s\S]*?)```/i.exec(s);
+    if (m) s = m[1].trim();
+    var a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    try { return JSON.parse(s); } catch (e) { return null; }
+  }
+  function normalizeDraft(obj) {
+    if (!obj || typeof obj !== 'object') return null;
+    var sections = Array.isArray(obj.sections) ? obj.sections.map(function (s) {
+      if (typeof s === 'string') return { heading: '', body: s };
+      return { heading: String((s && s.heading) || '').trim(), body: String((s && s.body) || '').trim() };
+    }).filter(function (s) { return s.heading || s.body; }).slice(0, 5) : [];
+    var tags = Array.isArray(obj.hashtags) ? obj.hashtags.map(function (t) {
+      t = String(t || '').trim();
+      if (!t) return '';
+      return t.charAt(0) === '#' ? t : '#' + t;
+    }).filter(Boolean).slice(0, 15) : [];
+    return {
+      title: String(obj.title || '').trim(),
+      intro: String(obj.intro || '').trim(),
+      sections: sections,
+      outro: String(obj.outro || '').trim(),
+      hashtags: tags
+    };
+  }
+  function draftFromRawText(raw, fallbackTitle) {
+    return { title: fallbackTitle || '', intro: '', sections: [{ heading: '', body: String(raw || '').trim() }], outro: '', hashtags: [] };
+  }
+  function draftToText(d) {
+    var out = [];
+    if (d.title) out.push(d.title);
+    if (d.intro) out.push('', d.intro);
+    d.sections.forEach(function (s) {
+      out.push('');
+      if (s.heading) out.push('## ' + s.heading);
+      if (s.body) out.push(s.body);
+    });
+    if (d.outro) out.push('', d.outro);
+    if (d.hashtags.length) out.push('', d.hashtags.join(' '));
+    return out.join('\n').trim();
+  }
+  function draftToHtml(d) {
+    var h = '';
+    if (d.title) h += '<h2>' + esc(d.title) + '</h2>\n';
+    if (d.intro) h += '<p>' + esc(d.intro).replace(/\n+/g, '<br>') + '</p>\n';
+    d.sections.forEach(function (s) {
+      if (s.heading) h += '<h3>' + esc(s.heading) + '</h3>\n';
+      if (s.body) {
+        s.body.split(/\n{2,}/).forEach(function (p) {
+          if (p.trim()) h += '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>\n';
+        });
+      }
+    });
+    if (d.outro) h += '<p>' + esc(d.outro).replace(/\n+/g, '<br>') + '</p>\n';
+    if (d.hashtags.length) h += '<p>' + esc(d.hashtags.join(' ')) + '</p>\n';
+    return h.trim();
+  }
+  function renderDraftPreview(d) {
+    var pv = $('draftPreview');
+    if (!pv) return;
+    var h = '';
+    if (d.title) h += '<h4>' + esc(d.title) + '</h4>';
+    if (d.intro) h += '<p>' + esc(d.intro) + '</p>';
+    d.sections.forEach(function (s) {
+      if (s.heading) h += '<h5>' + esc(s.heading) + '</h5>';
+      if (s.body) h += '<p>' + esc(s.body) + '</p>';
+    });
+    if (d.outro) h += '<p>' + esc(d.outro) + '</p>';
+    if (d.hashtags.length) h += '<p class="dhash">' + esc(d.hashtags.join(' ')) + '</p>';
+    pv.innerHTML = h || '<p style="color:var(--faint)">내용이 비어 있어요.</p>';
+    $('draftOut').hidden = false;
+  }
+
+  function generateDraft() {
+    var it = draftUI.item;
+    if (!it) return;
+    var key = lsGet(LS_GEMINI_KEY).trim();
+    if (!key) {
+      var box = $('geminiKeyBox');
+      if (box) box.open = true;
+      setDraftMsg('Gemini API 키가 저장되어 있지 않아요. 위 🔑 Gemini API 키를 저장하거나, [📋 제미나이 복붙 프롬프트 복사]를 눌러 제미나이에 붙여넣어 바로 초안을 받아 보세요.', 'err');
+      var inp = $('geminiKeyInput');
+      if (inp) inp.focus();
+      return;
+    }
+    var prompt = buildBlogPrompt(it, draftUI.style);
+    var btn = $('genDraftBtn');
+    var reqId = ++draftUI.genReq;
+    setDraftMsg('✨ Gemini가 초안을 쓰는 중이에요… (10~20초)', '');
+    setBusy(btn, true, '⏳ 초안 생성 중…');
+    var mi = 0, lastErr = null;
+    function finish() { setBusy(btn, false, '✨ Gemini로 초안 생성'); }
+    function fail(msg) { finish(); setDraftMsg(msg + ' — [📋 제미나이 복붙 프롬프트 복사]로도 바로 쓸 수 있어요.', 'err'); }
+    function tryNext() {
+      if (reqId !== draftUI.genReq) return;
+      if (mi >= GEMINI_MODELS.length) {
+        fail('초안 생성에 실패했어요: ' + (lastErr && lastErr.message ? lastErr.message : '알 수 없는 오류') + '. 잠시 후 다시 시도해 주세요');
+        return;
+      }
+      var model = GEMINI_MODELS[mi++];
+      callGemini(key, model, prompt).then(function (j) {
+        if (reqId !== draftUI.genReq) return;
+        var text = extractGeminiText(j);
+        if (!text) { lastErr = new Error('Gemini가 빈 응답을 보냈어요'); tryNext(); return; }
+        var d = normalizeDraft(parseDraftJSON(text));
+        if (!d) d = draftFromRawText(text, it.title || it.keyword);
+        draftUI.draft = d;
+        draftUI.draftText = draftToText(d);
+        draftUI.draftHtml = draftToHtml(d);
+        var lab = $('draftModelLab');
+        if (lab) lab.textContent = '생성된 초안 · ' + model;
+        renderDraftPreview(d);
+        finish();
+        setDraftMsg('초안을 만들었어요 — 아래 [전체 복사] 또는 [HTML 복사(티스토리용)]로 옮겨 붙이세요.', 'ok');
+        toast('초안을 생성했어요');
+      }).catch(function (err) {
+        if (reqId !== draftUI.genReq) return;
+        lastErr = err;
+        if (!err || err.status === 0 || err.status === 400 || err.status === 401 || err.status === 403) {
+          if (err && (err.status === 400 || err.status === 401 || err.status === 403)) {
+            fail('API 키가 올바르지 않거나 권한이 없어요. 키를 다시 확인해 주세요');
+          } else {
+            fail(String(err && err.message ? err.message : 'Gemini에 연결하지 못했어요'));
+          }
+          return;
+        }
+        tryNext();
+      });
+    }
+    tryNext();
+  }
+
+  /* ---------- ② CC·무료 이미지 수집 (Wikimedia Commons CC API + 무료 검색 링크) ---------- */
+  function buildImageLinks(q) {
+    var e = encodeURIComponent(q || '');
+    var set = function (id, href) { var a = $(id); if (a) a.href = href; };
+    set('lnkOpenverse', 'https://openverse.org/search/image?q=' + e);
+    set('lnkPexels', 'https://www.pexels.com/search/' + e + '/');
+    set('lnkUnsplash', 'https://unsplash.com/s/photos/' + e);
+    set('lnkGoogleCC', 'https://www.google.com/search?tbm=isch&hl=ko&q=' + e + '&tbs=il:cl');
+  }
+  function decodeEntities(s) {
+    return String(s || '')
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+      .replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  }
+  function stripHtml(s) {
+    return decodeEntities(String(s || '').replace(/<[^>]*>/g, ' '))
+      .replace(/\s+/g, ' ').replace(/\s*\(\s*/g, ' (').replace(/\s*\)/g, ')').trim();
+  }
+  function pageToImage(p) {
+    var ii = p && p.imageinfo && p.imageinfo[0];
+    if (!ii) return null;
+    var mime = String(ii.mime || '');
+    if (!/^image\/(jpeg|png|webp|gif)$/i.test(mime)) return null;
+    var em = ii.extmetadata || {};
+    var meta = function (k) { return em[k] && em[k].value != null ? String(em[k].value) : ''; };
+    var title = String(p.title || '').replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ');
+    var author = stripHtml(meta('Artist') || meta('Credit') || '');
+    if (author.length > 70) author = author.slice(0, 68) + '…';
+    var license = stripHtml(meta('LicenseShortName') || meta('License') || meta('UsageTerms') || '');
+    var thumb = ii.thumburl || ii.url || '';
+    var full = ii.url || thumb;
+    if (!thumb || !full) return null;
+    var pageUrl = ii.descriptionurl || ('https://commons.wikimedia.org/wiki/' + encodeURIComponent(p.title || ''));
+    var attribution = '사진: "' + title + '"' + (author ? ' by ' + author : '') + (license ? ' — ' + license : '') + ' (Wikimedia Commons, ' + pageUrl + ')';
+    return { title: title, author: author, license: license || '라이선스 확인 필요', thumb: thumb, url: full, pageUrl: pageUrl, attribution: attribution };
+  }
+  function fetchCommonsSearch(q) {
+    var api = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search'
+      + '&gsrsearch=' + encodeURIComponent(q)
+      + '&gsrnamespace=6&gsrlimit=16&prop=imageinfo'
+      + '&iiprop=' + encodeURIComponent('url|extmetadata|mime')
+      + '&iiurlwidth=640&format=json&origin=*';
+    return fetchWithTimeout(api, {}, 12000).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (j && j.error) throw new Error(j.error.code || 'API 오류');
+      var pages = j && j.query && j.query.pages ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }) : [];
+      pages.sort(function (a, b) { return (Number(a.index) || 0) - (Number(b.index) || 0); });
+      return pages.map(pageToImage).filter(Boolean);
+    });
+  }
+  // CirrusSearch가 붐빌 때(cirrussearch-too-busy-error)를 위한 보조 경로 — REST 검색 → 제목으로 imageinfo 조회
+  function fetchCommonsRest(q) {
+    var searchUrl = 'https://commons.wikimedia.org/w/rest.php/v1/search/page?q=' + encodeURIComponent(q + ' filetype:bitmap') + '&limit=12';
+    return fetchWithTimeout(searchUrl, {}, 12000).then(function (r) {
+      if (!r.ok) throw new Error('REST HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var keys = (j.pages || []).map(function (p) { return p.key || ''; }).filter(function (k) { return k.indexOf('File:') === 0; }).slice(0, 12);
+      if (!keys.length) return [];
+      var api = 'https://commons.wikimedia.org/w/api.php?action=query&titles=' + encodeURIComponent(keys.join('|'))
+        + '&prop=imageinfo&iiprop=' + encodeURIComponent('url|extmetadata|mime') + '&iiurlwidth=640&format=json&origin=*';
+      return fetchWithTimeout(api, {}, 12000).then(function (r2) {
+        if (!r2.ok) throw new Error('HTTP ' + r2.status);
+        return r2.json();
+      }).then(function (j2) {
+        if (j2 && j2.error) throw new Error(j2.error.code || 'API 오류');
+        var pages = j2 && j2.query && j2.query.pages ? Object.keys(j2.query.pages).map(function (k) { return j2.query.pages[k]; }) : [];
+        var map = {};
+        pages.forEach(function (p) { map[String(p.title || '').replace(/ /g, '_')] = p; });
+        var ordered = [];
+        keys.forEach(function (k) { var p = map[k] || map[k.replace(/ /g, '_')]; if (p) ordered.push(p); });
+        if (!ordered.length) ordered = pages;
+        return ordered.map(pageToImage).filter(Boolean);
+      });
+    });
+  }
+  function renderImages(imgs) {
+    var grid = $('imgGrid');
+    if (!grid) return;
+    draftUI.images = imgs.slice(0, 6);
+    if (!imgs.length) {
+      grid.innerHTML = '';
+      showImgMsg('Wikimedia Commons에서 CC·퍼블릭도메인 이미지를 찾지 못했어요. 영문 검색어로 다시 검색하거나 아래 무료 검색 링크를 눌러 보세요.', '');
+      return;
+    }
+    showImgMsg('', '');
+    grid.innerHTML = draftUI.images.map(function (im, i) {
+      return '<article class="dimg">'
+        + '<div class="dimg-ph"><img src="' + esc(im.thumb) + '" alt="' + esc(im.title) + '" loading="lazy"></div>'
+        + '<div class="dimg-meta">'
+        + '<p class="dimg-title">' + esc(im.title) + '</p>'
+        + '<p class="dimg-lic">' + esc(im.license) + (im.author ? ' · ' + esc(im.author) : '') + '</p>'
+        + '<div class="dimg-acts">'
+        + '<button type="button" class="btn small" data-imgattr="' + i + '">📋 출처 복사</button>'
+        + '<a class="btn small" href="' + esc(im.url) + '" target="_blank" rel="noopener noreferrer">⬇️ 다운로드/열기 ↗</a>'
+        + '</div></div></article>';
+    }).join('');
+  }
+  function searchImages(q, force) {
+    q = String(q == null ? '' : q).trim();
+    if (!q) { toast('이미지 검색어를 입력해 주세요'); return; }
+    buildImageLinks(q);
+    var cacheKey = q.toLowerCase();
+    if (!force && IMG_CACHE[cacheKey] && IMG_CACHE[cacheKey].length) {
+      renderImages(IMG_CACHE[cacheKey]);
+      return;
+    }
+    var reqId = ++draftUI.imgReq;
+    showImgMsg('', '');
+    var grid = $('imgGrid');
+    if (grid) grid.innerHTML = '<p class="dloading">🔎 Wikimedia Commons CC·퍼블릭도메인 이미지 검색 중…</p>';
+    var btn = $('imgSearchBtn');
+    setBusy(btn, true, '🔍 검색 중…');
+    fetchCommonsSearch(q).catch(function (e1) {
+      return fetchCommonsRest(q).catch(function (e2) { throw new Error((e1 && e1.message ? e1.message : '검색 오류') + ' / ' + (e2 && e2.message ? e2.message : '보조 검색 오류')); });
+    }).then(function (imgs) {
+      if (reqId !== draftUI.imgReq) return;
+      if (!imgs.length) return fetchCommonsRest(q);
+      return imgs;
+    }).then(function (imgs) {
+      if (reqId !== draftUI.imgReq) return;
+      var uniq = [], seen = {};
+      (imgs || []).forEach(function (im) { if (!seen[im.url]) { seen[im.url] = 1; uniq.push(im); } });
+      uniq = uniq.slice(0, 6);
+      if (uniq.length) IMG_CACHE[cacheKey] = uniq;
+      renderImages(uniq);
+      if (uniq.length) toast('CC·무료 이미지 ' + uniq.length + '장을 찾았어요');
+    }).catch(function (err) {
+      if (reqId !== draftUI.imgReq) return;
+      if (grid) grid.innerHTML = '';
+      showImgMsg('이미지 검색에 실패했어요 (' + (err && err.message ? err.message : '네트워크 오류') + '). 아래 Openverse·Pexels·Unsplash·구글 CC 필터 링크는 바로 열 수 있어요.', 'err');
+    }).then(function () {
+      if (reqId === draftUI.imgReq) setBusy(btn, false, '🔍 이미지 검색');
+    });
+  }
+
+  /* ---------- ③ 대표 썸네일 1080×1080 PNG (Canvas, 키 0개) ---------- */
+  function roundRectPath(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function canvasFont(weight, px) { return weight + ' ' + px + 'px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'; }
+  function wrapCanvasText(ctx, text, maxWidth) {
+    var words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+    var lines = [], cur = '';
+    function breakLong(w) {
+      var chars = Array.from(w), part = '';
+      for (var i = 0; i < chars.length; i++) {
+        var test = part + chars[i];
+        if (part && ctx.measureText(test).width > maxWidth) { lines.push(part); part = chars[i]; }
+        else part = test;
+      }
+      return part;
+    }
+    words.forEach(function (w) {
+      var test = cur ? (cur + ' ' + w) : w;
+      if (ctx.measureText(test).width <= maxWidth) { cur = test; return; }
+      if (cur) { lines.push(cur); cur = ''; }
+      if (ctx.measureText(w).width > maxWidth) cur = breakLong(w);
+      else cur = w;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function drawThumb() {
+    var it = draftUI.item;
+    var canvas = $('thumbCanvas');
+    if (!it || !canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = 1080, H = 1080;
+    var th = THUMB_THEMES[draftUI.theme] || THUMB_THEMES.navy;
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // 장식 도형 — 깔끔한 그라데이션 위에 은은한 원·링
+    ctx.fillStyle = th.deco;
+    ctx.beginPath(); ctx.arc(960, 980, 400, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(110, 1070, 230, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = th.deco; ctx.lineWidth = 26;
+    ctx.beginPath(); ctx.arc(1008, 118, 108, 0, Math.PI * 2); ctx.stroke();
+    // 구분선
+    ctx.strokeStyle = th.line; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(84, 902); ctx.lineTo(996, 902); ctx.stroke();
+    // 상단 브랜드
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.fillStyle = th.sub; ctx.font = canvasFont(800, 30);
+    ctx.fillText('키워드 심마니', 84, 104);
+    ctx.textAlign = 'right'; ctx.font = canvasFont(700, 27);
+    ctx.fillText('스마트 도구', 996, 104);
+    ctx.textAlign = 'left';
+    // 키워드 배지
+    var kwText = '# ' + it.keyword;
+    var bFont = 42;
+    ctx.font = canvasFont(900, bFont);
+    while (ctx.measureText(kwText).width > 820 && bFont > 26) { bFont -= 2; ctx.font = canvasFont(900, bFont); }
+    var bw = Math.min(912, Math.ceil(ctx.measureText(kwText).width) + 64);
+    var bh = Math.max(72, bFont + 32);
+    var bx = 84, by = 168;
+    roundRectPath(ctx, bx, by, bw, bh, bh / 2);
+    ctx.fillStyle = th.badgeBg; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = th.badgeLine; ctx.stroke();
+    ctx.fillStyle = th.text; ctx.textBaseline = 'middle';
+    ctx.fillText(kwText, bx + 32, by + bh / 2 + 2);
+    ctx.textBaseline = 'alphabetic';
+    // 포인트 바
+    var barY = by + bh + 42;
+    roundRectPath(ctx, 84, barY, 110, 12, 6);
+    ctx.fillStyle = th.accent; ctx.fill();
+    // 추천 제목
+    var titleText = it.title || titleFor(it.keyword, it.category, it.purpose);
+    var maxW = 912, topY = barY + 64, bottomLimit = 852;
+    var fontSize = 86, lines = [], lineH = 0;
+    for (; fontSize >= 46; fontSize -= 2) {
+      ctx.font = canvasFont(900, fontSize);
+      lines = wrapCanvasText(ctx, titleText, maxW);
+      lineH = Math.round(fontSize * 1.28);
+      if (lines.length * lineH <= bottomLimit - topY) break;
+    }
+    if (fontSize < 46) fontSize = 46;
+    ctx.font = canvasFont(900, fontSize);
+    if (lines.length * lineH > bottomLimit - topY) {
+      var maxLines = Math.max(1, Math.floor((bottomLimit - topY) / lineH));
+      lines = lines.slice(0, maxLines);
+      var last = lines[lines.length - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[lines.length - 1] = last + '…';
+    }
+    ctx.fillStyle = th.text;
+    var ty = topY + fontSize * 0.86;
+    lines.forEach(function (ln) { ctx.fillText(ln, 84, ty); ty += lineH; });
+    // 하단 메타
+    ctx.font = canvasFont(700, 27);
+    ctx.fillStyle = th.sub; ctx.textAlign = 'left';
+    ctx.fillText('월 ' + fmtNum(it.monthly) + '회 검색 · 문서 ' + fmtNum(it.docs) + '건 · 경쟁률 ' + fmtRatio(ratioOf(it)) + ' · ' + it.grade, 84, 966);
+    ctx.font = canvasFont(800, 27);
+    ctx.fillStyle = th.accent; ctx.textAlign = 'right';
+    ctx.fillText('pepboy1.github.io/smart-tools', 996, 1014);
+    ctx.textAlign = 'left';
+  }
+  function saveThumb() {
+    var it = draftUI.item;
+    var canvas = $('thumbCanvas');
+    if (!it || !canvas) return;
+    drawThumb();
+    var safe = String(it.keyword || 'keyword').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 40);
+    var filename = '썸네일_' + safe + '.png';
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { toast('PNG 생성에 실패했어요'); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        toast('썸네일 PNG를 저장했어요 (1080×1080)');
+      }, 'image/png');
+    } else {
+      var a2 = document.createElement('a');
+      a2.href = canvas.toDataURL('image/png'); a2.download = filename;
+      document.body.appendChild(a2); a2.click(); a2.remove();
+      toast('썸네일 PNG를 저장했어요 (1080×1080)');
+    }
+  }
+
+  /* ---------- ④ AI 그림용 프롬프트 3개 (한글 텍스트 금지) ---------- */
+  function buildAiPrompts(it) {
+    var kw = it.keyword;
+    var ban = 'no text, no watermark, 한글 텍스트 절대 금지 — no letters, no Korean characters, no signs, no logo.';
+    return [
+      {
+        label: '① 실사 에디토리얼 컷',
+        text: '[실사 사진] 한국에서 많이 찾는 "' + kw + '" 주제의 밝고 깔끔한 네이버 블로그 대표컷. 자연광이 드는 밝은 실내 생활 공간에서 실제로 이용·사용하는 장면을 자연스럽게 연출. 얕은 심도, 따뜻한 색감, 여백 있는 4:3 구도, 고해상도 에디토리얼 사진.\nEN: Bright editorial lifestyle photograph about "' + kw + '", natural window light, clean Korean home setting, authentic candid moment, shallow depth of field, warm tones, 4:3 composition, high resolution. ' + ban
+      },
+      {
+        label: '② 밝은 플랫 일러스트',
+        text: '[플랫 일러스트] "' + kw + '"를 쉽게 이해시키는 파스텔 톤 미니멀 플랫 벡터 일러스트. 핵심 사물 2~3개와 작은 아이콘 요소, 넉넉한 여백, 정사각 구도, 깨끗한 단색 배경, 귀여운 둥근 라인.\nEN: Minimal flat vector illustration explaining "' + kw + '", soft pastel palette, 2-3 simple objects, generous negative space, square composition, clean background, cute rounded lines. ' + ban
+      },
+      {
+        label: '③ 미니멀 3D 개념컷',
+        text: '[미니멀 3D 개념컷] "' + kw + '"를 상징하는 오브젝트를 클레이 3D 렌더 스타일로 담은 제품 썸네일. 부드러운 스튜디오 조명, 파스텔 그라데이션 배경, 중앙 집중 구도, 1:1 정사각.\nEN: Minimal 3D clay render thumbnail symbolizing "' + kw + '", soft studio lighting, pastel gradient backdrop, centered composition, 1:1 square, clean simple shapes. ' + ban
+      }
+    ];
+  }
+  function renderAiPrompts(it) {
+    draftUI.aiPrompts = buildAiPrompts(it);
+    var box = $('aiPromptList');
+    if (!box) return;
+    box.innerHTML = draftUI.aiPrompts.map(function (p, i) {
+      return '<article class="dprompt"><div class="dprompt-head"><b>' + esc(p.label) + '</b>'
+        + '<button type="button" class="btn small" data-pidx="' + i + '">📋 복사</button></div>'
+        + '<p>' + esc(p.text) + '</p></article>';
+    }).join('');
+  }
+
+  /* ---------- 모달 열기 · 닫기 · 이벤트 ---------- */
+  function openDraftModal(idx) {
+    var it = _shown[idx];
+    var modal = $('draftModal');
+    if (!it || !modal) return;
+    draftUI.idx = idx;
+    draftUI.item = it;
+    draftUI.lastFocus = document.activeElement;
+    draftUI.genReq++;
+    draftUI.imgReq++;
+    draftUI.images = [];
+    draftUI.draft = null; draftUI.draftText = ''; draftUI.draftHtml = '';
+    var out = $('draftOut'); if (out) out.hidden = true;
+    var pv = $('draftPreview'); if (pv) pv.innerHTML = '';
+    setDraftMsg('', '');
+    $('draftTitle').textContent = it.keyword;
+    var pm = PURPOSE_META[it.purpose] || PURPOSE_META.info;
+    $('draftMeta').textContent = (it.category || '기타') + ' · ' + pm.emoji + ' ' + pm.label
+      + ' · 월 ' + fmtNum(it.monthly) + '회 · 문서 ' + fmtNum(it.docs) + '건 · 경쟁률 ' + fmtRatio(ratioOf(it)) + ' · ' + it.grade;
+    renderStyleUI();
+    updateKeyUI();
+    markThemeButtons();
+    var iq = $('imgQuery');
+    if (iq) iq.value = it.keyword;
+    buildImageLinks(it.keyword);
+    renderAiPrompts(it);
+    modal.hidden = false;
+    var de = document.documentElement, bd = document.body;
+    de.style.overflow = 'hidden'; bd.style.overflow = 'hidden';
+    var body = $('draftBody'); if (body) body.scrollTop = 0;
+    drawThumb();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (!modal.hidden && draftUI.item === it) drawThumb();
+      });
+    }
+    try { $('draftClose').focus({ preventScroll: true }); } catch (e) {}
+    searchImages(it.keyword, false);
+  }
+  function closeDraftModal() {
+    var modal = $('draftModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    draftUI.imgReq++;
+    draftUI.genReq++;
+    if (draftUI.lastFocus && draftUI.lastFocus.focus) {
+      try { draftUI.lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function initDraftModal() {
+    var modal = $('draftModal');
+    if (!modal) return;
+    $('draftClose').addEventListener('click', closeDraftModal);
+    $('draftBackdrop').addEventListener('click', closeDraftModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) { e.preventDefault(); closeDraftModal(); }
+    });
+    $('draftStyles').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-style]');
+      if (!b) return;
+      var s = b.getAttribute('data-style');
+      if (!DRAFT_STYLES[s]) return;
+      draftUI.style = s;
+      lsSet(LS_DRAFT_STYLE, s);
+      renderStyleUI();
+      toast(DRAFT_STYLES[s].label + ' 스타일로 선택했어요');
+    });
+    $('geminiKeySave').addEventListener('click', function () {
+      var inp = $('geminiKeyInput');
+      var v = String((inp && inp.value) || '').trim();
+      if (!v) { toast('Gemini API 키를 입력해 주세요'); if (inp) inp.focus(); return; }
+      lsSet(LS_GEMINI_KEY, v);
+      if (inp) inp.value = '';
+      updateKeyUI();
+      toast('Gemini API 키를 이 브라우저에 저장했어요');
+      setDraftMsg('Gemini API 키를 저장했어요. [✨ Gemini로 초안 생성]을 눌러 보세요. (키는 이 브라우저에만 저장)', 'ok');
+    });
+    $('geminiKeyClear').addEventListener('click', function () {
+      lsSet(LS_GEMINI_KEY, null);
+      var inp = $('geminiKeyInput');
+      if (inp) inp.value = '';
+      updateKeyUI();
+      toast('저장된 Gemini API 키를 지웠어요');
+      setDraftMsg('', '');
+    });
+    $('genDraftBtn').addEventListener('click', generateDraft);
+    $('copyPromptBtn').addEventListener('click', function () {
+      var it = draftUI.item;
+      if (!it) return;
+      copyText(buildBlogPrompt(it, draftUI.style), '제미나이 복붙 프롬프트를 복사했어요 — 제미나이에 붙여넣어 보세요');
+    });
+    $('copyDraftBtn').addEventListener('click', function () {
+      if (!draftUI.draftText) { toast('복사할 초안이 없어요'); return; }
+      copyText(draftUI.draftText, '초안 전체를 복사했어요');
+    });
+    $('copyHtmlBtn').addEventListener('click', function () {
+      if (!draftUI.draftHtml) { toast('복사할 초안이 없어요'); return; }
+      copyText(draftUI.draftHtml, '티스토리용 HTML을 복사했어요');
+    });
+    $('imgSearchBtn').addEventListener('click', function () { searchImages($('imgQuery').value, true); });
+    $('imgQuery').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); searchImages($('imgQuery').value, true); }
+    });
+    $('imgGrid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-imgattr]');
+      if (!b) return;
+      var im = draftUI.images[Number(b.getAttribute('data-imgattr'))];
+      if (im) copyText(im.attribution, '출처 표기를 복사했어요 — 글 하단에 붙여 넣으세요');
+    });
+    $('thumbThemes').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-theme]');
+      if (!b) return;
+      var th = b.getAttribute('data-theme');
+      if (!THUMB_THEMES[th]) return;
+      draftUI.theme = th;
+      lsSet(LS_THUMB_THEME, th);
+      markThemeButtons();
+      drawThumb();
+    });
+    $('thumbSaveBtn').addEventListener('click', saveThumb);
+    $('aiPromptList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pidx]');
+      if (!b) return;
+      var p = draftUI.aiPrompts[Number(b.getAttribute('data-pidx'))];
+      if (p) copyText(p.text, 'AI 그림 프롬프트를 복사했어요 — 제미나이·부이에 붙여넣으세요');
+    });
+    updateKeyUI();
+    renderStyleUI();
+  }
+
+  /* ============================================================
    * 10) 전체 렌더 · 이벤트
    * ============================================================ */
   function renderAll() {
@@ -2188,6 +3214,7 @@
         return;
       }
       if (!it) return;
+      if (act === 'open-draft') { openDraftModal(idx); return; }
       if (act === 'copy-title') copyText(it.title, '쓸 제목을 복사했어요');
       else if (act === 'copy-word') copyText(it.keyword, '키워드를 복사했어요');
       else if (act === 'copy-subhead') {
@@ -2241,6 +3268,8 @@
       reader.onerror = function () { toast('파일을 읽지 못했어요'); };
       reader.readAsText(f, 'utf-8');
     });
+
+    initDraftModal();
   }
 
   function hashTab() {
