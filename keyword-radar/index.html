@@ -706,7 +706,7 @@
 
   /* ============================================================
      v5.3 — 📝 초안 + 이미지 팩 모달 (블로그 초안 · CC 이미지 · 썸네일 · AI 그림 프롬프트)
-            + 최상단 대가성 문구(플랫폼 선택) · 공백 포함 2,000~2,500자 · 붙여넣기 줄바꿈 · 제휴 상품 박스
+            + 탭별 권장 본문 길이 · 대가성 문구(플랫폼 선택) · 붙여넣기 줄바꿈 · 제휴 상품 박스
      v5.2 — 📝 초안 + 이미지 팩 모달 (블로그 초안 · CC 이미지 · 썸네일 · AI 그림 프롬프트)
      ============================================================ */
   .btn[disabled] { opacity: 0.55; cursor: default; filter: none; }
@@ -857,6 +857,25 @@
   .dpill.ok { color: var(--green); background: var(--green-soft); border-color: var(--green-line); }
   .dpill.low { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
   .dpill.over { color: var(--blue); background: var(--blue-bg); border-color: var(--blue-line); }
+  /* ---- v5.4.1 — 탭별 권장 본문 길이 안내 ---- */
+  .dcharguide { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--fill); border: 1px dashed var(--line-strong); }
+  .dcharguide b { color: var(--text); }
+  .dcharguide #charGuideNow { color: var(--green); font-weight: 800; }
+  /* ---- v5.4 — 실시간 검색(Google Search) 토글 · 상태 배지 · 참고 출처 ---- */
+  .dground { border: 1px solid var(--line); border-radius: 12px; background: var(--fill); padding: 9px 10px; }
+  .dground.on { border-color: var(--green-line); background: var(--green-soft); }
+  .dgroundbadge { margin: 0; padding: 7px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
+  .dgroundbadge[hidden] { display: none; }
+  .dgroundbadge.on { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); }
+  .dgroundbadge.off { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-line); }
+  .draft-preview .dsrcbox {
+    margin: 12px 0 0; padding: 9px 10px; border-radius: 10px; border: 1px dashed var(--line-strong); background: var(--fill);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .draft-preview .dsrc-h { font-size: 11.5px; font-weight: 800; color: var(--green); }
+  .draft-preview .dsrc-item { font-size: 11px; line-height: 1.45; color: var(--quiet); overflow-wrap: anywhere; }
+  .draft-preview .dsrc-item a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .draft-preview .dsrc-item span { color: var(--faint); font-size: 10.5px; }
   .draft-preview .ddline {
     margin: 0 0 10px; padding: 7px 9px; border-radius: 8px; background: var(--fill); border: 1px dashed var(--line-strong);
     color: var(--quiet); font-size: 11.5px; font-weight: 700; line-height: 1.5;
@@ -1083,7 +1102,7 @@
     </footer>
   </div>
 
-  <!-- ================= v5.3 📝 초안 + 이미지 팩 모달 (대가성·장문·제휴 상품 박스) ================= -->
+  <!-- ================= v5.4 📝 초안 + 이미지 팩 모달 (실시간 검색 그라운딩·대표 모델·스펙·최저가·자동 보강·대가성·제휴 상품 박스) ================= -->
   <div class="dmodal" id="draftModal" hidden>
     <div class="dmodal-back" id="draftBackdrop" aria-hidden="true"></div>
     <section class="dsheet" id="draftSheet" role="dialog" aria-modal="true" aria-labelledby="draftTitle" tabindex="-1">
@@ -1101,8 +1120,9 @@
         <section class="dsec" id="secDraft" aria-labelledby="dSecDraftH">
           <div class="dsec-head">
             <h3 id="dSecDraftH"><span class="dnum">1</span> 블로그 초안</h3>
-            <p class="dnote">내 Gemini API 키를 넣으면 바로 생성하고, 키가 없어도 <b>[📋 제미나이 복붙 프롬프트 복사]</b>로 제미나이에 붙여넣어 무료로 초안을 받을 수 있어요. <b>공백 포함 2,000~2,500자</b> · 최상단 대가성 문구 · 붙여넣기 좋은 줄바꿈으로 만들어요.</p>
+            <p class="dnote">내 Gemini API 키를 넣으면 바로 생성하고, 키가 없어도 <b>[📋 제미나이 복붙 프롬프트 복사]</b>로 제미나이에 붙여넣어 무료로 초안을 받을 수 있어요. <b>탭별 권장 분량</b> · 최상단 대가성 문구 · 붙여넣기 좋은 줄바꿈으로 만들어요. 쇼핑 글은 <b>대표 모델 3~4종·핵심 스펙·현재 최저가·참고 출처</b>까지 채워요.</p>
           </div>
+          <p class="dnote dcharguide" id="charGuide">📏 <b>공식 기준 없음 · 2026 실무 권장 범위 (반복 없이 정보 밀도 우선)</b> — 쇼핑·추천 <b>1,600~2,200자</b> · 정보·하우투 <b>1,500~2,500자</b> · 홈판·핫이슈 <b>800~1,300자</b> (공백 포함 본문 기준, 대가성 문구·해시태그 제외)<br><span id="charGuideNow"></span></p>
           <!-- v5.3 ①-a 대가성 문구(최상단 고정) -->
           <div class="ddiscl" id="disclBox">
             <label class="dcheck" for="disclChk">
@@ -1127,6 +1147,12 @@
             <button type="button" class="dstyle" data-style="tistory" role="tab" aria-selected="false">📝 티스토리 롱테일형</button>
           </div>
           <p class="dstyle-desc" id="draftStyleDesc"></p>
+          <!-- v5.4 ①-c 실시간 대표 모델·가격 검색 (Google Search 그라운딩) -->
+          <label class="dcheck dground" id="groundBox" for="groundChk">
+            <input type="checkbox" id="groundChk" checked>
+            <span>🔍 실시간 대표 모델·가격 검색 <em>(Google Search) — 모델명·핵심 스펙·현재 최저가를 최신 검색 근거로 채우고, 하단에 참고 출처를 붙여요</em></span>
+          </label>
+          <p class="dnote" id="groundHint">쇼핑 글은 기본 ON이에요. 이 키·모델이 검색 도구를 거부하면(400·403·429) 자동으로 일반 모드로 다시 시도하고 <b>“실시간 검색 미적용”</b> 안내를 표시하며, 그때는 가격 숫자를 지어내지 않고 확인 방법만 적어요.</p>
           <details class="dkeybox" id="geminiKeyBox">
             <summary>🔑 Gemini API 키 <span class="dkey-state" id="geminiKeyState">· 없음 (복붙 프롬프트 사용)</span></summary>
             <p class="dnote" style="padding-top:2px">키는 이 브라우저(<b>localStorage</b>)에만 비공개로 저장되고, 이 사이트 서버·GitHub로는 전송되지 않아요. Gemini 호출은 브라우저에서 Google 서버로 바로 나가요. 무료 키는 <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">Google AI Studio ↗</a>에서 발급받아요. 무료 모델 <b>gemini-3.5-flash-lite</b>를 먼저 쓰고, 없거나 붐비면 다음 무료 모델로 자동 재시도해요. 응답이 90초를 넘으면 다음 모델로 한 번 더 시도한 뒤 안내해요.</p>
@@ -1145,6 +1171,7 @@
                 <a class="dlink" id="lnkNaverShop" target="_blank" rel="noopener noreferrer">네이버 쇼핑 검색 ↗</a>
                 <a class="dlink" href="https://brandconnect.naver.com/" target="_blank" rel="noopener noreferrer">쇼핑커넥트/브랜드커넥트 ↗</a>
                 <a class="dlink" id="lnkCoupangShop" target="_blank" rel="noopener noreferrer">쿠팡 검색 ↗</a>
+                <a class="dlink" id="lnkDanawaShop" target="_blank" rel="noopener noreferrer">다나와 검색 ↗</a>
               </div>
               <p class="dshop-tip">🔗 <b>쇼핑커넥트/브랜드커넥트</b>는 <b>원격 자동 로그인 없이 내 폰·PC에서 링크 복사해 붙여넣기</b> — 상품을 찾아 제휴 링크를 아래에 넣으면 본문 하단 추천 상품 박스가 자동으로 만들어져요 (최대 3개).</p>
               <div id="shopRows"></div>
@@ -1162,6 +1189,7 @@
             <div class="dout-head">
               <span class="dout-lab" id="draftModelLab">생성된 초안</span>
               <div class="dout-btns">
+                <button type="button" class="btn small" id="expandDraftBtn">➕ 분량 더 늘리기</button>
                 <button type="button" class="btn small" id="copyDraftBtn">전체 복사</button>
                 <button type="button" class="btn small primary" id="copyHtmlBtn">HTML 복사(티스토리용)</button>
               </div>
@@ -1170,6 +1198,7 @@
               <span class="dcount-text" id="draftCountText"></span>
               <span class="dpill" id="draftCountState"></span>
             </div>
+            <p class="dgroundbadge" id="draftGroundBadge" hidden></p>
             <div class="draft-preview" id="draftPreview"></div>
           </div>
         </section>
@@ -2475,7 +2504,7 @@
     '어린이집 입소 대기,1100,64,육아/반려동물,';
 
   /* ============================================================
-   * 9.5) v5.3 — 📝 초안 + 이미지 팩 모달 (+ 최상단 대가성 문구 · 2,000~2,500자 · 붙여넣기 줄바꿈 · 제휴 상품 박스)
+   * 9.5) v5.4.1 — 📝 초안 + 이미지 팩 모달 (+ 실시간 Google Search 그라운딩 · 대표 모델 3~4종·스펙·최저가 · 탭별 적정 본문 길이 · 자동 1회 보강 · 최상단 대가성 문구 · 제휴 상품 박스)
    *   ① 블로그 초안(Gemini BYOK + 무료 복붙 프롬프트) · ② Wikimedia CC·무료 이미지
    *   ③ 1080×1080 대표 썸네일 PNG(Canvas) · ④ AI 그림용 프롬프트 3개
    *   ※ 네이버 원격 접속·스크래핑·상세페이지 이미지 무단 수집 없음. 공개 CC API와 검색 링크만 사용.
@@ -2504,6 +2533,18 @@
   var GEMINI_THINKING = { 'gemini-3.5-flash-lite': 'MINIMAL', 'gemini-3.8-flash': 'LOW', 'gemini-4-hydrogen': 'LOW' };
   var GEMINI_TIMEOUT_MS = 90000;        // v5.3.1 — 60초 → 90초
   var GEMINI_MAX_TIMEOUT_FALLBACKS = 1; // v5.3.1 — 타임아웃 시 폴백은 최대 1회(최대 90초×2=180초)
+  /* v5.4.1 (2026-12-29 사용자 지시) — 목적 탭별 적정 본문 길이 (공백 포함 본문 기준, 대가성 문구·해시태그 제외)
+     공식 최소 기준은 없고 2026년 검색 의도별 상위노출 실무 경향을 반영한 권장 범위.
+     · shopping 쇼핑·비교·추천 : 1,600~2,200자 (공백 제외 약 1,200~1,700자) · 배지 적정 ~2,300 · 자동 보강 1,500자 미만 · 보강 목표 1,900자
+     · info     정보·하우투·기준: 1,500~2,500자 (공백 제외 약 1,200~2,000자) · 배지 적정 ~2,500 · 자동 보강 1,400자 미만 · 보강 목표 2,000자
+     · homepan  홈판·핫이슈·정리:   800~1,300자 (길면 이탈) · 배지 적정 ~1,400 · 자동 보강 700자 미만 · 보강 목표 1,050자 */
+  var DRAFT_LENGTH = {
+    shopping: { min: 1600, max: 2200, badgeMax: 2300, autoMin: 1500, target: 1900 },
+    info: { min: 1500, max: 2500, badgeMax: 2500, autoMin: 1400, target: 2000 },
+    homepan: { min: 800, max: 1300, badgeMax: 1400, autoMin: 700, target: 1050 }
+  };
+  function lengthCfg(p) { return DRAFT_LENGTH[p] || DRAFT_LENGTH.info; }
+  function draftPurpose() { return (draftUI && draftUI.item && draftUI.item.purpose) || 'info'; }
   var DRAFT_STYLES = {
     info: {
       label: '정보형',
@@ -2543,6 +2584,9 @@
     disclCustom: lsGet(LS_DISCL_CUSTOM) || '',
     products: [{ name: '', price: '', url: '' }],
     shopByKw: null, shopFilled: 0,
+    /* v5.4 — 실시간 검색(Google Search 그라운딩) 상태 */
+    grounding: false, groundingState: null, groundingUnsupported: false,
+    sources: [], searchQueries: [], genModel: '',
     lastFocus: null
   };
 
@@ -2591,12 +2635,186 @@
     });
   }
 
-  function buildBlogPrompt(it, styleKey) {
+  /* ============================================================
+   * v5.4.1 — 프롬프트 조립 (대표 모델·인기 요인·핵심 스펙·최저가 · 탭별 적정 본문 길이 예산 · Google Search 실시간 검색)
+   * ============================================================ */
+  function todayLabelKo() {
+    var dt = new Date();
+    return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일';
+  }
+  function addPromptBlock(lines, block) {
+    if (!block || !block.length) return;
+    lines.push('');
+    block.forEach(function (l) { lines.push(l); });
+  }
+  function promptGroundingBlock(it, opts) {
+    var lines = [];
+    var grounded = !!(opts && opts.grounded);
+    var offline = !!(opts && opts.source === 'offline');
+    if (grounded) {
+      lines.push('[실시간 검색 — Google Search 그라운딩]');
+      if (offline) {
+        lines.push('- Google 검색으로 오늘(' + todayLabelKo() + ') 기준 최신 모델명·스펙·가격을 확인해서 써 줘. 검색 기능이 켜져 있지 않거나 검색 결과가 없으면 확인된 사실만 쓰고 가격 숫자는 지어내지 마.');
+      } else {
+        lines.push('- 이 요청에는 Google Search 실시간 검색 도구가 연결돼 있어. 오늘(' + todayLabelKo() + ') 검색 결과로 확인되는 최신 모델명·스펙·가격을 근거로 써 줘.');
+      }
+      lines.push('- 가격·최저가·모델명처럼 시점에 따라 바뀌는 정보는 검색 결과에서 확인된 것만 쓰고, 글 안에 출처(사이트명)와 기준 시점(예: "2026년 12월 검색 기준")을 함께 적어 줘.');
+      lines.push('- 검색 결과에 없는 가격·스펙·판매처는 지어내지 마. 검색 결과가 부족하면 "검색으로 확인된 범위는 …"처럼 솔직히 밝혀 줘.');
+    } else if (it.purpose === 'shopping') {
+      lines.push('[실시간 검색 미적용 — 지어낸 가격 금지]');
+      lines.push('- 이 요청에는 실시간 검색이 적용되지 않았어.');
+      lines.push('- 대표 모델명·핵심 스펙은 널리 알려진 사실 범위에서만 쓰고, 확실하지 않은 모델명·수치는 단정하지 마.');
+      lines.push('- 현재 최저가·판매 가격 같은 숫자는 절대 지어내지 마. 대신 "가격은 판매처와 시점에 따라 달라요. 결제 전 다나와·네이버쇼핑·쿠팡에서 최신 최저가를 확인하세요"처럼 확인 방법만 안내해 줘.');
+    }
+    return lines;
+  }
+  function promptConcretenessBlock(it, opts) {
+    var lines = [];
+    var grounded = !!(opts && opts.grounded);
+    if (it.purpose === 'shopping') {
+      lines.push('[구체성 — 대표 모델 3~4종 (쇼핑 글 필수)]');
+      lines.push('- "좋은 음질", "가성비 뛰어남", "다양한 모델", "합리적인 가격", "우수한 성능", "많은 분들에게 인기" 같은 두루뭉술한 표현으로 문장을 채우지 마. 무엇이 좋은지 수치·등급·상황으로 바로 보이게 써 줘.');
+      lines.push('- ① 대표 인기 모델 3~4종: 검색 근거가 있는 실제 모델명을 세대·숫자까지 정확하게 써 줘. (예: JBL스피커라면 JBL Flip 6, JBL Charge 5, JBL Go 4 같은 공식 모델명)');
+      lines.push('- ② 모델별 소개(소제목 1개 = 모델 1종): 모델마다 (a) 한 줄 인기 요인(왜 많이 사는지), (b) 핵심 스펙 3~4가지(출력 W, 배터리 재생 시간, 방수·방진 등급(IPxx), 무게, 블루투스 버전, 충전 단자·특수 기능 중 그 제품에 맞는 것), (c) 어울리는 사용자·상황을 반드시 숫자·등급과 함께 구체적으로 써 줘.');
+      if (grounded) lines.push('- ③ 가격: 검색 결과에서 확인된 현재 가격대·최저가 참고만 쓰고 출처 사이트명과 기준 시점을 함께 적어 줘. "가격은 판매처·행사·시점에 따라 변동될 수 있음"을 꼭 덧붙여 줘.');
+      else lines.push('- ③ 가격: 검색 결과가 없으므로 최저가 숫자는 쓰지 마. 가격대가 모델 등급에 따라 어떻게 나뉘는지와 "결제 전 다나와·네이버쇼핑·쿠팡에서 최신 최저가 확인" 안내만 써 줘.');
+      lines.push('- ④ 글 끝 비교·추천 파트에는 용도별 추천 요약(휴대·출퇴근 / 캠핑·야외 / 가정용·파티 / 입문·가성비 등)으로 "누구에게 어떤 모델이 맞는지"를 모델명을 붙여 정리해 줘.');
+    } else if (it.purpose === 'homepan') {
+      lines.push('[구체성 — 홈판·핫이슈 필수]');
+      lines.push('- 핵심 결론을 첫 문단에 먼저 쓰고, 확인된 사실(날짜·수치·기관·일정)만 근거와 함께 정리해 줘.');
+      lines.push('- 추측·과장·낚시성 표현 금지. 확인되지 않은 내용은 "확인 필요"라고 표시해 줘.');
+      lines.push('- 독자가 바로 할 일(확인·신청·대응)을 구체적으로 1~3가지 적어 줘.');
+    } else {
+      lines.push('[구체성 — 정보 글 필수]');
+      lines.push('- "좋은 방법", "다양한 정보", "상황에 따라 다르다" 같은 두루뭉술한 표현만으로 문단을 채우지 마.');
+      lines.push('- 실제 기준(숫자·기간·비용·단계·조건)과 구체적 사례(예: 상황별 예시), 주의점·예외를 최소 3개 이상 넣어 줘.');
+      lines.push('- 확인이 필요한 수치·법령·요금은 단정하지 말고 기준 시점과 출처(기관·사이트명)를 함께 쓰거나 "최신 기준 확인 필요"라고 표시해 줘.');
+    }
+    return lines;
+  }
+  /* v5.4.1 — 목적 탭별 적정 본문 길이(공식 기준 없음 · 2026 실무 권장 범위)를 프롬프트에 그대로 반영 */
+  function promptCharBudgetBlock(it, opts) {
+    var lines = [];
+    var L = lengthCfg(it.purpose);
+    var range = fmtNum(L.min) + '~' + fmtNum(L.max) + '자';
+    lines.push('[분량 — 공백 포함 ' + range + ' (해시태그·대가성 문구 제외 본문 기준)]');
+    if (it.purpose === 'shopping') {
+      lines.push('- 아래 섹션별 글자 수 예산을 지켜 전체 공백 포함 ' + range + '를 채워 줘. 1,000자 안팎에서 일찍 끝내지 마.');
+      lines.push('  · 도입(공감·고민·선정 기준): 200~240자');
+      lines.push('  · 대표 모델 3~4종 개별 소개(모델 1종 = 소제목 1개, 각 260~320자): 780~1,280자');
+      lines.push('  · 핵심 비교 요약·용도별 추천 기준: 260~350자');
+      lines.push('  · 구매 전 체크리스트·관리/마무리: 220~300자');
+      lines.push('- 합계 목표: 공백 포함 ' + range + '.');
+      lines.push('- 분량을 채우려고 같은 말을 반복하지 말고, 스펙 수치·사용 시나리오·비교 포인트·FAQ·주의점으로 채워 줘. (반복·물타기 금지)');
+      lines.push('- 소제목은 도입 + 모델 3~4개 + 비교/추천 + 체크리스트까지 5~6개.');
+    } else if (it.purpose === 'homepan') {
+      lines.push('- 홈판·핫이슈 글은 길면 이탈해요. 핵심 결론을 먼저 쓰고 문단을 짧게 끊어 전체 공백 포함 ' + range + '를 맞춰 줘.');
+      lines.push('  · 도입(핵심 결론 먼저): 120~160자');
+      lines.push('  · 핵심 포인트 2~3개(각 180~250자): 360~750자');
+      lines.push('  · 요약·영향·대응: 150~220자');
+      lines.push('  · 마무리 한 줄: 100~150자');
+      lines.push('- 합계 목표: 공백 포함 ' + range + '.');
+      lines.push('- 분량을 채우려고 같은 말을 반복하지 말고, 팩트·숫자·일정·대응으로 채워 줘. (반복·물타기 금지)');
+      lines.push('- 소제목은 2~4개.');
+    } else {
+      lines.push('- 아래 섹션별 글자 수 예산을 지켜 전체 공백 포함 ' + range + '를 채워 줘. 800자 안팎에서 일찍 끝내지 마.');
+      lines.push('  · 도입(공감·고민·읽는 기준): 200~260자');
+      lines.push('  · 핵심 내용 소제목 3~4개(각 280~400자): 840~1,600자');
+      lines.push('  · 실전 기준·비교·주의점: 250~350자');
+      lines.push('  · 구매/진행 전 체크리스트·FAQ·마무리: 200~300자');
+      lines.push('- 합계 목표: 공백 포함 ' + range + '.');
+      lines.push('- 분량을 채우려고 같은 말을 반복하지 말고, 구체적 기준·예시·주의점·체크리스트·FAQ로 채워 줘. (반복·물타기 금지)');
+      lines.push('- 소제목은 도입 + 핵심 3~4개 + 기준/비교 + 체크리스트까지 5~6개.');
+    }
+    return lines;
+  }
+  function promptBreakBlock(grounded) {
+    var lines = [];
+    lines.push('[줄바꿈·빈 줄 — 모바일 복붙 가독성]');
+    lines.push('- 한 문단은 2~3문장(약 50~90자) 이내로 짧게 끊어 줘.');
+    lines.push('- 문단 사이에는 빈 줄 1줄을 넣어 줘.' + (grounded ? '' : ' (JSON 문자열 안에서는 \\n\\n)'));
+    lines.push('- 소제목 앞뒤에 빈 줄을 넣어 줘.');
+    lines.push('- 리스트·체크리스트는 "- " 또는 "✅ "로 시작해 줄마다 줄바꿈해 줘.');
+    lines.push('- 마크다운 기호(**, ##, ---)는 쓰지 말고, 네이버 블로그 에디터에 그대로 붙여넣기 좋은 일반 텍스트로 출력해 줘.');
+    return lines;
+  }
+  function promptDisclosureBlock() {
+    var lines = [];
+    lines.push('[대가성 문구]');
+    if (draftUI.disclOn) {
+      lines.push('- 최상단 대가성 문구: 본문 맨 첫 줄에 "' + currentDisclText() + '" 문구를 그대로 쓰고, 바로 아래에 빈 줄 1줄을 넣어 줘.');
+      lines.push('- 같은 문구나 비슷한 수수료 문구를 다른 곳(중간·끝)에 또 쓰지 마. 이 문구는 제목보다 위, 글의 첫 줄이야.');
+    } else {
+      lines.push('- 최상단 대가성 문구: 이 글에는 대가성 문구를 넣지 마. (수수료·파트너스·커넥트 문구 금지)');
+    }
+    return lines;
+  }
+  function promptProductBlock() {
+    var lines = [];
+    var prods = activeProducts();
+    if (!prods.length) return lines;
+    lines.push('[제휴 상품 — 본문에 자연스럽게 언급]');
+    prods.forEach(function (p, i) {
+      var parts = [];
+      if (p.name) parts.push('상품명: ' + p.name);
+      if (p.price) parts.push('특징: ' + p.price);
+      lines.push('- 상품 ' + (i + 1) + ': ' + parts.join(' · ') + ' (링크는 앱이 본문 하단 추천 상품 박스에 자동으로 붙여 줘. 본문에 URL을 쓰지 마.)');
+    });
+    lines.push('- 상품은 과장·허위 후기 없이 특징과 어울리는 상황만 담백하게 언급해 줘.');
+    return lines;
+  }
+  function promptWriteRules(it, opts) {
+    var grounded = !!(opts && opts.grounded);
+    var lines = [];
+    lines.push('[작성 규칙]');
+    lines.push('1. 제목은 30자 내외, 앞쪽 15자 안에 핵심 키워드를 그대로 넣어 줘. 낚시·과장·"총정리" 남발 금지.');
+    if (it.purpose === 'shopping') lines.push('2. 구성(글자 수 예산은 위 [분량] 참고): 제목 1개 → 도입 → 대표 모델 3~4종 소제목(각각 인기 요인·핵심 스펙 3~4가지·가격대) → 핵심 비교 요약·용도별 추천 → 구매 전 체크리스트·관리/마무리 → 해시태그 8~10개.');
+    else if (it.purpose === 'homepan') lines.push('2. 구성(글자 수 예산은 위 [분량] 참고): 제목 1개 → 핵심 결론을 먼저 쓴 도입 → 핵심 포인트 2~3개 소제목 → 요약·영향·대응 → 마무리 → 해시태그 5~8개.');
+    else lines.push('2. 구성(글자 수 예산은 위 [분량] 참고): 제목 1개 → 도입 → 소제목 3~4개 → 실전 기준·비교·주의점 → 체크리스트 또는 FAQ·마무리 → 해시태그 8~10개.');
+    lines.push('3. ' + (grounded ? 'BODY의 소제목 줄은 맨 앞에 "■ "를 붙여 한 줄로 쓰고(예: ■ JBL Flip 6 — 휴대용 인기 1순위), 소제목 글자에는 다른 기호를 붙이지 마.' : '소제목 heading에는 "■ "나 "## " 기호를 붙이지 말고 글자만 써 줘.'));
+    lines.push('4. 가격·일정·법령·수치처럼 바뀌거나 확인이 필요한 사실은 단정하지 말고 "확인 필요"라고 표시해. 확인되지 않은 수치를 지어내지 마.');
+    lines.push('5. 키워드를 제목·도입·소제목·본문에 자연스럽게 3~5회 반복해 줘.');
+    lines.push('6. ' + (grounded ? '평문 BODY 안에서 문단 사이에 빈 줄 1줄, 체크리스트 줄 사이에 줄바꿈을 넣어 모바일에서 읽기 쉽게 해 줘.' : 'intro, sections[].body, outro 안에는 문단 사이에 \\n\\n(빈 줄), 체크리스트 줄 사이에 \\n을 넣어 모바일에서 읽기 쉽게 줄바꿈해 줘. 마크다운 기호는 쓰지 마.'));
+    lines.push('7. 실전 체크리스트나 FAQ는 sections 배열 안의 소제목으로 넣어 줘.');
+    if (it.purpose === 'shopping') lines.push('8. 마지막에 대표 모델 3~4종의 정확한 모델명과 핵심 스펙 수치(출력 W·배터리 시간·방수 등급·무게 등)가 본문에 모두 들어갔는지 스스로 확인해 줘.');
+    return lines;
+  }
+  function promptOutputFormatBlock(grounded) {
+    var lines = [];
+    lines.push('[출력 형식]');
+    if (grounded) {
+      lines.push('아래 4개 구역 머리글(===TITLE===, ===BODY===, ===HASHTAGS===, ===SOURCES===)을 그대로 쓰고, 코드블록·설명 없이 평문으로만 출력해(JSON 금지):');
+      lines.push('===TITLE===');
+      lines.push('(제목 한 줄)');
+      lines.push('===BODY===');
+      lines.push('(도입 문단)');
+      lines.push('');
+      lines.push('■ (소제목 1)');
+      lines.push('(본문)');
+      lines.push('');
+      lines.push('■ (소제목 2)');
+      lines.push('(본문)');
+      lines.push('===HASHTAGS===');
+      lines.push('#태그1 #태그2 … (8~10개)');
+      lines.push('===SOURCES===');
+      lines.push('(글에 쓴 핵심 근거 출처를 한 줄에 하나씩 "사이트명 — https://..." 형식으로 최대 5줄. 검색 결과에 없으면 비워 둬.)');
+      lines.push('- TITLE·BODY·HASHTAGS·SOURCES 구역 밖에 글을 쓰지 마. BODY 안의 소제목은 반드시 "■ "로 시작해.');
+    } else {
+      lines.push('아래 JSON 하나만 출력해(코드블록·설명 없이):');
+      lines.push('{"title":"...","intro":"...","sections":[{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"outro":"...","hashtags":["#..."]}');
+      lines.push('- sections는 5~6개까지 넣어도 돼. 각 section의 heading은 "■ " 없이 글자만 써 줘.');
+    }
+    return lines;
+  }
+
+  function buildBlogPrompt(it, styleKey, opts) {
+    opts = opts || {};
+    var grounded = !!opts.grounded;
     var st = DRAFT_STYLES[styleKey] || DRAFT_STYLES.info;
     var subheads = (Array.isArray(it.subheads) && it.subheads.length) ? it.subheads : subheadsFor(it.keyword, it.category, it.purpose);
     var variants = (Array.isArray(it.variants) ? it.variants : []).map(function (v) { return v && v.keyword; }).filter(Boolean).slice(0, 6);
     var lines = [];
-    lines.push('너는 네이버 블로그·티스토리 상위 노출에 강한 한국어 콘텐츠 에디터야. 아래 실측 키워드 데이터로 바로 발행할 수 있는 블로그 글 초안을 써 줘.');
+    lines.push('너는 네이버 블로그·티스토리 상위 노출에 강한 한국어 콘텐츠 에디터야. 오늘은 ' + todayLabelKo() + '이야. 아래 실측 키워드 데이터로 바로 발행할 수 있는 블로그 글 초안을 써 줘.');
     lines.push('');
     lines.push('[키워드 데이터]');
     lines.push('- 핵심 키워드: ' + it.keyword);
@@ -2607,53 +2825,65 @@
     if (subheads && subheads.length) lines.push('- 추천 소제목 3개: ' + subheads.slice(0, 3).join(' / '));
     if (variants.length) lines.push('- 유사어(변형 키워드): ' + variants.join(', '));
     if (it.evidence) lines.push('- 근거: ' + it.evidence);
+    addPromptBlock(lines, ['[계정 스타일] ' + st.label + ' — ' + st.guide]);
+    addPromptBlock(lines, promptGroundingBlock(it, opts));
+    addPromptBlock(lines, promptConcretenessBlock(it, opts));
+    addPromptBlock(lines, promptCharBudgetBlock(it, opts));
+    addPromptBlock(lines, promptBreakBlock(grounded));
+    addPromptBlock(lines, promptDisclosureBlock());
+    addPromptBlock(lines, promptProductBlock());
+    addPromptBlock(lines, promptWriteRules(it, opts));
+    addPromptBlock(lines, promptOutputFormatBlock(grounded));
+    return lines.join('\n').trim();
+  }
+
+  /* v5.4 — 자동 1회 보강·[➕ 분량 더 늘리기]용 확장 프롬프트 (기존 초안을 바탕으로 탭별 권장 분량으로 살찌우기) */
+  function buildExpandPrompt(it, styleKey, draft, opts) {
+    opts = opts || {};
+    var grounded = !!opts.grounded;
+    var st = DRAFT_STYLES[styleKey] || DRAFT_STYLES.info;
+    var L = lengthCfg(it.purpose);
+    var range = fmtNum(L.min) + '~' + fmtNum(L.max) + '자';
+    var cur = draftCharStats(draft).incl;
+    var lines = [];
+    lines.push('너는 네이버 블로그·티스토리 상위 노출에 강한 한국어 콘텐츠 에디터야. 오늘은 ' + todayLabelKo() + '이야.');
+    lines.push('아래 [기존 초안]은 키워드 "' + it.keyword + '"로 만든 블로그 글 초안인데 본문이 공백 포함 ' + fmtNum(cur) + '자로 짧아. 기존 내용의 좋은 부분(모델명·스펙·가격 정보·문단 구조)은 지우거나 줄이지 말고, 부족한 내용을 채워 공백 포함 ' + range + '(해시태그·대가성 문구 제외)의 완성된 글로 다시 써 줘.');
     lines.push('');
-    lines.push('[계정 스타일] ' + st.label + ' — ' + st.guide);
+    lines.push('[키워드 데이터]');
+    lines.push('- 핵심 키워드: ' + it.keyword);
+    lines.push('- 카테고리: ' + (it.category || '기타') + ' / 글 목적: ' + purposeText(it.purpose));
+    if (it.title) lines.push('- 추천 제목: ' + it.title);
     lines.push('');
-    lines.push('[분량 — 공백 포함 2,000~2,500자]');
-    lines.push('- 전체 분량을 공백 포함 2,000~2,500자로 맞춰 줘. (제목·해시태그 제외, 본문 기준)');
-    lines.push('- 구성: 도입 250~350자 + 소제목 3~4개(각 본문 450~600자) + 실전 체크리스트/FAQ/마무리 300~400자.');
-    lines.push('- 분량을 채우려고 같은 말을 반복하지 말고, 구체적인 기준·예시·주의점·체크리스트로 채워 줘.');
+    lines.push('[기존 초안 — JSON]');
+    lines.push(JSON.stringify({ title: draft.title || '', intro: draft.intro || '', sections: draft.sections || [], outro: draft.outro || '', hashtags: draft.hashtags || [] }));
     lines.push('');
-    lines.push('[줄바꿈·빈 줄 — 모바일 복붙 가독성]');
-    lines.push('- 한 문단은 2~3문장(약 50~90자) 이내로 짧게 끊어 줘.');
-    lines.push('- 문단 사이에는 빈 줄 1줄을 넣어 줘. (JSON 문자열 안에서는 \\n\\n)');
-    lines.push('- 소제목(■ ... 또는 1. ...) 앞뒤에 빈 줄을 넣어 줘.');
-    lines.push('- 리스트·체크리스트는 "- " 또는 "✅ "로 시작해 줄마다 줄바꿈해 줘.');
-    lines.push('- 마크다운 기호(**, ##, ---)는 쓰지 말고, 네이버 블로그 에디터에 그대로 붙여넣기 좋은 일반 텍스트로 출력해 줘.');
-    lines.push('');
-    lines.push('[대가성 문구]');
-    if (draftUI.disclOn) {
-      lines.push('- 최상단 대가성 문구: 본문 맨 첫 줄에 "' + currentDisclText() + '" 문구를 그대로 쓰고, 바로 아래에 빈 줄 1줄을 넣어 줘.');
-      lines.push('- 같은 문구나 비슷한 수수료 문구를 다른 곳(중간·끝)에 또 쓰지 마. 이 문구는 제목보다 위, 글의 첫 줄이야.');
+    lines.push('[보강 지침 — ' + range + '로 늘리기]');
+    lines.push('- 현재 본문: 공백 포함 약 ' + fmtNum(cur) + '자 → 목표: 공백 포함 ' + range + ' (' + fmtNum(L.max) + '자를 넘기지 마).');
+    if (it.purpose === 'shopping') {
+      lines.push('- 각 대표 모델 소개에 빠진 핵심 스펙(출력 W, 배터리 재생 시간, 방수·방진 등급, 무게, 블루투스 버전, 충전 단자 등)과 실제 사용 시나리오(출퇴근·캠핑·가정용·파티 등), 모델 간 비교 포인트를 추가해 각 모델 260~320자로 채워 줘.');
+      lines.push('- 글 끝에 구매 전 체크리스트와 자주 묻는 질문(FAQ 2개)을 추가해 220~300자로 마무리해 줘.');
+    } else if (it.purpose === 'homepan') {
+      lines.push('- 빠진 확인된 사실(날짜·수치·기관·일정)과 독자가 바로 할 일(확인·신청·대응)을 추가해 각 포인트 180~250자로 채워 줘. 추측·과장으로 늘리지 마.');
     } else {
-      lines.push('- 최상단 대가성 문구: 이 글에는 대가성 문구를 넣지 마. (수수료·파트너스·커넥트 문구 금지)');
+      lines.push('- 각 소제목에 빠진 구체적 기준·수치·사례·예외·주의점과 자주 묻는 질문(FAQ 2개)을 추가해 각 소제목 280~400자로 채워 줘.');
     }
-    var prods = activeProducts();
-    if (prods.length) {
-      lines.push('');
-      lines.push('[제휴 상품 — 본문에 자연스럽게 언급]');
-      prods.forEach(function (p, i) {
-        var parts = [];
-        if (p.name) parts.push('상품명: ' + p.name);
-        if (p.price) parts.push('특징: ' + p.price);
-        lines.push('- 상품 ' + (i + 1) + ': ' + parts.join(' · ') + ' (링크는 앱이 본문 하단 추천 상품 박스에 자동으로 붙여 줘. 본문에 URL을 쓰지 마.)');
-      });
-      lines.push('- 상품은 과장·허위 후기 없이 특징과 어울리는 상황만 담백하게 언급해 줘.');
-    }
-    lines.push('');
-    lines.push('[작성 규칙]');
-    lines.push('1. 제목은 30자 내외, 앞쪽 15자 안에 핵심 키워드를 그대로 넣어 줘. 낚시·과장·"총정리" 남발 금지.');
-    lines.push('2. 구성: 제목 1개 → 도입 250~350자 → 소제목 3~4개(각 본문 450~600자) → 실전 체크리스트 또는 FAQ → 마무리 300~400자 → 해시태그 8~10개.');
-    lines.push('3. 소제목 3개는 위 추천 소제목을 참고하되 더 자연스럽게 다듬어도 돼. heading에는 "■ "나 "## " 기호를 붙이지 말고 글자만 써 줘.');
-    lines.push('4. 가격·일정·법령·수치처럼 바뀌거나 확인이 필요한 사실은 단정하지 말고 "확인 필요"라고 표시해. 확인되지 않은 수치를 지어내지 마.');
-    lines.push('5. 키워드를 제목·도입·소제목·본문에 자연스럽게 3~5회 반복해 줘.');
-    lines.push('6. intro, sections[].body, outro 안에는 문단 사이에 \\n\\n(빈 줄), 체크리스트 줄 사이에 \\n을 넣어 모바일에서 읽기 쉽게 줄바꿈해 줘. 마크다운 기호는 쓰지 마.');
-    lines.push('7. 실전 체크리스트나 FAQ는 sections 배열 안의 소제목으로 넣어 줘.');
-    lines.push('');
-    lines.push('[출력 형식] 아래 JSON 하나만 출력해(코드블록·설명 없이):');
-    lines.push('{"title":"...","intro":"...","sections":[{"heading":"...","body":"..."},{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"outro":"...","hashtags":["#..."]}');
-    return lines.join('\n');
+    lines.push('- 같은 문장·같은 말을 반복하거나 추상적인 미사여구로 분량을 늘리지 마. 숫자·등급·상황 예시로 채워 줘. (반복·물타기 금지)');
+    lines.push('- 섹션별 글자 수 예산: ' + (it.purpose === 'shopping'
+      ? '도입 200~240자 · 대표 모델 3~4종 개별 소개(각 260~320자, 합계 780~1,280자) · 핵심 비교 요약·용도별 추천 260~350자 · 구매 전 체크리스트·관리/마무리 220~300자'
+      : it.purpose === 'homepan'
+        ? '도입 120~160자 · 핵심 포인트 2~3개(각 180~250자) · 요약·영향·대응 150~220자 · 마무리 100~150자'
+        : '도입 200~260자 · 핵심 소제목 3~4개(각 280~400자) · 실전 기준·비교·주의점 250~350자 · 체크리스트·FAQ·마무리 200~300자'));
+    lines.push('- 기존 소제목 제목과 순서는 그대로 유지하고, 내용만 살찌워 줘.');
+    addPromptBlock(lines, ['[계정 스타일] ' + st.label + ' — ' + st.guide]);
+    addPromptBlock(lines, promptGroundingBlock(it, opts));
+    addPromptBlock(lines, promptConcretenessBlock(it, opts));
+    addPromptBlock(lines, promptCharBudgetBlock(it, opts));
+    addPromptBlock(lines, promptBreakBlock(grounded));
+    addPromptBlock(lines, promptDisclosureBlock());
+    addPromptBlock(lines, promptProductBlock());
+    addPromptBlock(lines, promptWriteRules(it, opts));
+    addPromptBlock(lines, promptOutputFormatBlock(grounded));
+    return lines.join('\n').trim();
   }
 
   function updateKeyUI() {
@@ -2707,14 +2937,19 @@
     return '응답 시간이 ' + Math.round((ms || GEMINI_TIMEOUT_MS) / 1000) + '초를 넘어 중단됐어요. 다시 시도하거나 복붙 프롬프트를 써 주세요.';
   }
 
-  function callGemini(key, model, prompt) {
+  function callGemini(key, model, prompt, opts) {
+    opts = opts || {};
+    var grounded = !!opts.grounded;
     var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
     var genConfig = {
       temperature: 0.75,
-      // v5.3.1 — thinking 토큰까지 포함하는 상한이라 2,000~2,500자 JSON이 MAX_TOKENS로 잘리지 않게 8192 → 16384
-      maxOutputTokens: 16384,
-      responseMimeType: 'application/json',
-      responseSchema: {
+      // v5.3.1 — thinking 토큰까지 포함하는 상한이라 장문 초안(탭별 권장 분량)이 MAX_TOKENS로 잘리지 않게 8192 → 16384
+      maxOutputTokens: 16384
+    };
+    if (!grounded) {
+      // v5.4 — google_search 도구와 responseMimeType/responseSchema는 함께 쓸 수 없다(400). JSON 스키마는 일반 모드 전용.
+      genConfig.responseMimeType = 'application/json';
+      genConfig.responseSchema = {
         type: 'OBJECT',
         properties: {
           title: { type: 'STRING' },
@@ -2731,14 +2966,16 @@
           hashtags: { type: 'ARRAY', items: { type: 'STRING' } }
         },
         required: ['title', 'intro', 'sections', 'outro', 'hashtags']
-      }
-    };
+      };
+    }
     var tl = GEMINI_THINKING[model];
     if (tl) genConfig.thinkingConfig = { thinkingLevel: tl };
     var body = {
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: genConfig
     };
+    // v5.4 — 실시간 웹 검색 그라운딩(구글 검색 도구). 응답은 평문 구조화 출력(===TITLE=== …)으로 받는다.
+    if (grounded) body.tools = [{ google_search: {} }];
     return fetchWithTimeout(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
@@ -2754,7 +2991,12 @@
           err.code = (j && j.error && j.error.status) || '';
           throw err;
         }
-        return j;
+        return {
+          text: extractGeminiText(j),
+          sources: extractGroundingSources(j),
+          queries: extractGroundingQueries(j),
+          raw: j
+        };
       });
     }, function (netErr) {
       if (netErr && netErr.timedOut) {
@@ -2776,6 +3018,111 @@
       return parts.map(function (p) { return p.text || ''; }).join('').trim();
     } catch (e) { return ''; }
   }
+
+  /* ---------- v5.4 — Google Search 그라운딩 출처 · 평문 구조화 출력 파서 ---------- */
+  function extractGroundingSources(j) {
+    var out = [], seen = {};
+    try {
+      var gm = j && j.candidates && j.candidates[0] && j.candidates[0].groundingMetadata;
+      var chunks = (gm && gm.groundingChunks) || [];
+      chunks.forEach(function (c) {
+        var w = (c && (c.web || c.retrievedContext || c.maps)) || null;
+        if (!w || typeof w !== 'object') return;
+        var uri = String(w.uri || w.url || '').trim();
+        var title = String(w.title || '').trim();
+        if (!uri && !title) return;
+        var k = (uri || title).toLowerCase();
+        if (seen[k]) return;
+        seen[k] = 1;
+        out.push({ title: title || uri, uri: uri });
+      });
+    } catch (e) {}
+    return out.slice(0, 5);
+  }
+  function extractGroundingQueries(j) {
+    try {
+      var gm = j && j.candidates && j.candidates[0] && j.candidates[0].groundingMetadata;
+      return (gm && Array.isArray(gm.webSearchQueries)) ? gm.webSearchQueries.slice(0, 5) : [];
+    } catch (e) { return []; }
+  }
+  function splitStructuredText(raw) {
+    var text = String(raw || '').replace(/\r\n?/g, '\n').replace(/```[a-zA-Z0-9_-]*\n?/g, '');
+    var buf = { TITLE: [], BODY: [], HASHTAGS: [], SOURCES: [] };
+    var cur = null;
+    text.split('\n').forEach(function (ln) {
+      var m = /^\s*[*#>\s]*={2,}\s*(TITLE|BODY|HASHTAGS|SOURCES)\s*={2,}\s*[*#\s]*$/i.exec(ln)
+        || /^\s*\[(TITLE|BODY|HASHTAGS|SOURCES)\]\s*$/i.exec(ln);
+      if (m) {
+        cur = m[1].toUpperCase();
+        buf[cur] = [];
+        return;
+      }
+      if (cur) buf[cur].push(ln);
+    });
+    return {
+      title: buf.TITLE.join('\n').trim(),
+      body: buf.BODY.join('\n').trim(),
+      hashtags: buf.HASHTAGS.join('\n').trim(),
+      sources: buf.SOURCES.join('\n').trim()
+    };
+  }
+  function parseHashtagLine(txt) {
+    var out = [], seen = {};
+    String(txt || '').replace(/^[ \t]*해시태그[ \t]*[:：]?/gm, '').split(/[\s,]+/).forEach(function (t) {
+      t = String(t || '').trim().replace(/^[-•·*]+/, '');
+      if (!t || t === '#' || /^=+$/.test(t)) return;
+      if (t.charAt(0) !== '#') t = '#' + t;
+      if (t.length < 2) return;
+      var k = t.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(t);
+    });
+    return out.slice(0, 15);
+  }
+  function parseSourceLines(txt) {
+    var out = [], seen = {};
+    String(txt || '').split('\n').forEach(function (ln) {
+      var m = /https?:\/\/[^\s)\]>"']+/.exec(ln);
+      if (!m) return;
+      var safe = safeHttpUrl(m[0].replace(/[.,;:]+$/, ''));
+      if (!safe) return;
+      var k = safe.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1;
+      var title = ln.replace(m[0], '').replace(/^[\s\d.\-•·:()\[\]]+/, '').replace(/[\s\-–—:]+$/, '').trim();
+      out.push({ title: title || safe, uri: safe });
+    });
+    return out.slice(0, 5);
+  }
+  /* ===TITLE=== / ===BODY=== / ===HASHTAGS=== / ===SOURCES=== 평문을 기존 초안 객체 구조로 변환 */
+  function parseStructuredDraft(raw, fallbackTitle) {
+    var parts = splitStructuredText(raw);
+    if (!parts || (!parts.body && !parts.title)) return null;
+    var titleLine = (parts.title || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean)[0] || '';
+    titleLine = titleLine.replace(/^#{1,4}\s*/, '').replace(/^\*+|\*+$/g, '').replace(/^["'“”‘’\[\]]+|["'“”‘’\[\]]+$/g, '').trim();
+    var introLines = [], sections = [], cur = null;
+    (parts.body || '').split('\n').forEach(function (ln) {
+      var t = ln.trim();
+      var hm = /^■\s*(.+)$/.exec(t) || /^##?\s+(.+)$/.exec(t);
+      if (hm && hm[1].replace(/\*+/g, '').trim()) {
+        cur = { heading: hm[1].replace(/\*+/g, '').trim(), lines: [] };
+        sections.push(cur);
+      } else if (cur) {
+        cur.lines.push(ln);
+      } else {
+        introLines.push(ln);
+      }
+    });
+    var secs = sections.map(function (s) {
+      return { heading: String(s.heading || '').trim(), body: s.lines.join('\n').trim() };
+    }).filter(function (s) { return s.heading || s.body; }).slice(0, 8);
+    var intro = introLines.join('\n').trim();
+    var draft = { title: titleLine || fallbackTitle || '', intro: intro, sections: secs, outro: '', hashtags: parseHashtagLine(parts.hashtags) };
+    if (!draft.intro && !draft.sections.length) return null;
+    return { draft: draft, sources: parseSourceLines(parts.sources) };
+  }
+
   function parseDraftJSON(raw) {
     if (!raw) return null;
     var s = String(raw).trim();
@@ -2790,7 +3137,7 @@
     var sections = Array.isArray(obj.sections) ? obj.sections.map(function (s) {
       if (typeof s === 'string') return { heading: '', body: s };
       return { heading: String((s && s.heading) || '').trim(), body: String((s && s.body) || '').trim() };
-    }).filter(function (s) { return s.heading || s.body; }).slice(0, 5) : [];
+    }).filter(function (s) { return s.heading || s.body; }).slice(0, 8) : [];
     var tags = Array.isArray(obj.hashtags) ? obj.hashtags.map(function (t) {
       t = String(t || '').trim();
       if (!t) return '';
@@ -2999,14 +3346,16 @@
     bodyBlocks(d, function (kind, txt) { parts.push(kind === 'heading' ? '■ ' + txt : txt); });
     return parts.join('\n\n');
   }
+  /* v5.4.1 — 목적 탭별 권장 범위로 배지 판정 (shopping 1,600~2,300 · info 1,500~2,500 · homepan 800~1,400 적정) */
   function draftCharStats(d) {
     var body = draftBodyText(d);
     var incl = body.length;
     var excl = body.replace(/\s/g, '').length;
+    var L = lengthCfg(draftPurpose());
     var cls = 'ok', label = '적정';
-    if (incl < 2000) { cls = 'low'; label = '분량 부족 — 보강 권장'; }
-    else if (incl > 2500) { cls = 'over'; label = '분량 넉넉'; }
-    return { incl: incl, excl: excl, cls: cls, label: label };
+    if (incl < L.min) { cls = 'low'; label = '분량 부족 — 보강 권장'; }
+    else if (incl > L.badgeMax) { cls = 'over'; label = '분량 넉넉'; }
+    return { incl: incl, excl: excl, cls: cls, label: label, min: L.min, max: L.max, badgeMax: L.badgeMax, autoMin: L.autoMin, target: L.target };
   }
   function updateCharBadge() {
     var el = $('draftCount'), txt = $('draftCountText'), pill = $('draftCountState');
@@ -3048,17 +3397,56 @@
       h += '</div>';
     }
     if (d.hashtags && d.hashtags.length) h += '<p class="dhash">' + esc(d.hashtags.join(' ')) + '</p>';
+    // v5.4 — Google Search 그라운딩 실제 출처(최대 5개)를 결과 하단 '참고 출처'로 표시 (복사 본문에는 넣지 않음)
+    if (draftUI.sources && draftUI.sources.length) h += buildSourcesHtml(draftUI.sources);
     pv.innerHTML = h || '<p style="color:var(--faint)">내용이 비어 있어요.</p>';
     $('draftOut').hidden = false;
+  }
+  function buildSourcesHtml(sources) {
+    var h = '<div class="dsrcbox"><b class="dsrc-h">참고 출처</b>';
+    (sources || []).slice(0, 5).forEach(function (s) {
+      var u = safeHttpUrl(s && s.uri ? s.uri : '');
+      var label = esc((s && (s.title || s.uri)) || '');
+      var host = '';
+      if (u) { try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { host = ''; } }
+      h += '<div class="dsrc-item">· ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' : label) + (host ? ' <span>' + esc(host) + '</span>' : '') + '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  /* v5.4 — 결과 영역의 실시간 검색 상태 배지 */
+  function renderGroundBadge() {
+    var el = $('draftGroundBadge');
+    if (!el) return;
+    var d = draftUI.draft;
+    if (!d || !draftUI.groundingState) { el.hidden = true; el.textContent = ''; return; }
+    var st = draftUI.groundingState;
+    if (st === 'applied') {
+      el.className = 'dgroundbadge on';
+      el.textContent = '🔍 실시간 검색 반영' + (draftUI.sources && draftUI.sources.length ? ' · 참고 출처 ' + draftUI.sources.length + '개' : '');
+    } else if (st === 'fallback') {
+      el.className = 'dgroundbadge off';
+      el.textContent = '실시간 검색 미적용 — 최신 가격·모델명은 다나와/쇼핑몰 링크로 확인하세요';
+    } else {
+      el.className = 'dgroundbadge off';
+      el.textContent = '실시간 검색 꺼짐 — 최신 가격·모델명은 다나와/쇼핑몰 링크로 확인하세요';
+    }
+    el.hidden = false;
+  }
+  function renderGroundUI() {
+    var chk = $('groundChk'), box = $('groundBox');
+    if (chk) chk.checked = !!draftUI.grounding;
+    if (box) box.classList.toggle('on', !!draftUI.grounding);
   }
   /* 초안을 다시 부르지 않고도 미리보기·복사본·배지를 즉시 갱신 (대가성 토글·상품 수정 반영) */
   function refreshDraftOutput() {
     var d = draftUI.draft;
-    if (!d) { draftUI.draftText = ''; draftUI.draftHtml = ''; return; }
+    if (!d) { draftUI.draftText = ''; draftUI.draftHtml = ''; renderGroundBadge(); return; }
     draftUI.draftText = composePasteText(d);
     draftUI.draftHtml = composePasteHtml(d);
     renderDraftPreview();
     updateCharBadge();
+    renderGroundBadge();
   }
 
   /* ---------- v5.3 — 대가성 문구 UI · 제휴 상품 입력 상태 ---------- */
@@ -3126,6 +3514,8 @@
     var e = encodeURIComponent(kw || '');
     var a = $('lnkNaverShop'); if (a) a.href = 'https://search.shopping.naver.com/search/all?query=' + e;
     var b = $('lnkCoupangShop'); if (b) b.href = 'https://www.coupang.com/np/search?q=' + e;
+    // v5.4 — 실시간 검색 미적용/꺼짐 안내용 다나와 검색 링크 (사용자 클릭용 <a>만, 원격 요청 없음)
+    var c = $('lnkDanawaShop'); if (c) c.href = 'https://search.danawa.com/dsearch.php?query=' + e;
   }
   function loadShopForKeyword(kw) {
     var store = loadShopStore();
@@ -3137,7 +3527,31 @@
     draftUI.disclOn = (it.purpose === 'shopping') || activeProducts().length > 0;
   }
 
-  function generateDraft() {
+  /* ---------- v5.4 — 초안 생성 런: 실시간 검색 그라운딩 + 자동 폴백 + 탭별 기준 미만이면 자동 1회 보강 ----------
+     자동 보강 기준은 DRAFT_LENGTH[purpose].autoMin (쇼핑 1,500 · 정보 1,400 · 홈판 700자 미만) */
+
+  function currentBodyChars() {
+    return draftUI.draft ? draftCharStats(draftUI.draft).incl : 0;
+  }
+  function mergeSources(a, b) {
+    var out = [], seen = {};
+    (a || []).concat(b || []).forEach(function (s) {
+      if (!s) return;
+      var key = String((s.uri || s.title || '')).toLowerCase();
+      if (!key || seen[key]) return;
+      seen[key] = 1;
+      out.push(s);
+    });
+    return out.slice(0, 5);
+  }
+
+  function generateDraft() { startDraftRun('init'); }
+  function expandDraft() {
+    if (!draftUI.draft) { toast('먼저 초안을 생성해 주세요'); return; }
+    startDraftRun('expand');
+  }
+
+  function startDraftRun(kind) {
     var it = draftUI.item;
     if (!it) return;
     var key = lsGet(LS_GEMINI_KEY).trim();
@@ -3149,77 +3563,174 @@
       if (inp) inp.focus();
       return;
     }
-    var prompt = buildBlogPrompt(it, draftUI.style);
-    var btn = $('genDraftBtn');
+    if (kind === 'expand' && !draftUI.draft) { toast('먼저 초안을 생성해 주세요'); return; }
+    var btn = $('genDraftBtn'), expBtn = $('expandDraftBtn');
     var reqId = ++draftUI.genReq;
     stopDraftProgress();
-    var mi = 0, lastErr = null, timeoutFalls = 0, startedAt = Date.now(), curModel = '';
+
+    var mi = 0, lastErr = null, timeoutFalls = 0, startedAt = Date.now(), curModel = '', curGrounded = false;
+    var groundingDenied = false;
+    var wantGround = !!draftUI.grounding && !draftUI.groundingUnsupported;
+    var LEN = lengthCfg(it.purpose);
+    var curChars = (kind === 'expand') ? currentBodyChars() : 0;
+    var expandTarget = curChars >= LEN.target ? LEN.max : LEN.target;
+    var prevGroundingState = draftUI.groundingState;
+
     function elapsedSec() { return Math.max(0, Math.floor((Date.now() - startedAt) / 1000)); }
     function paintProgress() {
       if (reqId !== draftUI.genReq) { stopDraftProgress(); return; }
       var s = elapsedSec();
-      var retryNote = (timeoutFalls > 0 && mi > 1) ? ' · 자동 재시도' : '';
-      setDraftMsg('✨ ' + curModel + ' 생성 중… (' + s + '초' + retryNote + ')', '');
-      setBusy(btn, true, '⏳ 생성 중… (' + s + '초)');
+      if (btn) btn.disabled = true;
+      if (expBtn) expBtn.disabled = true;
+      if (kind === 'expand') {
+        setDraftMsg('분량 보강 중… (현재 ' + fmtNum(curChars) + '자 → ' + fmtNum(expandTarget) + '자 목표)', '');
+        if (expBtn) expBtn.textContent = '⏳ 보강 중… (' + s + '초)';
+      } else {
+        var note = (curGrounded ? ' · 🔍 실시간 검색' : '') + ((timeoutFalls > 0 && mi > 1) ? ' · 자동 재시도' : '');
+        setDraftMsg('✨ ' + curModel + ' 생성 중… (' + s + '초' + note + ')', '');
+        if (btn) btn.textContent = '⏳ 생성 중… (' + s + '초)';
+      }
     }
-    function startProgress(model) {
-      curModel = model;
-      startedAt = Date.now();
+    function startProgress(model, grounded) {
+      curModel = model; curGrounded = !!grounded; startedAt = Date.now();
       stopDraftProgress();
       paintProgress();
       draftUI.genTimer = setInterval(paintProgress, 1000);
     }
-    function finish() { stopDraftProgress(); setBusy(btn, false, '✨ Gemini로 초안 생성'); }
-    function fail(msg) {
+    function finish() {
+      stopDraftProgress();
+      if (btn) { btn.disabled = false; btn.textContent = '✨ Gemini로 초안 생성'; }
+      if (expBtn) { expBtn.disabled = false; expBtn.textContent = '➕ 분량 더 늘리기'; }
+    }
+    function failRun(msg) {
       stopDraftProgress();
       finish();
-      var full = /복붙 프롬프트/.test(msg) ? msg : (msg + ' — [📋 제미나이 복붙 프롬프트 복사]로도 바로 쓸 수 있어요.');
-      setDraftMsg(full, 'err');
-    }
-    function tryNext() {
-      if (reqId !== draftUI.genReq) return;
-      if (mi >= GEMINI_MODELS.length) {
-        if (lastErr && lastErr.timedOut) fail(lastErr.message || geminiTimeoutMessage(GEMINI_TIMEOUT_MS));
-        else fail('초안 생성에 실패했어요: ' + (lastErr && lastErr.message ? lastErr.message : '알 수 없는 오류') + '. 잠시 후 다시 시도해 주세요');
-        return;
+      if (kind === 'expand') {
+        setDraftMsg(msg + ' — 아래 초안은 그대로 남아 있어요.', 'err');
+        toast('분량 보강에 실패했어요 — 초안은 그대로예요');
+      } else {
+        var full = /복붙 프롬프트/.test(msg) ? msg : (msg + ' — [📋 제미나이 복붙 프롬프트 복사]로도 바로 쓸 수 있어요.');
+        setDraftMsg(full, 'err');
       }
-      var model = GEMINI_MODELS[mi++];
-      startProgress(model);
-      callGemini(key, model, prompt).then(function (j) {
-        if (reqId !== draftUI.genReq) return;
-        var text = extractGeminiText(j);
-        if (!text) { lastErr = new Error('Gemini가 빈 응답을 보냈어요'); tryNext(); return; }
-        var d = normalizeDraft(parseDraftJSON(text));
-        if (!d) d = draftFromRawText(text, it.title || it.keyword);
+    }
+    function buildPromptFor(grounded) {
+      if (kind === 'expand') return buildExpandPrompt(it, draftUI.style, draftUI.draft, { grounded: grounded });
+      return buildBlogPrompt(it, draftUI.style, { grounded: grounded });
+    }
+
+    function applyResult(grounded, res) {
+      var text = res && res.text ? res.text : '';
+      var d = null, parsedSources = [];
+      if (grounded) {
+        var ps = parseStructuredDraft(text, it.title || it.keyword);
+        if (ps) { d = ps.draft; parsedSources = ps.sources || []; }
+      }
+      if (!d) d = normalizeDraft(parseDraftJSON(text));
+      if (!d) d = draftFromRawText(text, it.title || it.keyword);
+      var model = curModel;
+
+      if (kind === 'init') {
         draftUI.draft = d;
+        draftUI.sources = mergeSources(res && res.sources, parsedSources);
+        draftUI.searchQueries = (res && res.queries) || [];
+        draftUI.groundingState = grounded ? 'applied' : (draftUI.grounding ? 'fallback' : 'off');
+        draftUI.genModel = model;
         var lab = $('draftModelLab');
-        if (lab) lab.textContent = '생성된 초안 · ' + model;
+        if (lab) lab.textContent = '생성된 초안 · ' + model + (grounded ? ' · 🔍 실시간 검색' : '');
         refreshDraftOutput();
+        var st = draftCharStats(d);
+        var LEN_INIT = lengthCfg(it.purpose);
+        if (st.incl < LEN_INIT.autoMin) {
+          // v5.4.1 — 탭별 자동 보강 기준(쇼핑 1,500 · 정보 1,400 · 홈판 700자) 미만이면 자동으로 딱 1회 보강 호출
+          setDraftMsg('분량 보강 중… (현재 ' + fmtNum(st.incl) + '자 → ' + fmtNum(LEN_INIT.target) + '자 목표)', '');
+          toast('분량이 짧아 자동으로 한 번 더 보강할게요');
+          startDraftRun('expand');
+          return;
+        }
         finish();
         setDraftMsg('초안을 만들었어요 — 아래 [전체 복사] 또는 [HTML 복사(티스토리용)]로 옮겨 붙이세요.', 'ok');
         toast('초안을 생성했어요');
+        return;
+      }
+
+      // kind === 'expand'
+      var before = currentBodyChars();
+      var after = draftCharStats(d).incl;
+      var adopted = after >= before;
+      var newSrcs = mergeSources(res && res.sources, parsedSources);
+      if (adopted) {
+        draftUI.draft = d;
+        if (newSrcs.length) draftUI.sources = mergeSources(newSrcs, draftUI.sources);
+        if (res && res.queries && res.queries.length) draftUI.searchQueries = res.queries;
+      }
+      if (grounded) draftUI.groundingState = 'applied';
+      else if (!draftUI.grounding) draftUI.groundingState = 'off';
+      else draftUI.groundingState = (prevGroundingState === 'applied') ? 'applied' : 'fallback';
+      var lab2 = $('draftModelLab');
+      if (lab2) lab2.textContent = '보강된 초안 · ' + model + (grounded ? ' · 🔍 실시간 검색' : '');
+      refreshDraftOutput();
+      finish();
+      var fin = draftCharStats(draftUI.draft).incl;
+      if (adopted && fin >= lengthCfg(it.purpose).min) {
+        setDraftMsg('분량을 공백 포함 ' + fmtNum(fin) + '자로 보강했어요 — 아래 [전체 복사]로 옮겨 붙이세요.', 'ok');
+        toast('분량을 보강했어요');
+      } else if (adopted) {
+        setDraftMsg('보강 후 공백 포함 ' + fmtNum(fin) + '자예요. [➕ 분량 더 늘리기]를 한 번 더 누르면 더 늘릴 수 있어요.', 'ok');
+      } else {
+        setDraftMsg('보강 결과가 기존 초안보다 짧아 기존 초안을 그대로 유지했어요.', '');
+      }
+    }
+
+    function attempt(model, grounded) {
+      if (reqId !== draftUI.genReq) return;
+      startProgress(model, grounded);
+      var prompt = buildPromptFor(grounded);
+      callGemini(key, model, prompt, { grounded: grounded }).then(function (res) {
+        if (reqId !== draftUI.genReq) return;
+        if (!res || !res.text) { lastErr = new Error('Gemini가 빈 응답을 보냈어요'); nextModel(); return; }
+        applyResult(grounded, res);
       }).catch(function (err) {
         if (reqId !== draftUI.genReq) return;
         lastErr = err;
+        if (grounded && err && (err.status === 400 || err.status === 403 || err.status === 429)) {
+          // v5.4 — 검색 도구 거부 → 자동으로 일반 모드(도구 없음, JSON 스키마)로 같은 모델에서 폴백
+          groundingDenied = true;
+          if (err.status === 400 || err.status === 403) draftUI.groundingUnsupported = true;
+          attempt(model, false);
+          return;
+        }
         if (err && err.timedOut) {
           // v5.3.1 — 타임아웃 시 폴백은 최대 1회만 시도하고(최대 90초×2), 그 뒤엔 쉬운 한글 안내
           timeoutFalls++;
-          if (timeoutFalls <= GEMINI_MAX_TIMEOUT_FALLBACKS && mi < GEMINI_MODELS.length) { tryNext(); return; }
-          fail(err.message || geminiTimeoutMessage(GEMINI_TIMEOUT_MS));
+          if (timeoutFalls <= GEMINI_MAX_TIMEOUT_FALLBACKS && mi < GEMINI_MODELS.length) { nextModel(); return; }
+          failRun(kind === 'expand'
+            ? ('분량 보강 시간이 ' + Math.round(GEMINI_TIMEOUT_MS / 1000) + '초를 넘어 중단됐어요. [➕ 분량 더 늘리기]를 다시 눌러 주세요.')
+            : (err.message || geminiTimeoutMessage(GEMINI_TIMEOUT_MS)));
           return;
         }
         if (!err || err.status === 0 || err.status === 400 || err.status === 401 || err.status === 403) {
           if (err && (err.status === 400 || err.status === 401 || err.status === 403)) {
-            fail('API 키가 올바르지 않거나 권한이 없어요. 키를 다시 확인해 주세요');
+            failRun('API 키가 올바르지 않거나 권한이 없어요. 키를 다시 확인해 주세요');
           } else {
-            fail(String(err && err.message ? err.message : '네트워크 오류로 Gemini에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'));
+            failRun(String(err && err.message ? err.message : '네트워크 오류로 Gemini에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'));
           }
           return;
         }
-        tryNext();
+        nextModel();
       });
     }
-    tryNext();
+    function nextModel() {
+      if (reqId !== draftUI.genReq) return;
+      if (mi >= GEMINI_MODELS.length) {
+        var base = (lastErr && lastErr.timedOut) ? (lastErr.message || geminiTimeoutMessage(GEMINI_TIMEOUT_MS))
+          : ('초안 생성에 실패했어요: ' + (lastErr && lastErr.message ? lastErr.message : '알 수 없는 오류') + '. 잠시 후 다시 시도해 주세요');
+        failRun(kind === 'expand' ? ('분량 보강에 실패했어요: ' + (lastErr && lastErr.message ? lastErr.message : '알 수 없는 오류')) : base);
+        return;
+      }
+      var model = GEMINI_MODELS[mi++];
+      attempt(model, wantGround && !groundingDenied);
+    }
+    nextModel();
   }
 
   /* ---------- ② CC·무료 이미지 수집 (Wikimedia Commons CC API + 무료 검색 링크) ---------- */
@@ -3541,6 +4052,11 @@
     var out = $('draftOut'); if (out) out.hidden = true;
     var pv = $('draftPreview'); if (pv) pv.innerHTML = '';
     var dc = $('draftCount'); if (dc) dc.hidden = true;
+    // v5.4 — 실시간 검색 상태 초기화 · 쇼핑 탭은 기본 ON (모달 체크박스로 끄고 켤 수 있음)
+    draftUI.sources = []; draftUI.searchQueries = [];
+    draftUI.groundingState = null; draftUI.genModel = '';
+    draftUI.grounding = (it.purpose === 'shopping');
+    renderGroundBadge();
     // v5.3 — 대가성 문구 기본값(쇼핑커넥트 탭 ON · 그 외 OFF) · 키워드별 제휴 상품 복원
     loadShopForKeyword(it.keyword);
     initDisclForItem(it);
@@ -3553,7 +4069,11 @@
     var pm = PURPOSE_META[it.purpose] || PURPOSE_META.info;
     $('draftMeta').textContent = (it.category || '기타') + ' · ' + pm.emoji + ' ' + pm.label
       + ' · 월 ' + fmtNum(it.monthly) + '회 · 문서 ' + fmtNum(it.docs) + '건 · 경쟁률 ' + fmtRatio(ratioOf(it)) + ' · ' + it.grade;
+    var LC = lengthCfg(it.purpose);
+    var cgn = $('charGuideNow');
+    if (cgn) cgn.textContent = '지금 이 글(' + pm.emoji + ' ' + pm.label + ') 권장: 공백 포함 ' + fmtNum(LC.min) + '~' + fmtNum(LC.max) + '자 · 자동 보강 기준 ' + fmtNum(LC.autoMin) + '자 미만';
     renderStyleUI();
+    renderGroundUI();
     updateKeyUI();
     markThemeButtons();
     var iq = $('imgQuery');
@@ -3698,10 +4218,19 @@
       setDraftMsg('', '');
     });
     $('genDraftBtn').addEventListener('click', generateDraft);
+    // v5.4 — 실시간 대표 모델·가격 검색(Google Search) 토글 · 분량 더 늘리기
+    if ($('groundChk')) {
+      $('groundChk').addEventListener('change', function () {
+        draftUI.grounding = !!this.checked;
+        renderGroundUI();
+        toast(draftUI.grounding ? '실시간 검색(Google Search)을 켰어요' : '실시간 검색을 껐어요 — 가격 숫자는 지어내지 않고 확인 방법만 적어요');
+      });
+    }
+    if ($('expandDraftBtn')) $('expandDraftBtn').addEventListener('click', expandDraft);
     $('copyPromptBtn').addEventListener('click', function () {
       var it = draftUI.item;
       if (!it) return;
-      copyWithFeedback(this, buildBlogPrompt(it, draftUI.style), '제미나이에 붙여넣을 복붙 프롬프트를 담았어요');
+      copyWithFeedback(this, buildBlogPrompt(it, draftUI.style, { grounded: !!draftUI.grounding, source: 'offline' }), '제미나이에 붙여넣을 복붙 프롬프트를 담았어요');
     });
     $('copyDraftBtn').addEventListener('click', function () {
       if (!draftUI.draft) { toast('복사할 초안이 없어요'); return; }
