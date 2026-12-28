@@ -241,6 +241,8 @@ SHOPPING_HARD_EXCLUDE_PATTERNS = (
     # v5 — 조리법·활용법은 상품이 아니라 정보 글감(예: 에어프라이어고구마)
     "조리법", "만드는법", "끓이는법", "먹는법", "에어프라이어고구마", "에어프라이어감자", "에어프라이어계란",
     "전자레인지계란", "보관법", "손질법", "활용법",
+    # v5.1 — 'OO브랜드'는 구매의도가 아닌 비교·정보 글감이라 쇼핑커넥트에서 뺀다
+    "브랜드",
 )
 # '리스'는 자동차 리스를 뜻하므로 구리스·리스키 같은 동음 단어는 제외 판정에서 뺀다.
 SHOPPING_PATTERN_EXCEPTIONS = {"리스": ("구리스", "리스키")}
@@ -272,6 +274,17 @@ HARD_EXCLUDE_PATTERNS = (
     "테슬라", "볼보", "벤츠", "포르쉐", "아이오닉", "폴스타", "BYD", "쏘렌토", "싼타페", "스포티지", "투싼",
     "셀토스", "그랜저", "카니발", "팰리세이드", "아르카나", "콜레오스", "캐스퍼", "코나", "모델Y",
 )
+
+# v5.1 — 반복형 연락처·번호 조회 제외 목록(설정 가능) — 업체명만 바꾼 반복형(보험사·은행·카드사 전화번호·고객센터·콜센터,
+# 로또 당첨번호 등)은 정보 가치가 낮고 목록을 채우므로 후보풀에서 뺀다. seed_keywords.json의 repeat_exclude.patterns로
+# 추가·수정할 수 있다(예: 나중에 '로또번호' 같은 반복 유형을 config에 한 줄만 더하면 다음 실행부터 반영).
+DEFAULT_REPEAT_EXCLUDE_PATTERNS = (
+    "전화번호", "고객센터", "콜센터", "대표번호", "상담원", "사고접수", "1대1문의",
+    "로또번호", "로또당첨번호", "당첨번호", "당첨확인", "예상번호", "당첨금", "당첨조회",
+)
+REPEAT_EXCLUDE_PATTERNS: list[str] = list(DEFAULT_REPEAT_EXCLUDE_PATTERNS)
+# 연락처 조회 반복형 판별 — 같은 주제(업체명만 다른 전화번호·고객센터 등)는 한 묶음(상한 1)으로 접는다
+CONTACT_LOOKUP_PATTERNS = ("전화번호", "고객센터", "콜센터", "대표번호", "상담원", "사고접수")
 
 # 시즌 만료 자동 제외 — (시즌 단어들, 제외 시작(월,일), 제외 끝(월,일)).
 # 제외 기간은 연말을 넘어가는 형태(시작 > 끝) — today가 시작 이후 또는 끝 이전이면 '지난 시즌'으로 보고 제외한다.
@@ -329,9 +342,11 @@ def is_expired_season(keyword: str, today) -> str:
 
 
 def is_hard_excluded(keyword: str) -> bool:
-    """후보풀에서 아예 빼는 저품질 키워드(고객센터·로또·인강·보험사·창업·매장·재난·브랜드 단독어·금지 단어)."""
+    """후보풀에서 아예 빼는 저품질 키워드(고객센터·로또·인강·보험사·창업·매장·재난·브랜드 단독어·금지 단어·반복형 제외목록)."""
     ku = norm_kw(keyword)
     if any(norm_kw(w) in ku for w in BANNED_WORD_FRAGMENTS):
+        return True
+    if any(norm_kw(p) in ku for p in REPEAT_EXCLUDE_PATTERNS):
         return True
     return any(norm_kw(p) in ku for p in HARD_EXCLUDE_PATTERNS)
 
@@ -472,6 +487,9 @@ def variant_key(keyword: str) -> str:
 def theme_of(keyword: str) -> tuple[str, int]:
     """주제(테마) 키와 노출 상한 — 같은 주제가 탭을 도배하지 않게 한다. 없으면 ('', 0)."""
     kc = norm_kw(keyword)
+    # 업체명만 바꾼 전화번호·고객센터·콜센터 반복형은 한 묶음(대표 1개)으로 접는다
+    if any(x in kc for x in CONTACT_LOOKUP_PATTERNS):
+        return ("연락처 조회", 1)
     if any(x in kc for x in INSURANCE_HINTS):
         kc_db = kc.replace("디비", "DB")
         for ins in INSURER_NAMES:
@@ -1010,7 +1028,7 @@ def trend_metrics_from_series(series: list[dict], end_date) -> dict:
         got = []
         for i in range(from_days_ago, to_days_ago + 1):
             v = vals.get((end_date - timedelta(days=i)).isoformat())
-            if v is not None:
+            if v is not None and v > 0:
                 got.append(v)
         return (sum(got) / len(got), len(got)) if got else (None, 0)
 
@@ -1138,6 +1156,30 @@ def attach_shopping_insight(items: list[dict], client_id: str, client_secret: st
             try:
                 res = shopping_insight_keywords_batch([b["keyword"] for b in batch], code, client_id, client_secret, start_date, end_date)
                 summary["keyword_calls"] += 1
+            except urllib.error.HTTPError as e:
+                summary["errors"] += 1
+                if e.code in (401, 403):
+                    kw_circuit = True
+                    print(f"  ! 쇼핑인사이트 권한 오류(분야 {code}, HTTP {e.code}) — 남은 키워드 호출을 멈추고 분야 폴백", file=sys.stderr)
+                    break
+                # 400 등 해당 묶음 오류면 낱개로 재시도(한 키워드가 묶음을 막지 않게)
+                print(f"  ! 쇼핑인사이트 키워드 묶음 실패(분야 {code}, HTTP {e.code}) → 낱개 재시도", file=sys.stderr)
+                res = {}
+                for b in batch:
+                    try:
+                        res.update(shopping_insight_keywords_batch([b["keyword"]], code, client_id, client_secret, start_date, end_date))
+                        summary["keyword_calls"] += 1
+                    except urllib.error.HTTPError as e2:
+                        summary["errors"] += 1
+                        if e2.code in (401, 403):
+                            kw_circuit = True
+                            break
+                    except Exception as e2:
+                        summary["errors"] += 1
+                        print(f"  ! 쇼핑인사이트 키워드 낱개 실패 '{b['keyword']}': {e2}", file=sys.stderr)
+                    time.sleep(max(0.05, sleep_s))
+                if kw_circuit:
+                    break
             except Exception as e:
                 summary["errors"] += 1
                 kw_circuit = True
@@ -1171,6 +1213,13 @@ def attach_shopping_insight(items: list[dict], client_id: str, client_secret: st
             try:
                 cat_res.update(shopping_insight_categories_batch(cats, client_id, client_secret, start_date, end_date))
                 summary["category_calls"] += 1
+            except urllib.error.HTTPError as e:
+                summary["errors"] += 1
+                print(f"  ! 쇼핑인사이트 분야 조회 실패(HTTP {e.code}): {e}", file=sys.stderr)
+                if e.code in (401, 403):
+                    cat_circuit = True
+                    break
+                continue
             except Exception as e:
                 summary["errors"] += 1
                 cat_circuit = True
@@ -1280,6 +1329,9 @@ def news_phrase_ok(text: str) -> bool:
     if not any("가" <= ch <= "힣" for ch in t):
         return False
     if nk in NEWS_STOP_TOKENS:
+        return False
+    # v5.1 — 기관·행사 이름(센터·연구원·협회·재단 등)은 블로그 키워드로 쓰지 않는다
+    if str(t).endswith(("센터", "연구원", "협회", "재단", "위원회", "복지관", "박람회", "캠페인", "설명회", "간담회", "사업보고회")):
         return False
     if is_hard_excluded(t) or is_homepan_excluded(t):
         return False
@@ -2058,6 +2110,12 @@ def main(argv=None) -> int:
     print("블로그 검색 API 모드: " + ("developers (네이버 개발자센터, openapi.naver.com)" if api_mode == "developers" else "hub (NAVER API HUB, naverapihub.apigw.ntruss.com)"))
 
     seeds_doc = json.loads(Path(args.seeds).read_text(encoding="utf-8"))
+    # v5.1 — 반복형 연락처·번호 조회 제외 목록을 seed_keywords.json의 repeat_exclude로 조정(추가·수정 가능)
+    rep_cfg = seeds_doc.get("repeat_exclude") or {}
+    if isinstance(rep_cfg.get("patterns"), list) and rep_cfg.get("enabled", True):
+        _pats = [str(p).strip() for p in rep_cfg.get("patterns") if str(p).strip()]
+        if _pats:
+            REPEAT_EXCLUDE_PATTERNS[:] = _pats
     min_volume = args.min_volume if args.min_volume is not None else int(seeds_doc.get("min_monthly_volume", DEFAULT_MIN_VOLUME))
     max_volume = args.max_volume if args.max_volume is not None else int(seeds_doc.get("max_monthly_volume", DEFAULT_MAX_VOLUME))
     max_keywords = args.final_keywords if args.final_keywords is not None else int(seeds_doc.get("max_keywords", DEFAULT_MAX_KEYWORDS))
@@ -2159,11 +2217,18 @@ def main(argv=None) -> int:
     today = now.strftime("%Y-%m-%d")
     year = now.year
 
-    # ---- 0) 저품질 키워드 제외: 고객센터·로또·복권·인강·보험사·창업·매장·재난·포털/브랜드 단독어 ----
+    # ---- 0) 저품질 키워드 제외: 고객센터·로또·복권·인강·보험사·창업·매장·재난·포털/브랜드 단독어 + 반복형 제외목록 ----
     hard_hits: dict[str, int] = {}
+    repeat_hits: dict[str, int] = {}
+    repeat_examples: list[str] = []
     kept = []
     for c in pool:
         if is_hard_excluded(c["kw"]):
+            rp = next((p for p in REPEAT_EXCLUDE_PATTERNS if norm_kw(p) in c["n"]), "")
+            if rp:
+                repeat_hits[rp] = repeat_hits.get(rp, 0) + 1
+                if len(repeat_examples) < 12:
+                    repeat_examples.append(c["kw"])
             pat = next((p for p in HARD_EXCLUDE_PATTERNS if norm_kw(p) in c["n"]), "기타")
             hard_hits[pat] = hard_hits.get(pat, 0) + 1
             continue
@@ -2173,6 +2238,8 @@ def main(argv=None) -> int:
     if hard_excluded:
         top_hits = dict(sorted(hard_hits.items(), key=lambda kv: (-kv[1], kv[0]))[:10])
         print(f"저품질 제외(고객센터·로또·인강·보험사·창업·매장·브랜드 등): {hard_excluded}개 {top_hits}")
+        if repeat_hits:
+            print(f"  반복형 연락처·번호 조회 제외: {sum(repeat_hits.values())}개 {dict(sorted(repeat_hits.items(), key=lambda kv: (-kv[1], kv[0]))[:8])}")
 
     # ---- 1a) 지난 시즌 자동 제외 (KST 오늘 날짜 기준) ----
     season_hits: dict[str, int] = {}
@@ -2281,6 +2348,8 @@ def main(argv=None) -> int:
     #      스캔되지 않은 변형도 대표 카드의 '유사어 N개'에 접을 수 있다.
     pool_variants: dict[tuple, list[dict]] = {}
     for c in pool:
+        if int(c["volume"]) > max_volume:
+            continue        # 상한 초과 대형 머리단어는 유사어로도 붙이지 않는다
         pv_key = (c.get("purpose") or "info", variant_key(c["kw"]))
         pool_variants.setdefault(pv_key, []).append({"keyword": c["kw"], "volume": int(c["volume"])})
     candidates, sel_summary = select_scan_candidates(
@@ -2490,6 +2559,15 @@ def main(argv=None) -> int:
         "scan_quota": scan_quota,
         "hard_excluded": {"count": hard_excluded,
                           "top": dict(sorted(hard_hits.items(), key=lambda kv: (-kv[1], kv[0]))[:15])},
+        "repeat_exclude": {
+            "enabled": bool(rep_cfg.get("enabled", True)),
+            "patterns": list(REPEAT_EXCLUDE_PATTERNS),
+            "contact_lookup_patterns": list(CONTACT_LOOKUP_PATTERNS),
+            "excluded_count": sum(repeat_hits.values()),
+            "by_pattern": dict(sorted(repeat_hits.items(), key=lambda kv: (-kv[1], kv[0]))[:15]),
+            "examples": repeat_examples,
+            "note": "업체명만 바꾼 반복형(보험사·은행·카드사 전화번호·고객센터·콜센터, 로또 당첨번호 등)은 후보풀에서 제외하고, 남아도 theme_of가 '연락처 조회' 한 묶음(상한 1)으로 접는다. seed_keywords.json의 repeat_exclude.patterns로 추가·수정 가능.",
+        },
         "homepan_news": news_summary,
         "selection": sel_summary,
         "alza": alza_summary,
