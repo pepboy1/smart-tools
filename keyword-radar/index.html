@@ -1117,6 +1117,7 @@
                 <option value="custom">직접 입력</option>
               </select>
             </div>
+            <p class="dnote" id="disclHint">네이버 쇼핑커넥트는 자동 표기됨 — 쿠팡 파트너스용 최상단 멘트 기본 적용</p>
             <textarea class="ddcustom" id="disclCustom" rows="2" hidden placeholder="대가성 문구를 직접 입력하세요 (예: 이 글은 ○○ 활동의 일환으로 수수료를 제공받습니다.)" aria-label="직접 입력 대가성 문구"></textarea>
             <p class="ddprev" id="disclPrev"></p>
           </div>
@@ -2492,6 +2493,8 @@
     coupang: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   };
   var DISCL_PLATFORMS = ['naver', 'coupang', 'custom'];
+  // v5.3.2 — 쇼핑 탭(및 기본 대가성 프리셋) 기본값: 쿠팡 파트너스(네이버 쇼핑커넥트는 자동 표기됨). 네이버/직접 입력은 선택 시 유지.
+  var DEFAULT_DISCL_PLATFORM = 'coupang';
   // v5.2 — 2026-06-01 gemini-2.0-flash 종료(shutdown) 이후 안정 무료 모델. 실패 시 다음 모델로 자동 재시도.
   // v5.3.1 — 2026-12-29 공식 모델 목록(aistudio.google.com/docs/models)에서 3개 모델명 모두 유효 확인.
   var GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-4-hydrogen'];
@@ -2528,7 +2531,7 @@
   function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 
-  function validDisclPlatform(v) { return DISCL_PLATFORMS.indexOf(v) >= 0 ? v : 'naver'; }
+  function validDisclPlatform(v) { return DISCL_PLATFORMS.indexOf(v) >= 0 ? v : DEFAULT_DISCL_PLATFORM; }
   var draftUI = {
     idx: -1, item: null,
     style: DRAFT_STYLES[lsGet(LS_DRAFT_STYLE)] ? lsGet(LS_DRAFT_STYLE) : 'info',
@@ -2576,9 +2579,9 @@
   function currentDisclText() {
     if (draftUI.disclPlatform === 'custom') {
       var c = String(draftUI.disclCustom || '').trim();
-      return c || DISCL_DEFAULTS.naver;
+      return c || DISCL_DEFAULTS[DEFAULT_DISCL_PLATFORM];
     }
-    return DISCL_DEFAULTS[draftUI.disclPlatform] || DISCL_DEFAULTS.naver;
+    return DISCL_DEFAULTS[draftUI.disclPlatform] || DISCL_DEFAULTS[DEFAULT_DISCL_PLATFORM];
   }
   function activeProducts() {
     return (draftUI.products || []).filter(function (p) {
