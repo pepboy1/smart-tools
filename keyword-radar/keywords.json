@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T12:17:14+09:00",
+ "generated_at": "2026-12-28T12:32:47+09:00",
  "source": "naver_api",
  "method": "월 검색량 = 네이버 검색광고 키워드도구(PC+모바일, 반올림·'< 10'은 보수적 추정) · 발행 문서수 = NAVER API HUB 블로그 검색 total · 경쟁률 = 문서수 ÷ 월 검색량 · 선발 = 월 검색량 500~50,000회 범위 · 스캔 후보 280개(목적별 {'homepan': 60, 'shopping': 100, 'info': 120})를 블로그 검색(display=10, sort=sim)으로 측정해 문서수·상위 10개 글 제목 일치(titleMatchCount 0~10)·최근 90일 글 수(top10FreshCount) 기록 · 알짜 선발 = 목적별 목표(homepan 26 · shopping 44 · info 80)를 ratio 오름차순 → titleMatchCount 오름차순으로 채우고 남는 자리는 전체 알짜 순 · 목적 = 가전/쇼핑(실물 소비재) 카테고리는 shopping, HOMEPAN_PATTERNS·뉴스 파생은 homepan(일회성 재난·사고·정치·민원·보험 제외), 나머지는 info · 쇼핑커넥트 제외 = 보험·금융·민원·인강·창업·매장·로또·복권·고객센터 등 SHOPPING_EXCLUDE_PATTERNS, 저품질은 HARD_EXCLUDE_PATTERNS로 제외 · 뉴스 홈판 씨앗 = NAVER API HUB 뉴스 검색으로 최근 1~3일 제목에서 명사구 추출 → 검색광고 월 검색량으로 검증 · 등급 = 오늘 실측 분포 백분위(상위 10% S+ · 25% S · 50% A · 75% B · 나머지 C) · v5 2층 구조 = 1층 2~3단어 실측 코어(검색량·문서수·제목 일치·경쟁률) + 2층 3~5단어 확장 롱테일(쓸 제목·소제목 3개 템플릿 · 검색량 미측정) · 최소 검색량 하한 월 500회 · 중복 정규화 = 띄어쓰기·조사·어순·유의어·연도·일반 꼬리(추천·후기…)만 다른 키워드를 variant_key로 묶어 경쟁률·제목 빈틈이 좋은 대표 1개만 노출하고 나머지는 '유사어 N개'로 접음 · 주제별 노출 상한 = 로또·복권 1 · 보험사·고객센터(보험사별) 2 · 연말정산·해돋이·넷플릭스·스키장 2 · 청소기 3 · 쇼핑커넥트 엄격 분류 = 실물 상품 구매의도가 분명한 가전/쇼핑(실물 소비재)만, 보험·금융·고객센터·콜센터·전화번호·인강·창업·매장·로또·조리법·효능은 제외(info 또는 제외) · 쇼핑인사이트 = NAVER API HUB 쇼핑인사이트(키워드별 /shopping/v1/category/keywords → 없으면 분야별 /shopping/v1/categories) 상대 클릭 추이 7일 vs 직전 7일 · 30일 vs 직전 30일, 7일 표본이 얇으면 '30일 기준' 대체 표기 · 검색어트렌드 = 데이터랩 60일 일간 7일/30일 기울기, 7일 표본이 얇으면 '30일 기준' 대체 표기(값 있는 날 5일 미만 또는 직전 7일 평균 0)",
  "grade_method": "percentile",
@@ -8,10 +8,10 @@
   "n": 150,
   "rule": "경쟁률 오름차순 — 상위 10% S+ · 상위 25% S · 상위 50% A · 상위 75% B · 나머지 C",
   "cuts": {
-   "S+": 3.1733,
-   "S": 8.3669,
-   "A": 19.3797,
-   "B": 40.4177
+   "S+": 3.1753,
+   "S": 8.7498,
+   "A": 19.8584,
+   "B": 40.9907
   },
   "by_grade": {
    "S+": 15,
@@ -22,10 +22,10 @@
   }
  },
  "thresholds": {
-  "S+": 3.1733,
-  "S": 8.3669,
-  "A": 19.3797,
-  "B": 40.4177
+  "S+": 3.1753,
+  "S": 8.7498,
+  "A": 19.8584,
+  "B": 40.9907
  },
  "fixed_thresholds": {
   "S+": 0.05,
@@ -67,6 +67,37 @@
    "원서접수": 6,
    "이케아": 6
   }
+ },
+ "repeat_exclude": {
+  "enabled": true,
+  "patterns": [
+   "전화번호",
+   "고객센터",
+   "콜센터",
+   "대표번호",
+   "상담원",
+   "사고접수",
+   "1대1문의",
+   "로또번호",
+   "로또당첨번호",
+   "당첨번호",
+   "당첨확인",
+   "예상번호",
+   "당첨금",
+   "당첨조회"
+  ],
+  "contact_lookup_patterns": [
+   "전화번호",
+   "고객센터",
+   "콜센터",
+   "대표번호",
+   "상담원",
+   "사고접수"
+  ],
+  "excluded_count": 0,
+  "by_pattern": {},
+  "examples": [],
+  "note": "업체명만 바꾼 반복형(보험사·은행·카드사 전화번호·고객센터·콜센터, 로또 당첨번호 등)은 후보풀에서 제외하고, 남아도 theme_of가 '연락처 조회' 한 묶음(상한 1)으로 접는다. seed_keywords.json의 repeat_exclude.patterns로 추가·수정 가능."
  },
  "homepan_news": {
   "enabled": true,
@@ -280,7 +311,7 @@
   ],
   "topics_ok": 51,
   "topics_error": 0,
-  "articles": 917,
+  "articles": 920,
   "phrase_candidates": 120,
   "validation_calls": 24,
   "validation_errors": 0,
@@ -350,7 +381,7 @@
     "count": 3
    }
   ],
-  "added_to_pool": 20
+  "added_to_pool": 22
  },
  "selection": {
   "scan_total": 280,
@@ -377,13 +408,13 @@
     "quota": 100,
     "selected": 100,
     "seed_family_selected": 55,
-    "seed_family_pool": 378,
-    "pool": 5715
+    "seed_family_pool": 373,
+    "pool": 5684
    },
    "info": {
     "quota": 120,
     "selected": 120,
-    "pool": 9340,
+    "pool": 9373,
     "compound_selected": 102,
     "by_tier": [
      60,
@@ -391,7 +422,7 @@
      18,
      6
     ],
-    "pool_in_band": 9190
+    "pool_in_band": 9223
    }
   },
   "news_quota": 30,
@@ -420,12 +451,12 @@
      "ratio_le_1": 0,
      "ratio_le_2": 6,
      "ratio_le_5": 8,
-     "title_match_le_2": 2,
-     "title_match_le_3": 4,
-     "title_match_avg": 6.42,
-     "ratio_min": 1.0537,
-     "ratio_median": 8.6426,
-     "ratio_max": 89.0186
+     "title_match_le_2": 1,
+     "title_match_le_3": 3,
+     "title_match_avg": 6.69,
+     "ratio_min": 1.0538,
+     "ratio_median": 8.7498,
+     "ratio_max": 92.3159
     }
    },
    "shopping": {
@@ -438,12 +469,12 @@
      "ratio_le_1": 1,
      "ratio_le_2": 3,
      "ratio_le_5": 6,
-     "title_match_le_2": 7,
-     "title_match_le_3": 7,
-     "title_match_avg": 6.68,
-     "ratio_min": 0.3543,
-     "ratio_median": 38.0968,
-     "ratio_max": 85.7462
+     "title_match_le_2": 8,
+     "title_match_le_3": 8,
+     "title_match_avg": 6.55,
+     "ratio_min": 0.3544,
+     "ratio_median": 38.3651,
+     "ratio_max": 86.452
     }
    },
    "info": {
@@ -455,13 +486,13 @@
      "total": 80,
      "ratio_le_1": 1,
      "ratio_le_2": 2,
-     "ratio_le_5": 6,
+     "ratio_le_5": 5,
      "title_match_le_2": 4,
      "title_match_le_3": 6,
-     "title_match_avg": 7.19,
+     "title_match_avg": 7.16,
      "ratio_min": 0.2279,
-     "ratio_median": 17.8301,
-     "ratio_max": 58.4844
+     "ratio_median": 18.2901,
+     "ratio_max": 58.4886
     }
    }
   },
@@ -469,25 +500,25 @@
    "total": 249,
    "ratio_le_1": 2,
    "ratio_le_2": 11,
-   "ratio_le_5": 20,
+   "ratio_le_5": 19,
    "title_match_le_2": 22,
    "title_match_le_3": 33,
    "title_match_avg": 6.99,
    "ratio_min": 0.2279,
-   "ratio_median": 49.7712,
-   "ratio_max": 18179.979
+   "ratio_median": 51.7021,
+   "ratio_max": 18180.2297
   },
   "final_counts": {
    "total": 150,
    "ratio_le_1": 2,
    "ratio_le_2": 11,
-   "ratio_le_5": 20,
+   "ratio_le_5": 19,
    "title_match_le_2": 13,
    "title_match_le_3": 17,
-   "title_match_avg": 6.91,
+   "title_match_avg": 6.9,
    "ratio_min": 0.2279,
-   "ratio_median": 19.4977,
-   "ratio_max": 89.0186
+   "ratio_median": 20.7261,
+   "ratio_max": 92.3159
   }
  },
  "expansion": {
@@ -2430,7 +2461,7 @@
    "total_before": 280,
    "total_after": 273,
    "folded_count": 7,
-   "clusters_with_variants": 53,
+   "clusters_with_variants": 36,
    "examples": [
     {
      "keyword": "넷플릭스가격",
@@ -2486,140 +2517,140 @@
      "theme": "해돋이·일출",
      "purpose": "homepan",
      "monthlySearches": 4990,
-     "ratio": 7.2962
+     "ratio": 7.299
     },
     {
      "keyword": "정동진해돋이",
      "theme": "해돋이·일출",
      "purpose": "homepan",
      "monthlySearches": 4190,
-     "ratio": 15.6735
+     "ratio": 15.6768
     },
     {
      "keyword": "서울해돋이명소",
      "theme": "해돋이·일출",
      "purpose": "homepan",
      "monthlySearches": 5570,
-     "ratio": 9.175
+     "ratio": 9.1783
     },
     {
      "keyword": "동해해돋이명소",
      "theme": "해돋이·일출",
      "purpose": "homepan",
      "monthlySearches": 5480,
-     "ratio": 12.3522
+     "ratio": 12.3551
     },
     {
      "keyword": "해돋이 명소",
      "theme": "해돋이·일출",
      "purpose": "homepan",
      "monthlySearches": 39590,
-     "ratio": 5.6359
+     "ratio": 5.6368
     },
     {
      "keyword": "연말정산 환급금",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 3900,
-     "ratio": 104.9669
+     "ratio": 104.9813
     },
     {
      "keyword": "연말정산하는법",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 3470,
-     "ratio": 25.5865
+     "ratio": 25.5916
     },
     {
      "keyword": "연말정산계산기",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 13340,
-     "ratio": 12.0959
+     "ratio": 12.0984
     },
     {
      "keyword": "연말정산 간소화",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 16940,
-     "ratio": 13.8596
+     "ratio": 13.8639
     },
     {
      "keyword": "연말정산 의료비 공제",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 3520,
-     "ratio": 61.5219
+     "ratio": 61.533
     },
     {
      "keyword": "연말정산 서류",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 1570,
-     "ratio": 266.6943
+     "ratio": 266.7395
     },
     {
      "keyword": "개인연말정산방법",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 1520,
-     "ratio": 292.2211
+     "ratio": 292.2605
     },
     {
      "keyword": "연말정산간소화서비스",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 11020,
-     "ratio": 16.8956
+     "ratio": 16.9015
     },
     {
      "keyword": "연말정산소득공제",
      "theme": "연말정산",
      "purpose": "homepan",
      "monthlySearches": 19590,
-     "ratio": 40.1589
+     "ratio": 40.1658
     },
     {
      "keyword": "강원도스키장",
      "theme": "스키장",
      "purpose": "homepan",
      "monthlySearches": 22960,
-     "ratio": 12.8449
+     "ratio": 12.8453
     },
     {
      "keyword": "넷플릭스추천영화",
      "theme": "넷플릭스",
      "purpose": "homepan",
      "monthlySearches": 12070,
-     "ratio": 101.7244
+     "ratio": 101.7256
     },
     {
      "keyword": "넷플릭스요금제변경",
      "theme": "넷플릭스",
      "purpose": "homepan",
      "monthlySearches": 3830,
-     "ratio": 23.6308
+     "ratio": 23.6311
     },
     {
      "keyword": "넷플릭스광고형요금제",
      "theme": "넷플릭스",
      "purpose": "homepan",
      "monthlySearches": 3370,
-     "ratio": 12.9769
+     "ratio": 12.9772
     },
     {
      "keyword": "넷플릭스요금",
      "theme": "넷플릭스",
      "purpose": "homepan",
      "monthlySearches": 2770,
-     "ratio": 157.8986
+     "ratio": 157.9007
     },
     {
      "keyword": "넷플릭스영화",
      "theme": "넷플릭스",
      "purpose": "homepan",
      "monthlySearches": 42920,
-     "ratio": 47.7119
+     "ratio": 47.7126
     }
    ]
   },
@@ -2627,11 +2658,6 @@
    "rule": "shopping은 가전/쇼핑(실물 소비재) 카테고리이면서 SHOPPING_HARD_EXCLUDE_PATTERNS(보험·금융·고객센터·전화번호·인강·창업·매장·로또·조리법·효능 등)에 걸리지 않은 키워드만",
    "shopping_count": 44,
    "reclassified_to_info": [
-    {
-     "keyword": "골전도보청기",
-     "category": "가전/쇼핑",
-     "purpose": "info"
-    },
     {
      "keyword": "브로콜리세척",
      "category": "가전/쇼핑",
@@ -2663,6 +2689,11 @@
      "purpose": "info"
     },
     {
+     "keyword": "목도리브랜드",
+     "category": "가전/쇼핑",
+     "purpose": "info"
+    },
+    {
      "keyword": "마그네슘음식",
      "category": "가전/쇼핑",
      "purpose": "info"
@@ -2682,12 +2713,12 @@
    "start": "2026-10-29",
    "end": "2026-12-27",
    "checked": 44,
-   "keyword_checked": 28,
-   "keyword_calls": 10,
-   "category_fallback": 16,
+   "keyword_checked": 30,
+   "keyword_calls": 12,
+   "category_fallback": 14,
    "category_calls": 1,
    "soft_30d": 7,
-   "errors": 1,
+   "errors": 0,
    "thin_min_days": 5,
    "note": "쇼핑인사이트 상대 클릭 추이(ratio) 기준 7일 vs 직전 7일 · 30일 vs 직전 30일. 7일 표본이 얇으면 '30일 기준' 대체 표기."
   }
@@ -2780,7 +2811,7 @@
   "news": {
    "enabled": true,
    "checked": 26,
-   "recent7d": 12,
+   "recent7d": 11,
    "errors": 0,
    "window_days": 7,
    "api": "https://naverapihub.apigw.ntruss.com/search/v1/news"
@@ -2806,12 +2837,12 @@
    "start": "2026-10-29",
    "end": "2026-12-27",
    "checked": 44,
-   "keyword_checked": 28,
-   "keyword_calls": 10,
-   "category_fallback": 16,
+   "keyword_checked": 30,
+   "keyword_calls": 12,
+   "category_fallback": 14,
    "category_calls": 1,
    "soft_30d": 7,
-   "errors": 1,
+   "errors": 0,
    "thin_min_days": 5,
    "note": "쇼핑인사이트 상대 클릭 추이(ratio) 기준 7일 vs 직전 7일 · 30일 vs 직전 30일. 7일 표본이 얇으면 '30일 기준' 대체 표기."
   }
@@ -2831,31 +2862,31 @@
    "info": 80
   },
   "by_band": {
-   "소형": 54,
-   "중형": 52,
+   "소형": 53,
+   "중형": 53,
    "중대형": 33,
    "상한": 11
   },
   "by_category": {
-   "가전/쇼핑": 46,
-   "건강/의학": 16,
-   "교육/취업": 11,
+   "가전/쇼핑": 45,
+   "건강/의학": 17,
+   "교육/취업": 12,
    "금융/정책": 14,
    "맛집/요리": 15,
    "생활/정보": 13,
    "여행/방송": 15,
-   "육아/반려동물": 12,
+   "육아/반려동물": 11,
    "자동차/모빌리티": 8
   },
-  "newsDerived": 12,
-  "compound": 122,
+  "newsDerived": 11,
+  "compound": 123,
   "derived": 1,
   "titleGap": 17,
   "ratioLe1": 2,
   "ratioLe2": 11,
-  "ratioLe5": 20,
+  "ratioLe5": 19,
   "variantsFolded": 7,
-  "clustersWithVariants": 53,
+  "clustersWithVariants": 36,
   "themeCapped": 24,
   "shoppingInsight": 44
  },
@@ -2905,8 +2936,8 @@
    "compound": true,
    "compoundKind": "롱테일",
    "monthlySearches": 44650,
-   "docCount": 15820,
-   "ratio": 0.3543,
+   "docCount": 15823,
+   "ratio": 0.3544,
    "grade": "S+",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -2943,7 +2974,7 @@
     "조지루시가습기 가격 후기 정리",
     "조지루시가습기 구매 전 체크리스트"
    ],
-   "evidence": "월 44,650회 검색 · 문서 15,820건 · 경쟁률 0.35 · 제목 일치 9/10 · 검색 트렌드 +27.4% (7일) · 쇼핑 클릭 +30.9% (7일)"
+   "evidence": "월 44,650회 검색 · 문서 15,823건 · 경쟁률 0.35 · 제목 일치 9/10 · 검색 트렌드 +27.4% (7일) · 쇼핑 클릭 +30.9% (7일)"
   },
   {
    "keyword": "스키장개장일",
@@ -2952,8 +2983,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 23840,
-   "docCount": 25120,
-   "ratio": 1.0537,
+   "docCount": 25122,
+   "ratio": 1.0538,
    "grade": "S+",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -2988,7 +3019,7 @@
     "스키장개장일 이유 배경 정리",
     "스키장개장일 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 23,840회 검색 · 문서 25,120건 · 경쟁률 1.05 · 제목 일치 9/10 · 검색 트렌드 -60.5% (7일)"
+   "evidence": "월 23,840회 검색 · 문서 25,122건 · 경쟁률 1.05 · 제목 일치 9/10 · 검색 트렌드 -60.5% (7일)"
   },
   {
    "keyword": "송년회인사말",
@@ -2997,7 +3028,7 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 14260,
-   "docCount": 16527,
+   "docCount": 16528,
    "ratio": 1.159,
    "grade": "S+",
    "titleMatchCount": 6,
@@ -3032,7 +3063,7 @@
     "송년회인사말 이유 배경 정리",
     "송년회인사말 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 14,260회 검색 · 문서 16,527건 · 경쟁률 1.16 · 제목 일치 6/10 · 검색 트렌드 -26.5% (7일)"
+   "evidence": "월 14,260회 검색 · 문서 16,528건 · 경쟁률 1.16 · 제목 일치 6/10 · 검색 트렌드 -26.5% (7일)"
   },
   {
    "keyword": "수능백분위계산기",
@@ -3041,8 +3072,8 @@
    "compound": true,
    "compoundKind": "접미어·계산기",
    "monthlySearches": 4760,
-   "docCount": 5604,
-   "ratio": 1.1773,
+   "docCount": 5605,
+   "ratio": 1.1775,
    "grade": "S+",
    "titleMatchCount": 3,
    "titleMatchRate": 0.3,
@@ -3076,7 +3107,7 @@
     "수능백분위계산기 이유 배경 정리",
     "수능백분위계산기 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 4,760회 검색 · 문서 5,604건 · 경쟁률 1.18 · 제목 일치 3/10 · 검색 트렌드 -44.8% (7일)"
+   "evidence": "월 4,760회 검색 · 문서 5,605건 · 경쟁률 1.18 · 제목 일치 3/10 · 검색 트렌드 -44.8% (7일)"
   },
   {
    "keyword": "수능점수조회",
@@ -3085,8 +3116,8 @@
    "compound": true,
    "compoundKind": "접미어·조회",
    "monthlySearches": 13630,
-   "docCount": 16969,
-   "ratio": 1.245,
+   "docCount": 16971,
+   "ratio": 1.2451,
    "grade": "S+",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -3120,7 +3151,7 @@
     "수능점수조회 이유 배경 정리",
     "수능점수조회 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 13,630회 검색 · 문서 16,969건 · 경쟁률 1.25 · 제목 일치 4/10 · 검색 트렌드 -60.5% (7일)"
+   "evidence": "월 13,630회 검색 · 문서 16,971건 · 경쟁률 1.25 · 제목 일치 4/10 · 검색 트렌드 -60.5% (7일)"
   },
   {
    "keyword": "오크벨리스키장",
@@ -3213,8 +3244,8 @@
    "compound": true,
    "compoundKind": "롱테일",
    "monthlySearches": 47240,
-   "docCount": 88204,
-   "ratio": 1.8671,
+   "docCount": 88210,
+   "ratio": 1.8673,
    "grade": "S+",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -3251,7 +3282,7 @@
     "캐시미어머플러 가격 후기 정리",
     "캐시미어머플러 구매 전 체크리스트"
    ],
-   "evidence": "월 47,240회 검색 · 문서 88,204건 · 경쟁률 1.87 · 제목 일치 8/10 · 검색 트렌드 +8.6% (7일) · 쇼핑 클릭 +0.3% (7일)"
+   "evidence": "월 47,240회 검색 · 문서 88,210건 · 경쟁률 1.87 · 제목 일치 8/10 · 검색 트렌드 +8.6% (7일) · 쇼핑 클릭 +0.3% (7일)"
   },
   {
    "keyword": "태백산눈꽃축제",
@@ -3260,8 +3291,8 @@
    "compound": true,
    "compoundKind": "롱테일",
    "monthlySearches": 11450,
-   "docCount": 21499,
-   "ratio": 1.8776,
+   "docCount": 21502,
+   "ratio": 1.8779,
    "grade": "S+",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -3295,7 +3326,7 @@
     "태백산눈꽃축제 이유 배경 정리",
     "태백산눈꽃축제 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 11,450회 검색 · 문서 21,499건 · 경쟁률 1.88 · 제목 일치 7/10 · 검색 트렌드 +16.4% (7일)"
+   "evidence": "월 11,450회 검색 · 문서 21,502건 · 경쟁률 1.88 · 제목 일치 7/10 · 검색 트렌드 +16.4% (7일)"
   },
   {
    "keyword": "샤크청소기",
@@ -3304,7 +3335,7 @@
    "compound": true,
    "compoundKind": "접미어·청소",
    "monthlySearches": 25310,
-   "docCount": 49547,
+   "docCount": 49548,
    "ratio": 1.9576,
    "grade": "S+",
    "titleMatchCount": 2,
@@ -3342,7 +3373,7 @@
     "샤크청소기 가격 후기 정리",
     "샤크청소기 구매 전 체크리스트"
    ],
-   "evidence": "월 25,310회 검색 · 문서 49,547건 · 경쟁률 1.96 · 제목 일치 2/10 · 검색 트렌드 -2.4% (7일) · 쇼핑 클릭 +0.0% (7일)"
+   "evidence": "월 25,310회 검색 · 문서 49,548건 · 경쟁률 1.96 · 제목 일치 2/10 · 검색 트렌드 -2.4% (7일) · 쇼핑 클릭 +0.0% (7일)"
   },
   {
    "keyword": "인바디체중계",
@@ -3398,8 +3429,8 @@
    "compound": true,
    "compoundKind": "접미어·레시피",
    "monthlySearches": 49560,
-   "docCount": 125386,
-   "ratio": 2.53,
+   "docCount": 125390,
+   "ratio": 2.5301,
    "grade": "S+",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -3427,7 +3458,7 @@
     "부대찌개레시피 황금 비율 팁",
     "부대찌개레시피 보관 주의사항 정리"
    ],
-   "evidence": "월 49,560회 검색 · 문서 125,386건 · 경쟁률 2.53 · 제목 일치 9/10 · 검색 트렌드 -1.7% (7일)"
+   "evidence": "월 49,560회 검색 · 문서 125,390건 · 경쟁률 2.53 · 제목 일치 9/10 · 검색 트렌드 -1.7% (7일)"
   },
   {
    "keyword": "보조배터리20000",
@@ -3483,8 +3514,8 @@
    "compound": true,
    "compoundKind": "접미어·예약",
    "monthlySearches": 5590,
-   "docCount": 17739,
-   "ratio": 3.1733,
+   "docCount": 17750,
+   "ratio": 3.1753,
    "grade": "S+",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -3518,45 +3549,7 @@
     "화천산천어축제예약 이유 배경 정리",
     "화천산천어축제예약 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 5,590회 검색 · 문서 17,739건 · 경쟁률 3.17 · 제목 일치 8/10 · 검색 트렌드 +21.1% (7일)"
-  },
-  {
-   "keyword": "골전도보청기",
-   "category": "가전/쇼핑",
-   "purpose": "info",
-   "compound": false,
-   "compoundKind": "",
-   "monthlySearches": 3390,
-   "docCount": 11241,
-   "ratio": 3.3159,
-   "grade": "S",
-   "titleMatchCount": 10,
-   "titleMatchRate": 1.0,
-   "top10FreshCount": 10,
-   "title": "골전도보청기 — 가격과 후기, 고르는 기준",
-   "checkedAt": "2026-12-28",
-   "clusterKey": "골전도보청기",
-   "clusterSize": 1,
-   "variants": [],
-   "variantsTruncated": 0,
-   "themeKey": "",
-   "themeCap": 0,
-   "trendDelta": -11.8,
-   "trendDelta7": -11.8,
-   "trendDelta30": 8.6,
-   "trendBasis": "7d",
-   "trendRecent": 9.9,
-   "trendPrev": 11.2,
-   "trendDays7": 7,
-   "trendDays30": 30,
-   "tier": "core",
-   "wordCount": 1,
-   "subheads": [
-    "골전도보청기 방법 순서 정리",
-    "골전도보청기 핵심 포인트 정리",
-    "골전도보청기 주의사항 체크 포인트"
-   ],
-   "evidence": "월 3,390회 검색 · 문서 11,241건 · 경쟁률 3.32 · 제목 일치 10/10 · 검색 트렌드 -11.8% (7일)"
+   "evidence": "월 5,590회 검색 · 문서 17,750건 · 경쟁률 3.18 · 제목 일치 8/10 · 검색 트렌드 +21.1% (7일)"
   },
   {
    "keyword": "브로콜리세척",
@@ -3565,7 +3558,7 @@
    "compound": true,
    "compoundKind": "접미어·세척",
    "monthlySearches": 27790,
-   "docCount": 99982,
+   "docCount": 99983,
    "ratio": 3.5978,
    "grade": "S",
    "titleMatchCount": 8,
@@ -3583,8 +3576,8 @@
    "trendDelta7": -13.3,
    "trendDelta30": 11.7,
    "trendBasis": "7d",
-   "trendRecent": 72.2,
-   "trendPrev": 83.3,
+   "trendRecent": 45.2,
+   "trendPrev": 52.1,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -3594,7 +3587,7 @@
     "브로콜리세척 핵심 포인트 정리",
     "브로콜리세척 주의사항 체크 포인트"
    ],
-   "evidence": "월 27,790회 검색 · 문서 99,982건 · 경쟁률 3.60 · 제목 일치 8/10 · 검색 트렌드 -13.3% (7일)"
+   "evidence": "월 27,790회 검색 · 문서 99,983건 · 경쟁률 3.60 · 제목 일치 8/10 · 검색 트렌드 -13.3% (7일)"
   },
   {
    "keyword": "인천해돋이명소",
@@ -3603,8 +3596,8 @@
    "compound": true,
    "compoundKind": "롱테일",
    "monthlySearches": 4370,
-   "docCount": 18101,
-   "ratio": 4.1421,
+   "docCount": 18109,
+   "ratio": 4.1439,
    "grade": "S",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -3628,8 +3621,8 @@
    "trendDelta7": 189.6,
    "trendDelta30": 763.8,
    "trendBasis": "7d",
-   "trendRecent": 31.7,
-   "trendPrev": 11.0,
+   "trendRecent": 19.9,
+   "trendPrev": 6.9,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -3639,7 +3632,7 @@
     "인천해돋이명소 이유 배경 정리",
     "인천해돋이명소 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 4,370회 검색 · 문서 18,101건 · 경쟁률 4.14 · 제목 일치 10/10 · 검색 트렌드 +189.6% (7일)"
+   "evidence": "월 4,370회 검색 · 문서 18,109건 · 경쟁률 4.14 · 제목 일치 10/10 · 검색 트렌드 +189.6% (7일)"
   },
   {
    "keyword": "정년퇴직선물",
@@ -3648,8 +3641,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 13650,
-   "docCount": 57776,
-   "ratio": 4.2327,
+   "docCount": 57778,
+   "ratio": 4.2328,
    "grade": "S",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -3672,8 +3665,8 @@
    "trendDelta7": -8.1,
    "trendDelta30": 135.7,
    "trendBasis": "7d",
-   "trendRecent": 42.7,
-   "trendPrev": 46.4,
+   "trendRecent": 26.7,
+   "trendPrev": 29.1,
    "trendDays7": 7,
    "trendDays30": 30,
    "shopCatCode": "50000003",
@@ -3692,7 +3685,7 @@
     "정년퇴직선물 가격 후기 정리",
     "정년퇴직선물 구매 전 체크리스트"
    ],
-   "evidence": "월 13,650회 검색 · 문서 57,776건 · 경쟁률 4.23 · 제목 일치 9/10 · 검색 트렌드 -8.1% (7일) · 쇼핑 분야 클릭 +2.3% (7일)"
+   "evidence": "월 13,650회 검색 · 문서 57,778건 · 경쟁률 4.23 · 제목 일치 9/10 · 검색 트렌드 -8.1% (7일) · 쇼핑 분야 클릭 +2.3% (7일)"
   },
   {
    "keyword": "초기이유식식단표",
@@ -3701,8 +3694,8 @@
    "compound": true,
    "compoundKind": "접미어·이유",
    "monthlySearches": 10710,
-   "docCount": 45632,
-   "ratio": 4.2607,
+   "docCount": 45633,
+   "ratio": 4.2608,
    "grade": "S",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -3719,8 +3712,8 @@
    "trendDelta7": -17.4,
    "trendDelta30": -8.5,
    "trendBasis": "7d",
-   "trendRecent": 25.7,
-   "trendPrev": 31.1,
+   "trendRecent": 16.1,
+   "trendPrev": 19.5,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -3730,7 +3723,7 @@
     "초기이유식식단표 주의사항 체크 포인트",
     "초기이유식식단표 자주 묻는 질문"
    ],
-   "evidence": "월 10,710회 검색 · 문서 45,632건 · 경쟁률 4.26 · 제목 일치 9/10 · 검색 트렌드 -17.4% (7일)"
+   "evidence": "월 10,710회 검색 · 문서 45,633건 · 경쟁률 4.26 · 제목 일치 9/10 · 검색 트렌드 -17.4% (7일)"
   },
   {
    "keyword": "하이패스 단말기",
@@ -3739,8 +3732,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 26770,
-   "docCount": 138094,
-   "ratio": 5.1585,
+   "docCount": 138096,
+   "ratio": 5.1586,
    "grade": "S",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -3753,6 +3746,14 @@
    "variantsTruncated": 0,
    "themeKey": "",
    "themeCap": 0,
+   "trendDelta": -7.6,
+   "trendDelta7": -7.6,
+   "trendDelta30": -24.2,
+   "trendBasis": "7d",
+   "trendRecent": 43.9,
+   "trendPrev": 47.6,
+   "trendDays7": 7,
+   "trendDays30": 30,
    "tier": "core",
    "wordCount": 2,
    "subheads": [
@@ -3760,7 +3761,7 @@
     "하이패스 단말기 교체 점검 방법",
     "하이패스 단말기 주의사항 체크 포인트"
    ],
-   "evidence": "월 26,770회 검색 · 문서 138,094건 · 경쟁률 5.16 · 제목 일치 10/10"
+   "evidence": "월 26,770회 검색 · 문서 138,096건 · 경쟁률 5.16 · 제목 일치 10/10 · 검색 트렌드 -7.6% (7일)"
   },
   {
    "keyword": "해맞이 축제",
@@ -3769,8 +3770,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 12130,
-   "docCount": 66097,
-   "ratio": 5.4491,
+   "docCount": 66118,
+   "ratio": 5.4508,
    "grade": "S",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -3786,9 +3787,9 @@
    "newsRecent7d": true,
    "newsCount7d": 10,
    "newsLatestDate": "2026-12-28",
-   "newsSampleTitle": "강릉 해맞이, 주문진까지 넓힌다… 31일 밤 불꽃축제",
-   "newsTitle": "강릉 해맞이, 주문진까지 넓힌다… 31일 밤 불꽃축제",
-   "newsTotal": 22606,
+   "newsSampleTitle": "한강 위 새해 첫 태양…성동구, 응봉산 해맞이 축제 [구청 브리프]",
+   "newsTitle": "한강 위 새해 첫 태양…성동구, 응봉산 해맞이 축제 [구청 브리프]",
+   "newsTotal": 22608,
    "trendDelta": 60.1,
    "trendDelta7": 60.1,
    "trendDelta30": 2906.7,
@@ -3804,7 +3805,7 @@
     "해맞이 축제 이유 배경 정리",
     "해맞이 축제 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 12,130회 검색 · 문서 66,097건 · 경쟁률 5.45 · 제목 일치 8/10 · 검색 트렌드 +60.1% (7일)"
+   "evidence": "월 12,130회 검색 · 문서 66,118건 · 경쟁률 5.45 · 제목 일치 8/10 · 검색 트렌드 +60.1% (7일)"
   },
   {
    "keyword": "JBL스피커",
@@ -3813,8 +3814,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 29360,
-   "docCount": 168904,
-   "ratio": 5.7529,
+   "docCount": 168907,
+   "ratio": 5.753,
    "grade": "S",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -3843,7 +3844,7 @@
     "JBL스피커 가격 후기 정리",
     "JBL스피커 구매 전 체크리스트"
    ],
-   "evidence": "월 29,360회 검색 · 문서 168,904건 · 경쟁률 5.75 · 제목 일치 4/10 · 쇼핑 클릭 +3.7% (7일)"
+   "evidence": "월 29,360회 검색 · 문서 168,907건 · 경쟁률 5.75 · 제목 일치 4/10 · 쇼핑 클릭 +3.7% (7일)"
   },
   {
    "keyword": "주민등록등본인터넷발급",
@@ -3852,8 +3853,8 @@
    "compound": true,
    "compoundKind": "접미어·발급",
    "monthlySearches": 26980,
-   "docCount": 159737,
-   "ratio": 5.9206,
+   "docCount": 159741,
+   "ratio": 5.9207,
    "grade": "S",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -3873,7 +3874,7 @@
     "주민등록등본인터넷발급 서류 준비물 확인",
     "주민등록등본인터넷발급 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 26,980회 검색 · 문서 159,737건 · 경쟁률 5.92 · 제목 일치 10/10"
+   "evidence": "월 26,980회 검색 · 문서 159,741건 · 경쟁률 5.92 · 제목 일치 10/10"
   },
   {
    "keyword": "가족관계증명서 인터넷 발급",
@@ -3882,8 +3883,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 24270,
-   "docCount": 150559,
-   "ratio": 6.2035,
+   "docCount": 150568,
+   "ratio": 6.2039,
    "grade": "S",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -3903,7 +3904,7 @@
     "가족관계증명서 인터넷 발급 서류 준비물",
     "가족관계증명서 인터넷 발급 주의사항 헷갈리는"
    ],
-   "evidence": "월 24,270회 검색 · 문서 150,559건 · 경쟁률 6.20 · 제목 일치 9/10"
+   "evidence": "월 24,270회 검색 · 문서 150,568건 · 경쟁률 6.20 · 제목 일치 9/10"
   },
   {
    "keyword": "ERP정보관리사",
@@ -3942,8 +3943,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 11420,
-   "docCount": 72677,
-   "ratio": 6.364,
+   "docCount": 72678,
+   "ratio": 6.3641,
    "grade": "S",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -3977,7 +3978,7 @@
     "디즈니플러스 신작 이유 배경 정리",
     "디즈니플러스 신작 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 11,420회 검색 · 문서 72,677건 · 경쟁률 6.36 · 제목 일치 5/10 · 검색 트렌드 +41.6% (7일)"
+   "evidence": "월 11,420회 검색 · 문서 72,678건 · 경쟁률 6.36 · 제목 일치 5/10 · 검색 트렌드 +41.6% (7일)"
   },
   {
    "keyword": "증여세 면제한도",
@@ -3986,8 +3987,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 14960,
-   "docCount": 102314,
-   "ratio": 6.8392,
+   "docCount": 102317,
+   "ratio": 6.8394,
    "grade": "S",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -4007,7 +4008,7 @@
     "증여세 면제한도 기간 절차 정리",
     "증여세 면제한도 놓치기 쉬운 포인트"
    ],
-   "evidence": "월 14,960회 검색 · 문서 102,314건 · 경쟁률 6.84 · 제목 일치 10/10"
+   "evidence": "월 14,960회 검색 · 문서 102,317건 · 경쟁률 6.84 · 제목 일치 10/10"
   },
   {
    "keyword": "스텐연마제제거",
@@ -4016,8 +4017,8 @@
    "compound": true,
    "compoundKind": "접미어·제거",
    "monthlySearches": 11880,
-   "docCount": 82414,
-   "ratio": 6.9372,
+   "docCount": 82417,
+   "ratio": 6.9375,
    "grade": "S",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -4037,7 +4038,7 @@
     "스텐연마제제거 핵심 포인트 정리",
     "스텐연마제제거 주의사항 체크 포인트"
    ],
-   "evidence": "월 11,880회 검색 · 문서 82,414건 · 경쟁률 6.94 · 제목 일치 8/10"
+   "evidence": "월 11,880회 검색 · 문서 82,417건 · 경쟁률 6.94 · 제목 일치 8/10"
   },
   {
    "keyword": "루원시티맛집",
@@ -4046,8 +4047,8 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 14470,
-   "docCount": 102447,
-   "ratio": 7.08,
+   "docCount": 102452,
+   "ratio": 7.0803,
    "grade": "S",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -4067,7 +4068,7 @@
     "루원시티맛집 황금 비율 팁",
     "루원시티맛집 보관 주의사항 정리"
    ],
-   "evidence": "월 14,470회 검색 · 문서 102,447건 · 경쟁률 7.08 · 제목 일치 9/10"
+   "evidence": "월 14,470회 검색 · 문서 102,452건 · 경쟁률 7.08 · 제목 일치 9/10"
   },
   {
    "keyword": "7세여아선물",
@@ -4115,8 +4116,8 @@
    "compound": true,
    "compoundKind": "접미어·기간",
    "monthlySearches": 27450,
-   "docCount": 202618,
-   "ratio": 7.3813,
+   "docCount": 202627,
+   "ratio": 7.3817,
    "grade": "S",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -4136,7 +4137,7 @@
     "실업급여수급기간 절차 정리",
     "실업급여수급기간 놓치기 쉬운 포인트"
    ],
-   "evidence": "월 27,450회 검색 · 문서 202,618건 · 경쟁률 7.38 · 제목 일치 9/10"
+   "evidence": "월 27,450회 검색 · 문서 202,627건 · 경쟁률 7.38 · 제목 일치 9/10"
   },
   {
    "keyword": "넷플릭스 신작",
@@ -4145,8 +4146,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 45300,
-   "docCount": 334696,
-   "ratio": 7.3884,
+   "docCount": 334722,
+   "ratio": 7.389,
    "grade": "S",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -4181,7 +4182,7 @@
     "넷플릭스 신작 이유 배경 정리",
     "넷플릭스 신작 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 45,300회 검색 · 문서 334,696건 · 경쟁률 7.39 · 제목 일치 5/10 · 검색 트렌드 +25.0% (7일)"
+   "evidence": "월 45,300회 검색 · 문서 334,722건 · 경쟁률 7.39 · 제목 일치 5/10 · 검색 트렌드 +25.0% (7일)"
   },
   {
    "keyword": "경량패딩조끼",
@@ -4190,8 +4191,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 11700,
-   "docCount": 86843,
-   "ratio": 7.4225,
+   "docCount": 86844,
+   "ratio": 7.4226,
    "grade": "S",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -4220,7 +4221,7 @@
     "경량패딩조끼 가격 후기 정리",
     "경량패딩조끼 구매 전 체크리스트"
    ],
-   "evidence": "월 11,700회 검색 · 문서 86,843건 · 경쟁률 7.42 · 제목 일치 8/10 · 쇼핑 클릭 -2.7% (7일)"
+   "evidence": "월 11,700회 검색 · 문서 86,844건 · 경쟁률 7.42 · 제목 일치 8/10 · 쇼핑 클릭 -2.7% (7일)"
   },
   {
    "keyword": "넷플릭스순위",
@@ -4229,8 +4230,8 @@
    "compound": true,
    "compoundKind": "접미어·순위",
    "monthlySearches": 32930,
-   "docCount": 248519,
-   "ratio": 7.5469,
+   "docCount": 248538,
+   "ratio": 7.5475,
    "grade": "S",
    "titleMatchCount": 3,
    "titleMatchRate": 0.3,
@@ -4239,25 +4240,15 @@
    "checkedAt": "2026-12-28",
    "newsDerived": true,
    "clusterKey": "넷플릭스",
-   "clusterSize": 5,
+   "clusterSize": 3,
    "variants": [
     {
      "keyword": "넷플릭스가격",
      "monthlySearches": 15210,
-     "docCount": 1112020,
-     "ratio": 73.1111,
+     "docCount": 1112046,
+     "ratio": 73.1128,
      "titleMatchCount": 5,
      "measured": true
-    },
-    {
-     "keyword": "넷플릭스 추천",
-     "monthlySearches": 123400,
-     "measured": false
-    },
-    {
-     "keyword": "넷플릭스",
-     "monthlySearches": 1910100,
-     "measured": false
     },
     {
      "keyword": "넷플릭스할인",
@@ -4289,7 +4280,7 @@
     "넷플릭스순위 이유 배경 정리",
     "넷플릭스순위 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 32,930회 검색 · 문서 248,519건 · 경쟁률 7.55 · 제목 일치 3/10 · 검색 트렌드 +12.3% (7일)"
+   "evidence": "월 32,930회 검색 · 문서 248,538건 · 경쟁률 7.55 · 제목 일치 3/10 · 검색 트렌드 +12.3% (7일)"
   },
   {
    "keyword": "연말정산환급금조회",
@@ -4298,8 +4289,8 @@
    "compound": true,
    "compoundKind": "접미어·조회",
    "monthlySearches": 18650,
-   "docCount": 148912,
-   "ratio": 7.9846,
+   "docCount": 148939,
+   "ratio": 7.986,
    "grade": "S",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -4318,7 +4309,7 @@
    "newsLatestDate": "2026-12-22",
    "newsSampleTitle": "2026 연말정산 기간 미리보기…환급금 조회",
    "newsTitle": "2026 연말정산 기간 미리보기…환급금 조회",
-   "newsTotal": 2052,
+   "newsTotal": 2054,
    "trendDelta": -15.9,
    "trendDelta7": -15.9,
    "trendDelta30": 148.5,
@@ -4334,7 +4325,7 @@
     "연말정산환급금조회 이유 배경 정리",
     "연말정산환급금조회 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 18,650회 검색 · 문서 148,912건 · 경쟁률 7.98 · 제목 일치 10/10 · 검색 트렌드 -15.9% (7일)"
+   "evidence": "월 18,650회 검색 · 문서 148,939건 · 경쟁률 7.99 · 제목 일치 10/10 · 검색 트렌드 -15.9% (7일)"
   },
   {
    "keyword": "타이어공기압주입기",
@@ -4343,8 +4334,8 @@
    "compound": true,
    "compoundKind": "롱테일",
    "monthlySearches": 15690,
-   "docCount": 128711,
-   "ratio": 8.2034,
+   "docCount": 128716,
+   "ratio": 8.2037,
    "grade": "S",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -4373,7 +4364,7 @@
     "타이어공기압주입기 가격 후기 정리",
     "타이어공기압주입기 구매 전 체크리스트"
    ],
-   "evidence": "월 15,690회 검색 · 문서 128,711건 · 경쟁률 8.20 · 제목 일치 10/10 · 쇼핑 분야 클릭 +2.3% (7일)"
+   "evidence": "월 15,690회 검색 · 문서 128,716건 · 경쟁률 8.20 · 제목 일치 10/10 · 쇼핑 분야 클릭 +2.3% (7일)"
   },
   {
    "keyword": "근로계약서양식",
@@ -4382,8 +4373,8 @@
    "compound": true,
    "compoundKind": "접미어·양식",
    "monthlySearches": 12360,
-   "docCount": 103415,
-   "ratio": 8.3669,
+   "docCount": 103422,
+   "ratio": 8.3675,
    "grade": "S",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -4403,53 +4394,7 @@
     "근로계약서양식 서류 준비물 확인",
     "근로계약서양식 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 12,360회 검색 · 문서 103,415건 · 경쟁률 8.37 · 제목 일치 10/10"
-  },
-  {
-   "keyword": "마포구육아종합지원센터",
-   "category": "육아/반려동물",
-   "purpose": "homepan",
-   "compound": true,
-   "compoundKind": "롱테일",
-   "monthlySearches": 540,
-   "docCount": 4667,
-   "ratio": 8.6426,
-   "grade": "A",
-   "titleMatchCount": 0,
-   "titleMatchRate": 0.0,
-   "top10FreshCount": 10,
-   "title": "마포구육아종합지원센터 — 지금 많이 찾는 이유와 챙길 포인트",
-   "checkedAt": "2026-12-28",
-   "newsDerived": true,
-   "newsTopic": "육아",
-   "clusterKey": "마포구육아종합지원센터",
-   "clusterSize": 1,
-   "variants": [],
-   "variantsTruncated": 0,
-   "themeKey": "",
-   "themeCap": 0,
-   "newsRecent7d": true,
-   "newsCount7d": 1,
-   "newsLatestDate": "2026-12-28",
-   "newsSampleTitle": "마포구육아종합지원센터, 어린이집 대상 2026년 사업보고회 개최",
-   "newsTitle": "마포구육아종합지원센터, 어린이집 대상 2026년 사업보고회 개최",
-   "newsTotal": 817,
-   "trendDelta": -52.5,
-   "trendDelta7": -52.5,
-   "trendDelta30": -7.1,
-   "trendBasis": "7d",
-   "trendRecent": 0.7,
-   "trendPrev": 1.5,
-   "trendDays7": 6,
-   "trendDays30": 25,
-   "tier": "core",
-   "wordCount": 1,
-   "subheads": [
-    "마포구육아종합지원센터 일정 시간 정리",
-    "마포구육아종합지원센터 이유 배경 정리",
-    "마포구육아종합지원센터 꿀팁 주의사항 체크"
-   ],
-   "evidence": "월 540회 검색 · 문서 4,667건 · 경쟁률 8.64 · 제목 일치 0/10 · 검색 트렌드 -52.5% (7일)"
+   "evidence": "월 12,360회 검색 · 문서 103,422건 · 경쟁률 8.37 · 제목 일치 10/10"
   },
   {
    "keyword": "연말정산모의계산",
@@ -4458,9 +4403,9 @@
    "compound": true,
    "compoundKind": "접미어·계산",
    "monthlySearches": 2690,
-   "docCount": 23535,
-   "ratio": 8.7491,
-   "grade": "A",
+   "docCount": 23537,
+   "ratio": 8.7498,
+   "grade": "S",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
    "top10FreshCount": 10,
@@ -4477,7 +4422,7 @@
    "newsLatestDate": "",
    "newsSampleTitle": "",
    "newsTitle": "",
-   "newsTotal": 588,
+   "newsTotal": 590,
    "trendDelta": 15.8,
    "trendDelta7": 15.8,
    "trendDelta30": 21.9,
@@ -4493,7 +4438,7 @@
     "연말정산모의계산 이유 배경 정리",
     "연말정산모의계산 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 2,690회 검색 · 문서 23,535건 · 경쟁률 8.75 · 제목 일치 9/10 · 검색 트렌드 +15.8% (7일)"
+   "evidence": "월 2,690회 검색 · 문서 23,537건 · 경쟁률 8.75 · 제목 일치 9/10 · 검색 트렌드 +15.8% (7일)"
   },
   {
    "keyword": "월세 세액공제",
@@ -4502,8 +4447,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 26500,
-   "docCount": 234177,
-   "ratio": 8.8369,
+   "docCount": 234220,
+   "ratio": 8.8385,
    "grade": "A",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -4523,7 +4468,7 @@
     "월세 세액공제 기간 절차 정리",
     "월세 세액공제 놓치기 쉬운 포인트"
    ],
-   "evidence": "월 26,500회 검색 · 문서 234,177건 · 경쟁률 8.84 · 제목 일치 10/10"
+   "evidence": "월 26,500회 검색 · 문서 234,220건 · 경쟁률 8.84 · 제목 일치 10/10"
   },
   {
    "keyword": "위임장양식",
@@ -4532,8 +4477,8 @@
    "compound": true,
    "compoundKind": "접미어·양식",
    "monthlySearches": 13890,
-   "docCount": 124184,
-   "ratio": 8.9405,
+   "docCount": 124180,
+   "ratio": 8.9402,
    "grade": "A",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -4553,7 +4498,7 @@
     "위임장양식 서류 준비물 확인",
     "위임장양식 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 13,890회 검색 · 문서 124,184건 · 경쟁률 8.94 · 제목 일치 10/10"
+   "evidence": "월 13,890회 검색 · 문서 124,180건 · 경쟁률 8.94 · 제목 일치 10/10"
   },
   {
    "keyword": "등기부등본발급",
@@ -4562,8 +4507,8 @@
    "compound": true,
    "compoundKind": "접미어·발급",
    "monthlySearches": 47100,
-   "docCount": 455818,
-   "ratio": 9.6777,
+   "docCount": 455823,
+   "ratio": 9.6778,
    "grade": "A",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -4583,7 +4528,7 @@
     "등기부등본발급 서류 준비물 확인",
     "등기부등본발급 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 47,100회 검색 · 문서 455,818건 · 경쟁률 9.68 · 제목 일치 7/10"
+   "evidence": "월 47,100회 검색 · 문서 455,823건 · 경쟁률 9.68 · 제목 일치 7/10"
   },
   {
    "keyword": "청량리역맛집",
@@ -4592,8 +4537,8 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 14910,
-   "docCount": 144886,
-   "ratio": 9.7174,
+   "docCount": 144888,
+   "ratio": 9.7175,
    "grade": "A",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -4613,7 +4558,7 @@
     "청량리역맛집 황금 비율 팁",
     "청량리역맛집 보관 주의사항 정리"
    ],
-   "evidence": "월 14,910회 검색 · 문서 144,886건 · 경쟁률 9.72 · 제목 일치 8/10"
+   "evidence": "월 14,910회 검색 · 문서 144,888건 · 경쟁률 9.72 · 제목 일치 8/10"
   },
   {
    "keyword": "근무일수계산기",
@@ -4622,8 +4567,8 @@
    "compound": true,
    "compoundKind": "접미어·계산기",
    "monthlySearches": 4910,
-   "docCount": 47916,
-   "ratio": 9.7589,
+   "docCount": 47923,
+   "ratio": 9.7603,
    "grade": "A",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -4643,7 +4588,7 @@
     "근무일수계산기 기간 절차 정리",
     "근무일수계산기 놓치기 쉬운 포인트"
    ],
-   "evidence": "월 4,910회 검색 · 문서 47,916건 · 경쟁률 9.76 · 제목 일치 6/10"
+   "evidence": "월 4,910회 검색 · 문서 47,923건 · 경쟁률 9.76 · 제목 일치 6/10"
   },
   {
    "keyword": "강릉중앙시장맛집",
@@ -4652,11 +4597,11 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 29760,
-   "docCount": 296236,
-   "ratio": 9.9542,
+   "docCount": 296243,
+   "ratio": 9.9544,
    "grade": "A",
-   "titleMatchCount": 6,
-   "titleMatchRate": 0.6,
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
    "top10FreshCount": 10,
    "title": "강릉중앙시장맛집 — 메뉴·주차·영업시간 한 번에",
    "checkedAt": "2026-12-28",
@@ -4673,7 +4618,7 @@
     "강릉중앙시장맛집 주차 입장료 팁",
     "강릉중앙시장맛집 주의사항 체크 포인트"
    ],
-   "evidence": "월 29,760회 검색 · 문서 296,236건 · 경쟁률 9.95 · 제목 일치 6/10"
+   "evidence": "월 29,760회 검색 · 문서 296,243건 · 경쟁률 9.95 · 제목 일치 7/10"
   },
   {
    "keyword": "운전면허 갱신 기간",
@@ -4682,8 +4627,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 11970,
-   "docCount": 122948,
-   "ratio": 10.2713,
+   "docCount": 122954,
+   "ratio": 10.2718,
    "grade": "A",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -4703,7 +4648,7 @@
     "운전면허 갱신 기간 교체 점검",
     "운전면허 갱신 기간 주의사항 체크"
    ],
-   "evidence": "월 11,970회 검색 · 문서 122,948건 · 경쟁률 10.27 · 제목 일치 7/10"
+   "evidence": "월 11,970회 검색 · 문서 122,954건 · 경쟁률 10.27 · 제목 일치 7/10"
   },
   {
    "keyword": "영천가볼만한곳",
@@ -4712,8 +4657,8 @@
    "compound": true,
    "compoundKind": "접미어·가볼만한곳",
    "monthlySearches": 12500,
-   "docCount": 128754,
-   "ratio": 10.3003,
+   "docCount": 128755,
+   "ratio": 10.3004,
    "grade": "A",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -4733,7 +4678,7 @@
     "영천가볼만한곳 황금 비율 팁",
     "영천가볼만한곳 보관 주의사항 정리"
    ],
-   "evidence": "월 12,500회 검색 · 문서 128,754건 · 경쟁률 10.30 · 제목 일치 6/10"
+   "evidence": "월 12,500회 검색 · 문서 128,755건 · 경쟁률 10.30 · 제목 일치 6/10"
   },
   {
    "keyword": "왼쪽가슴통증",
@@ -4742,8 +4687,8 @@
    "compound": true,
    "compoundKind": "접미어·통증",
    "monthlySearches": 27520,
-   "docCount": 287634,
-   "ratio": 10.4518,
+   "docCount": 287642,
+   "ratio": 10.4521,
    "grade": "A",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -4763,7 +4708,7 @@
     "왼쪽가슴통증 대처 관리 방법",
     "왼쪽가슴통증 예방 생활 습관"
    ],
-   "evidence": "월 27,520회 검색 · 문서 287,634건 · 경쟁률 10.45 · 제목 일치 9/10"
+   "evidence": "월 27,520회 검색 · 문서 287,642건 · 경쟁률 10.45 · 제목 일치 9/10"
   },
   {
    "keyword": "증명사진규격",
@@ -4772,8 +4717,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 14900,
-   "docCount": 159699,
-   "ratio": 10.7181,
+   "docCount": 159705,
+   "ratio": 10.7185,
    "grade": "A",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -4793,7 +4738,7 @@
     "증명사진규격 서류 준비물 확인",
     "증명사진규격 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 14,900회 검색 · 문서 159,699건 · 경쟁률 10.72 · 제목 일치 6/10"
+   "evidence": "월 14,900회 검색 · 문서 159,705건 · 경쟁률 10.72 · 제목 일치 6/10"
   },
   {
    "keyword": "인천차이나타운맛집",
@@ -4802,8 +4747,8 @@
    "compound": true,
    "compoundKind": "접미어·차이",
    "monthlySearches": 14650,
-   "docCount": 161582,
-   "ratio": 11.0295,
+   "docCount": 161585,
+   "ratio": 11.0297,
    "grade": "A",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -4823,7 +4768,7 @@
     "인천차이나타운맛집 황금 비율 팁",
     "인천차이나타운맛집 보관 주의사항 정리"
    ],
-   "evidence": "월 14,650회 검색 · 문서 161,582건 · 경쟁률 11.03 · 제목 일치 7/10"
+   "evidence": "월 14,650회 검색 · 문서 161,585건 · 경쟁률 11.03 · 제목 일치 7/10"
   },
   {
    "keyword": "잇몸내려앉음",
@@ -4832,8 +4777,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 14110,
-   "docCount": 156023,
-   "ratio": 11.0576,
+   "docCount": 156029,
+   "ratio": 11.058,
    "grade": "A",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -4853,7 +4798,7 @@
     "잇몸내려앉음 대처 관리 방법",
     "잇몸내려앉음 예방 생활 습관"
    ],
-   "evidence": "월 14,110회 검색 · 문서 156,023건 · 경쟁률 11.06 · 제목 일치 10/10"
+   "evidence": "월 14,110회 검색 · 문서 156,029건 · 경쟁률 11.06 · 제목 일치 10/10"
   },
   {
    "keyword": "한국사능력검정시험 일정",
@@ -4862,8 +4807,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 13870,
-   "docCount": 155435,
-   "ratio": 11.2066,
+   "docCount": 155439,
+   "ratio": 11.2068,
    "grade": "A",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -4883,7 +4828,7 @@
     "한국사능력검정시험 일정 자격 조건 확인",
     "한국사능력검정시험 일정 합격 팁 정리"
    ],
-   "evidence": "월 13,870회 검색 · 문서 155,435건 · 경쟁률 11.21 · 제목 일치 9/10"
+   "evidence": "월 13,870회 검색 · 문서 155,439건 · 경쟁률 11.21 · 제목 일치 9/10"
   },
   {
    "keyword": "떡국 레시피",
@@ -4892,8 +4837,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 16990,
-   "docCount": 191544,
-   "ratio": 11.2739,
+   "docCount": 191558,
+   "ratio": 11.2747,
    "grade": "A",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -4907,7 +4852,7 @@
    "themeKey": "",
    "themeCap": 0,
    "newsRecent7d": true,
-   "newsCount7d": 8,
+   "newsCount7d": 7,
    "newsLatestDate": "2026-12-28",
    "newsSampleTitle": "\"매년 똑같은 떡국에 질렸다고요?\"…새해 이색 레시피 6선",
    "newsTitle": "\"매년 똑같은 떡국에 질렸다고요?\"…새해 이색 레시피 6선",
@@ -4927,7 +4872,7 @@
     "떡국 레시피 이유 배경 정리",
     "떡국 레시피 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 16,990회 검색 · 문서 191,544건 · 경쟁률 11.27 · 제목 일치 5/10 · 검색 트렌드 +70.5% (7일)"
+   "evidence": "월 16,990회 검색 · 문서 191,558건 · 경쟁률 11.27 · 제목 일치 5/10 · 검색 트렌드 +70.5% (7일)"
   },
   {
    "keyword": "곱창전골레시피",
@@ -4936,8 +4881,8 @@
    "compound": true,
    "compoundKind": "접미어·레시피",
    "monthlySearches": 4930,
-   "docCount": 56786,
-   "ratio": 11.5185,
+   "docCount": 56787,
+   "ratio": 11.5187,
    "grade": "A",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -4957,7 +4902,7 @@
     "곱창전골레시피 황금 비율 팁",
     "곱창전골레시피 보관 주의사항 정리"
    ],
-   "evidence": "월 4,930회 검색 · 문서 56,786건 · 경쟁률 11.52 · 제목 일치 5/10"
+   "evidence": "월 4,930회 검색 · 문서 56,787건 · 경쟁률 11.52 · 제목 일치 5/10"
   },
   {
    "keyword": "바디드라이어",
@@ -4966,8 +4911,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 14050,
-   "docCount": 165014,
-   "ratio": 11.7448,
+   "docCount": 165018,
+   "ratio": 11.7451,
    "grade": "A",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -4996,7 +4941,7 @@
     "바디드라이어 가격 후기 정리",
     "바디드라이어 구매 전 체크리스트"
    ],
-   "evidence": "월 14,050회 검색 · 문서 165,014건 · 경쟁률 11.74 · 제목 일치 10/10 · 쇼핑 클릭 -33.6% (7일)"
+   "evidence": "월 14,050회 검색 · 문서 165,018건 · 경쟁률 11.75 · 제목 일치 10/10 · 쇼핑 클릭 -33.6% (7일)"
   },
   {
    "keyword": "김제맛집",
@@ -5005,8 +4950,8 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 14480,
-   "docCount": 170176,
-   "ratio": 11.7525,
+   "docCount": 170179,
+   "ratio": 11.7527,
    "grade": "A",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -5026,7 +4971,7 @@
     "김제맛집 주차 입장료 팁",
     "김제맛집 주의사항 체크 포인트"
    ],
-   "evidence": "월 14,480회 검색 · 문서 170,176건 · 경쟁률 11.75 · 제목 일치 5/10"
+   "evidence": "월 14,480회 검색 · 문서 170,179건 · 경쟁률 11.75 · 제목 일치 5/10"
   },
   {
    "keyword": "워드프로세서자격증",
@@ -5065,8 +5010,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 4540,
-   "docCount": 57432,
-   "ratio": 12.6502,
+   "docCount": 57443,
+   "ratio": 12.6526,
    "grade": "A",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -5086,7 +5031,7 @@
     "건강보험 임의계속가입 기간 절차 정리",
     "건강보험 임의계속가입 놓치기 쉬운 포인트"
    ],
-   "evidence": "월 4,540회 검색 · 문서 57,432건 · 경쟁률 12.65 · 제목 일치 10/10"
+   "evidence": "월 4,540회 검색 · 문서 57,443건 · 경쟁률 12.65 · 제목 일치 10/10"
   },
   {
    "keyword": "사무실슬리퍼",
@@ -5095,8 +5040,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 13950,
-   "docCount": 177420,
-   "ratio": 12.7183,
+   "docCount": 177423,
+   "ratio": 12.7185,
    "grade": "A",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -5125,7 +5070,7 @@
     "사무실슬리퍼 가격 후기 정리",
     "사무실슬리퍼 구매 전 체크리스트"
    ],
-   "evidence": "월 13,950회 검색 · 문서 177,420건 · 경쟁률 12.72 · 제목 일치 7/10 · 쇼핑 클릭 -12.0% (7일)"
+   "evidence": "월 13,950회 검색 · 문서 177,423건 · 경쟁률 12.72 · 제목 일치 7/10 · 쇼핑 클릭 -12.0% (7일)"
   },
   {
    "keyword": "대장내시경비용",
@@ -5134,8 +5079,8 @@
    "compound": true,
    "compoundKind": "접미어·비용",
    "monthlySearches": 11270,
-   "docCount": 146519,
-   "ratio": 13.0008,
+   "docCount": 146523,
+   "ratio": 13.0012,
    "grade": "A",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -5155,7 +5100,7 @@
     "대장내시경비용 주의사항 체크 포인트",
     "대장내시경비용 자주 묻는 질문"
    ],
-   "evidence": "월 11,270회 검색 · 문서 146,519건 · 경쟁률 13.00 · 제목 일치 9/10"
+   "evidence": "월 11,270회 검색 · 문서 146,523건 · 경쟁률 13.00 · 제목 일치 9/10"
   },
   {
    "keyword": "비빔국수양념장",
@@ -5164,8 +5109,8 @@
    "compound": true,
    "compoundKind": "접미어·양념",
    "monthlySearches": 28220,
-   "docCount": 398582,
-   "ratio": 14.1241,
+   "docCount": 398589,
+   "ratio": 14.1243,
    "grade": "A",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -5185,7 +5130,7 @@
     "비빔국수양념장 황금 비율 팁",
     "비빔국수양념장 보관 주의사항 정리"
    ],
-   "evidence": "월 28,220회 검색 · 문서 398,582건 · 경쟁률 14.12 · 제목 일치 8/10"
+   "evidence": "월 28,220회 검색 · 문서 398,589건 · 경쟁률 14.12 · 제목 일치 8/10"
   },
   {
    "keyword": "통풍초기증상",
@@ -5194,8 +5139,8 @@
    "compound": true,
    "compoundKind": "접미어·증상",
    "monthlySearches": 14470,
-   "docCount": 210691,
-   "ratio": 14.5605,
+   "docCount": 210689,
+   "ratio": 14.5604,
    "grade": "A",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -5215,7 +5160,7 @@
     "통풍초기증상 대처 관리 방법",
     "통풍초기증상 예방 생활 습관"
    ],
-   "evidence": "월 14,470회 검색 · 문서 210,691건 · 경쟁률 14.56 · 제목 일치 8/10"
+   "evidence": "월 14,470회 검색 · 문서 210,689건 · 경쟁률 14.56 · 제목 일치 8/10"
   },
   {
    "keyword": "폐렴증상",
@@ -5224,8 +5169,8 @@
    "compound": true,
    "compoundKind": "접미어·증상",
    "monthlySearches": 43370,
-   "docCount": 645475,
-   "ratio": 14.883,
+   "docCount": 645487,
+   "ratio": 14.8833,
    "grade": "A",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -5245,7 +5190,7 @@
     "폐렴증상 대처 관리 방법",
     "폐렴증상 예방 생활 습관"
    ],
-   "evidence": "월 43,370회 검색 · 문서 645,475건 · 경쟁률 14.88 · 제목 일치 5/10"
+   "evidence": "월 43,370회 검색 · 문서 645,487건 · 경쟁률 14.88 · 제목 일치 5/10"
   },
   {
    "keyword": "와이퍼교체주기",
@@ -5254,8 +5199,8 @@
    "compound": true,
    "compoundKind": "접미어·교체",
    "monthlySearches": 4690,
-   "docCount": 75433,
-   "ratio": 16.0838,
+   "docCount": 75435,
+   "ratio": 16.0842,
    "grade": "A",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -5275,7 +5220,7 @@
     "와이퍼교체주기 점검 방법",
     "와이퍼교체주기 주의사항 체크 포인트"
    ],
-   "evidence": "월 4,690회 검색 · 문서 75,433건 · 경쟁률 16.08 · 제목 일치 8/10"
+   "evidence": "월 4,690회 검색 · 문서 75,435건 · 경쟁률 16.08 · 제목 일치 8/10"
   },
   {
    "keyword": "사회복지사1급시험일정",
@@ -5284,8 +5229,8 @@
    "compound": true,
    "compoundKind": "접미어·일정",
    "monthlySearches": 11850,
-   "docCount": 193891,
-   "ratio": 16.3621,
+   "docCount": 193893,
+   "ratio": 16.3623,
    "grade": "A",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -5305,7 +5250,7 @@
     "사회복지사1급시험일정 자격 조건 확인",
     "사회복지사1급시험일정 합격 팁 정리"
    ],
-   "evidence": "월 11,850회 검색 · 문서 193,891건 · 경쟁률 16.36 · 제목 일치 7/10"
+   "evidence": "월 11,850회 검색 · 문서 193,893건 · 경쟁률 16.36 · 제목 일치 7/10"
   },
   {
    "keyword": "경량패딩여자",
@@ -5353,8 +5298,8 @@
    "compound": true,
    "compoundKind": "접미어·효능",
    "monthlySearches": 4570,
-   "docCount": 78242,
-   "ratio": 17.1208,
+   "docCount": 78243,
+   "ratio": 17.121,
    "grade": "A",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -5374,7 +5319,7 @@
     "잣효능 핵심 포인트 정리",
     "잣효능 주의사항 체크 포인트"
    ],
-   "evidence": "월 4,570회 검색 · 문서 78,242건 · 경쟁률 17.12 · 제목 일치 8/10"
+   "evidence": "월 4,570회 검색 · 문서 78,243건 · 경쟁률 17.12 · 제목 일치 8/10"
   },
   {
    "keyword": "주민등록초본 발급",
@@ -5383,8 +5328,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 13020,
-   "docCount": 225674,
-   "ratio": 17.3329,
+   "docCount": 225683,
+   "ratio": 17.3336,
    "grade": "A",
    "titleMatchCount": 3,
    "titleMatchRate": 0.3,
@@ -5404,7 +5349,7 @@
     "주민등록초본 발급 서류 준비물 확인",
     "주민등록초본 발급 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 13,020회 검색 · 문서 225,674건 · 경쟁률 17.33 · 제목 일치 3/10"
+   "evidence": "월 13,020회 검색 · 문서 225,683건 · 경쟁률 17.33 · 제목 일치 3/10"
   },
   {
    "keyword": "마그네슘많은음식",
@@ -5413,8 +5358,8 @@
    "compound": true,
    "compoundKind": "접미어·음식",
    "monthlySearches": 38540,
-   "docCount": 687172,
-   "ratio": 17.8301,
+   "docCount": 687182,
+   "ratio": 17.8304,
    "grade": "A",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -5434,7 +5379,7 @@
     "마그네슘많은음식 핵심 포인트 정리",
     "마그네슘많은음식 주의사항 체크 포인트"
    ],
-   "evidence": "월 38,540회 검색 · 문서 687,172건 · 경쟁률 17.83 · 제목 일치 10/10"
+   "evidence": "월 38,540회 검색 · 문서 687,182건 · 경쟁률 17.83 · 제목 일치 10/10"
   },
   {
    "keyword": "족저근막염증상",
@@ -5443,8 +5388,8 @@
    "compound": true,
    "compoundKind": "접미어·증상",
    "monthlySearches": 14290,
-   "docCount": 261359,
-   "ratio": 18.2896,
+   "docCount": 261366,
+   "ratio": 18.2901,
    "grade": "A",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -5464,7 +5409,7 @@
     "족저근막염증상 대처 관리 방법",
     "족저근막염증상 예방 생활 습관"
    ],
-   "evidence": "월 14,290회 검색 · 문서 261,359건 · 경쟁률 18.29 · 제목 일치 10/10"
+   "evidence": "월 14,290회 검색 · 문서 261,366건 · 경쟁률 18.29 · 제목 일치 10/10"
   },
   {
    "keyword": "식기세척기세제",
@@ -5473,8 +5418,8 @@
    "compound": true,
    "compoundKind": "접미어·세척",
    "monthlySearches": 19360,
-   "docCount": 355791,
-   "ratio": 18.3776,
+   "docCount": 355802,
+   "ratio": 18.3782,
    "grade": "A",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -5509,7 +5454,7 @@
     "식기세척기세제 가격 후기 정리",
     "식기세척기세제 구매 전 체크리스트"
    ],
-   "evidence": "월 19,360회 검색 · 문서 355,791건 · 경쟁률 18.38 · 제목 일치 8/10 · 쇼핑 분야 클릭 +2.3% (7일)"
+   "evidence": "월 19,360회 검색 · 문서 355,802건 · 경쟁률 18.38 · 제목 일치 8/10 · 쇼핑 분야 클릭 +2.3% (7일)"
   },
   {
    "keyword": "건강보험자격확인서발급",
@@ -5518,8 +5463,8 @@
    "compound": true,
    "compoundKind": "접미어·발급",
    "monthlySearches": 13340,
-   "docCount": 249462,
-   "ratio": 18.7003,
+   "docCount": 249481,
+   "ratio": 18.7017,
    "grade": "A",
    "titleMatchCount": 1,
    "titleMatchRate": 0.1,
@@ -5539,7 +5484,7 @@
     "건강보험자격확인서발급 서류 준비물",
     "건강보험자격확인서발급 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 13,340회 검색 · 문서 249,462건 · 경쟁률 18.70 · 제목 일치 1/10"
+   "evidence": "월 13,340회 검색 · 문서 249,481건 · 경쟁률 18.70 · 제목 일치 1/10"
   },
   {
    "keyword": "고지혈증증상",
@@ -5548,8 +5493,8 @@
    "compound": true,
    "compoundKind": "접미어·증상",
    "monthlySearches": 27460,
-   "docCount": 527858,
-   "ratio": 19.2228,
+   "docCount": 527864,
+   "ratio": 19.223,
    "grade": "A",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -5569,7 +5514,7 @@
     "고지혈증증상 대처 관리 방법",
     "고지혈증증상 예방 생활 습관"
    ],
-   "evidence": "월 27,460회 검색 · 문서 527,858건 · 경쟁률 19.22 · 제목 일치 8/10"
+   "evidence": "월 27,460회 검색 · 문서 527,864건 · 경쟁률 19.22 · 제목 일치 8/10"
   },
   {
    "keyword": "꼬막비빔밥",
@@ -5578,8 +5523,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 27310,
-   "docCount": 529259,
-   "ratio": 19.3797,
+   "docCount": 529264,
+   "ratio": 19.3799,
    "grade": "A",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -5599,7 +5544,7 @@
     "꼬막비빔밥 황금 비율 팁",
     "꼬막비빔밥 보관 주의사항 정리"
    ],
-   "evidence": "월 27,310회 검색 · 문서 529,259건 · 경쟁률 19.38 · 제목 일치 7/10"
+   "evidence": "월 27,310회 검색 · 문서 529,264건 · 경쟁률 19.38 · 제목 일치 7/10"
   },
   {
    "keyword": "간식꾸러미",
@@ -5608,9 +5553,9 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 5690,
-   "docCount": 110942,
-   "ratio": 19.4977,
-   "grade": "B",
+   "docCount": 110945,
+   "ratio": 19.4982,
+   "grade": "A",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
    "top10FreshCount": 10,
@@ -5645,7 +5590,7 @@
     "간식꾸러미 이유 배경 정리",
     "간식꾸러미 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 5,690회 검색 · 문서 110,942건 · 경쟁률 19.50 · 제목 일치 5/10 · 검색 트렌드 -24.9% (7일)"
+   "evidence": "월 5,690회 검색 · 문서 110,945건 · 경쟁률 19.50 · 제목 일치 5/10 · 검색 트렌드 -24.9% (7일)"
   },
   {
    "keyword": "송년회초대장",
@@ -5656,7 +5601,7 @@
    "monthlySearches": 1490,
    "docCount": 29589,
    "ratio": 19.8584,
-   "grade": "B",
+   "grade": "A",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
    "top10FreshCount": 10,
@@ -5698,8 +5643,8 @@
    "compound": true,
    "compoundKind": "접미어·효능",
    "monthlySearches": 4590,
-   "docCount": 95132,
-   "ratio": 20.7259,
+   "docCount": 95133,
+   "ratio": 20.7261,
    "grade": "B",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -5719,7 +5664,7 @@
     "방울토마토효능 핵심 포인트 정리",
     "방울토마토효능 주의사항 체크 포인트"
    ],
-   "evidence": "월 4,590회 검색 · 문서 95,132건 · 경쟁률 20.73 · 제목 일치 8/10"
+   "evidence": "월 4,590회 검색 · 문서 95,133건 · 경쟁률 20.73 · 제목 일치 8/10"
   },
   {
    "keyword": "예금금리 비교",
@@ -5728,8 +5673,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 23710,
-   "docCount": 492759,
-   "ratio": 20.7827,
+   "docCount": 492779,
+   "ratio": 20.7836,
    "grade": "B",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -5739,14 +5684,8 @@
    "derivedFrom": "예금금리",
    "derivedSuffix": "비교",
    "clusterKey": "예금금리",
-   "clusterSize": 2,
-   "variants": [
-    {
-     "keyword": "예금금리",
-     "monthlySearches": 124300,
-     "measured": false
-    }
-   ],
+   "clusterSize": 1,
+   "variants": [],
    "variantsTruncated": 0,
    "themeKey": "",
    "themeCap": 0,
@@ -5760,8 +5699,8 @@
    "trendDelta7": -19.1,
    "trendDelta30": 18.0,
    "trendBasis": "7d",
-   "trendRecent": 51.0,
-   "trendPrev": 63.1,
+   "trendRecent": 39.3,
+   "trendPrev": 48.6,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -5771,7 +5710,7 @@
     "예금금리 비교 이유 배경 정리",
     "예금금리 비교 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 23,710회 검색 · 문서 492,759건 · 경쟁률 20.78 · 제목 일치 9/10 · 검색 트렌드 -19.1% (7일)"
+   "evidence": "월 23,710회 검색 · 문서 492,779건 · 경쟁률 20.78 · 제목 일치 9/10 · 검색 트렌드 -19.1% (7일)"
   },
   {
    "keyword": "임대차계약서양식",
@@ -5780,8 +5719,8 @@
    "compound": true,
    "compoundKind": "접미어·양식",
    "monthlySearches": 4310,
-   "docCount": 92545,
-   "ratio": 21.4722,
+   "docCount": 92542,
+   "ratio": 21.4715,
    "grade": "B",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -5801,7 +5740,7 @@
     "임대차계약서양식 서류 준비물 확인",
     "임대차계약서양식 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 4,310회 검색 · 문서 92,545건 · 경쟁률 21.47 · 제목 일치 8/10"
+   "evidence": "월 4,310회 검색 · 문서 92,542건 · 경쟁률 21.47 · 제목 일치 8/10"
   },
   {
    "keyword": "초등학교입학선물",
@@ -5810,8 +5749,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 11270,
-   "docCount": 242326,
-   "ratio": 21.5019,
+   "docCount": 242329,
+   "ratio": 21.5021,
    "grade": "B",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -5824,8 +5763,8 @@
     {
      "keyword": "초등입학선물",
      "monthlySearches": 4530,
-     "docCount": 280178,
-     "ratio": 61.8494,
+     "docCount": 280181,
+     "ratio": 61.8501,
      "titleMatchCount": 1,
      "measured": true
     },
@@ -5857,7 +5796,7 @@
     "초등학교입학선물 가격 후기 정리",
     "초등학교입학선물 구매 전 체크리스트"
    ],
-   "evidence": "월 11,270회 검색 · 문서 242,326건 · 경쟁률 21.50 · 제목 일치 10/10 · 쇼핑 클릭 +3.1% (30일 기준)"
+   "evidence": "월 11,270회 검색 · 문서 242,329건 · 경쟁률 21.50 · 제목 일치 10/10 · 쇼핑 클릭 +3.1% (30일 기준)"
   },
   {
    "keyword": "엔진 경고등",
@@ -5866,8 +5805,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 23860,
-   "docCount": 526710,
-   "ratio": 22.075,
+   "docCount": 526732,
+   "ratio": 22.0759,
    "grade": "B",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -5887,7 +5826,7 @@
     "엔진 경고등 교체 점검 방법",
     "엔진 경고등 주의사항 체크 포인트"
    ],
-   "evidence": "월 23,860회 검색 · 문서 526,710건 · 경쟁률 22.07 · 제목 일치 10/10"
+   "evidence": "월 23,860회 검색 · 문서 526,732건 · 경쟁률 22.08 · 제목 일치 10/10"
   },
   {
    "keyword": "갱년기영양제",
@@ -5896,8 +5835,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 24550,
-   "docCount": 542183,
-   "ratio": 22.0848,
+   "docCount": 542191,
+   "ratio": 22.0852,
    "grade": "B",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -5917,7 +5856,7 @@
     "갱년기영양제 대처 관리 방법",
     "갱년기영양제 예방 생활 습관"
    ],
-   "evidence": "월 24,550회 검색 · 문서 542,183건 · 경쟁률 22.08 · 제목 일치 6/10"
+   "evidence": "월 24,550회 검색 · 문서 542,191건 · 경쟁률 22.09 · 제목 일치 6/10"
   },
   {
    "keyword": "네이버페이카드",
@@ -5926,8 +5865,8 @@
    "compound": true,
    "compoundKind": "롱테일",
    "monthlySearches": 35050,
-   "docCount": 785447,
-   "ratio": 22.4093,
+   "docCount": 785473,
+   "ratio": 22.4101,
    "grade": "B",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -5947,7 +5886,7 @@
     "네이버페이카드 교체 점검 방법",
     "네이버페이카드 주의사항 체크 포인트"
    ],
-   "evidence": "월 35,050회 검색 · 문서 785,447건 · 경쟁률 22.41 · 제목 일치 4/10"
+   "evidence": "월 35,050회 검색 · 문서 785,473건 · 경쟁률 22.41 · 제목 일치 4/10"
   },
   {
    "keyword": "차량용청소기",
@@ -5956,8 +5895,8 @@
    "compound": true,
    "compoundKind": "접미어·청소",
    "monthlySearches": 23150,
-   "docCount": 529397,
-   "ratio": 22.8681,
+   "docCount": 529409,
+   "ratio": 22.8686,
    "grade": "B",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -5992,7 +5931,7 @@
     "차량용청소기 가격 후기 정리",
     "차량용청소기 구매 전 체크리스트"
    ],
-   "evidence": "월 23,150회 검색 · 문서 529,397건 · 경쟁률 22.87 · 제목 일치 6/10 · 쇼핑 클릭 -28.6% (30일 기준)"
+   "evidence": "월 23,150회 검색 · 문서 529,409건 · 경쟁률 22.87 · 제목 일치 6/10 · 쇼핑 클릭 -28.6% (30일 기준)"
   },
   {
    "keyword": "수능표준점수계산",
@@ -6001,8 +5940,8 @@
    "compound": true,
    "compoundKind": "접미어·계산",
    "monthlySearches": 2000,
-   "docCount": 47119,
-   "ratio": 23.5595,
+   "docCount": 47122,
+   "ratio": 23.561,
    "grade": "B",
    "titleMatchCount": 2,
    "titleMatchRate": 0.2,
@@ -6023,10 +5962,10 @@
    "newsTotal": 4323,
    "trendDelta": -41.2,
    "trendDelta7": -41.2,
-   "trendDelta30": 169.3,
+   "trendDelta30": 169.5,
    "trendBasis": "7d",
-   "trendRecent": 3.1,
-   "trendPrev": 5.3,
+   "trendRecent": 0.0,
+   "trendPrev": 0.0,
    "trendDays7": 7,
    "trendDays30": 24,
    "tier": "core",
@@ -6036,7 +5975,7 @@
     "수능표준점수계산 이유 배경 정리",
     "수능표준점수계산 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 2,000회 검색 · 문서 47,119건 · 경쟁률 23.56 · 제목 일치 2/10 · 검색 트렌드 -41.2% (7일)"
+   "evidence": "월 2,000회 검색 · 문서 47,122건 · 경쟁률 23.56 · 제목 일치 2/10 · 검색 트렌드 -41.2% (7일)"
   },
   {
    "keyword": "한우선물세트",
@@ -6045,8 +5984,8 @@
    "compound": true,
    "compoundKind": "접미어·선물세트",
    "monthlySearches": 19180,
-   "docCount": 454912,
-   "ratio": 23.718,
+   "docCount": 454915,
+   "ratio": 23.7182,
    "grade": "B",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -6075,7 +6014,7 @@
     "한우선물세트 가격 후기 정리",
     "한우선물세트 구매 전 체크리스트"
    ],
-   "evidence": "월 19,180회 검색 · 문서 454,912건 · 경쟁률 23.72 · 제목 일치 8/10 · 쇼핑 클릭 +2.2% (7일)"
+   "evidence": "월 19,180회 검색 · 문서 454,915건 · 경쟁률 23.72 · 제목 일치 8/10 · 쇼핑 클릭 +2.2% (7일)"
   },
   {
    "keyword": "강아지 심장사상충",
@@ -6084,8 +6023,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 4620,
-   "docCount": 109594,
-   "ratio": 23.7216,
+   "docCount": 109595,
+   "ratio": 23.7219,
    "grade": "B",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -6105,7 +6044,7 @@
     "강아지 심장사상충 주의사항 체크 포인트",
     "강아지 심장사상충 자주 묻는 질문"
    ],
-   "evidence": "월 4,620회 검색 · 문서 109,594건 · 경쟁률 23.72 · 제목 일치 9/10"
+   "evidence": "월 4,620회 검색 · 문서 109,595건 · 경쟁률 23.72 · 제목 일치 9/10"
   },
   {
    "keyword": "스포츠테이핑",
@@ -6114,8 +6053,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4950,
-   "docCount": 123170,
-   "ratio": 24.8828,
+   "docCount": 123175,
+   "ratio": 24.8838,
    "grade": "B",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -6135,7 +6074,7 @@
     "스포츠테이핑 대처 관리 방법",
     "스포츠테이핑 예방 생활 습관"
    ],
-   "evidence": "월 4,950회 검색 · 문서 123,170건 · 경쟁률 24.88 · 제목 일치 10/10"
+   "evidence": "월 4,950회 검색 · 문서 123,175건 · 경쟁률 24.88 · 제목 일치 10/10"
   },
   {
    "keyword": "탄소매트추천",
@@ -6144,8 +6083,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 5310,
-   "docCount": 135158,
-   "ratio": 25.4535,
+   "docCount": 135162,
+   "ratio": 25.4542,
    "grade": "B",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -6153,14 +6092,8 @@
    "title": "탄소매트추천, 가격·성능·후기 비교와 고르는 기준",
    "checkedAt": "2026-12-28",
    "clusterKey": "탄소매트",
-   "clusterSize": 2,
-   "variants": [
-    {
-     "keyword": "탄소매트",
-     "monthlySearches": 78400,
-     "measured": false
-    }
-   ],
+   "clusterSize": 1,
+   "variants": [],
    "variantsTruncated": 0,
    "themeKey": "",
    "themeCap": 0,
@@ -6180,7 +6113,7 @@
     "탄소매트추천 가격 후기 정리",
     "탄소매트추천 구매 전 체크리스트"
    ],
-   "evidence": "월 5,310회 검색 · 문서 135,158건 · 경쟁률 25.45 · 제목 일치 10/10 · 쇼핑 분야 클릭 -4.6% (7일)"
+   "evidence": "월 5,310회 검색 · 문서 135,162건 · 경쟁률 25.45 · 제목 일치 10/10 · 쇼핑 분야 클릭 -4.6% (7일)"
   },
   {
    "keyword": "물걸레청소기",
@@ -6189,8 +6122,8 @@
    "compound": true,
    "compoundKind": "접미어·청소",
    "monthlySearches": 24640,
-   "docCount": 628712,
-   "ratio": 25.5159,
+   "docCount": 628733,
+   "ratio": 25.5168,
    "grade": "B",
    "titleMatchCount": 2,
    "titleMatchRate": 0.2,
@@ -6225,7 +6158,7 @@
     "물걸레청소기 가격 후기 정리",
     "물걸레청소기 구매 전 체크리스트"
    ],
-   "evidence": "월 24,640회 검색 · 문서 628,712건 · 경쟁률 25.52 · 제목 일치 2/10 · 쇼핑 클릭 +3.3% (7일)"
+   "evidence": "월 24,640회 검색 · 문서 628,733건 · 경쟁률 25.52 · 제목 일치 2/10 · 쇼핑 클릭 +3.3% (7일)"
   },
   {
    "keyword": "미생물음식물처리기",
@@ -6273,8 +6206,8 @@
    "compound": true,
    "compoundKind": "접미어·관리",
    "monthlySearches": 4650,
-   "docCount": 135495,
-   "ratio": 29.1387,
+   "docCount": 135500,
+   "ratio": 29.1398,
    "grade": "B",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -6294,7 +6227,7 @@
     "당뇨전단계관리 대처 방법",
     "당뇨전단계관리 예방 생활 습관"
    ],
-   "evidence": "월 4,650회 검색 · 문서 135,495건 · 경쟁률 29.14 · 제목 일치 6/10"
+   "evidence": "월 4,650회 검색 · 문서 135,500건 · 경쟁률 29.14 · 제목 일치 6/10"
   },
   {
    "keyword": "대용량물티슈",
@@ -6303,8 +6236,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4820,
-   "docCount": 141027,
-   "ratio": 29.2587,
+   "docCount": 141032,
+   "ratio": 29.2598,
    "grade": "B",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -6333,7 +6266,7 @@
     "대용량물티슈 가격 후기 정리",
     "대용량물티슈 구매 전 체크리스트"
    ],
-   "evidence": "월 4,820회 검색 · 문서 141,027건 · 경쟁률 29.26 · 제목 일치 4/10 · 쇼핑 분야 클릭 -4.6% (7일)"
+   "evidence": "월 4,820회 검색 · 문서 141,032건 · 경쟁률 29.26 · 제목 일치 4/10 · 쇼핑 분야 클릭 -4.6% (7일)"
   },
   {
    "keyword": "마그네슘영양제",
@@ -6342,8 +6275,8 @@
    "compound": true,
    "compoundKind": "롱테일",
    "monthlySearches": 36580,
-   "docCount": 1080693,
-   "ratio": 29.5433,
+   "docCount": 1080702,
+   "ratio": 29.5435,
    "grade": "B",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -6378,7 +6311,7 @@
     "마그네슘영양제 가격 후기 정리",
     "마그네슘영양제 구매 전 체크리스트"
    ],
-   "evidence": "월 36,580회 검색 · 문서 1,080,693건 · 경쟁률 29.54 · 제목 일치 7/10 · 쇼핑 분야 클릭 -4.6% (7일)"
+   "evidence": "월 36,580회 검색 · 문서 1,080,702건 · 경쟁률 29.54 · 제목 일치 7/10 · 쇼핑 분야 클릭 -4.6% (7일)"
   },
   {
    "keyword": "통신비환급금",
@@ -6387,8 +6320,8 @@
    "compound": true,
    "compoundKind": "접미어·환급금",
    "monthlySearches": 4200,
-   "docCount": 125497,
-   "ratio": 29.8802,
+   "docCount": 125505,
+   "ratio": 29.8821,
    "grade": "B",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -6412,8 +6345,8 @@
    "trendDelta7": 65.7,
    "trendDelta30": -2.6,
    "trendBasis": "7d",
-   "trendRecent": 11.9,
-   "trendPrev": 7.2,
+   "trendRecent": 0.0,
+   "trendPrev": 0.0,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -6423,7 +6356,7 @@
     "통신비환급금 이유 배경 정리",
     "통신비환급금 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 4,200회 검색 · 문서 125,497건 · 경쟁률 29.88 · 제목 일치 5/10 · 검색 트렌드 +65.7% (7일)"
+   "evidence": "월 4,200회 검색 · 문서 125,505건 · 경쟁률 29.88 · 제목 일치 5/10 · 검색 트렌드 +65.7% (7일)"
   },
   {
    "keyword": "토익시험시간",
@@ -6432,8 +6365,8 @@
    "compound": true,
    "compoundKind": "접미어·시간",
    "monthlySearches": 27520,
-   "docCount": 843009,
-   "ratio": 30.6326,
+   "docCount": 843014,
+   "ratio": 30.6328,
    "grade": "B",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -6453,7 +6386,7 @@
     "토익시험시간 자격 조건 확인",
     "토익시험시간 합격 팁 정리"
    ],
-   "evidence": "월 27,520회 검색 · 문서 843,009건 · 경쟁률 30.63 · 제목 일치 8/10"
+   "evidence": "월 27,520회 검색 · 문서 843,014건 · 경쟁률 30.63 · 제목 일치 8/10"
   },
   {
    "keyword": "정시컨설팅추천",
@@ -6462,8 +6395,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 4430,
-   "docCount": 140020,
-   "ratio": 31.6072,
+   "docCount": 140023,
+   "ratio": 31.6079,
    "grade": "B",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -6489,7 +6422,7 @@
     "정시컨설팅추천 자격 조건 확인",
     "정시컨설팅추천 합격 팁 정리"
    ],
-   "evidence": "월 4,430회 검색 · 문서 140,020건 · 경쟁률 31.61 · 제목 일치 4/10"
+   "evidence": "월 4,430회 검색 · 문서 140,023건 · 경쟁률 31.61 · 제목 일치 4/10"
   },
   {
    "keyword": "보건의료정보관리사",
@@ -6498,8 +6431,8 @@
    "compound": true,
    "compoundKind": "접미어·보관",
    "monthlySearches": 11970,
-   "docCount": 400211,
-   "ratio": 33.4345,
+   "docCount": 400240,
+   "ratio": 33.4369,
    "grade": "B",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -6519,7 +6452,7 @@
     "보건의료정보관리사 자격 조건 확인",
     "보건의료정보관리사 합격 팁 정리"
    ],
-   "evidence": "월 11,970회 검색 · 문서 400,211건 · 경쟁률 33.43 · 제목 일치 10/10"
+   "evidence": "월 11,970회 검색 · 문서 400,240건 · 경쟁률 33.44 · 제목 일치 10/10"
   },
   {
    "keyword": "30대남자생일선물",
@@ -6528,8 +6461,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 4810,
-   "docCount": 161248,
-   "ratio": 33.5235,
+   "docCount": 161249,
+   "ratio": 33.5237,
    "grade": "B",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -6549,7 +6482,7 @@
     "30대남자생일선물 황금 비율 팁",
     "30대남자생일선물 보관 주의사항 정리"
    ],
-   "evidence": "월 4,810회 검색 · 문서 161,248건 · 경쟁률 33.52 · 제목 일치 5/10"
+   "evidence": "월 4,810회 검색 · 문서 161,249건 · 경쟁률 33.52 · 제목 일치 5/10"
   },
   {
    "keyword": "유통기한임박",
@@ -6558,8 +6491,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4970,
-   "docCount": 169770,
-   "ratio": 34.159,
+   "docCount": 169771,
+   "ratio": 34.1592,
    "grade": "B",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -6579,7 +6512,7 @@
     "유통기한임박 주차 입장료 팁",
     "유통기한임박 주의사항 체크 포인트"
    ],
-   "evidence": "월 4,970회 검색 · 문서 169,770건 · 경쟁률 34.16 · 제목 일치 9/10"
+   "evidence": "월 4,970회 검색 · 문서 169,771건 · 경쟁률 34.16 · 제목 일치 9/10"
   },
   {
    "keyword": "부가가치세계산기",
@@ -6588,8 +6521,8 @@
    "compound": true,
    "compoundKind": "접미어·계산기",
    "monthlySearches": 4170,
-   "docCount": 147843,
-   "ratio": 35.454,
+   "docCount": 147857,
+   "ratio": 35.4573,
    "grade": "B",
    "titleMatchCount": 2,
    "titleMatchRate": 0.2,
@@ -6609,7 +6542,7 @@
     "부가가치세계산기 기간 절차 정리",
     "부가가치세계산기 놓치기 쉬운 포인트"
    ],
-   "evidence": "월 4,170회 검색 · 문서 147,843건 · 경쟁률 35.45 · 제목 일치 2/10"
+   "evidence": "월 4,170회 검색 · 문서 147,857건 · 경쟁률 35.46 · 제목 일치 2/10"
   },
   {
    "keyword": "사회복지사1급응시자격",
@@ -6618,8 +6551,8 @@
    "compound": true,
    "compoundKind": "접미어·자격",
    "monthlySearches": 4540,
-   "docCount": 161997,
-   "ratio": 35.6822,
+   "docCount": 162002,
+   "ratio": 35.6833,
    "grade": "B",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -6639,7 +6572,7 @@
     "사회복지사1급응시자격 조건 확인",
     "사회복지사1급응시자격 합격 팁 정리"
    ],
-   "evidence": "월 4,540회 검색 · 문서 161,997건 · 경쟁률 35.68 · 제목 일치 6/10"
+   "evidence": "월 4,540회 검색 · 문서 162,002건 · 경쟁률 35.68 · 제목 일치 6/10"
   },
   {
    "keyword": "이태원맛집",
@@ -6648,8 +6581,8 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 29670,
-   "docCount": 1065851,
-   "ratio": 35.9235,
+   "docCount": 1065855,
+   "ratio": 35.9237,
    "grade": "B",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -6669,7 +6602,7 @@
     "이태원맛집 황금 비율 팁",
     "이태원맛집 보관 주의사항 정리"
    ],
-   "evidence": "월 29,670회 검색 · 문서 1,065,851건 · 경쟁률 35.92 · 제목 일치 6/10"
+   "evidence": "월 29,670회 검색 · 문서 1,065,855건 · 경쟁률 35.92 · 제목 일치 6/10"
   },
   {
    "keyword": "세금환급금조회",
@@ -6678,8 +6611,8 @@
    "compound": true,
    "compoundKind": "접미어·조회",
    "monthlySearches": 6740,
-   "docCount": 243906,
-   "ratio": 36.1878,
+   "docCount": 243947,
+   "ratio": 36.1939,
    "grade": "B",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -6698,13 +6631,13 @@
    "newsLatestDate": "",
    "newsSampleTitle": "",
    "newsTitle": "",
-   "newsTotal": 4784,
+   "newsTotal": 4786,
    "trendDelta": -28.4,
    "trendDelta7": -28.4,
    "trendDelta30": 35.5,
    "trendBasis": "7d",
-   "trendRecent": 14.0,
-   "trendPrev": 19.6,
+   "trendRecent": 0.0,
+   "trendPrev": 0.0,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -6714,7 +6647,7 @@
     "세금환급금조회 이유 배경 정리",
     "세금환급금조회 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 6,740회 검색 · 문서 243,906건 · 경쟁률 36.19 · 제목 일치 10/10 · 검색 트렌드 -28.4% (7일)"
+   "evidence": "월 6,740회 검색 · 문서 243,947건 · 경쟁률 36.19 · 제목 일치 10/10 · 검색 트렌드 -28.4% (7일)"
   },
   {
    "keyword": "토마토효능",
@@ -6749,17 +6682,17 @@
   {
    "keyword": "목도리브랜드",
    "category": "가전/쇼핑",
-   "purpose": "shopping",
+   "purpose": "info",
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 3710,
-   "docCount": 141339,
-   "ratio": 38.0968,
+   "docCount": 141354,
+   "ratio": 38.1008,
    "grade": "B",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
    "top10FreshCount": 10,
-   "title": "목도리브랜드, 살까 말까? 가격과 후기 짚어 보기",
+   "title": "목도리브랜드 — 가격과 후기, 고르는 기준",
    "checkedAt": "2026-12-28",
    "clusterKey": "목도리브랜드",
    "clusterSize": 1,
@@ -6767,23 +6700,14 @@
    "variantsTruncated": 0,
    "themeKey": "",
    "themeCap": 0,
-   "shopCatCode": "50000001",
-   "shopCatName": "패션잡화",
-   "shopTrendDelta": 11.9,
-   "shopTrendDelta7": 11.9,
-   "shopTrendDelta30": 38.6,
-   "shopTrendBasis": "7d",
-   "shopTrendSource": "keyword",
-   "shopTrendRecent": 1.6,
-   "shopTrendPrev": 1.4,
    "tier": "core",
    "wordCount": 1,
    "subheads": [
-    "목도리브랜드 추천 순위 비교",
-    "목도리브랜드 가격 후기 정리",
-    "목도리브랜드 구매 전 체크리스트"
+    "목도리브랜드 방법 순서 정리",
+    "목도리브랜드 핵심 포인트 정리",
+    "목도리브랜드 주의사항 체크 포인트"
    ],
-   "evidence": "월 3,710회 검색 · 문서 141,339건 · 경쟁률 38.10 · 제목 일치 8/10 · 쇼핑 클릭 +11.9% (7일)"
+   "evidence": "월 3,710회 검색 · 문서 141,354건 · 경쟁률 38.10 · 제목 일치 8/10"
   },
   {
    "keyword": "스팀다리미추천",
@@ -6792,8 +6716,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 3900,
-   "docCount": 149620,
-   "ratio": 38.3641,
+   "docCount": 149624,
+   "ratio": 38.3651,
    "grade": "B",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -6828,7 +6752,7 @@
     "스팀다리미추천 가격 후기 정리",
     "스팀다리미추천 구매 전 체크리스트"
    ],
-   "evidence": "월 3,900회 검색 · 문서 149,620건 · 경쟁률 38.36 · 제목 일치 9/10 · 쇼핑 클릭 +42.6% (7일)"
+   "evidence": "월 3,900회 검색 · 문서 149,624건 · 경쟁률 38.37 · 제목 일치 9/10 · 쇼핑 클릭 +42.6% (7일)"
   },
   {
    "keyword": "화장실제습기",
@@ -6837,8 +6761,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4100,
-   "docCount": 161614,
-   "ratio": 39.418,
+   "docCount": 161619,
+   "ratio": 39.4193,
    "grade": "B",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -6858,7 +6782,7 @@
     "화장실제습기 서류 준비물 확인",
     "화장실제습기 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 4,100회 검색 · 문서 161,614건 · 경쟁률 39.42 · 제목 일치 8/10"
+   "evidence": "월 4,100회 검색 · 문서 161,619건 · 경쟁률 39.42 · 제목 일치 8/10"
   },
   {
    "keyword": "건물등기부등본발급",
@@ -6867,8 +6791,8 @@
    "compound": true,
    "compoundKind": "접미어·발급",
    "monthlySearches": 3850,
-   "docCount": 153425,
-   "ratio": 39.8506,
+   "docCount": 153427,
+   "ratio": 39.8512,
    "grade": "B",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -6888,7 +6812,7 @@
     "건물등기부등본발급 서류 준비물 확인",
     "건물등기부등본발급 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 3,850회 검색 · 문서 153,425건 · 경쟁률 39.85 · 제목 일치 5/10"
+   "evidence": "월 3,850회 검색 · 문서 153,427건 · 경쟁률 39.85 · 제목 일치 5/10"
   },
   {
    "keyword": "개인형IRP",
@@ -6897,8 +6821,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4420,
-   "docCount": 176155,
-   "ratio": 39.8541,
+   "docCount": 176167,
+   "ratio": 39.8568,
    "grade": "B",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -6918,7 +6842,7 @@
     "개인형IRP 기간 절차 정리",
     "개인형IRP 놓치기 쉬운 포인트"
    ],
-   "evidence": "월 4,420회 검색 · 문서 176,155건 · 경쟁률 39.85 · 제목 일치 9/10"
+   "evidence": "월 4,420회 검색 · 문서 176,167건 · 경쟁률 39.86 · 제목 일치 9/10"
   },
   {
    "keyword": "하수구트랩",
@@ -6927,8 +6851,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 23860,
-   "docCount": 957557,
-   "ratio": 40.1323,
+   "docCount": 957575,
+   "ratio": 40.1331,
    "grade": "B",
    "titleMatchCount": 3,
    "titleMatchRate": 0.3,
@@ -6948,7 +6872,7 @@
     "하수구트랩 서류 준비물 확인",
     "하수구트랩 주의사항 헷갈리는 포인트"
    ],
-   "evidence": "월 23,860회 검색 · 문서 957,557건 · 경쟁률 40.13 · 제목 일치 3/10"
+   "evidence": "월 23,860회 검색 · 문서 957,575건 · 경쟁률 40.13 · 제목 일치 3/10"
   },
   {
    "keyword": "환급금조회",
@@ -6957,8 +6881,8 @@
    "compound": true,
    "compoundKind": "접미어·조회",
    "monthlySearches": 13160,
-   "docCount": 531897,
-   "ratio": 40.4177,
+   "docCount": 531956,
+   "ratio": 40.4222,
    "grade": "B",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -6973,17 +6897,17 @@
    "themeKey": "",
    "themeCap": 0,
    "newsRecent7d": true,
-   "newsCount7d": 7,
+   "newsCount7d": 5,
    "newsLatestDate": "2026-12-28",
    "newsSampleTitle": "\"네트워킹·가상화로 상호연계\" 케이뱅크, 구로에 AI 전용 '데이터센터...",
    "newsTitle": "\"네트워킹·가상화로 상호연계\" 케이뱅크, 구로에 AI 전용 '데이터센터...",
-   "newsTotal": 14634,
+   "newsTotal": 14636,
    "trendDelta": -25.8,
    "trendDelta7": -25.8,
    "trendDelta30": 37.1,
    "trendBasis": "7d",
-   "trendRecent": 26.6,
-   "trendPrev": 35.9,
+   "trendRecent": 0.0,
+   "trendPrev": 0.1,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -6993,7 +6917,7 @@
     "환급금조회 이유 배경 정리",
     "환급금조회 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 13,160회 검색 · 문서 531,897건 · 경쟁률 40.42 · 제목 일치 10/10 · 검색 트렌드 -25.8% (7일)"
+   "evidence": "월 13,160회 검색 · 문서 531,956건 · 경쟁률 40.42 · 제목 일치 10/10 · 검색 트렌드 -25.8% (7일)"
   },
   {
    "keyword": "음식물분쇄기",
@@ -7002,9 +6926,9 @@
    "compound": true,
    "compoundKind": "접미어·음식",
    "monthlySearches": 14430,
-   "docCount": 587089,
-   "ratio": 40.6853,
-   "grade": "C",
+   "docCount": 587093,
+   "ratio": 40.6856,
+   "grade": "B",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
    "top10FreshCount": 10,
@@ -7032,7 +6956,7 @@
     "음식물분쇄기 가격 후기 정리",
     "음식물분쇄기 구매 전 체크리스트"
    ],
-   "evidence": "월 14,430회 검색 · 문서 587,089건 · 경쟁률 40.69 · 제목 일치 10/10 · 쇼핑 클릭 -2.3% (7일)"
+   "evidence": "월 14,430회 검색 · 문서 587,093건 · 경쟁률 40.69 · 제목 일치 10/10 · 쇼핑 클릭 -2.3% (7일)"
   },
   {
    "keyword": "파킨슨병원인",
@@ -7041,9 +6965,9 @@
    "compound": true,
    "compoundKind": "접미어·원인",
    "monthlySearches": 4960,
-   "docCount": 203306,
-   "ratio": 40.9891,
-   "grade": "C",
+   "docCount": 203314,
+   "ratio": 40.9907,
+   "grade": "B",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
    "top10FreshCount": 10,
@@ -7062,7 +6986,7 @@
     "파킨슨병원인 대처 관리 방법",
     "파킨슨병원인 예방 생활 습관"
    ],
-   "evidence": "월 4,960회 검색 · 문서 203,306건 · 경쟁률 40.99 · 제목 일치 5/10"
+   "evidence": "월 4,960회 검색 · 문서 203,314건 · 경쟁률 40.99 · 제목 일치 5/10"
   },
   {
    "keyword": "마그네슘음식",
@@ -7071,8 +6995,8 @@
    "compound": true,
    "compoundKind": "접미어·음식",
    "monthlySearches": 22810,
-   "docCount": 955629,
-   "ratio": 41.8952,
+   "docCount": 955641,
+   "ratio": 41.8957,
    "grade": "C",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -7092,7 +7016,7 @@
     "마그네슘음식 핵심 포인트 정리",
     "마그네슘음식 주의사항 체크 포인트"
    ],
-   "evidence": "월 22,810회 검색 · 문서 955,629건 · 경쟁률 41.90 · 제목 일치 4/10"
+   "evidence": "월 22,810회 검색 · 문서 955,641건 · 경쟁률 41.90 · 제목 일치 4/10"
   },
   {
    "keyword": "혜화동맛집",
@@ -7131,8 +7055,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4940,
-   "docCount": 215405,
-   "ratio": 43.6043,
+   "docCount": 215403,
+   "ratio": 43.6038,
    "grade": "C",
    "titleMatchCount": 2,
    "titleMatchRate": 0.2,
@@ -7161,7 +7085,7 @@
     "캠핑용스피커 가격 후기 정리",
     "캠핑용스피커 구매 전 체크리스트"
    ],
-   "evidence": "월 4,940회 검색 · 문서 215,405건 · 경쟁률 43.60 · 제목 일치 2/10 · 쇼핑 클릭 +73.3% (30일 기준)"
+   "evidence": "월 4,940회 검색 · 문서 215,403건 · 경쟁률 43.60 · 제목 일치 2/10 · 쇼핑 클릭 +73.3% (30일 기준)"
   },
   {
    "keyword": "치아미백제추천",
@@ -7170,8 +7094,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 2970,
-   "docCount": 129966,
-   "ratio": 43.7596,
+   "docCount": 129967,
+   "ratio": 43.7599,
    "grade": "C",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -7200,7 +7124,7 @@
     "치아미백제추천 가격 후기 정리",
     "치아미백제추천 구매 전 체크리스트"
    ],
-   "evidence": "월 2,970회 검색 · 문서 129,966건 · 경쟁률 43.76 · 제목 일치 4/10 · 쇼핑 클릭 -12.3% (7일)"
+   "evidence": "월 2,970회 검색 · 문서 129,967건 · 경쟁률 43.76 · 제목 일치 4/10 · 쇼핑 클릭 -12.3% (7일)"
   },
   {
    "keyword": "집들이선물",
@@ -7209,8 +7133,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 45900,
-   "docCount": 2110825,
-   "ratio": 45.9875,
+   "docCount": 2110829,
+   "ratio": 45.9876,
    "grade": "C",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -7223,8 +7147,8 @@
     {
      "keyword": "집들이선물추천",
      "monthlySearches": 30510,
-     "docCount": 1531737,
-     "ratio": 50.2044,
+     "docCount": 1531731,
+     "ratio": 50.2042,
      "titleMatchCount": 10,
      "measured": true
     }
@@ -7248,7 +7172,7 @@
     "집들이선물 가격 후기 정리",
     "집들이선물 구매 전 체크리스트"
    ],
-   "evidence": "월 45,900회 검색 · 문서 2,110,825건 · 경쟁률 45.99 · 제목 일치 10/10 · 쇼핑 클릭 -65.8% (30일 기준)"
+   "evidence": "월 45,900회 검색 · 문서 2,110,829건 · 경쟁률 45.99 · 제목 일치 10/10 · 쇼핑 클릭 -65.8% (30일 기준)"
   },
   {
    "keyword": "캡슐세제추천",
@@ -7257,8 +7181,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 3010,
-   "docCount": 139725,
-   "ratio": 46.4203,
+   "docCount": 139730,
+   "ratio": 46.4219,
    "grade": "C",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -7298,7 +7222,7 @@
     "캡슐세제추천 가격 후기 정리",
     "캡슐세제추천 구매 전 체크리스트"
    ],
-   "evidence": "월 3,010회 검색 · 문서 139,725건 · 경쟁률 46.42 · 제목 일치 6/10 · 쇼핑 클릭 -13.3% (7일)"
+   "evidence": "월 3,010회 검색 · 문서 139,730건 · 경쟁률 46.42 · 제목 일치 6/10 · 쇼핑 클릭 -13.3% (7일)"
   },
   {
    "keyword": "천식증상",
@@ -7307,8 +7231,8 @@
    "compound": true,
    "compoundKind": "접미어·증상",
    "monthlySearches": 14710,
-   "docCount": 690241,
-   "ratio": 46.9232,
+   "docCount": 690252,
+   "ratio": 46.924,
    "grade": "C",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -7328,7 +7252,7 @@
     "천식증상 대처 관리 방법",
     "천식증상 예방 생활 습관"
    ],
-   "evidence": "월 14,710회 검색 · 문서 690,241건 · 경쟁률 46.92 · 제목 일치 7/10"
+   "evidence": "월 14,710회 검색 · 문서 690,252건 · 경쟁률 46.92 · 제목 일치 7/10"
   },
   {
    "keyword": "60대여성선물",
@@ -7337,8 +7261,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 4460,
-   "docCount": 214139,
-   "ratio": 48.0132,
+   "docCount": 214142,
+   "ratio": 48.0139,
    "grade": "C",
    "titleMatchCount": 2,
    "titleMatchRate": 0.2,
@@ -7367,7 +7291,7 @@
     "60대여성선물 가격 후기 정리",
     "60대여성선물 구매 전 체크리스트"
    ],
-   "evidence": "월 4,460회 검색 · 문서 214,139건 · 경쟁률 48.01 · 제목 일치 2/10 · 쇼핑 분야 클릭 +2.3% (7일)"
+   "evidence": "월 4,460회 검색 · 문서 214,142건 · 경쟁률 48.01 · 제목 일치 2/10 · 쇼핑 분야 클릭 +2.3% (7일)"
   },
   {
    "keyword": "남성겨울패딩",
@@ -7376,8 +7300,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4910,
-   "docCount": 241924,
-   "ratio": 49.2717,
+   "docCount": 241937,
+   "ratio": 49.2743,
    "grade": "C",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -7406,7 +7330,7 @@
     "남성겨울패딩 가격 후기 정리",
     "남성겨울패딩 구매 전 체크리스트"
    ],
-   "evidence": "월 4,910회 검색 · 문서 241,924건 · 경쟁률 49.27 · 제목 일치 5/10 · 쇼핑 클릭 -59.4% (30일 기준)"
+   "evidence": "월 4,910회 검색 · 문서 241,937건 · 경쟁률 49.27 · 제목 일치 5/10 · 쇼핑 클릭 -59.4% (30일 기준)"
   },
   {
    "keyword": "가습기추천",
@@ -7415,8 +7339,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 19490,
-   "docCount": 970041,
-   "ratio": 49.7712,
+   "docCount": 970076,
+   "ratio": 49.773,
    "grade": "C",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -7424,14 +7348,8 @@
    "title": "가습기추천, 가격·성능·후기 비교와 고르는 기준",
    "checkedAt": "2026-12-28",
    "clusterKey": "가습기",
-   "clusterSize": 2,
-   "variants": [
-    {
-     "keyword": "가습기",
-     "monthlySearches": 278400,
-     "measured": false
-    }
-   ],
+   "clusterSize": 1,
+   "variants": [],
    "variantsTruncated": 0,
    "themeKey": "가습기",
    "themeCap": 2,
@@ -7451,7 +7369,7 @@
     "가습기추천 가격 후기 정리",
     "가습기추천 구매 전 체크리스트"
    ],
-   "evidence": "월 19,490회 검색 · 문서 970,041건 · 경쟁률 49.77 · 제목 일치 10/10 · 쇼핑 클릭 +11.0% (7일)"
+   "evidence": "월 19,490회 검색 · 문서 970,076건 · 경쟁률 49.77 · 제목 일치 10/10 · 쇼핑 클릭 +11.0% (7일)"
   },
   {
    "keyword": "겨드랑이통증",
@@ -7460,8 +7378,8 @@
    "compound": true,
    "compoundKind": "접미어·통증",
    "monthlySearches": 9900,
-   "docCount": 508725,
-   "ratio": 51.3864,
+   "docCount": 508736,
+   "ratio": 51.3875,
    "grade": "C",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -7481,7 +7399,7 @@
     "겨드랑이통증 주의사항 체크 포인트",
     "겨드랑이통증 자주 묻는 질문"
    ],
-   "evidence": "월 9,900회 검색 · 문서 508,725건 · 경쟁률 51.39 · 제목 일치 6/10"
+   "evidence": "월 9,900회 검색 · 문서 508,736건 · 경쟁률 51.39 · 제목 일치 6/10"
   },
   {
    "keyword": "철분제복용시간",
@@ -7490,8 +7408,8 @@
    "compound": true,
    "compoundKind": "접미어·시간",
    "monthlySearches": 4820,
-   "docCount": 249197,
-   "ratio": 51.7006,
+   "docCount": 249204,
+   "ratio": 51.7021,
    "grade": "C",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -7511,7 +7429,7 @@
     "철분제복용시간 핵심 포인트 정리",
     "철분제복용시간 주의사항 체크 포인트"
    ],
-   "evidence": "월 4,820회 검색 · 문서 249,197건 · 경쟁률 51.70 · 제목 일치 8/10"
+   "evidence": "월 4,820회 검색 · 문서 249,204건 · 경쟁률 51.70 · 제목 일치 8/10"
   },
   {
    "keyword": "영유아 건강검진",
@@ -7520,8 +7438,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 4880,
-   "docCount": 252845,
-   "ratio": 51.8125,
+   "docCount": 252855,
+   "ratio": 51.8145,
    "grade": "C",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -7541,7 +7459,7 @@
     "영유아 건강검진 주의사항 체크 포인트",
     "영유아 건강검진 자주 묻는 질문"
    ],
-   "evidence": "월 4,880회 검색 · 문서 252,845건 · 경쟁률 51.81 · 제목 일치 10/10"
+   "evidence": "월 4,880회 검색 · 문서 252,855건 · 경쟁률 51.81 · 제목 일치 10/10"
   },
   {
    "keyword": "경주황리단길맛집",
@@ -7550,8 +7468,8 @@
    "compound": true,
    "compoundKind": "접미어·맛집",
    "monthlySearches": 14930,
-   "docCount": 789413,
-   "ratio": 52.8743,
+   "docCount": 789424,
+   "ratio": 52.875,
    "grade": "C",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -7571,7 +7489,7 @@
     "경주황리단길맛집 주차 입장료 팁",
     "경주황리단길맛집 주의사항 체크 포인트"
    ],
-   "evidence": "월 14,930회 검색 · 문서 789,413건 · 경쟁률 52.87 · 제목 일치 7/10"
+   "evidence": "월 14,930회 검색 · 문서 789,424건 · 경쟁률 52.88 · 제목 일치 7/10"
   },
   {
    "keyword": "애견동반호텔",
@@ -7580,8 +7498,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 4870,
-   "docCount": 258393,
-   "ratio": 53.0581,
+   "docCount": 258395,
+   "ratio": 53.0585,
    "grade": "C",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -7601,7 +7519,7 @@
     "애견동반호텔 주의사항 체크 포인트",
     "애견동반호텔 자주 묻는 질문"
    ],
-   "evidence": "월 4,870회 검색 · 문서 258,393건 · 경쟁률 53.06 · 제목 일치 4/10"
+   "evidence": "월 4,870회 검색 · 문서 258,395건 · 경쟁률 53.06 · 제목 일치 4/10"
   },
   {
    "keyword": "수능시간표",
@@ -7610,8 +7528,8 @@
    "compound": true,
    "compoundKind": "접미어·시간",
    "monthlySearches": 5800,
-   "docCount": 310159,
-   "ratio": 53.4757,
+   "docCount": 310165,
+   "ratio": 53.4767,
    "grade": "C",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -7645,7 +7563,7 @@
     "수능시간표 이유 배경 정리",
     "수능시간표 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 5,800회 검색 · 문서 310,159건 · 경쟁률 53.48 · 제목 일치 9/10 · 검색 트렌드 +1.8% (7일)"
+   "evidence": "월 5,800회 검색 · 문서 310,165건 · 경쟁률 53.48 · 제목 일치 9/10 · 검색 트렌드 +1.8% (7일)"
   },
   {
    "keyword": "주유카드추천",
@@ -7654,8 +7572,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 3810,
-   "docCount": 207455,
-   "ratio": 54.4501,
+   "docCount": 207454,
+   "ratio": 54.4499,
    "grade": "C",
    "titleMatchCount": 1,
    "titleMatchRate": 0.1,
@@ -7681,7 +7599,7 @@
     "주유카드추천 교체 점검 방법",
     "주유카드추천 주의사항 체크 포인트"
    ],
-   "evidence": "월 3,810회 검색 · 문서 207,455건 · 경쟁률 54.45 · 제목 일치 1/10"
+   "evidence": "월 3,810회 검색 · 문서 207,454건 · 경쟁률 54.45 · 제목 일치 1/10"
   },
   {
    "keyword": "체외충격파치료",
@@ -7690,8 +7608,8 @@
    "compound": true,
    "compoundKind": "접미어·치료",
    "monthlySearches": 14400,
-   "docCount": 795556,
-   "ratio": 55.2469,
+   "docCount": 795574,
+   "ratio": 55.2482,
    "grade": "C",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -7711,7 +7629,7 @@
     "체외충격파치료 대처 관리 방법",
     "체외충격파치료 예방 생활 습관"
    ],
-   "evidence": "월 14,400회 검색 · 문서 795,556건 · 경쟁률 55.25 · 제목 일치 7/10"
+   "evidence": "월 14,400회 검색 · 문서 795,574건 · 경쟁률 55.25 · 제목 일치 7/10"
   },
   {
    "keyword": "코엔자임Q10추천",
@@ -7720,8 +7638,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 2300,
-   "docCount": 127589,
-   "ratio": 55.4735,
+   "docCount": 127592,
+   "ratio": 55.4748,
    "grade": "C",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -7750,7 +7668,7 @@
     "코엔자임Q10추천 가격 후기 정리",
     "코엔자임Q10추천 구매 전 체크리스트"
    ],
-   "evidence": "월 2,300회 검색 · 문서 127,589건 · 경쟁률 55.47 · 제목 일치 4/10 · 쇼핑 분야 클릭 -4.6% (7일)"
+   "evidence": "월 2,300회 검색 · 문서 127,592건 · 경쟁률 55.47 · 제목 일치 4/10 · 쇼핑 분야 클릭 -4.6% (7일)"
   },
   {
    "keyword": "육아휴직 신청",
@@ -7759,8 +7677,8 @@
    "compound": true,
    "compoundKind": "어절",
    "monthlySearches": 4990,
-   "docCount": 278737,
-   "ratio": 55.8591,
+   "docCount": 278756,
+   "ratio": 55.8629,
    "grade": "C",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -7780,7 +7698,7 @@
     "육아휴직 신청 주의사항 체크 포인트",
     "육아휴직 신청 자주 묻는 질문"
    ],
-   "evidence": "월 4,990회 검색 · 문서 278,737건 · 경쟁률 55.86 · 제목 일치 4/10"
+   "evidence": "월 4,990회 검색 · 문서 278,756건 · 경쟁률 55.86 · 제목 일치 4/10"
   },
   {
    "keyword": "40대여자선물",
@@ -7789,8 +7707,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 6930,
-   "docCount": 394867,
-   "ratio": 56.9794,
+   "docCount": 394872,
+   "ratio": 56.9801,
    "grade": "C",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -7819,7 +7737,7 @@
     "40대여자선물 가격 후기 정리",
     "40대여자선물 구매 전 체크리스트"
    ],
-   "evidence": "월 6,930회 검색 · 문서 394,867건 · 경쟁률 56.98 · 제목 일치 7/10 · 쇼핑 클릭 +10.0% (30일 기준)"
+   "evidence": "월 6,930회 검색 · 문서 394,872건 · 경쟁률 56.98 · 제목 일치 7/10 · 쇼핑 클릭 +10.0% (30일 기준)"
   },
   {
    "keyword": "부산아기랑갈만한곳",
@@ -7828,11 +7746,11 @@
    "compound": true,
    "compoundKind": "접미어·갈만한곳",
    "monthlySearches": 4900,
-   "docCount": 282130,
-   "ratio": 57.5776,
+   "docCount": 282135,
+   "ratio": 57.5786,
    "grade": "C",
-   "titleMatchCount": 5,
-   "titleMatchRate": 0.5,
+   "titleMatchCount": 4,
+   "titleMatchRate": 0.4,
    "top10FreshCount": 10,
    "title": "부산아기랑갈만한곳 — 당일치기 코스와 주차·입장료",
    "checkedAt": "2026-12-28",
@@ -7849,7 +7767,7 @@
     "부산아기랑갈만한곳 주차 입장료 팁",
     "부산아기랑갈만한곳 주의사항 체크 포인트"
    ],
-   "evidence": "월 4,900회 검색 · 문서 282,130건 · 경쟁률 57.58 · 제목 일치 5/10"
+   "evidence": "월 4,900회 검색 · 문서 282,135건 · 경쟁률 57.58 · 제목 일치 4/10"
   },
   {
    "keyword": "헤어드라이기",
@@ -7858,8 +7776,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 19590,
-   "docCount": 1143895,
-   "ratio": 58.3918,
+   "docCount": 1143911,
+   "ratio": 58.3926,
    "grade": "C",
    "titleMatchCount": 10,
    "titleMatchRate": 1.0,
@@ -7872,8 +7790,8 @@
     {
      "keyword": "헤어드라이기추천",
      "monthlySearches": 3910,
-     "docCount": 821707,
-     "ratio": 210.1552,
+     "docCount": 821720,
+     "ratio": 210.1586,
      "titleMatchCount": 10,
      "measured": true
     }
@@ -7897,7 +7815,7 @@
     "헤어드라이기 가격 후기 정리",
     "헤어드라이기 구매 전 체크리스트"
    ],
-   "evidence": "월 19,590회 검색 · 문서 1,143,895건 · 경쟁률 58.39 · 제목 일치 10/10 · 쇼핑 클릭 +1.6% (7일)"
+   "evidence": "월 19,590회 검색 · 문서 1,143,911건 · 경쟁률 58.39 · 제목 일치 10/10 · 쇼핑 클릭 +1.6% (7일)"
   },
   {
    "keyword": "임금계산기",
@@ -7906,8 +7824,8 @@
    "compound": true,
    "compoundKind": "접미어·계산기",
    "monthlySearches": 4040,
-   "docCount": 236277,
-   "ratio": 58.4844,
+   "docCount": 236294,
+   "ratio": 58.4886,
    "grade": "C",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -7927,7 +7845,7 @@
     "임금계산기 기간 절차 정리",
     "임금계산기 놓치기 쉬운 포인트"
    ],
-   "evidence": "월 4,040회 검색 · 문서 236,277건 · 경쟁률 58.48 · 제목 일치 5/10"
+   "evidence": "월 4,040회 검색 · 문서 236,294건 · 경쟁률 58.49 · 제목 일치 5/10"
   },
   {
    "keyword": "핸드크림선물세트",
@@ -7936,8 +7854,8 @@
    "compound": true,
    "compoundKind": "접미어·선물세트",
    "monthlySearches": 3480,
-   "docCount": 220550,
-   "ratio": 63.3764,
+   "docCount": 220552,
+   "ratio": 63.377,
    "grade": "C",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -7966,7 +7884,7 @@
     "핸드크림선물세트 가격 후기 정리",
     "핸드크림선물세트 구매 전 체크리스트"
    ],
-   "evidence": "월 3,480회 검색 · 문서 220,550건 · 경쟁률 63.38 · 제목 일치 9/10 · 쇼핑 분야 클릭 -4.6% (7일)"
+   "evidence": "월 3,480회 검색 · 문서 220,552건 · 경쟁률 63.38 · 제목 일치 9/10 · 쇼핑 분야 클릭 -4.6% (7일)"
   },
   {
    "keyword": "겨울방학캠프",
@@ -7975,8 +7893,8 @@
    "compound": false,
    "compoundKind": "",
    "monthlySearches": 3710,
-   "docCount": 237350,
-   "ratio": 63.9757,
+   "docCount": 237352,
+   "ratio": 63.9763,
    "grade": "C",
    "titleMatchCount": 9,
    "titleMatchRate": 0.9,
@@ -8001,8 +7919,8 @@
    "trendDelta7": -13.9,
    "trendDelta30": 1.5,
    "trendBasis": "7d",
-   "trendRecent": 0.0,
-   "trendPrev": 0.0,
+   "trendRecent": 1.3,
+   "trendPrev": 1.6,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -8012,7 +7930,7 @@
     "겨울방학캠프 이유 배경 정리",
     "겨울방학캠프 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 3,710회 검색 · 문서 237,350건 · 경쟁률 63.98 · 제목 일치 9/10 · 검색 트렌드 -13.9% (7일)"
+   "evidence": "월 3,710회 검색 · 문서 237,352건 · 경쟁률 63.98 · 제목 일치 9/10 · 검색 트렌드 -13.9% (7일)"
   },
   {
    "keyword": "마그네슘추천",
@@ -8021,8 +7939,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 15000,
-   "docCount": 1068264,
-   "ratio": 71.2176,
+   "docCount": 1068273,
+   "ratio": 71.2182,
    "grade": "C",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -8030,13 +7948,8 @@
    "title": "마그네슘추천, 가격·성능·후기 비교와 고르는 기준",
    "checkedAt": "2026-12-28",
    "clusterKey": "마그네슘",
-   "clusterSize": 3,
+   "clusterSize": 2,
    "variants": [
-    {
-     "keyword": "마그네슘",
-     "monthlySearches": 134700,
-     "measured": false
-    },
     {
      "keyword": "마그네슘가격",
      "monthlySearches": 710,
@@ -8062,7 +7975,7 @@
     "마그네슘추천 가격 후기 정리",
     "마그네슘추천 구매 전 체크리스트"
    ],
-   "evidence": "월 15,000회 검색 · 문서 1,068,264건 · 경쟁률 71.22 · 제목 일치 7/10 · 쇼핑 분야 클릭 -4.6% (7일)"
+   "evidence": "월 15,000회 검색 · 문서 1,068,273건 · 경쟁률 71.22 · 제목 일치 7/10 · 쇼핑 분야 클릭 -4.6% (7일)"
   },
   {
    "keyword": "차량용방향제추천",
@@ -8071,8 +7984,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 3110,
-   "docCount": 222585,
-   "ratio": 71.5707,
+   "docCount": 222587,
+   "ratio": 71.5714,
    "grade": "C",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -8080,26 +7993,20 @@
    "title": "차량용방향제추천, 가격·성능·후기 비교와 고르는 기준",
    "checkedAt": "2026-12-28",
    "clusterKey": "차량용방향제",
-   "clusterSize": 2,
-   "variants": [
-    {
-     "keyword": "차량용방향제",
-     "monthlySearches": 76500,
-     "measured": false
-    }
-   ],
+   "clusterSize": 1,
+   "variants": [],
    "variantsTruncated": 0,
    "themeKey": "",
    "themeCap": 0,
    "shopCatCode": "50000008",
    "shopCatName": "생활/건강",
-   "shopTrendDelta": -4.6,
-   "shopTrendDelta7": -4.6,
-   "shopTrendDelta30": 0.2,
+   "shopTrendDelta": 20.7,
+   "shopTrendDelta7": 20.7,
+   "shopTrendDelta30": 57.9,
    "shopTrendBasis": "7d",
-   "shopTrendSource": "category",
-   "shopTrendRecent": 83.6,
-   "shopTrendPrev": 87.6,
+   "shopTrendSource": "keyword",
+   "shopTrendRecent": 34.1,
+   "shopTrendPrev": 28.2,
    "tier": "core",
    "wordCount": 1,
    "subheads": [
@@ -8107,7 +8014,7 @@
     "차량용방향제추천 가격 후기 정리",
     "차량용방향제추천 구매 전 체크리스트"
    ],
-   "evidence": "월 3,110회 검색 · 문서 222,585건 · 경쟁률 71.57 · 제목 일치 8/10 · 쇼핑 분야 클릭 -4.6% (7일)"
+   "evidence": "월 3,110회 검색 · 문서 222,587건 · 경쟁률 71.57 · 제목 일치 8/10 · 쇼핑 클릭 +20.7% (7일)"
   },
   {
    "keyword": "돌아기선물",
@@ -8116,8 +8023,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 10840,
-   "docCount": 789879,
-   "ratio": 72.8671,
+   "docCount": 789904,
+   "ratio": 72.8694,
    "grade": "C",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -8132,13 +8039,13 @@
    "themeCap": 0,
    "shopCatCode": "50000005",
    "shopCatName": "출산/육아",
-   "shopTrendDelta": -6.6,
-   "shopTrendDelta7": -6.6,
-   "shopTrendDelta30": 0.5,
+   "shopTrendDelta": -7.7,
+   "shopTrendDelta7": -7.7,
+   "shopTrendDelta30": 75.4,
    "shopTrendBasis": "7d",
-   "shopTrendSource": "category",
-   "shopTrendRecent": 21.2,
-   "shopTrendPrev": 22.7,
+   "shopTrendSource": "keyword",
+   "shopTrendRecent": 48.1,
+   "shopTrendPrev": 52.1,
    "tier": "core",
    "wordCount": 1,
    "subheads": [
@@ -8146,7 +8053,7 @@
     "돌아기선물 가격 후기 정리",
     "돌아기선물 구매 전 체크리스트"
    ],
-   "evidence": "월 10,840회 검색 · 문서 789,879건 · 경쟁률 72.87 · 제목 일치 7/10 · 쇼핑 분야 클릭 -6.6% (7일)"
+   "evidence": "월 10,840회 검색 · 문서 789,904건 · 경쟁률 72.87 · 제목 일치 7/10 · 쇼핑 클릭 -7.7% (7일)"
   },
   {
    "keyword": "신생아선물",
@@ -8155,8 +8062,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 12740,
-   "docCount": 955409,
-   "ratio": 74.9929,
+   "docCount": 955423,
+   "ratio": 74.994,
    "grade": "C",
    "titleMatchCount": 6,
    "titleMatchRate": 0.6,
@@ -8191,7 +8098,7 @@
     "신생아선물 가격 후기 정리",
     "신생아선물 구매 전 체크리스트"
    ],
-   "evidence": "월 12,740회 검색 · 문서 955,409건 · 경쟁률 74.99 · 제목 일치 6/10 · 쇼핑 클릭 -35.7% (7일)"
+   "evidence": "월 12,740회 검색 · 문서 955,423건 · 경쟁률 74.99 · 제목 일치 6/10 · 쇼핑 클릭 -35.7% (7일)"
   },
   {
    "keyword": "에어프라이어가성비",
@@ -8200,8 +8107,8 @@
    "compound": true,
    "compoundKind": "접미어·가성비",
    "monthlySearches": 3270,
-   "docCount": 258112,
-   "ratio": 78.9333,
+   "docCount": 258118,
+   "ratio": 78.9352,
    "grade": "C",
    "titleMatchCount": 2,
    "titleMatchRate": 0.2,
@@ -8209,28 +8116,23 @@
    "title": "에어프라이어가성비, 가격·성능·후기 비교와 고르는 기준",
    "checkedAt": "2026-12-28",
    "clusterKey": "에어프라이어",
-   "clusterSize": 5,
+   "clusterSize": 4,
    "variants": [
     {
      "keyword": "에어프라이어추천",
      "monthlySearches": 14490,
-     "docCount": 1282131,
-     "ratio": 88.4839,
+     "docCount": 1282145,
+     "ratio": 88.4848,
      "titleMatchCount": 9,
      "measured": true
     },
     {
      "keyword": "에어프라이어가격",
      "monthlySearches": 3680,
-     "docCount": 651977,
-     "ratio": 177.1677,
+     "docCount": 652000,
+     "ratio": 177.1739,
      "titleMatchCount": 2,
      "measured": true
-    },
-    {
-     "keyword": "에어프라이어",
-     "monthlySearches": 205400,
-     "measured": false
     },
     {
      "keyword": "에어프라이어사용법",
@@ -8257,7 +8159,7 @@
     "에어프라이어가성비 가격 후기 정리",
     "에어프라이어가성비 구매 전 체크리스트"
    ],
-   "evidence": "월 3,270회 검색 · 문서 258,112건 · 경쟁률 78.93 · 제목 일치 2/10 · 쇼핑 클릭 +94.4% (30일 기준)"
+   "evidence": "월 3,270회 검색 · 문서 258,118건 · 경쟁률 78.94 · 제목 일치 2/10 · 쇼핑 클릭 +94.4% (30일 기준)"
   },
   {
    "keyword": "립밤추천",
@@ -8266,8 +8168,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 8820,
-   "docCount": 700386,
-   "ratio": 79.4088,
+   "docCount": 700413,
+   "ratio": 79.4119,
    "grade": "C",
    "titleMatchCount": 4,
    "titleMatchRate": 0.4,
@@ -8275,14 +8177,8 @@
    "title": "립밤추천, 가격·성능·후기 비교와 고르는 기준",
    "checkedAt": "2026-12-28",
    "clusterKey": "립밤",
-   "clusterSize": 2,
-   "variants": [
-    {
-     "keyword": "립밤",
-     "monthlySearches": 56700,
-     "measured": false
-    }
-   ],
+   "clusterSize": 1,
+   "variants": [],
    "variantsTruncated": 0,
    "themeKey": "",
    "themeCap": 0,
@@ -8302,7 +8198,7 @@
     "립밤추천 가격 후기 정리",
     "립밤추천 구매 전 체크리스트"
    ],
-   "evidence": "월 8,820회 검색 · 문서 700,386건 · 경쟁률 79.41 · 제목 일치 4/10 · 쇼핑 분야 클릭 +2.3% (7일)"
+   "evidence": "월 8,820회 검색 · 문서 700,413건 · 경쟁률 79.41 · 제목 일치 4/10 · 쇼핑 분야 클릭 +2.3% (7일)"
   },
   {
    "keyword": "섬유유연제추천",
@@ -8311,8 +8207,8 @@
    "compound": true,
    "compoundKind": "접미어·추천",
    "monthlySearches": 6990,
-   "docCount": 563083,
-   "ratio": 80.5555,
+   "docCount": 563094,
+   "ratio": 80.5571,
    "grade": "C",
    "titleMatchCount": 8,
    "titleMatchRate": 0.8,
@@ -8338,13 +8234,13 @@
    "themeCap": 0,
    "shopCatCode": "50000008",
    "shopCatName": "생활/건강",
-   "shopTrendDelta": -4.6,
-   "shopTrendDelta7": -4.6,
-   "shopTrendDelta30": 0.2,
+   "shopTrendDelta": -0.7,
+   "shopTrendDelta7": -0.7,
+   "shopTrendDelta30": -8.9,
    "shopTrendBasis": "7d",
-   "shopTrendSource": "category",
-   "shopTrendRecent": 83.6,
-   "shopTrendPrev": 87.6,
+   "shopTrendSource": "keyword",
+   "shopTrendRecent": 44.5,
+   "shopTrendPrev": 44.8,
    "tier": "core",
    "wordCount": 1,
    "subheads": [
@@ -8352,7 +8248,7 @@
     "섬유유연제추천 가격 후기 정리",
     "섬유유연제추천 구매 전 체크리스트"
    ],
-   "evidence": "월 6,990회 검색 · 문서 563,083건 · 경쟁률 80.56 · 제목 일치 8/10 · 쇼핑 분야 클릭 -4.6% (7일)"
+   "evidence": "월 6,990회 검색 · 문서 563,094건 · 경쟁률 80.56 · 제목 일치 8/10 · 쇼핑 클릭 -0.7% (7일)"
   },
   {
    "keyword": "연말선물",
@@ -8361,8 +8257,8 @@
    "compound": true,
    "compoundKind": "접미어·선물",
    "monthlySearches": 29050,
-   "docCount": 2490926,
-   "ratio": 85.7462,
+   "docCount": 2491119,
+   "ratio": 85.7528,
    "grade": "C",
    "titleMatchCount": 7,
    "titleMatchRate": 0.7,
@@ -8391,7 +8287,46 @@
     "연말선물 가격 후기 정리",
     "연말선물 구매 전 체크리스트"
    ],
-   "evidence": "월 29,050회 검색 · 문서 2,490,926건 · 경쟁률 85.75 · 제목 일치 7/10 · 쇼핑 분야 클릭 +2.3% (7일)"
+   "evidence": "월 29,050회 검색 · 문서 2,491,119건 · 경쟁률 85.75 · 제목 일치 7/10 · 쇼핑 분야 클릭 +2.3% (7일)"
+  },
+  {
+   "keyword": "70대여성선물",
+   "category": "건강/의학",
+   "purpose": "shopping",
+   "compound": true,
+   "compoundKind": "접미어·선물",
+   "monthlySearches": 1770,
+   "docCount": 153020,
+   "ratio": 86.452,
+   "grade": "C",
+   "titleMatchCount": 2,
+   "titleMatchRate": 0.2,
+   "top10FreshCount": 10,
+   "title": "70대여성선물 — 예산대별 추천과 배송 마감일 체크",
+   "checkedAt": "2026-12-28",
+   "clusterKey": "70대여성선물",
+   "clusterSize": 1,
+   "variants": [],
+   "variantsTruncated": 0,
+   "themeKey": "",
+   "themeCap": 0,
+   "shopCatCode": "50000003",
+   "shopCatName": "디지털/가전",
+   "shopTrendDelta": 2.3,
+   "shopTrendDelta7": 2.3,
+   "shopTrendDelta30": -6.8,
+   "shopTrendBasis": "7d",
+   "shopTrendSource": "category",
+   "shopTrendRecent": 45.2,
+   "shopTrendPrev": 44.3,
+   "tier": "core",
+   "wordCount": 1,
+   "subheads": [
+    "70대여성선물 추천 순위 비교",
+    "70대여성선물 가격 후기 정리",
+    "70대여성선물 구매 전 체크리스트"
+   ],
+   "evidence": "월 1,770회 검색 · 문서 153,020건 · 경쟁률 86.45 · 제목 일치 2/10 · 쇼핑 분야 클릭 +2.3% (7일)"
   },
   {
    "keyword": "강아지항산화제",
@@ -8400,8 +8335,8 @@
    "compound": true,
    "compoundKind": "롱테일",
    "monthlySearches": 1290,
-   "docCount": 114834,
-   "ratio": 89.0186,
+   "docCount": 114837,
+   "ratio": 89.0209,
    "grade": "C",
    "titleMatchCount": 5,
    "titleMatchRate": 0.5,
@@ -8420,12 +8355,12 @@
    "newsSampleTitle": "",
    "newsTitle": "",
    "newsTotal": 229,
-   "trendDelta": -26.5,
-   "trendDelta7": -26.5,
+   "trendDelta": -26.4,
+   "trendDelta7": -26.4,
    "trendDelta30": -3.5,
    "trendBasis": "7d",
-   "trendRecent": 0.0,
-   "trendPrev": 0.0,
+   "trendRecent": 0.4,
+   "trendPrev": 0.6,
    "trendDays7": 7,
    "trendDays30": 30,
    "tier": "core",
@@ -8435,7 +8370,51 @@
     "강아지항산화제 이유 배경 정리",
     "강아지항산화제 꿀팁 주의사항 체크"
    ],
-   "evidence": "월 1,290회 검색 · 문서 114,834건 · 경쟁률 89.02 · 제목 일치 5/10 · 검색 트렌드 -26.5% (7일)"
+   "evidence": "월 1,290회 검색 · 문서 114,837건 · 경쟁률 89.02 · 제목 일치 5/10 · 검색 트렌드 -26.4% (7일)"
+  },
+  {
+   "keyword": "수능일정",
+   "category": "교육/취업",
+   "purpose": "homepan",
+   "compound": true,
+   "compoundKind": "접미어·일정",
+   "monthlySearches": 14220,
+   "docCount": 1312732,
+   "ratio": 92.3159,
+   "grade": "C",
+   "titleMatchCount": 7,
+   "titleMatchRate": 0.7,
+   "top10FreshCount": 10,
+   "title": "수능일정 — 지금 많이 찾는 이유와 챙길 포인트",
+   "checkedAt": "2026-12-28",
+   "clusterKey": "수능일정",
+   "clusterSize": 1,
+   "variants": [],
+   "variantsTruncated": 0,
+   "themeKey": "",
+   "themeCap": 0,
+   "newsRecent7d": false,
+   "newsCount7d": 0,
+   "newsLatestDate": "",
+   "newsSampleTitle": "",
+   "newsTitle": "",
+   "newsTotal": 88588,
+   "trendDelta": -32.0,
+   "trendDelta7": -32.0,
+   "trendDelta30": -68.4,
+   "trendBasis": "7d",
+   "trendRecent": 0.5,
+   "trendPrev": 0.8,
+   "trendDays7": 7,
+   "trendDays30": 30,
+   "tier": "core",
+   "wordCount": 1,
+   "subheads": [
+    "수능일정 시간 정리",
+    "수능일정 이유 배경 정리",
+    "수능일정 꿀팁 주의사항 체크"
+   ],
+   "evidence": "월 14,220회 검색 · 문서 1,312,732건 · 경쟁률 92.32 · 제목 일치 7/10 · 검색 트렌드 -32.0% (7일)"
   }
  ]
 }
