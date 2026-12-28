@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""키워드 심마니 v4 — 네이버 무료 API 데이터 수집 스크립트.
+"""키워드 심마니 v5 — 네이버 무료 API 데이터 수집 스크립트.
 
 흐름
   1) 네이버 검색광고 '키워드도구'(keywordstool) → 월 검색량(PC + 모바일)과 연관 키워드
@@ -47,6 +47,22 @@ v4 (2026-12-27) — 등급 알파벳 전용 · 목적별 3분류 정비 · 실�
   - 신호: homepan 키워드는 뉴스 검색으로 최근 7일 기사 여부(newsRecent7d·newsTitle), 상위 키워드+homepan은
     데이터랩 검색어트렌드로 최근 7일 vs 직전 7일 기울기(trendDelta) → 카드의 📰 최신이슈 / 📈 급상승 배지.
 
+v5 (2026-12-28) — 2층 키워드 구조 · 중복 정규화 · 쇼핑커넥트 엄격 분류 · 발행 큐 카드
+  - 2층 구조: 1층은 2~3단어 실측 코어 키워드(월 검색량·발행 문서수·제목 일치율·경쟁률 실측), 2층은 3~5단어
+    확장 롱테일(제목·소제목 템플릿 — 검색광고 API가 4~5단어를 '<10'으로 뭉개므로 검색량을 지어내지 않고
+    '미측정 템플릿'으로만 표기). 카드마다 쓸 제목 1개 + 소제목 3개 + 근거 한 줄을 만든다.
+  - 최소 검색량 하한: 월 500회 미만은 수요 없는 죽은 키워드로 걸러낸다(seed_keywords.json min_monthly_volume).
+  - 중복 정규화: 띄어쓰기·조사·어순·유의어(디비↔DB, 초등학교↔초등 등)·연도·일반 꼬리(추천·후기·비교…)만 다른
+    키워드는 variant_key()로 묶어 대표 1개만 노출하고, 나머지는 카드의 '유사어 N개'로 접는다. 대표는 경쟁률(ratio)·
+    제목 빈틈(titleMatchCount)이 좋은 표기 우선.
+  - 주제별 노출 상한(theme_of): 로또·복권 1개, 보험·고객센터(보험사별) 2개, 연말정산 2개, 해돋이·일출 2개,
+    넷플릭스 2개, 스키장 2개 등 같은 주제가 한 탭을 도배하지 않게 제한한다(초과분은 theme_capped에 기록).
+  - 쇼핑커넥트 엄격 분류: 실물 상품 구매의도가 분명한 가전/쇼핑 카테고리만 shopping. 보험·금융·고객센터·콜센터·
+    전화번호·다이렉트·인강·창업·매장·로또·조리법·효능 정보는 shopping에서 제외(info 또는 제외).
+  - 쇼핑인사이트(NAVER API HUB /shopping/v1/category/keywords → 실패 시 /shopping/v1/categories 분야 추이로 폴백):
+    쇼핑 키워드의 7일/30일 상대 클릭 추이를 쇼핑 점수·배지에 반영. 7일 표본이 얇으면 '30일 기준'으로 대체 표기.
+  - 검색어트렌드도 60일을 받아 7일/30일 기울기를 함께 계산하고, 7일 표본이 얇으면 trendBasis='30d'로 표기.
+
 사용 예:
   python3 keyword-radar/collect_keywords.py
   python3 keyword-radar/collect_keywords.py --max-keywords 280 --final-keywords 150 --min-volume 300
@@ -85,6 +101,11 @@ BLOG_API_DEVELOPERS = "https://openapi.naver.com/v1/search/blog.json"
 NEWS_API_HUB = "https://naverapihub.apigw.ntruss.com/search/v1/news"
 # 검색어트렌드(데이터랩) — NAVER API HUB 경로는 /search-trend/v1/search (구 개발자센터 /v1/datalab/search 아님)
 DATALAB_API_HUB = "https://naverapihub.apigw.ntruss.com/search-trend/v1/search"
+# 쇼핑인사이트(NAVER API HUB) — 키워드별 트렌드가 기본, 실패/표본 없음이면 분야별 트렌드로 폴백
+SHOPPING_INSIGHT_KEYWORDS_API = "https://naverapihub.apigw.ntruss.com/shopping/v1/category/keywords"
+SHOPPING_INSIGHT_CATEGORIES_API = "https://naverapihub.apigw.ntruss.com/shopping/v1/categories"
+TREND_WINDOW_DAYS = 60          # 검색어트렌드·쇼핑인사이트 조회 기간(일) — 7일/30일 기울기 동시 계산
+TREND_THIN_MIN_DAYS = 5         # 최근 7일·직전 7일 중 값이 있는 날이 이보다 적으면 '7일 표본 얇음' → 30일 기준 대체
 NEWS_WINDOW_DAYS = 7          # 최근 7일 내 뉴스가 있으면 '📰 최신이슈'
 NEWS_CHECK_MAX = 40           # 뉴스 조회는 homepan(홈판·핫이슈) 키워드에만, 최대 40개
 TREND_RISE_PCT = 15.0         # 최근 7일 평균이 직전 7일 평균보다 +15%↑ 면 '📈 급상승'
@@ -100,7 +121,7 @@ PERCENTILE_CUTS = [("S+", 0.10), ("S", 0.25), ("A", 0.50), ("B", 0.75)]
 # 후보 선발 기본값 — 복합·소형(롱테일) 중심
 DEFAULT_MAX_KEYWORDS = 150          # 스캔 측정 후 keywords.json에 최종 수록할 알짜 키워드 수
 DEFAULT_SCAN_KEYWORDS = 280         # 블로그 API(display=10)로 실제 측정(스캔)할 후보 키워드 수
-DEFAULT_MIN_VOLUME = 300
+DEFAULT_MIN_VOLUME = 500
 DEFAULT_MAX_VOLUME = 50000
 DEFAULT_BANDS = [
     {"name": "소형", "min": 300, "max": 5000, "share": 0.50},
@@ -115,6 +136,23 @@ DEFAULT_EXPANSION_SUFFIXES = ["후기", "비교", "가격", "방법", "단점", 
 # 실물 상품(가전/쇼핑·쇼핑커넥트) 베이스에 붙이는 구매 의도 접미어
 DEFAULT_SHOPPING_SUFFIXES = ["추천", "순위", "비교", "선물세트", "가성비", "대용량", "소형", "미니", "1인용", "무선", "저소음", "원목", "겨울용"]
 DEFAULT_EXPANSION_BASES = 28
+# 쇼핑인사이트(쇼핑 클릭 추이) 분야 코드 — 네이버쇼핑 cat_id 최상위 분야. 키워드에 맞는 분야를 못 찾으면 디지털/가전.
+SHOPPING_INSIGHT_CATS = (
+    ("50000003", "디지털/가전", ("청소기", "가습기", "공기청정기", "스피커", "드라이어", "체중계", "보조배터리", "에어프라이어",
+                          "식기세척기", "다리미", "제습기", "처리기", "분쇄기", "충전기", "모니터", "키보드", "마우스",
+                          "노트북", "태블릿", "스마트워치", "이어폰", "헤드셋", "카메라", "tv", "냉장고", "세탁기", "건조기")),
+    ("50000008", "생활/건강", ("영양제", "비타민", "마그네슘", "코엔자임", "오메가", "유산균", "물티슈", "세제", "섬유유연제",
+                          "샴푸", "치약", "마스크", "소독", "방향제", "탈취제", "수납", "정리함", "매트", "이불", "베개",
+                          "커튼", "수건", "핸드크림", "크림", "로션", "미백", "보습")),
+    ("50000006", "식품", ("한우", "소고기", "돼지고기", "과일", "견과", "홍삼", "커피", "간식", "선물세트", "쌀", "김치")),
+    ("50000000", "패션의류", ("패딩", "조끼", "코트", "자켓", "니트", "가디건", "티셔츠", "바지", "원피스", "양말")),
+    ("50000001", "패션잡화", ("머플러", "목도리", "장갑", "가방", "지갑", "신발", "슬리퍼", "모자")),
+    ("50000005", "출산/육아", ("기저귀", "분유", "유모차", "아기", "영아", "육아")),
+    ("50000007", "스포츠/레저", ("캠핑", "등산", "낚시", "자전거", "헬스", "요가", "운동")),
+    ("50000004", "가구/인테리어", ("원목", "책상", "의자", "소파", "수납장", "조명")),
+)
+DEFAULT_SHOPPING_CAT = "50000003"
+
 # 알짜 선발(v3) — ratio 컷·제목 빈틈 기준·최근 글 기준
 ALZA_RATIO_CUT = 5.0                    # 이 비율 이하가 충분하면 그 안쪽에서만 최종 선발
 TITLE_GAP_MAX = 3                       # 제목 일치 <= 3/10 이면 '제목 빈틈' (부족할 때 우선 채움)
@@ -200,6 +238,9 @@ SHOPPING_HARD_EXCLUDE_PATTERNS = (
     "처방", "임플란트", "틀니", "치료", "면역",
     # v4.1 — 영양·효능·증상 정보 키워드도 상품 링크용이 아니다
     "효능", "복용", "부작용", "증상", "원인", "수치", "많은음식", "칼로리", "레시피", "다이어트",
+    # v5 — 조리법·활용법은 상품이 아니라 정보 글감(예: 에어프라이어고구마)
+    "조리법", "만드는법", "끓이는법", "먹는법", "에어프라이어고구마", "에어프라이어감자", "에어프라이어계란",
+    "전자레인지계란", "보관법", "손질법", "활용법",
 )
 # '리스'는 자동차 리스를 뜻하므로 구리스·리스키 같은 동음 단어는 제외 판정에서 뺀다.
 SHOPPING_PATTERN_EXCEPTIONS = {"리스": ("구리스", "리스키")}
@@ -362,6 +403,172 @@ def purpose_of(keyword: str, category: str) -> str:
     return "info"
 
 
+# ============================================================================
+# v5 — 중복 정규화(변형 클러스터) · 주제별 노출 상한
+# ============================================================================
+# 유의어만 다른 표기 — 정규화 키에서 같은 말로 묶는다. (예: 디비손해보험 ↔ DB손해보험, 초등학교 ↔ 초등)
+VARIANT_SYNONYMS = (
+    ("디비", "db"), ("케이비", "kb"), ("엔에이치", "nh"),
+    ("초등학교", "초등"), ("초등학생", "초등"), ("초등부", "초등"),
+    ("실수령액", "실수령"), ("당첨번호", "번호"),
+)
+# 일반 꼬리 — 어근이 같으면 같은 변형으로 본다 (예: 집들이선물 ↔ 집들이선물추천)
+VARIANT_TRAILING_SUFFIXES = ("추천", "후기", "비교", "가격", "순위", "정리", "총정리", "방법", "사용법", "최저가", "가성비", "할인", "세일", "특가")
+# 여러 글자 조사만 뗀다 (한 글자 조사는 '제주도→제주' 같은 오탐을 막기 위해 뗘지 않는다)
+VARIANT_JOSA_MULTI = ("에서는", "으로는", "이라고", "이라는", "이라도", "에서도", "에게는", "에서", "에게", "으로", "까지", "부터", "보다", "처럼", "이란", "라는", "이나", "이랑", "하고", "이며", "이고")
+
+# 주제별 노출 상한 — 같은 주제가 한 탭을 도배하지 않게 제한한다. (테마 이름, 최대 개수, 포함 패턴)
+THEME_RULES = (
+    ("로또·복권", 1, ("로또", "복권", "프로토", "토토", "당첨번호", "당첨확인", "예상번호", "로또실수령")),
+    ("연말정산", 2, ("연말정산",)),
+    ("해돋이·일출", 2, ("해돋이", "해맞이", "일출")),
+    ("넷플릭스", 2, ("넷플릭스",)),
+    ("OTT 신작", 2, ("디즈니플러스", "티빙", "웨이브", "왓챠", "쿠팡플레이", "애플TV")),
+    ("스키장", 2, ("스키장", "스키")),
+    ("청소기", 3, ("청소기",)),
+    ("마그네슘", 2, ("마그네슘",)),
+    ("경량패딩", 2, ("경량패딩",)),
+    ("가습기", 2, ("가습기",)),
+    ("제습기", 2, ("제습기",)),
+    ("입학선물", 2, ("입학선물", "입학준비물", "입학 준비물")),
+)
+# 보험사·고객센터·전화번호류 — 보험사별로 묶어 같은 보험사 최대 2개(대표 1 + 다른 상담 종류 1)
+INSURER_NAMES = (
+    "DB손해보험", "삼성화재", "현대해상", "KB손해보험", "메리츠화재", "한화손해보험", "흥국화재",
+    "롯데손해보험", "캐롯손해보험", "하나손해보험", "AXA", "농협손해보험", "NH농협손해보험",
+    "삼성생명", "한화생명", "교보생명", "신한라이프", "미래에셋생명", "동양생명", "KB라이프", "DB생명",
+)
+INSURANCE_HINTS = ("보험", "고객센터", "콜센터", "상담원", "전화번호", "사고접수", "다이렉트")
+
+
+def variant_key(keyword: str) -> str:
+    """중복 정규화 키 — 띄어쓰기·조사·어순·유의어·연도·일반 꼬리(추천·후기…)만 다른 키워드를 같은 키로 묶는다.
+
+    예: '로또 번호' · '번호 로또' · '로또번호' → 같은 키, '디비손해보험고객센터' ↔ 'DB손해보험고객센터',
+        '초등학교입학선물' · '초등입학선물' · '초등학생입학선물' → 같은 키, '집들이선물' ↔ '집들이선물추천'.
+    """
+    kw = str(keyword or "").strip().lower()
+    toks = [t for t in re.split(r"[\s\-_/]+", kw) if t]
+    out: list[str] = []
+    for t in toks:
+        for suf in VARIANT_JOSA_MULTI:
+            if t.endswith(suf) and len(t) - len(suf) >= 2:
+                t = t[:-len(suf)]
+                break
+        for a, b in VARIANT_SYNONYMS:
+            t = t.replace(a, b)
+        t = re.sub(r"(19|20)\d{2}", "", t)
+        if t in VARIANT_TRAILING_SUFFIXES:
+            continue
+        for sx in VARIANT_TRAILING_SUFFIXES:
+            if t.endswith(sx) and len(t) > len(sx) + 1:
+                t = t[:-len(sx)]
+                break
+        if t:
+            out.append(t)
+    return "".join(sorted(out))
+
+
+def theme_of(keyword: str) -> tuple[str, int]:
+    """주제(테마) 키와 노출 상한 — 같은 주제가 탭을 도배하지 않게 한다. 없으면 ('', 0)."""
+    kc = norm_kw(keyword)
+    if any(x in kc for x in INSURANCE_HINTS):
+        kc_db = kc.replace("디비", "DB")
+        for ins in INSURER_NAMES:
+            if norm_kw(ins) in kc_db:
+                return ("보험:" + norm_kw(ins), 2)
+        return ("보험·고객센터", 2)
+    for name, cap, pats in THEME_RULES:
+        if any(norm_kw(p) in kc for p in pats):
+            return (name, cap)
+    return ("", 0)
+
+
+def _rep_sort_key(it: dict):
+    """대표어 선정 기준 — 경쟁률(ratio) 좋은 순 → 제목 빈틈(titleMatchCount) 좋은 순 → 검색량 큰 순."""
+    return (float(it.get("ratio", 999)), int(it.get("titleMatchCount", 99)),
+            -int(it.get("monthlySearches", 0)), str(it.get("keyword", "")))
+
+
+def cluster_measured_items(measured: list[dict], pool_variants: dict | None = None) -> tuple[list[dict], dict]:
+    """같은 variant_key 항목을 대표 1개로 묶는다. 묶인 변형은 대표의 variants(유사어)에 접는다.
+
+    대표는 _rep_sort_key(경쟁률 · 제목 빈틈 · 검색량) 순으로 뽑는다.
+    pool_variants: {(purpose, variant_key): [{'keyword','volume'}]} — 스캔되지 않아 실측은 없지만 풀에 있던 변형.
+    """
+    groups: dict[tuple, list[dict]] = {}
+    order: list[tuple] = []
+    for it in measured:
+        k = (it.get("purpose") or "info", variant_key(it["keyword"]))
+        if k not in groups:
+            groups[k] = []
+            order.append(k)
+        groups[k].append(it)
+    kept: list[dict] = []
+    folded: list[dict] = []
+    for k in order:
+        g = groups[k]
+        g.sort(key=_rep_sort_key)
+        rep = g[0]
+        variants: list[dict] = []
+        for v in g[1:]:
+            variants.append({
+                "keyword": v["keyword"], "monthlySearches": int(v["monthlySearches"]),
+                "docCount": int(v["docCount"]), "ratio": float(v["ratio"]),
+                "titleMatchCount": int(v.get("titleMatchCount", 0)), "measured": True,
+            })
+            folded.append({"keyword": v["keyword"], "foldedInto": rep["keyword"], "purpose": k[0]})
+        seen_kw = {rep["keyword"].strip().lower()} | {v["keyword"].strip().lower() for v in variants}
+        for pv in ((pool_variants or {}).get(k) or []):
+            pk = str(pv.get("keyword") or "").strip()
+            if not pk or pk.lower() in seen_kw:
+                continue
+            seen_kw.add(pk.lower())
+            variants.append({"keyword": pk, "monthlySearches": int(pv.get("volume") or 0), "measured": False})
+        rep["clusterKey"] = k[1]
+        rep["clusterSize"] = 1 + len(variants)
+        rep["variants"] = variants[:8]
+        rep["variantsTruncated"] = max(0, len(variants) - 8)
+        kept.append(rep)
+    summary = {
+        "total_before": len(measured), "total_after": len(kept),
+        "folded_count": len(folded),
+        "clusters_with_variants": sum(1 for it in kept if int(it.get("clusterSize", 1)) > 1),
+        "examples": folded[:20],
+    }
+    return kept, summary
+
+
+def apply_theme_cap(items: list[dict], default_cap: int = 2) -> tuple[list[dict], dict]:
+    """같은 주제(theme_of)가 한 목적 탭에 차지하는 수를 상한(기본 2 · 로또 1 · 청소기 3)으로 제한한다."""
+    theme_groups: dict[tuple, list[dict]] = {}
+    for it in items:
+        th, cap = theme_of(it["keyword"])
+        it["themeKey"] = th
+        it["themeCap"] = cap
+        if th:
+            theme_groups.setdefault((it.get("purpose") or "info", th), []).append(it)
+    drop: set[int] = set()
+    capped: list[dict] = []
+    by_theme: dict[str, int] = {}
+    for (purpose, th), g in theme_groups.items():
+        cap = max(1, int(g[0].get("themeCap") or default_cap))
+        if len(g) <= cap:
+            continue
+        keep = sorted(g, key=_rep_sort_key)[:cap]
+        keep_ids = {id(x) for x in keep}
+        for it in g:
+            if id(it) in keep_ids:
+                continue
+            drop.add(id(it))
+            capped.append({"keyword": it["keyword"], "theme": th, "purpose": purpose,
+                           "monthlySearches": int(it["monthlySearches"]), "ratio": float(it["ratio"])})
+            by_theme[th] = by_theme.get(th, 0) + 1
+    kept = [it for it in items if id(it) not in drop]
+    summary = {"cap_default": default_cap, "capped_count": len(capped), "by_theme": by_theme, "examples": capped[:20]}
+    return kept, summary
+
+
 def env_first(*names: str) -> str:
     for n in names:
         v = os.environ.get(n)
@@ -447,22 +654,23 @@ def compound_info(keyword: str) -> dict:
 
 # v4 — 키워드 유형별 '실전 블로그 제목' 1줄 (index.html의 titleFor()와 같은 규칙)
 TITLE_FALLBACK_BY_CATEGORY = {
-    "건강/의학": "{kw} — 증상부터 대처법까지 한 번에 정리",
+    "건강/의학": "{kw} — 증상부터 대처법까지 짚어 보기",
     "맛집/요리": "{kw} — 재료와 조리 순서, 실패 없는 홈쿡 팁",
     "자동차/모빌리티": "{kw} — 시기와 비용, 미리 챙길 체크리스트",
     "육아/반려동물": "{kw} — 시기와 준비물, 꼭 알아야 할 주의사항",
-    "교육/취업": "{kw} — 자격·일정·준비물 한 번에 정리",
+    "교육/취업": "{kw} — 자격·일정·준비물 짚어 보기",
     "금융/정책": "{kw} — 조건과 절차, 놓치기 쉬운 포인트",
     "여행/방송": "{kw} — 일정과 코스, 챙기면 좋은 팁",
-    "가전/쇼핑": "{kw} — 가격과 후기 살펴보고 고르는 기준",
+    "가전/쇼핑": "{kw} — 가격과 후기, 고르는 기준",
 }
 
 
 def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
-    """키워드 유형별 '실전 블로그 제목' 1줄 — 카드에 바로 표시하고 제목 복사 버튼으로 복사한다.
+    """v5 — 키워드 유형별 '쓸 제목 1개'(한입 클릭형 실전 블로그 제목).
 
-    유형: 차이·비교 / 양식·다운로드 / 증상·원인 / 레시피·조리 / 수리·관리·해결 / 제품·추천·후기 /
-          정책·신청·조건 / 이슈·편성표 / 방법·사용법 / 맛집·여행 / 카테고리 기본값.
+    뻔한 '~ 총정리'를 쓰지 않고 질문·체크포인트·숫자를 앞세운 제목을 만든다.
+    유형: 차이·비교 / 양식·다운로드 / 증상·원인 / 레시피·조리 / 수리·관리 / 제품·추천·후기 /
+          계산기 / 정책·신청·조건 / 이슈·편성표 / 방법·사용법 / 맛집·여행 / 카테고리 기본값.
     index.html의 titleFor()와 같은 규칙.
     """
     kw = str(keyword or "").strip()
@@ -471,30 +679,30 @@ def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
     nk = norm_kw(kw)
     # --- 차이·비교
     if any(h in nk for h in ("차이", "차이점", "구별", "구분")):
-        return f"{kw} — 헷갈리기 쉬운 차이점, 고르는 기준까지 한 번에"
+        return f"{kw} — 헷갈리기 쉬운 차이점, 고르는 기준까지"
     if "비교" in nk:
         if purpose == "shopping":
-            return f"{kw} — 가격·성능·후기까지 한눈에 정리"
+            return f"{kw}, 가격·성능·후기 한눈에 비교"
         return f"{kw} — 조건별로 따져 본 비교와 선택 기준"
     # --- 양식·서류
     if any(h in nk for h in ("양식", "서식", "신청서", "계약서", "동의서", "견본", "다운로드")):
-        return f"{kw} 무료 다운로드 — 작성 방법과 놓치기 쉬운 체크포인트"
+        return f"{kw} 무료 양식 — 작성 방법과 놓치기 쉬운 칸"
     # --- 증상·원인
     if any(h in nk for h in ("예방접종", "백신")):
-        return f"{kw} — 접종 시기와 비용, 주의사항 한 번에 정리"
+        return f"{kw} — 언제 맞을까? 시기와 비용, 주의사항"
     if any(h in nk for h in ("효능", "효과")):
-        return f"{kw} — 기대 효과와 올바른 섭취법, 주의할 점까지"
+        return f"{kw}, 얼마나 먹어야 할까? 기대 효과와 주의할 점"
     if "복용" in nk:
-        return f"{kw} — 복용 시간과 주의사항 한 번에 정리"
+        return f"{kw} — 빈속? 식후? 복용 시간과 주의사항"
     if any(h in nk for h in ("증상", "원인", "통증", "질환", "부작용", "치료", "수치")):
-        return f"{kw} — 초기에 꼭 알아야 할 신호와 대처 방법"
+        return f"{kw} — 초기 신호와 지금 해야 할 대처"
     # --- 제품·추천·후기 (쇼핑커넥트는 제품명에 '청소·세척' 같은 말이 들어가도 제품 제목으로)
     if purpose == "shopping":
         if any(h in nk for h in ("선물세트", "선물", "답례품")):
-            return f"{kw} — 예산대별 추천과 배송 마감일 정리"
+            return f"{kw} — 예산대별 추천과 배송 마감일 체크"
         if any(h in nk for h in ("추천", "순위", "가성비", "비교")):
-            return f"{kw} — 가격·성능·후기 비교와 고르는 기준"
-        return f"{kw} — 가격과 후기 살펴보고 고르는 기준"
+            return f"{kw}, 가격·성능·후기 비교와 고르는 기준"
+        return f"{kw}, 살까 말까? 가격과 후기 짚어 보기"
     # --- 레시피·조리
     if any(h in nk for h in ("레시피", "만드는법", "담그는법", "끓이는법", "만들기", "먹는법", "맛있게", "양념",
                              "조리", "반찬", "찌개", "볶음", "무침", "찜", "전골", "김치")):
@@ -507,39 +715,120 @@ def title_for(keyword: str, category: str, purpose: str, year: int) -> str:
     if purpose != "homepan" and any(h in nk for h in ("추천", "순위", "후기", "리뷰", "가성비", "가격", "선물세트",
                                                       "선물", "대용량", "최저가", "할인", "세일", "특가", "구매", "판매", "답례품")):
         if any(h in nk for h in ("선물세트", "선물", "답례품")):
-            return f"{kw} — 예산대별 추천과 배송 마감일 정리"
+            return f"{kw} — 예산대별 추천과 배송 마감일 체크"
         if any(h in nk for h in ("추천", "순위", "가성비", "비교")):
-            return f"{kw} — 가격·성능·후기 비교와 고르는 기준"
-        return f"{kw} — 가격과 후기 살펴보고 고르는 기준"
+            return f"{kw}, 가격·성능·후기 비교와 고르는 기준"
+        return f"{kw}, 살까 말까? 가격과 후기 짚어 보기"
     # --- 계산기
     if "계산기" in nk or nk.endswith("계산"):
-        return f"{kw} — 사용 방법과 계산 기준 총정리 ({year})"
+        return f"{kw}, 내 경우엔 얼마? 계산 기준과 사용법 ({year})"
     # --- 정책·신청·조건
     if any(h in nk for h in ("신청", "조건", "지원금", "자격", "환급", "감면", "공제", "신고", "발급", "기간",
                              "조회", "납부", "연말정산", "보조금")):
-        return f"{kw} — 대상과 신청 방법, 헷갈리는 기준까지 정리 ({year})"
+        return f"{kw} — 대상·신청 방법, 놓치면 아쉬운 기준 ({year})"
     # --- 이슈·편성표
     if purpose == "homepan" or any(h in nk for h in ("편성표", "방송", "출연", "개봉", "예매", "일정", "축제", "공연",
                                                      "전시", "운세", "토정비결", "명단", "발표", "신작", "컴백")):
         if any(h in nk for h in ("편성표", "방송", "출연", "다시보기")):
-            return f"{kw} — 편성 시간과 다시보기 방법 정리"
+            return f"{kw} — 오늘 몇 시? 편성 시간과 다시보기"
         if any(h in nk for h in ("운세", "토정비결", "사주")):
-            return f"{kw} — 새해 흐름과 띠별 핵심만 간단히"
+            return f"{kw} — 올해 흐름과 띠별 핵심만 짧게"
         if any(h in nk for h in ("신작", "개봉", "컴백", "티저", "예고편")):
-            return f"{kw} — 공개 일정과 이번 주 화제작 정리"
-        return f"{kw} — 일정과 놓치기 쉬운 포인트 정리"
+            return f"{kw} — 공개 일정과 이번 주 화제작"
+        return f"{kw} — 지금 많이 찾는 이유와 챙길 포인트"
     # --- 방법·사용법
     if any(h in nk for h in ("방법", "사용법", "순서", "절차", "준비물", "꿀팁", "팁", "고르는법")):
         return f"{kw} — 순서대로 따라 하는 방법과 주의사항"
     # --- 장소·맛집·여행
     if any(h in nk for h in ("맛집", "가볼만한곳", "갈만한곳")):
         if "맛집" in nk:
-            return f"{kw} — 메뉴·주차·영업시간까지 한 번에 정리"
-        return f"{kw} — 당일치기 코스와 주차·입장료 정리"
+            return f"{kw} — 메뉴·주차·영업시간 한 번에"
+        return f"{kw} — 당일치기 코스와 주차·입장료"
     # --- 기본값
     if purpose == "homepan":
         return f"{kw} — 지금 많이 찾는 이유와 챙길 포인트"
-    return TITLE_FALLBACK_BY_CATEGORY.get(category, "{kw} — 꼭 알아야 할 핵심과 주의사항 정리").format(kw=kw)
+    return TITLE_FALLBACK_BY_CATEGORY.get(category, "{kw} — 꼭 알아야 할 핵심과 주의사항").format(kw=kw)
+
+
+# v5 — 2층(3~5단어 확장 롱테일) 소제목 템플릿: 대상 + 상황/증상 + 해결·비교 꼬리
+SUBHEAD_TAILS = {
+    "shopping": (("추천", "순위", "비교"), ("가격", "후기", "정리"), ("구매", "전", "체크리스트")),
+    "homepan": (("일정", "시간", "정리"), ("이유", "배경", "정리"), ("꿀팁", "주의사항", "체크")),
+    "건강/의학": (("초기", "증상", "원인"), ("대처", "관리", "방법"), ("예방", "생활", "습관")),
+    "맛집/요리": (("재료", "조리", "순서"), ("황금", "비율", "팁"), ("보관", "주의사항", "정리")),
+    "금융/정책": (("대상", "신청", "조건"), ("기간", "절차", "정리"), ("놓치기", "쉬운", "포인트")),
+    "생활/정보": (("방법", "순서", "정리"), ("서류", "준비물", "확인"), ("주의사항", "헷갈리는", "포인트")),
+    "자동차/모빌리티": (("시기", "비용", "정리"), ("교체", "점검", "방법"), ("주의사항", "체크", "포인트")),
+    "육아/반려동물": (("시기", "준비물", "정리"), ("주의사항", "체크", "포인트"), ("자주", "묻는", "질문")),
+    "교육/취업": (("일정", "준비물", "정리"), ("자격", "조건", "확인"), ("합격", "팁", "정리")),
+    "여행/방송": (("일정", "코스", "정리"), ("주차", "입장료", "팁"), ("주의사항", "체크", "포인트")),
+    "default": (("방법", "순서", "정리"), ("핵심", "포인트", "정리"), ("주의사항", "체크", "포인트")),
+}
+
+
+def subheads_for(keyword: str, category: str, purpose: str) -> list[str]:
+    """2층 확장 롱테일 — 3~5단어 소제목 3개(제목·소제목용 템플릿).
+
+    검색광고 API는 4~5단어를 '<10'으로 뭉개므로 소제목에는 검색량을 붙이지 않는다(미측정 템플릿).
+    키워드 단어 수 + 꼬리 단어 수가 3~5개가 되게 맞추고, 이미 들어 있는 꼬리 단어는 되풀이하지 않는다.
+    """
+    kw = str(keyword or "").strip()
+    if not kw:
+        return []
+    toks = kw.split()
+    n = len(toks)
+    key = purpose if purpose in ("shopping", "homepan") else category
+    tails = SUBHEAD_TAILS.get(key) or SUBHEAD_TAILS["default"]
+    nk = norm_kw(kw)
+    out: list[str] = []
+    for tail in tails:
+        if n >= 5:
+            out.append(kw)
+            continue
+        room = max(1, 5 - n)
+        parts = [t for t in tail if norm_kw(t) not in nk][:room]
+        for extra in ("핵심", "정리", "포인트"):
+            if n + len(parts) >= 3:
+                break
+            if norm_kw(extra) not in nk and extra not in parts:
+                parts.append(extra)
+        out.append(" ".join([kw] + parts))
+    res: list[str] = []
+    for p in out:
+        if p not in res:
+            res.append(p)
+    i = 0
+    while len(res) < 3 and out:
+        res.append(out[i % len(out)])
+        i += 1
+    return res[:3]
+
+
+def _fmt_ratio_short(r: float) -> str:
+    r = float(r or 0)
+    if r < 0.01:
+        return f"{r:.4f}"
+    if r < 0.1:
+        return f"{r:.3f}"
+    return f"{r:.2f}"
+
+
+def evidence_for(it: dict) -> str:
+    """근거 한 줄 — 실측값만(월 검색량·문서수·경쟁률·제목 일치·트렌드/쇼핑 클릭 추이) 이어 붙인다."""
+    parts = [f"월 {int(it.get('monthlySearches', 0)):,}회 검색",
+             f"문서 {int(it.get('docCount', 0)):,}건",
+             f"경쟁률 {_fmt_ratio_short(it.get('ratio', 0))}"]
+    tm = it.get("titleMatchCount")
+    if tm is not None:
+        parts.append(f"제목 일치 {int(tm)}/10")
+    td = it.get("trendDelta")
+    if td is not None:
+        parts.append(f"검색 트렌드 {float(td):+.1f}% ({'30일 기준' if it.get('trendBasis') == '30d' else '7일'})")
+    sd = it.get("shopTrendDelta")
+    if sd is not None:
+        src = "쇼핑 분야 클릭" if it.get("shopTrendSource") == "category" else "쇼핑 클릭"
+        parts.append(f"{src} {float(sd):+.1f}% ({'30일 기준' if it.get('shopTrendBasis') == '30d' else '7일'})")
+    return " · ".join(parts)
 
 
 def sign_ad(timestamp: str, method: str, path: str, secret: str) -> str:
@@ -699,9 +988,58 @@ def news_signal(keyword: str, client_id: str, client_secret: str, now: datetime)
     }
 
 
+def trend_metrics_from_series(series: list[dict], end_date) -> dict:
+    """일간 ratio 시계열 → 7일·30일 기울기. 7일 표본이 얇으면 '30일 기준'으로 대체한다.
+
+    - 최근 7일(0~6일 전) 평균 vs 직전 7일(7~13일 전) 평균 → trendDelta7
+    - 최근 30일(0~29일 전) 평균 vs 직전 30일(30~59일 전) 평균 → trendDelta30
+    - 최근 7일·직전 7일 중 값이 있는 날이 TREND_THIN_MIN_DAYS(5)일 미만이거나 직전 7일 평균이 0이면
+      '7일 표본 얇음'으로 보고 trendBasis='30d' + trendDelta=trendDelta30 으로 대체 표기.
+    """
+    vals: dict[str, float] = {}
+    for p in series or []:
+        d = str(p.get("period") or "")[:10]
+        if not d:
+            continue
+        try:
+            vals[d] = float(p.get("ratio"))
+        except (TypeError, ValueError):
+            continue
+
+    def window_avg(from_days_ago: int, to_days_ago: int):
+        got = []
+        for i in range(from_days_ago, to_days_ago + 1):
+            v = vals.get((end_date - timedelta(days=i)).isoformat())
+            if v is not None:
+                got.append(v)
+        return (sum(got) / len(got), len(got)) if got else (None, 0)
+
+    r7, n7 = window_avg(0, 6)
+    p7, np7 = window_avg(7, 13)
+    r30, n30 = window_avg(0, 29)
+    p30, np30 = window_avg(30, 59)
+
+    def pct(a, b):
+        if a is None or b is None or b <= 0:
+            return None
+        return round((a - b) / b * 100.0, 1)
+
+    d7 = pct(r7, p7)
+    d30 = pct(r30, p30)
+    thin = (n7 < TREND_THIN_MIN_DAYS) or (np7 < TREND_THIN_MIN_DAYS) or (d7 is None)
+    if not thin:
+        return {"trendDelta": d7, "trendDelta7": d7, "trendDelta30": d30, "trendBasis": "7d",
+                "trendRecent": round(r7, 1), "trendPrev": round(p7, 1), "trendDays7": n7, "trendDays30": n30}
+    if d30 is not None:
+        return {"trendDelta": d30, "trendDelta7": d7, "trendDelta30": d30, "trendBasis": "30d",
+                "trendRecent": round(r30, 1), "trendPrev": round(p30, 1), "trendDays7": n7, "trendDays30": n30}
+    return {"trendDelta": None, "trendDelta7": d7, "trendDelta30": d30, "trendBasis": None,
+            "trendRecent": None, "trendPrev": None, "trendDays7": n7, "trendDays30": n30}
+
+
 def trend_signal_batch(keywords: list[str], client_id: str, client_secret: str,
                        start_date: str, end_date: str) -> dict:
-    """검색어트렌드(데이터랩) 일간 30일 — 최근 7일 평균 vs 직전 7일 평균 기울기(%). 최대 5그룹. 실패 시 예외."""
+    """검색어트렌드(데이터랩) 일간 60일 — 최근 7일 vs 직전 7일, 최근 30일 vs 직전 30일 기울기(%). 최대 5그룹. 실패 시 예외."""
     names = [str(k)[:90] for k in keywords[:TREND_MAX_GROUPS]]
     body = json.dumps({
         "startDate": start_date, "endDate": end_date, "timeUnit": "date",
@@ -711,18 +1049,150 @@ def trend_signal_batch(keywords: list[str], client_id: str, client_secret: str,
         "X-NCP-APIGW-API-KEY-ID": client_id, "X-NCP-APIGW-API-KEY": client_secret,
         "Content-Type": "application/json"})
     data = http_json(req)
+    end_dt = datetime.strptime(end_date, "%Y-%m-%d").date()
     out = {}
     for res in data.get("results") or []:
         title = str(res.get("title") or "")
-        ratios = [float(p.get("ratio") or 0.0) for p in (res.get("data") or [])]
-        if len(ratios) < 14:
-            out[title] = {"trendDelta": None, "trendRecent": None, "trendPrev": None}
-            continue
-        recent = sum(ratios[-7:]) / 7.0
-        prev = sum(ratios[-14:-7]) / 7.0
-        delta = round((recent - prev) / prev * 100.0, 1) if prev > 0 else None
-        out[title] = {"trendDelta": delta, "trendRecent": round(recent, 1), "trendPrev": round(prev, 1)}
+        out[title] = trend_metrics_from_series(res.get("data") or [], end_dt)
     return out
+
+
+def shopping_insight_cat(keyword: str) -> tuple[str, str]:
+    """쇼핑 키워드 → 쇼핑인사이트 최상위 분야 코드·이름 (기본: 디지털/가전 50000003)."""
+    kc = norm_kw(keyword)
+    for code, name, pats in SHOPPING_INSIGHT_CATS:
+        if any(norm_kw(p) in kc for p in pats):
+            return code, name
+    return DEFAULT_SHOPPING_CAT, "디지털/가전"
+
+
+def shopping_insight_keywords_batch(keywords: list[str], cat_code: str, client_id: str, client_secret: str,
+                                    start_date: str, end_date: str) -> dict:
+    """쇼핑인사이트 키워드별 클릭 추이(NAVER API HUB /shopping/v1/category/keywords) — 한 번에 최대 5개 키워드."""
+    body = json.dumps({
+        "startDate": start_date, "endDate": end_date, "timeUnit": "date",
+        "category": str(cat_code),
+        "keyword": [{"name": str(k)[:90], "param": [str(k)]} for k in keywords[:5]],
+    }, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(SHOPPING_INSIGHT_KEYWORDS_API, data=body, method="POST", headers={
+        "X-NCP-APIGW-API-KEY-ID": client_id, "X-NCP-APIGW-API-KEY": client_secret,
+        "Content-Type": "application/json"})
+    data = http_json(req)
+    end_dt = datetime.strptime(end_date, "%Y-%m-%d").date()
+    out = {}
+    for res in data.get("results") or []:
+        title = str(res.get("title") or "")
+        out[title] = trend_metrics_from_series(res.get("data") or [], end_dt)
+    return out
+
+
+def shopping_insight_categories_batch(cats: list[tuple[str, str]], client_id: str, client_secret: str,
+                                      start_date: str, end_date: str) -> dict:
+    """쇼핑인사이트 분야별 클릭 추이(NAVER API HUB /shopping/v1/categories) — 한 번에 최대 3개 분야."""
+    body = json.dumps({
+        "startDate": start_date, "endDate": end_date, "timeUnit": "date",
+        "category": [{"name": name, "param": [code]} for code, name in cats[:3]],
+    }, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(SHOPPING_INSIGHT_CATEGORIES_API, data=body, method="POST", headers={
+        "X-NCP-APIGW-API-KEY-ID": client_id, "X-NCP-APIGW-API-KEY": client_secret,
+        "Content-Type": "application/json"})
+    data = http_json(req)
+    end_dt = datetime.strptime(end_date, "%Y-%m-%d").date()
+    out = {}
+    for res in data.get("results") or []:
+        title = str(res.get("title") or "")
+        out[title] = trend_metrics_from_series(res.get("data") or [], end_dt)
+    return out
+
+
+def attach_shopping_insight(items: list[dict], client_id: str, client_secret: str,
+                            start_date: str, end_date: str, sleep_s: float = 0.15) -> dict:
+    """쇼핑커넥트 항목에 쇼핑인사이트 7일/30일 상대 클릭 추이를 붙인다.
+
+    1) 분야(cat_id)별로 묶어 키워드별 추이(/shopping/v1/category/keywords)를 조회
+    2) 키워드별 값이 없으면(표본 없음) 같은 분야의 분야별 추이(/shopping/v1/categories)로 폴백
+    3) API 실패·권한 제한이면 circuits를 열어 남은 호출을 멈추고 오류 수만 기록 — 수집은 계속
+    """
+    shop = [it for it in items if it.get("purpose") == "shopping"]
+    summary = {
+        "enabled": bool(shop), "api_keywords": SHOPPING_INSIGHT_KEYWORDS_API,
+        "api_categories": SHOPPING_INSIGHT_CATEGORIES_API, "start": start_date, "end": end_date,
+        "checked": 0, "keyword_checked": 0, "keyword_calls": 0, "category_fallback": 0,
+        "category_calls": 0, "soft_30d": 0, "errors": 0, "thin_min_days": TREND_THIN_MIN_DAYS,
+        "note": "쇼핑인사이트 상대 클릭 추이(ratio) 기준 7일 vs 직전 7일 · 30일 vs 직전 30일. 7일 표본이 얇으면 '30일 기준' 대체 표기.",
+    }
+    if not shop:
+        return summary
+    groups: dict[str, list[dict]] = {}
+    for it in shop:
+        code, name = shopping_insight_cat(it["keyword"])
+        it["shopCatCode"] = code
+        it["shopCatName"] = name
+        groups.setdefault(code, []).append(it)
+    kw_circuit = False
+    for code, group in groups.items():
+        if kw_circuit:
+            break
+        for i in range(0, len(group), 5):
+            batch = group[i:i + 5]
+            try:
+                res = shopping_insight_keywords_batch([b["keyword"] for b in batch], code, client_id, client_secret, start_date, end_date)
+                summary["keyword_calls"] += 1
+            except Exception as e:
+                summary["errors"] += 1
+                kw_circuit = True
+                print(f"  ! 쇼핑인사이트 키워드 조회 실패(분야 {code}): {e}", file=sys.stderr)
+                break
+            for b in batch:
+                m = res.get(str(b["keyword"])[:90])
+                if not m or m.get("trendBasis") is None:
+                    continue
+                b["shopTrendDelta"] = m.get("trendDelta")
+                b["shopTrendDelta7"] = m.get("trendDelta7")
+                b["shopTrendDelta30"] = m.get("trendDelta30")
+                b["shopTrendBasis"] = m.get("trendBasis")
+                b["shopTrendSource"] = "keyword"
+                b["shopTrendRecent"] = m.get("trendRecent")
+                b["shopTrendPrev"] = m.get("trendPrev")
+                summary["keyword_checked"] += 1
+            time.sleep(max(0.05, sleep_s))
+    missing = [it for it in shop if it.get("shopTrendBasis") is None]
+    if missing:
+        need_codes: list[str] = []
+        for it in missing:
+            if it["shopCatCode"] not in need_codes:
+                need_codes.append(it["shopCatCode"])
+        name_by_code = {code: name for code, name, _ in SHOPPING_INSIGHT_CATS}
+        cat_res: dict = {}
+        cat_circuit = False
+        for i in range(0, len(need_codes), 3):
+            chunk = need_codes[i:i + 3]
+            cats = [(c, name_by_code.get(c, "디지털/가전")) for c in chunk]
+            try:
+                cat_res.update(shopping_insight_categories_batch(cats, client_id, client_secret, start_date, end_date))
+                summary["category_calls"] += 1
+            except Exception as e:
+                summary["errors"] += 1
+                cat_circuit = True
+                print(f"  ! 쇼핑인사이트 분야 조회 실패: {e}", file=sys.stderr)
+                break
+            time.sleep(max(0.05, sleep_s))
+        if not cat_circuit:
+            for it in missing:
+                m = cat_res.get(it.get("shopCatName") or "")
+                if not m or m.get("trendBasis") is None:
+                    continue
+                it["shopTrendDelta"] = m.get("trendDelta")
+                it["shopTrendDelta7"] = m.get("trendDelta7")
+                it["shopTrendDelta30"] = m.get("trendDelta30")
+                it["shopTrendBasis"] = m.get("trendBasis")
+                it["shopTrendSource"] = "category"
+                it["shopTrendRecent"] = m.get("trendRecent")
+                it["shopTrendPrev"] = m.get("trendPrev")
+                summary["category_fallback"] += 1
+    summary["checked"] = sum(1 for it in shop if it.get("shopTrendBasis"))
+    summary["soft_30d"] = sum(1 for it in shop if it.get("shopTrendBasis") == "30d")
+    return summary
 
 
 # ============================================================================
@@ -1807,6 +2277,12 @@ def main(argv=None) -> int:
                 fam_hits += 1
     if fam_hits:
         print(f"쇼핑 실물 씨앗 가족 키워드: {fam_hits}개 (씨앗 {len(shop_seed_norms)}개에서 파생) → 스캔 우선 배분 {seed_family_quota}개")
+    # v5 — 같은 정규화 키(띄어쓰기·조사·어순·유의어·꼬리만 다른) 풀 변형 목록을 기록해 두면
+    #      스캔되지 않은 변형도 대표 카드의 '유사어 N개'에 접을 수 있다.
+    pool_variants: dict[tuple, list[dict]] = {}
+    for c in pool:
+        pv_key = (c.get("purpose") or "info", variant_key(c["kw"]))
+        pool_variants.setdefault(pv_key, []).append({"keyword": c["kw"], "volume": int(c["volume"])})
     candidates, sel_summary = select_scan_candidates(
         pool, scan_keywords, scan_quota, min_volume, max_volume, bands, category_order,
         compound_share, news_quota=news_scan_quota, seed_family_quota=seed_family_quota)
@@ -1870,6 +2346,14 @@ def main(argv=None) -> int:
         print("수집된 키워드가 없어 keywords.json을 바꾸지 않습니다.", file=sys.stderr)
         return 1
 
+    # ---- v5) 중복 정규화(변형 클러스터 → 대표 1개) · 주제별 노출 상한 ----
+    measured_before_cluster = len(measured)
+    measured, cluster_summary = cluster_measured_items(measured, pool_variants)
+    measured, theme_summary = apply_theme_cap(measured, default_cap=2)
+    print(f"v5 중복 정규화: 스캔 측정 {measured_before_cluster}개 → 대표 {cluster_summary['total_after']}개 "
+          f"(변형 {cluster_summary['folded_count']}개 접음 · 유사어 있는 대표 {cluster_summary['clusters_with_variants']}개)")
+    print(f"v5 주제 상한: {theme_summary['capped_count']}개 제외 {theme_summary['by_theme']}")
+
     # ---- 2a) 알짜 선발: 목적별 목표(homepan·shopping·info)를 알짜 순으로 채우고 남는 자리는 전체 알짜 순 ----
     items, alza_summary = select_alza_by_purpose(measured, max_keywords, purpose_targets)
     fc = alza_summary["final_counts"]
@@ -1889,12 +2373,14 @@ def main(argv=None) -> int:
 
     # ---- 2b) 뉴스·검색어트렌드 시그널 (선별 호출 · 실패해도 수집은 계속) ----
     trend_end = (now - timedelta(days=1)).date()
-    trend_start = trend_end - timedelta(days=29)
+    trend_start = trend_end - timedelta(days=TREND_WINDOW_DAYS - 1)
     signals = {
         "news": {"enabled": True, "checked": 0, "recent7d": 0, "errors": 0, "window_days": NEWS_WINDOW_DAYS,
                  "api": NEWS_API_HUB},
         "trend": {"enabled": True, "checked": 0, "rising15": 0, "errors": 0, "rise_pct": TREND_RISE_PCT,
                   "start": trend_start.isoformat(), "end": trend_end.isoformat(), "time_unit": "date",
+                  "window_days": TREND_WINDOW_DAYS, "thin_min_days": TREND_THIN_MIN_DAYS,
+                  "basis_rule": "최근 7일·직전 7일 중 값이 있는 날이 5일 미만이거나 직전 7일 평균이 0이면 30일(최근 30일 vs 직전 30일) 기준으로 대체 표기",
                   "api": DATALAB_API_HUB},
     }
     # 뉴스: homepan(홈판·핫이슈) 키워드만 — 최근 7일 기사 여부·표본 제목
@@ -1941,6 +2427,25 @@ def main(argv=None) -> int:
     print(f"검색어트렌드 신호: {signals['trend']['checked']}개 조회({trend_start.isoformat()}~{trend_end.isoformat()}) · 급상승(+{TREND_RISE_PCT:.0f}%↑) {signals['trend']['rising15']}개"
           + (f" · 실패 {signals['trend']['errors']}건" if signals["trend"]["errors"] else ""))
 
+    # ---- 2c) 쇼핑인사이트(쇼핑 클릭 추이) — 쇼핑커넥트 항목에 7일/30일 상대 클릭 추이 부착 ----
+    shop_summary = attach_shopping_insight(items, client_id, client_secret,
+                                            trend_start.isoformat(), trend_end.isoformat(),
+                                            sleep_s=max(0.05, args.sleep))
+    signals["shopping_insight"] = shop_summary
+    if shop_summary["enabled"]:
+        print(f"쇼핑인사이트: 쇼핑 {sum(1 for x in items if x['purpose'] == 'shopping')}개 중 {shop_summary['checked']}개 추이 확보 "
+              f"(키워드별 {shop_summary['keyword_checked']} · 분야 폴백 {shop_summary['category_fallback']} · 30일 기준 {shop_summary['soft_30d']}) "
+              f"· 호출 {shop_summary['keyword_calls']}+{shop_summary['category_calls']}회 · 실패 {shop_summary['errors']}건")
+
+    # ---- v5) 발행 큐 카드 — 2층 확장 롱테일 소제목 3개 + 근거 한 줄 ----
+    for it in items:
+        it["tier"] = "core"
+        it["wordCount"] = len(str(it["keyword"]).split())
+        it["subheads"] = subheads_for(it["keyword"], it.get("category", ""), it.get("purpose", "info"))
+        it["evidence"] = evidence_for(it)
+    purpose_audit = [{"keyword": it["keyword"], "category": it["category"], "purpose": it["purpose"]}
+                     for it in items if it.get("category") == SHOPPING_CATEGORY and it.get("purpose") != "shopping"]
+
     by_purpose = {p: 0 for p in PURPOSE_KEYS}
     for it in items:
         by_purpose[it["purpose"]] += 1
@@ -1959,7 +2464,13 @@ def main(argv=None) -> int:
                   + " · 목적 = 가전/쇼핑(실물 소비재) 카테고리는 shopping, HOMEPAN_PATTERNS·뉴스 파생은 homepan(일회성 재난·사고·정치·민원·보험 제외), 나머지는 info"
                   + " · 쇼핑커넥트 제외 = 보험·금융·민원·인강·창업·매장·로또·복권·고객센터 등 SHOPPING_EXCLUDE_PATTERNS, 저품질은 HARD_EXCLUDE_PATTERNS로 제외"
                   + " · 뉴스 홈판 씨앗 = NAVER API HUB 뉴스 검색으로 최근 1~3일 제목에서 명사구 추출 → 검색광고 월 검색량으로 검증"
-                  + " · 등급 = 오늘 실측 분포 백분위(상위 10% S+ · 25% S · 50% A · 75% B · 나머지 C)",
+                  + " · 등급 = 오늘 실측 분포 백분위(상위 10% S+ · 25% S · 50% A · 75% B · 나머지 C)"
+                  + f" · v5 2층 구조 = 1층 2~3단어 실측 코어(검색량·문서수·제목 일치·경쟁률) + 2층 3~5단어 확장 롱테일(쓸 제목·소제목 3개 템플릿 · 검색량 미측정) · 최소 검색량 하한 월 {min_volume:,}회"
+                  + " · 중복 정규화 = 띄어쓰기·조사·어순·유의어·연도·일반 꼬리(추천·후기…)만 다른 키워드를 variant_key로 묶어 경쟁률·제목 빈틈이 좋은 대표 1개만 노출하고 나머지는 '유사어 N개'로 접음"
+                  + " · 주제별 노출 상한 = 로또·복권 1 · 보험사·고객센터(보험사별) 2 · 연말정산·해돋이·넷플릭스·스키장 2 · 청소기 3"
+                  + " · 쇼핑커넥트 엄격 분류 = 실물 상품 구매의도가 분명한 가전/쇼핑(실물 소비재)만, 보험·금융·고객센터·콜센터·전화번호·인강·창업·매장·로또·조리법·효능은 제외(info 또는 제외)"
+                  + " · 쇼핑인사이트 = NAVER API HUB 쇼핑인사이트(키워드별 /shopping/v1/category/keywords → 없으면 분야별 /shopping/v1/categories) 상대 클릭 추이 7일 vs 직전 7일 · 30일 vs 직전 30일, 7일 표본이 얇으면 '30일 기준' 대체 표기"
+                  + " · 검색어트렌드 = 데이터랩 60일 일간 7일/30일 기울기, 7일 표본이 얇으면 '30일 기준' 대체 표기(값 있는 날 5일 미만 또는 직전 7일 평균 0)",
         "grade_method": "percentile",
         "grade_basis": {
             "method": "percentile",
@@ -1984,6 +2495,19 @@ def main(argv=None) -> int:
         "alza": alza_summary,
         "expansion": exp_summary,
         "expansions": expansions_out,
+        "v5": {
+            "structure": "2층 키워드 — 1층: 2~3단어 실측 코어(월 검색량·문서수·제목 일치·경쟁률) / 2층: 3~5단어 확장 롱테일(쓸 제목 1개·소제목 3개 템플릿, 검색량 미측정)",
+            "min_volume_floor": min_volume,
+            "cluster": cluster_summary,
+            "theme_cap": theme_summary,
+            "shopping_strict": {
+                "rule": "shopping은 가전/쇼핑(실물 소비재) 카테고리이면서 SHOPPING_HARD_EXCLUDE_PATTERNS(보험·금융·고객센터·전화번호·인강·창업·매장·로또·조리법·효능 등)에 걸리지 않은 키워드만",
+                "shopping_count": by_purpose.get("shopping", 0),
+                "reclassified_to_info": purpose_audit,
+            },
+            "trend_basis_rule": "최근 7일·직전 7일 중 값이 있는 날이 5일 미만이거나 직전 7일 평균이 0이면 30일(최근 30일 vs 직전 30일) 기준으로 대체 표기",
+            "shopping_insight": shop_summary,
+        },
         "season_excluded": {
             "date": today,
             "count": season_excluded,
@@ -2007,6 +2531,10 @@ def main(argv=None) -> int:
             "ratioLe1": sum(1 for it in items if float(it["ratio"]) <= 1.0),
             "ratioLe2": sum(1 for it in items if float(it["ratio"]) <= 2.0),
             "ratioLe5": sum(1 for it in items if float(it["ratio"]) <= ALZA_RATIO_CUT),
+            "variantsFolded": cluster_summary["folded_count"],
+            "clustersWithVariants": cluster_summary["clusters_with_variants"],
+            "themeCapped": theme_summary["capped_count"],
+            "shoppingInsight": shop_summary.get("checked", 0),
         },
         "items": items,
     }

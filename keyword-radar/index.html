@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>키워드 심마니 — 경쟁률로 캐는 꿀키워드 · 스마트 도구</title>
-<meta name="description" content="초대형 단일어 대신 복합·소형(롱테일) 키워드를 캐는 무료 도구. 월 검색량과 발행 문서수로 경쟁률(문서수 ÷ 월 검색량)을 계산해 S+·S·A·B·C 등급으로 나누고, 목적별(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색)로 골라 보는 실측 키워드 탐색기. 카드마다 바로 쓸 수 있는 실전 제목 1줄·복합 키워드 확장 칩·직접 계산기·CSV/JSON 분석 포함.">
+<meta name="description" content="초대형 단일어 대신 2층 키워드로 캐는 무료 도구. 1층은 2~3단어 실측 코어(월 검색량·발행 문서수·제목 일치율·경쟁률), 2층은 3~5단어 확장 롱테일(쓸 제목 1개·소제목 3개·근거 한 줄). 같은 키워드 변형은 대표 1개만 보여 주고 유사어 N개로 접으며, 쇼핑커넥트는 실물 상품 구매의도가 분명한 키워드만 엄선합니다(S+·S·A·B·C 등급).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스마트 도구">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="키워드 심마니 — 경쟁률로 캐는 꿀키워드">
-<meta property="og:description" content="경쟁률 = 발행 문서수 ÷ 월 검색량. 초대형 포털·브랜드 단일어 대신 복합·소형(롱테일) 키워드를 S+·S·A·B·C 등급으로 캐보세요. 목적별 3분류(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색)·실전 제목 복사·복합 확장 칩·직접 계산기 포함.">
+<meta property="og:description" content="2층 키워드(1층 2~3단어 실측 코어 + 2층 3~5단어 확장 롱테일) · 경쟁률(문서수 ÷ 월 검색량) S+~C 등급 · 목적별 3분류(홈판·핫이슈 / 쇼핑커넥트 / 정보·검색) · 쓸 제목 1개 + 소제목 3개 + 근거 한 줄 · 유사어 N개 접기">
 <meta property="og:url" content="https://pepboy1.github.io/smart-tools/keyword-radar/">
 <meta property="og:image" content="https://pepboy1.github.io/smart-tools/og/keyword-radar.png?v=3">
 <meta property="og:image:width" content="1200">
@@ -400,6 +400,61 @@
     letter-spacing: -0.01em;
   }
   .ktitle .tl { display: block; font-size: 10.5px; font-weight: 800; color: var(--green); margin-bottom: 2px; letter-spacing: 0.01em; }
+  /* v5 발행 큐 카드 — 쓸 제목 1개 + 소제목 3개 + 근거 한 줄 + 유사어 접기 */
+  .queue {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 11px 12px; border-radius: 12px;
+    background: var(--green-soft); border: 1px solid var(--green-line);
+  }
+  .qrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .qlab { font-size: 10.5px; font-weight: 800; color: var(--green); letter-spacing: 0.01em; line-height: 1.3; }
+  .qnote { font-size: 10.5px; font-weight: 600; color: var(--faint); letter-spacing: 0; }
+  .qtitle {
+    margin: 2px 0 0; font-size: 14.5px; line-height: 1.45;
+    font-weight: 800; letter-spacing: -0.01em; color: var(--text);
+    flex: 1 1 auto; word-break: keep-all;
+  }
+  .qcopy {
+    flex: 0 0 auto; min-height: 32px; padding: 0 10px; border-radius: 9px;
+    border: 1px solid var(--green-line); background: var(--card); color: var(--green);
+    font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .qcopy:hover { border-color: var(--green); }
+  .qsubs { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; border-top: 1px dashed var(--green-line); }
+  .qsub {
+    width: 100%; text-align: left; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); border-radius: 9px; padding: 8px 10px; font-size: 12.5px;
+    line-height: 1.4; font-weight: 700; cursor: pointer; display: flex; gap: 6px; align-items: baseline;
+  }
+  .qsub:hover { border-color: var(--green); }
+  .qsub b { color: var(--green); font-weight: 800; flex: 0 0 auto; }
+  .qsub .qic { margin-left: auto; color: var(--faint); font-size: 11px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; }
+  .qcopyall {
+    border: 0; background: none; color: var(--green); font-size: 11px; font-weight: 800;
+    cursor: pointer; padding: 3px 2px; white-space: nowrap;
+  }
+  .qev {
+    margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--fill);
+    font-size: 11.5px; line-height: 1.5; color: var(--quiet); font-weight: 600;
+  }
+  .qev b { color: var(--text); font-weight: 800; }
+  .kvariants { border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
+  .kvariants summary {
+    cursor: pointer; padding: 9px 11px; font-size: 12px; font-weight: 800; color: var(--quiet);
+    list-style: none; line-height: 1.35;
+  }
+  .kvariants summary::-webkit-details-marker { display: none; }
+  .kvariants summary::before { content: "▸ "; color: var(--green); }
+  .kvariants[open] summary::before { content: "▾ "; }
+  .vlist { display: flex; flex-direction: column; gap: 5px; padding: 0 11px 10px; }
+  .vitem { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; font-size: 12px; line-height: 1.45; color: var(--quiet); }
+  .vitem b { color: var(--text); font-weight: 800; }
+  .vitem .vv { color: var(--faint); font-size: 11px; font-weight: 600; }
+  .kbadge.b-shop { background: #FFF4E0; color: #B26A00; border-color: #F1D9AE; }
+  .kbadge.b-shop30 { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-line); }
+  @media (prefers-color-scheme: dark) {
+    .kbadge.b-shop { background: rgba(255, 176, 46, 0.14); color: #FFC266; border-color: rgba(255, 176, 46, 0.32); }
+  }
   .kstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .kstat { background: var(--fill); border-radius: 10px; padding: 8px 9px; display: flex; flex-direction: column; gap: 2px; }
   .kstat span { font-size: 10.5px; font-weight: 600; color: var(--faint); line-height: 1.2; }
@@ -671,7 +726,7 @@
         </svg>
         <span>키워드 심마니</span>
       </h1>
-      <p class="lead">초대형 포털·브랜드 단일어 대신 <b>복합·소형(롱테일) 키워드</b>를 캐는 도구예요. <b>경쟁률 = 발행 문서수 ÷ 월 검색량</b> — 낮을수록 아직 뚫려 있는 자리예요. 위에서 <b>목적별 탭</b>(📣 홈판·핫이슈 / 🛒 쇼핑커넥트 / 📖 정보·검색)과 <b>주제 칩</b>으로 골라 보고, 카드의 <b>📝 바로 쓰는 제목</b>은 눌러서 그대로 복사할 수 있어요. <b>🎯 제목 일치 X/10</b>은 상위 10개 블로그 글 제목 중 키워드가 그대로 들어간 글 수 — 적을수록 <b>제목 빈틈</b>이에요.</p>
+      <p class="lead">초대형 포털·브랜드 단일어 대신 <b>2층 키워드</b>로 캐는 도구예요. <b>1층</b>은 2~3단어 <b>실측 코어 키워드</b>(월 검색량·발행 문서수·제목 일치율·경쟁률), <b>2층</b>은 3~5단어 <b>확장 롱테일</b>(쓸 제목 1개·소제목 3개·근거 한 줄)이에요. <b>경쟁률 = 발행 문서수 ÷ 월 검색량</b> — 낮을수록 아직 뚫려 있는 자리예요. 같은 키워드 변형(띄어쓰기·조사·어순·유의어·꼬리)은 <b>대표 1개만 보여 주고 유사어 N개</b>로 접어 두었어요. 위에서 <b>목적별 탭</b>(📣 홈판·핫이슈 / 🛒 쇼핑커넥트 / 📖 정보·검색)과 <b>주제 칩</b>으로 골라 보세요. <b>🎯 제목 일치 X/10</b>은 상위 10개 블로그 글 제목 중 키워드가 그대로 들어간 글 수 — 적을수록 <b>제목 빈틈</b>이에요.</p>
       <div class="databar sample" id="dataBar"><span class="dot" aria-hidden="true"></span><span id="dataBarText">예시 데이터 · API 연결 전</span></div>
       <p class="datadesc" id="dataDesc"></p>
     </header>
@@ -1199,7 +1254,7 @@
       barText.textContent = '실측 데이터 · 네이버 API ' + (state.generatedAt ? state.generatedAt.slice(0, 10).replace(/-/g, '.') + ' 갱신' : '연결됨') + ' · ' + state.items.length + '개';
       var pc = { homepan: 0, shopping: 0, info: 0 };
       state.items.forEach(function (it) { if (pc[it.purpose] != null) pc[it.purpose]++; });
-      desc.innerHTML = '<b>네이버 검색광고 키워드도구</b>(월 검색량)와 <b>네이버 검색 OpenAPI 블로그</b>(발행 문서수·상위 10개 글 제목 일치)로 수집한 <b>실측 키워드</b> 데이터예요. 후보 ' + (state.scanN || 280) + '개를 블로그 검색(display=10)으로 스캔한 뒤 목적별(📣 홈판·핫이슈 ' + pc.homepan + ' · 🛒 쇼핑커넥트 ' + pc.shopping + ' · 📖 정보·검색 ' + pc.info + ')로 알짜 ' + state.items.length + '개를 실었어요. 홈판·핫이슈는 최근 뉴스 제목에서 뽑은 이슈 명사구를 검색광고 검색량으로 검증해 동적으로 보강하고, 쇼핑커넥트는 실물 소비재(가전/쇼핑) 키워드만 넣었어요(보험·고객센터·인강·금융·로또 제외). 등급은 ' + (state.gradeMethod === 'percentile' && state.gradeN ? '<b>오늘 실측 ' + state.gradeN + '개 분포 기준</b>(상위 10% S+ ~ 상위 75% B)' : '고정 기준') + '이에요. 수치는 네이버 API 실측값 그대로이며, 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 네이버 검색으로 한 번 더 확인해 주세요.';
+      desc.innerHTML = '<b>네이버 검색광고 키워드도구</b>(월 검색량)와 <b>네이버 검색 OpenAPI 블로그</b>(발행 문서수·상위 10개 글 제목 일치)로 수집한 <b>실측 키워드</b> 데이터예요. 후보 ' + (state.scanN || 280) + '개를 블로그 검색(display=10)으로 스캔한 뒤 목적별(📣 홈판·핫이슈 ' + pc.homepan + ' · 🛒 쇼핑커넥트 ' + pc.shopping + ' · 📖 정보·검색 ' + pc.info + ')로 알짜 ' + state.items.length + '개를 실었어요. <b>1층</b>은 2~3단어 실측 코어(검색량·문서수·제목 일치율·경쟁률), <b>2층</b>은 3~5단어 확장 롱테일(쓸 제목 1개·소제목 3개 템플릿, 검색량 미측정)이에요. 같은 키워드 변형(띄어쓰기·조사·어순·유의어·꼬리)은 대표 1개만 보여 주고 <b>유사어 N개</b>로 접었으며, 같은 주제(연말정산·해돋이·넷플릭스·스키장 등)는 탭마다 최대 2개로 제한했어요. 쇼핑커넥트는 실물 상품 구매의도가 분명한 가전/쇼핑 키워드만 넣고 보험·고객센터·전화번호·인강·로또·조리법·효능은 제외했어요. 등급은 ' + (state.gradeMethod === 'percentile' && state.gradeN ? '<b>오늘 실측 ' + state.gradeN + '개 분포 기준</b>(상위 10% S+ ~ 상위 75% B)' : '고정 기준') + '이에요. 수치는 네이버 API 실측값 그대로이며, 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 네이버 검색으로 한 번 더 확인해 주세요.';
       desc.hidden = false;
     } else if (state.source === 'user') {
       var when = state.importedAt ? state.importedAt.slice(0, 16).replace('T', ' ') : '';
@@ -1346,12 +1401,16 @@
       html += '<b>등급 기준</b> — 경쟁률(문서수 ÷ 검색량): S+ 0.05 미만 · S 0.15 미만 · A 0.40 미만 · B 1.00 미만 · C 1.00 이상. ';
     }
     html += '<b>복합검색어</b>는 2어절 이상이거나 기능성 접미어(방법·후기·비교·추천·가격·주의사항…)가 붙은 검색어예요. ';
+    html += '<b>2층 구조</b> — 1층은 2~3단어 실측 코어(월 검색량·문서수·제목 일치율·경쟁률 실측), 2층은 3~5단어 확장 롱테일 소제목 3개(검색광고 API가 4~5단어를 10 미만으로 뭉개므로 검색량을 붙이지 않은 템플릿)예요. ';
+    html += '<b>발행 큐 카드</b> — 📌 쓸 제목 1개 · 📑 소제목 3개 · 🧾 근거 한 줄(월 검색량·문서수·경쟁률·제목 일치·트렌드)을 카드마다 담았어요. ';
+    html += '<b>중복 정규화</b> — 띄어쓰기·조사·어순·유의어·연도·일반 꼬리(추천·후기…)만 다른 키워드는 경쟁률·제목 빈틈이 좋은 대표 1개만 노출하고 나머지는 <b>유사어 N개</b>로 접었어요. 같은 주제(로또·복권 1 · 보험사·고객센터 2 · 연말정산·해돋이·넷플릭스·스키장 2 · 청소기 3)는 탭 도배를 막기 위해 노출 상한을 두었어요. ';
     html += '<b>지난 시즌 키워드</b>(크리스마스·산타·할로윈·블랙프라이데이 등)는 날짜가 지나면 수집 단계에서 자동으로 빠져요. ';
-    html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(최근 뉴스·트렌드 기반 실시간 이슈, 단순 재난·사고·고객센터 제외) / 🛒 쇼핑커넥트(네이버 쇼핑·쿠팡에서 실제 상품 링크를 붙일 수 있는 실물 소비재만, 보험·고객센터·인강·금융 제외) / 📖 정보·검색(롱테일 정보). ';
-    html += '<b>📝 바로 쓰는 제목</b>은 키워드 유형별(차이·비교 / 양식·다운로드 / 증상·원인 / 레시피 / 수리·관리 / 정책·신청 / 제품·추천 / 이슈·편성표 / 맛집·여행)로 만든 실전 블로그 제목 1줄이며, 카드의 <b>📋 제목 복사</b> 버튼으로 그대로 복사돼요. ';
+    html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(최근 뉴스·트렌드 기반 실시간 이슈, 단순 재난·사고·고객센터 제외) / 🛒 쇼핑커넥트(네이버 쇼핑·쿠팡에서 실제 상품 링크를 붙일 수 있는 실물 소비재만, 보험·금융·고객센터·콜센터·전화번호·인강·로또·조리법·효능 제외) / 📖 정보·검색(롱테일 정보). ';
+    html += '<b>📌 쓸 제목 1개</b>는 키워드 유형별(차이·비교 / 양식·다운로드 / 증상·원인 / 레시피 / 수리·관리 / 정책·신청 / 제품·추천 / 이슈·편성표 / 맛집·여행)로 만든 클릭형 실전 제목이고, <b>📑 소제목 3개</b>는 3~5단어 확장 롱테일 템플릿예요 — 카드의 복사 버튼으로 그대로 복사돼요. ';
     html += '<b>🎯 제목 일치 X/10</b>은 네이버 블로그 검색 상위 10개 글 제목 중 키워드가 그대로 들어간 글 수예요 — 0~2/10은 <b>제목 빈틈!</b>(초록), 6~10/10은 치열(빨강). 최근 90일 안에 올라온 글 수(top10FreshCount)도 함께 잽니다. ';
     html += '<b>알짜 빠른 필터</b> — 🎯 제목 빈틈만(≤3/10) · 🔥 비율 ≤ 2.0 · 💎 비율 ≤ 1.0(문서수 ÷ 검색량 컷). ';
-    html += '<b>배지</b> — 📰 최신이슈: 최근 7일 내 네이버 뉴스 기사 있음 · 📈 급상승: 네이버 검색어트렌드 최근 7일 평균이 직전 7일보다 +15% 이상(배지 과밀 방지를 위해 카드당 최대 2개). ';
+    html += '<b>배지</b> — 🛒 쇼핑 클릭: 네이버 쇼핑인사이트 상대 클릭 추이(7일 vs 직전 7일, 7일 표본이 얇으면 <b>30일 기준</b> 대체 표기) · 📰 최신이슈: 최근 7일 내 네이버 뉴스 기사 있음 · 📈 급상승: 네이버 검색어트렌드 +15% 이상(7일 표본이 얇으면 30일 기준 표시 · 배지 과밀 방지를 위해 카드당 최대 2개). ';
+    html += '<b>트렌드 기준</b> — 검색어트렌드·쇼핑인사이트는 최근 7일 평균 vs 직전 7일 평균을 기본으로 하고, 최근 7일·직전 7일 중 값이 있는 날이 5일 미만이거나 직전 7일 평균이 0이면 최근 30일 vs 직전 30일 기준으로 대체 표기해요. ';
     html += '수치는 API 집계 시점·띄어쓰기에 따라 달라질 수 있으니 글을 쓰기 전 카드의 <b>네이버 검색 확인</b>으로 실제 문서를 꼭 한 번 봐 주세요.';
     el.innerHTML = html;
     var gb = $('gradeBasis');
@@ -1362,10 +1421,20 @@
    * 6) 탐색기 렌더링
    * ============================================================ */
   // 추천순 점수 — 경쟁률 로그 + 제목 일치 벌점 - 검색량 가점 (낮을수록 위)
+  // v5 — 쇼핑커넥트는 쇼핑인사이트 클릭 추이(7일/30일)를 점수에 가감한다.
+  function shopTrendOf(it) {
+    if (!it || it.shopTrendDelta == null || !isFinite(it.shopTrendDelta)) return null;
+    return Number(it.shopTrendDelta);
+  }
   function recScore(it) {
     var r = ratioOf(it); if (r === null || !isFinite(r)) r = 999;
     var tm = tmOf(it); if (tm === null) tm = 5;
-    return Math.log10(r + 1) + (tm / 10) * 1.2 - Math.log10(Math.max(100, it.monthly)) * 0.05;
+    var s = Math.log10(r + 1) + (tm / 10) * 1.2 - Math.log10(Math.max(100, it.monthly)) * 0.05;
+    if (it.purpose === 'shopping') {
+      var sd = shopTrendOf(it);
+      if (sd !== null) s -= Math.max(-0.3, Math.min(0.3, sd / 100)) * 0.8;
+    }
+    return s;
   }
   function filteredItems() {
     var q = state.q.trim().toLowerCase();
@@ -1413,16 +1482,25 @@
     if (!it || it.trendDelta == null || !isFinite(it.trendDelta)) return null;
     return Number(it.trendDelta);
   }
-  // 카드 배지(최대 2개) — 📰 최신이슈: 최근 7일 내 뉴스 · 📈 급상승: 검색어트렌드 +15%↑
+  // 카드 배지(최대 2개) — 쇼핑: 쇼핑인사이트 클릭 추이 · 📰 최신이슈: 최근 7일 내 뉴스 · 📈 급상승: 검색어트렌드 +15%↑
   function badgesFor(it) {
     var out = [];
+    if (it.purpose === 'shopping') {
+      var sd = shopTrendOf(it);
+      if (sd !== null) {
+        var sPrefix = (it.shopTrendSource === 'category') ? '분야 클릭 ' : '클릭 ';
+        out.push({ cls: it.shopTrendBasis === '30d' ? 'b-shop30' : 'b-shop',
+          text: '🛒 ' + sPrefix + (sd >= 0 ? '+' : '') + sd.toFixed(1) + '% (' + basisLabel(it.shopTrendBasis) + ')',
+          title: '네이버 쇼핑인사이트 상대 클릭 추이 — ' + (it.shopTrendBasis === '30d' ? '7일 표본이 얇아 30일 기준(최근 30일 vs 직전 30일)' : '최근 7일 vs 직전 7일') + (it.shopCatName ? (' · 분야 ' + it.shopCatName) : '') });
+      }
+    }
     var nt = it.newsTitle || it.newsSampleTitle || '';
     if (it.newsRecent7d) {
       out.push({ cls: 'b-news', text: '📰 최신이슈', title: nt ? ('최근 7일 뉴스: ' + nt) : '최근 7일 내 네이버 뉴스 기사 있음' });
     }
     var td = trendOf(it);
     if (td !== null && td > TREND_RISE_PCT) {
-      out.push({ cls: 'b-trend', text: '📈 급상승 +' + Math.round(td) + '%', title: '네이버 검색어트렌드 최근 7일 평균이 직전 7일보다 +' + Math.round(td) + '%' });
+      out.push({ cls: 'b-trend', text: '📈 급상승 +' + Math.round(td) + '%' + (it.trendBasis === '30d' ? ' (30일 기준)' : ''), title: '네이버 검색어트렌드 ' + (it.trendBasis === '30d' ? '최근 30일 평균이 직전 30일보다' : '최근 7일 평균이 직전 7일보다') + ' +' + Math.round(td) + '%' });
     }
     return out.slice(0, 2);
   }
@@ -1469,7 +1547,11 @@
     var r = ratioOf(it);
     var g = GRADE_META[it.grade];
     var pm = PURPOSE_META[it.purpose] || PURPOSE_META.info;
-    var title = it.title || '';
+    var title = it.title || titleFor(it.keyword, it.category, it.purpose);
+    var subheads = (Array.isArray(it.subheads) && it.subheads.length) ? it.subheads : subheadsFor(it.keyword, it.category, it.purpose);
+    var ev = it.evidence || evidenceFor(it);
+    var variants = Array.isArray(it.variants) ? it.variants : [];
+    var clusterSize = (it.clusterSize != null && isFinite(it.clusterSize)) ? Number(it.clusterSize) : (1 + variants.length);
     var lowVol = it.monthly < 100;
     var sz = SIZE_META[sizeOf(it.monthly)];
     var exps = expansionList(it);
@@ -1507,7 +1589,22 @@
     }
     h += '<div class="kratio"><span class="l">경쟁률</span><span class="v">' + fmtRatio(r) + '</span><span class="u">= 문서 ' + fmtNum(it.docs) + ' ÷ 검색 ' + fmtNum(it.monthly) + '</span></div>';
     h += '<h3 class="kword">' + esc(it.keyword) + '</h3>';
-    if (title) h += '<p class="ktitle"><span class="tl">📝 바로 쓰는 제목</span>' + esc(title) + '</p>';
+    // v5 발행 큐 — 📌 쓸 제목 1개 + 📑 소제목 3개 + 🧾 근거 한 줄
+    if (title) {
+      h += '<div class="queue">';
+      h += '<div class="qrow"><div style="flex:1 1 auto;min-width:0"><span class="qlab">📌 쓸 제목 1개</span><p class="qtitle">' + esc(title) + '</p></div>'
+        + '<button type="button" class="qcopy" data-act="copy-title" data-idx="' + idx + '">📋 복사</button></div>';
+      if (subheads.length) {
+        h += '<div class="qsubs"><div class="qrow"><span class="qlab">📑 소제목 3개 <span class="qnote">· 2층 확장 롱테일 3~5단어 템플릿(검색량 미측정)</span></span>'
+          + '<button type="button" class="qcopyall" data-act="copy-subheads" data-idx="' + idx + '">3개 복사</button></div>';
+        subheads.slice(0, 3).forEach(function (s, i) {
+          h += '<button type="button" class="qsub" data-act="copy-subhead" data-idx="' + idx + '" data-copy="' + esc(s) + '"><b>' + (i + 1) + '</b><span>' + esc(s) + '</span><span class="qic">📋 복사</span></button>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    h += '<p class="qev"><b>🧾 근거 한 줄</b> · ' + esc(ev) + '</p>';
     var nt = it.newsTitle || it.newsSampleTitle || '';
     if (it.newsRecent7d && nt) h += '<p class="knews">📰 <b>' + esc(it.newsLatestDate || '') + '</b> 최근 7일 뉴스: ' + esc(nt) + '</p>';
     else if (it.newsDerived) h += '<p class="knews">📡 뉴스 제목에서 뽑은 실시간 이슈' + (it.newsTopic ? ' · 주제 <b>' + esc(it.newsTopic) + '</b>' : '') + '</p>';
@@ -1517,11 +1614,22 @@
     h += '<div class="kstat"><span>꿀키워드 등급</span><b>' + esc(it.grade) + '</b></div>';
     h += '</div>';
     h += '<p class="kdesc">' + esc(g.desc) + (lowVol ? ' <b style="color:var(--amber)">· 월 검색량이 적어요(100 미만)</b>' : '') + ' <span style="color:var(--faint)">· ' + pm.emoji + ' ' + esc(pm.label) + ': ' + esc(pm.desc) + '</span></p>';
+    if (clusterSize > 1 && variants.length) {
+      h += '<details class="kvariants"><summary>🔁 유사어 ' + fmtNum(clusterSize - 1) + '개 — 같은 키워드 변형 접어 보기</summary><div class="vlist">';
+      variants.forEach(function (v) {
+        var meta = '월 ' + fmtNum(v.monthlySearches) + '회';
+        if (v.docCount != null && v.ratio != null && isFinite(Number(v.ratio))) meta += ' · 문서 ' + fmtNum(v.docCount) + '건 · 경쟁률 ' + fmtRatio(Number(v.ratio));
+        if (v.titleMatchCount != null) meta += ' · 제목 일치 ' + v.titleMatchCount + '/10';
+        if (v.measured === false) meta += ' · 문서·경쟁률 미측정';
+        h += '<div class="vitem"><b>' + esc(v.keyword) + '</b><span class="vv">' + esc(meta) + '</span></div>';
+      });
+      if (it.variantsTruncated) h += '<div class="vitem"><span class="vv">… 외 ' + fmtNum(it.variantsTruncated) + '개</span></div>';
+      h += '</div></details>';
+    }
     if (it.purpose === 'shopping') {
       h += '<p class="kdiscl">🛒 쇼핑커넥트 글에는 글 하단에 <b>대가성(수수료) 문구</b> 표기를 권장해요 — 예: “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”</p>';
     }
     h += '<div class="kacts">';
-    h += '<button type="button" class="btn soft small" data-act="copy-title" data-idx="' + idx + '"' + (title ? '' : ' disabled') + '>📋 제목 복사</button>';
     h += '<button type="button" class="btn small" data-act="copy-word" data-idx="' + idx + '">🔑 키워드 복사</button>';
     h += '<a class="btn small" href="' + esc(naverUrl(it.keyword)) + '" target="_blank" rel="noopener noreferrer">네이버 검색 확인 ↗</a>';
     h += '</div>';
@@ -1598,16 +1706,16 @@
     var n = Number(t);
     return isFinite(n) ? n : NaN;
   }
-  // v4 — 키워드 유형별 '실전 블로그 제목' 1줄 (collect_keywords.py의 title_for()와 같은 규칙)
+  // v5 — 키워드 유형별 '쓸 제목 1개' (collect_keywords.py의 title_for()와 같은 규칙 · '총정리' 지양)
   var TITLE_FALLBACK_BY_CATEGORY = {
-    '건강/의학': '{kw} — 증상부터 대처법까지 한 번에 정리',
+    '건강/의학': '{kw} — 증상부터 대처법까지 짚어 보기',
     '맛집/요리': '{kw} — 재료와 조리 순서, 실패 없는 홈쿡 팁',
     '자동차/모빌리티': '{kw} — 시기와 비용, 미리 챙길 체크리스트',
     '육아/반려동물': '{kw} — 시기와 준비물, 꼭 알아야 할 주의사항',
-    '교육/취업': '{kw} — 자격·일정·준비물 한 번에 정리',
+    '교육/취업': '{kw} — 자격·일정·준비물 짚어 보기',
     '금융/정책': '{kw} — 조건과 절차, 놓치기 쉬운 포인트',
     '여행/방송': '{kw} — 일정과 코스, 챙기면 좋은 팁',
-    '가전/쇼핑': '{kw} — 가격과 후기 살펴보고 고르는 기준'
+    '가전/쇼핑': '{kw} — 가격과 후기, 고르는 기준'
   };
   function hasAny(nk, arr) {
     for (var i = 0; i < arr.length; i++) if (nk.indexOf(arr[i]) !== -1) return true;
@@ -1618,41 +1726,93 @@
     if (!kw) return '';
     var nk = normKey(kw);
     var year = new Date().getFullYear();
-    if (hasAny(nk, ['차이', '차이점', '구별', '구분'])) return kw + ' — 헷갈리기 쉬운 차이점, 고르는 기준까지 한 번에';
-    if (nk.indexOf('비교') !== -1) return (purpose === 'shopping') ? (kw + ' — 가격·성능·후기까지 한눈에 정리') : (kw + ' — 조건별로 따져 본 비교와 선택 기준');
-    if (hasAny(nk, ['양식', '서식', '신청서', '계약서', '동의서', '견본', '다운로드'])) return kw + ' 무료 다운로드 — 작성 방법과 놓치기 쉬운 체크포인트';
-    if (hasAny(nk, ['예방접종', '백신'])) return kw + ' — 접종 시기와 비용, 주의사항 한 번에 정리';
-    if (hasAny(nk, ['효능', '효과'])) return kw + ' — 기대 효과와 올바른 섭취법, 주의할 점까지';
-    if (nk.indexOf('복용') !== -1) return kw + ' — 복용 시간과 주의사항 한 번에 정리';
-    if (hasAny(nk, ['증상', '원인', '통증', '질환', '부작용', '치료', '수치'])) return kw + ' — 초기에 꼭 알아야 할 신호와 대처 방법';
+    if (hasAny(nk, ['차이', '차이점', '구별', '구분'])) return kw + ' — 헷갈리기 쉬운 차이점, 고르는 기준까지';
+    if (nk.indexOf('비교') !== -1) return (purpose === 'shopping') ? (kw + ', 가격·성능·후기 한눈에 비교') : (kw + ' — 조건별로 따져 본 비교와 선택 기준');
+    if (hasAny(nk, ['양식', '서식', '신청서', '계약서', '동의서', '견본', '다운로드'])) return kw + ' 무료 양식 — 작성 방법과 놓치기 쉬운 칸';
+    if (hasAny(nk, ['예방접종', '백신'])) return kw + ' — 언제 맞을까? 시기와 비용, 주의사항';
+    if (hasAny(nk, ['효능', '효과'])) return kw + ', 얼마나 먹어야 할까? 기대 효과와 주의할 점';
+    if (nk.indexOf('복용') !== -1) return kw + ' — 빈속? 식후? 복용 시간과 주의사항';
+    if (hasAny(nk, ['증상', '원인', '통증', '질환', '부작용', '치료', '수치'])) return kw + ' — 초기 신호와 지금 해야 할 대처';
     if (purpose === 'shopping') {
-      if (hasAny(nk, ['선물세트', '선물', '답례품'])) return kw + ' — 예산대별 추천과 배송 마감일 정리';
-      if (hasAny(nk, ['추천', '순위', '가성비', '비교'])) return kw + ' — 가격·성능·후기 비교와 고르는 기준';
-      return kw + ' — 가격과 후기 살펴보고 고르는 기준';
+      if (hasAny(nk, ['선물세트', '선물', '답례품'])) return kw + ' — 예산대별 추천과 배송 마감일 체크';
+      if (hasAny(nk, ['추천', '순위', '가성비', '비교'])) return kw + ', 가격·성능·후기 비교와 고르는 기준';
+      return kw + ', 살까 말까? 가격과 후기 짚어 보기';
     }
     if (hasAny(nk, ['레시피', '만드는법', '담그는법', '끓이는법', '만들기', '먹는법', '맛있게', '양념', '조리', '반찬', '찌개', '볶음', '무침', '찜', '전골', '김치'])) return kw + ' — 실패 없이 만드는 황금 비율과 조리 순서';
     if (hasAny(nk, ['동파', '해결', '복원', '제거', '청소', '관리', '교체', '설치', '수리', '방지', '점검', '수거', '세척', '보관', '주기'])) return kw + ' — 셀프로 해결하는 방법과 미리 막는 예방 팁';
     if (purpose !== 'homepan' && hasAny(nk, ['추천', '순위', '후기', '리뷰', '가성비', '가격', '선물세트', '선물', '대용량', '최저가', '할인', '세일', '특가', '구매', '판매', '답례품'])) {
-      if (hasAny(nk, ['선물세트', '선물', '답례품'])) return kw + ' — 예산대별 추천과 배송 마감일 정리';
-      if (hasAny(nk, ['추천', '순위', '가성비', '비교'])) return kw + ' — 가격·성능·후기 비교와 고르는 기준';
-      return kw + ' — 가격과 후기 살펴보고 고르는 기준';
+      if (hasAny(nk, ['선물세트', '선물', '답례품'])) return kw + ' — 예산대별 추천과 배송 마감일 체크';
+      if (hasAny(nk, ['추천', '순위', '가성비', '비교'])) return kw + ', 가격·성능·후기 비교와 고르는 기준';
+      return kw + ', 살까 말까? 가격과 후기 짚어 보기';
     }
-    if (nk.indexOf('계산기') !== -1 || nk.slice(-2) === '계산') return kw + ' — 사용 방법과 계산 기준 총정리 (' + year + ')';
-    if (hasAny(nk, ['신청', '조건', '지원금', '자격', '환급', '감면', '공제', '신고', '발급', '기간', '조회', '납부', '연말정산', '보조금'])) return kw + ' — 대상과 신청 방법, 헷갈리는 기준까지 정리 (' + year + ')';
+    if (nk.indexOf('계산기') !== -1 || nk.slice(-2) === '계산') return kw + ', 내 경우엔 얼마? 계산 기준과 사용법 (' + year + ')';
+    if (hasAny(nk, ['신청', '조건', '지원금', '자격', '환급', '감면', '공제', '신고', '발급', '기간', '조회', '납부', '연말정산', '보조금'])) return kw + ' — 대상·신청 방법, 놓치면 아쉬운 기준 (' + year + ')';
     if (purpose === 'homepan' || hasAny(nk, ['편성표', '방송', '출연', '개봉', '예매', '일정', '축제', '공연', '전시', '운세', '토정비결', '명단', '발표', '신작', '컴백'])) {
-      if (hasAny(nk, ['편성표', '방송', '출연', '다시보기'])) return kw + ' — 편성 시간과 다시보기 방법 정리';
-      if (hasAny(nk, ['운세', '토정비결', '사주'])) return kw + ' — 새해 흐름과 띠별 핵심만 간단히';
-      if (hasAny(nk, ['신작', '개봉', '컴백', '티저', '예고편'])) return kw + ' — 공개 일정과 이번 주 화제작 정리';
-      return kw + ' — 일정과 놓치기 쉬운 포인트 정리';
+      if (hasAny(nk, ['편성표', '방송', '출연', '다시보기'])) return kw + ' — 오늘 몇 시? 편성 시간과 다시보기';
+      if (hasAny(nk, ['운세', '토정비결', '사주'])) return kw + ' — 올해 흐름과 띠별 핵심만 짧게';
+      if (hasAny(nk, ['신작', '개봉', '컴백', '티저', '예고편'])) return kw + ' — 공개 일정과 이번 주 화제작';
+      return kw + ' — 지금 많이 찾는 이유와 챙길 포인트';
     }
     if (hasAny(nk, ['방법', '사용법', '순서', '절차', '준비물', '꿀팁', '팁', '고르는법'])) return kw + ' — 순서대로 따라 하는 방법과 주의사항';
     if (hasAny(nk, ['맛집', '가볼만한곳', '갈만한곳'])) {
-      if (nk.indexOf('맛집') !== -1) return kw + ' — 메뉴·주차·영업시간까지 한 번에 정리';
-      return kw + ' — 당일치기 코스와 주차·입장료 정리';
+      if (nk.indexOf('맛집') !== -1) return kw + ' — 메뉴·주차·영업시간 한 번에';
+      return kw + ' — 당일치기 코스와 주차·입장료';
     }
     if (purpose === 'homepan') return kw + ' — 지금 많이 찾는 이유와 챙길 포인트';
-    var fb = TITLE_FALLBACK_BY_CATEGORY[category] || '{kw} — 꼭 알아야 할 핵심과 주의사항 정리';
+    var fb = TITLE_FALLBACK_BY_CATEGORY[category] || '{kw} — 꼭 알아야 할 핵심과 주의사항';
     return fb.replace('{kw}', kw);
+  }
+
+  // v5 — 2층(3~5단어 확장 롱테일) 소제목 템플릿: 대상 + 상황/증상 + 해결·비교 꼬리 (collect_keywords.py와 같은 규칙)
+  var SUBHEAD_TAILS = {
+    shopping: [['추천', '순위', '비교'], ['가격', '후기', '정리'], ['구매', '전', '체크리스트']],
+    homepan: [['일정', '시간', '정리'], ['이유', '배경', '정리'], ['꿀팁', '주의사항', '체크']],
+    '건강/의학': [['초기', '증상', '원인'], ['대처', '관리', '방법'], ['예방', '생활', '습관']],
+    '맛집/요리': [['재료', '조리', '순서'], ['황금', '비율', '팁'], ['보관', '주의사항', '정리']],
+    '금융/정책': [['대상', '신청', '조건'], ['기간', '절차', '정리'], ['놓치기', '쉬운', '포인트']],
+    '생활/정보': [['방법', '순서', '정리'], ['서류', '준비물', '확인'], ['주의사항', '헷갈리는', '포인트']],
+    '자동차/모빌리티': [['시기', '비용', '정리'], ['교체', '점검', '방법'], ['주의사항', '체크', '포인트']],
+    '육아/반려동물': [['시기', '준비물', '정리'], ['주의사항', '체크', '포인트'], ['자주', '묻는', '질문']],
+    '교육/취업': [['일정', '준비물', '정리'], ['자격', '조건', '확인'], ['합격', '팁', '정리']],
+    '여행/방송': [['일정', '코스', '정리'], ['주차', '입장료', '팁'], ['주의사항', '체크', '포인트']],
+    default: [['방법', '순서', '정리'], ['핵심', '포인트', '정리'], ['주의사항', '체크', '포인트']]
+  };
+  function subheadsFor(keyword, category, purpose) {
+    var kw = String(keyword == null ? '' : keyword).trim();
+    if (!kw) return [];
+    var toks = kw.split(/\s+/);
+    var n = toks.length;
+    var key = (purpose === 'shopping' || purpose === 'homepan') ? purpose : category;
+    var tails = SUBHEAD_TAILS[key] || SUBHEAD_TAILS['default'];
+    var nk = normKey(kw);
+    var out = [];
+    for (var i = 0; i < tails.length; i++) {
+      if (n >= 5) { out.push(kw); continue; }
+      var room = Math.max(1, 5 - n);
+      var parts = [];
+      for (var j = 0; j < tails[i].length && parts.length < room; j++) {
+        if (nk.indexOf(normKey(tails[i][j])) === -1) parts.push(tails[i][j]);
+      }
+      var extras = ['핵심', '정리', '포인트'];
+      for (var k = 0; k < extras.length && n + parts.length < 3; k++) {
+        if (nk.indexOf(normKey(extras[k])) === -1 && parts.indexOf(extras[k]) === -1) parts.push(extras[k]);
+      }
+      out.push([kw].concat(parts).join(' '));
+    }
+    var res = [];
+    for (var m = 0; m < out.length; m++) if (res.indexOf(out[m]) === -1) res.push(out[m]);
+    var t = 0;
+    while (res.length < 3 && out.length) { res.push(out[t % out.length]); t++; }
+    return res.slice(0, 3);
+  }
+  function basisLabel(b) { return b === '30d' ? '30일 기준' : '7일'; }
+  function evidenceFor(it) {
+    var parts = ['월 ' + fmtNum(it.monthly) + '회 검색', '문서 ' + fmtNum(it.docs) + '건', '경쟁률 ' + fmtRatio(ratioOf(it))];
+    var tm = tmOf(it);
+    if (tm !== null) parts.push('제목 일치 ' + tm + '/10');
+    if (it.trendDelta != null && isFinite(it.trendDelta)) parts.push('검색 트렌드 ' + (it.trendDelta >= 0 ? '+' : '') + Number(it.trendDelta).toFixed(1) + '% (' + basisLabel(it.trendBasis) + ')');
+    if (it.shopTrendDelta != null && isFinite(it.shopTrendDelta)) parts.push((it.shopTrendSource === 'category' ? '쇼핑 분야 클릭 ' : '쇼핑 클릭 ') + (it.shopTrendDelta >= 0 ? '+' : '') + Number(it.shopTrendDelta).toFixed(1) + '% (' + basisLabel(it.shopTrendBasis) + ')');
+    return parts.join(' · ');
   }
   function buildTitles(keyword, category, purpose) {
     var k = (keyword || '').trim() || '키워드';
@@ -2026,8 +2186,15 @@
         return;
       }
       if (!it) return;
-      if (act === 'copy-title') copyText(it.title, '제목 아이디어를 복사했어요');
+      if (act === 'copy-title') copyText(it.title, '쓸 제목을 복사했어요');
       else if (act === 'copy-word') copyText(it.keyword, '키워드를 복사했어요');
+      else if (act === 'copy-subhead') {
+        var sh = b.getAttribute('data-copy') || '';
+        if (sh) copyText(sh, '소제목을 복사했어요');
+      } else if (act === 'copy-subheads') {
+        var subs = (Array.isArray(it.subheads) && it.subheads.length) ? it.subheads : subheadsFor(it.keyword, it.category, it.purpose);
+        if (subs.length) copyText(subs.slice(0, 3).map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n'), '소제목 3개를 복사했어요');
+      }
     });
 
     $('calcForm').addEventListener('submit', runCalc);
@@ -2135,7 +2302,25 @@
           monthly: vol, docs: docs,
           ratio: r,
           grade: (x.grade && GRADE_META[x.grade]) ? x.grade : gradeOf(r),
-          title: x.title || titleFor(x.keyword, cat, pp)
+          title: x.title || titleFor(x.keyword, cat, pp),
+          tier: x.tier || 'core',
+          wordCount: (x.wordCount != null ? Number(x.wordCount) : String(x.keyword || '').trim().split(/\s+/).length),
+          clusterKey: x.clusterKey || '',
+          clusterSize: (x.clusterSize != null ? Number(x.clusterSize) : (Array.isArray(x.variants) ? x.variants.length + 1 : 1)),
+          variants: Array.isArray(x.variants) ? x.variants : [],
+          variantsTruncated: Number(x.variantsTruncated || 0),
+          subheads: Array.isArray(x.subheads) ? x.subheads : null,
+          evidence: x.evidence || '',
+          themeKey: x.themeKey || '',
+          trendBasis: x.trendBasis || null,
+          trendDelta7: (x.trendDelta7 === null || x.trendDelta7 === undefined) ? null : Number(x.trendDelta7),
+          trendDelta30: (x.trendDelta30 === null || x.trendDelta30 === undefined) ? null : Number(x.trendDelta30),
+          shopTrendDelta: (x.shopTrendDelta === null || x.shopTrendDelta === undefined) ? null : Number(x.shopTrendDelta),
+          shopTrendDelta7: (x.shopTrendDelta7 === null || x.shopTrendDelta7 === undefined) ? null : Number(x.shopTrendDelta7),
+          shopTrendDelta30: (x.shopTrendDelta30 === null || x.shopTrendDelta30 === undefined) ? null : Number(x.shopTrendDelta30),
+          shopTrendBasis: x.shopTrendBasis || null,
+          shopTrendSource: x.shopTrendSource || '',
+          shopCatName: x.shopCatName || ''
         };
       }).filter(function (x) { return x.keyword && x.monthly > 0 && isFinite(x.docs); });
       if (!items.length) throw new Error('no valid');
