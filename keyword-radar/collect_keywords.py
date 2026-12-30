@@ -2504,7 +2504,7 @@ def main(argv=None) -> int:
             if not c.get("genericHead") or not c.get("specificHints"):
                 continue
             scannable = [h for h in c["specificHints"]
-                         if min_volume <= int(pool_by_norm[h].get("volume") or 0) <= max_volume]
+                         if min_volume <= int(pool_by_norm[norm_kw(h)].get("volume") or 0) <= max_volume]
             if scannable:
                 dropped.add(c["n"])
                 refined_out.append({"generic": c["kw"], "replacedBy": scannable[:3], "volume": int(c.get("volume") or 0)})
