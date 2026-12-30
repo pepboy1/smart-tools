@@ -821,6 +821,22 @@
     background: var(--card); color: var(--text); font: inherit; font-size: 12.5px; line-height: 1.5; padding: 8px 10px;
   }
   .ddcustom[hidden] { display: none; }
+  /* v5.5 — 대가성 문구 다중 선택 칩 */
+  .dchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dchips.dim { opacity: 0.55; }
+  .dchip {
+    border: 1px solid var(--line-strong); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 7px 11px; font: inherit; font-size: 11.5px; font-weight: 800;
+    line-height: 1.2; cursor: pointer; min-height: 32px; touch-action: manipulation;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dchip.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .dchip:active { transform: scale(0.97); }
+  .dchip:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  @media (max-width: 360px) {
+    .dchip { font-size: 11px; padding: 6px 9px; white-space: normal; }
+  }
   .ddprev { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--quiet); }
   .ddprev b { color: var(--green); }
   .dshop { border: 1px solid var(--line); border-radius: 12px; background: var(--fill); padding: 0 11px; }
@@ -857,7 +873,7 @@
   .dpill.ok { color: var(--green); background: var(--green-soft); border-color: var(--green-line); }
   .dpill.low { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
   .dpill.over { color: var(--blue); background: var(--blue-bg); border-color: var(--blue-line); }
-  /* ---- v5.4.1 — 탭별 권장 본문 길이 안내 ---- */
+  /* ---- v5.5 — 탭별 권장 본문 길이 안내 · 대가성 다중 선택 칩 ---- */
   .dcharguide { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--fill); border: 1px dashed var(--line-strong); }
   .dcharguide b { color: var(--text); }
   .dcharguide #charGuideNow { color: var(--green); font-weight: 800; }
@@ -1122,22 +1138,15 @@
             <h3 id="dSecDraftH"><span class="dnum">1</span> 블로그 초안</h3>
             <p class="dnote">내 Gemini API 키를 넣으면 바로 생성하고, 키가 없어도 <b>[📋 제미나이 복붙 프롬프트 복사]</b>로 제미나이에 붙여넣어 무료로 초안을 받을 수 있어요. <b>탭별 권장 분량</b> · 최상단 대가성 문구 · 붙여넣기 좋은 줄바꿈으로 만들어요. 쇼핑 글은 <b>대표 모델 3~4종·핵심 스펙·현재 최저가·참고 출처</b>까지 채워요.</p>
           </div>
-          <p class="dnote dcharguide" id="charGuide">📏 <b>공식 기준 없음 · 2026 실무 권장 범위 (반복 없이 정보 밀도 우선)</b> — 쇼핑·추천 <b>1,600~2,200자</b> · 정보·하우투 <b>1,500~2,500자</b> · 홈판·핫이슈 <b>800~1,300자</b> (공백 포함 본문 기준, 대가성 문구·해시태그 제외)<br><span id="charGuideNow"></span></p>
+          <p class="dnote dcharguide" id="charGuide">📏 <b>공식 기준 없음 · 2026 실무 권장 범위 (도입·본론·마무리 3단 구조 · 반복 없이 정보 밀도 우선)</b> — 쇼핑·추천 <b>1,800~2,400자</b> · 정보·하우투 <b>1,800~2,600자</b> · 홈판·핫이슈 <b>1,800~2,300자</b> (공백 포함 본문 기준, 대가성 문구·해시태그 제외 · <b>1,600자 미만이거나 도입부가 없으면 자동 보강</b> · ➕ 늘리기 목표 <b>2,600~3,200자</b>)<br><span id="charGuideNow"></span></p>
           <!-- v5.3 ①-a 대가성 문구(최상단 고정) -->
           <div class="ddiscl" id="disclBox">
             <label class="dcheck" for="disclChk">
               <input type="checkbox" id="disclChk" checked>
-              <span>대가성 문구 포함 <em>— 글 맨 첫 줄(최상단)에 빈 줄과 함께 자동으로 넣어요</em></span>
+              <span>대가성·고지 문구 포함 <em>— 글 맨 첫 줄(최상단)에 넣어요 · 아래 칩에서 여러 개 선택 가능(0개~전부)</em></span>
             </label>
-            <div class="ddrow">
-              <label class="ddlab" for="disclPlatform">제휴 플랫폼</label>
-              <select class="ddsel" id="disclPlatform" aria-label="제휴 플랫폼 선택">
-                <option value="naver">네이버 쇼핑커넥트</option>
-                <option value="coupang">쿠팡 파트너스</option>
-                <option value="custom">직접 입력</option>
-              </select>
-            </div>
-            <p class="dnote" id="disclHint">네이버 쇼핑커넥트는 자동 표기됨 — 쿠팡 파트너스용 최상단 멘트 기본 적용</p>
+            <div class="dchips" id="disclChips" role="group" aria-label="대가성·고지 문구 여러 개 선택"></div>
+            <p class="dnote" id="disclHint">여러 개를 고르면 최상단에 줄바꿈으로 가지런히 합쳐 들어가요 — 기본은 쿠팡 파트너스예요.</p>
             <textarea class="ddcustom" id="disclCustom" rows="2" hidden placeholder="대가성 문구를 직접 입력하세요 (예: 이 글은 ○○ 활동의 일환으로 수수료를 제공받습니다.)" aria-label="직접 입력 대가성 문구"></textarea>
             <p class="ddprev" id="disclPrev"></p>
           </div>
@@ -2504,7 +2513,7 @@
     '어린이집 입소 대기,1100,64,육아/반려동물,';
 
   /* ============================================================
-   * 9.5) v5.4.1 — 📝 초안 + 이미지 팩 모달 (+ 실시간 Google Search 그라운딩 · 대표 모델 3~4종·스펙·최저가 · 탭별 적정 본문 길이 · 자동 1회 보강 · 최상단 대가성 문구 · 제휴 상품 박스)
+   * 9.5) v5.5 — 📝 초안 + 이미지 팩 모달 (+ 실시간 Google Search 그라운딩 · 대표 모델 3~4종·스펙·최저가 · 세 탭 모두 2,000자 내외(쇼핑 1,800~2,400 · 정보 1,800~2,600 · 홈판 1,800~2,300) · 도입·본론·마무리 3단 구조 · 자동 1회 보강(1,600자 미만/도입부 없음) · 늘리기 2,600~3,200자 · 최상단 대가성·고지 문구 다중 선택 칩 · 제휴 상품 박스)
    *   ① 블로그 초안(Gemini BYOK + 무료 복붙 프롬프트) · ② Wikimedia CC·무료 이미지
    *   ③ 1080×1080 대표 썸네일 PNG(Canvas) · ④ AI 그림용 프롬프트 3개
    *   ※ 네이버 원격 접속·스크래핑·상세페이지 이미지 무단 수집 없음. 공개 CC API와 검색 링크만 사용.
@@ -2513,17 +2522,34 @@
   var LS_DRAFT_STYLE = 'kr_draft_style_v1';
   var LS_THUMB_THEME = 'kr_thumb_theme_v1';
   /* v5.3 — 대가성 문구(최상단 고정) · 제휴 상품 박스 */
-  var LS_DISCL_PLATFORM = 'kr_discl_platform_v1';
+  var LS_DISCL_PLATFORM = 'kr_discl_platform_v1';      // 옛 단일 선택(마이그레이션용으로만 읽음)
+  var LS_DISCL_PLATFORMS = 'kr_discl_platforms_v2';    // v5.5 — 다중 선택(키 배열 JSON)
   var LS_DISCL_CUSTOM = 'kr_discl_custom_v1';
   var SS_SHOP_PRODUCTS = 'kr_shop_products_v1';
   var MAX_SHOP_PRODUCTS = 3;
   var DISCL_DEFAULTS = {
-    naver: '이 글은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.',
+    naver: '이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 일정액의 수수료를 제공받습니다.',
     coupang: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   };
   var DISCL_PLATFORMS = ['naver', 'coupang', 'custom'];
   // v5.3.2 — 쇼핑 탭(및 기본 대가성 프리셋) 기본값: 쿠팡 파트너스(네이버 쇼핑커넥트는 자동 표기됨). 네이버/직접 입력은 선택 시 유지.
   var DEFAULT_DISCL_PLATFORM = 'coupang';
+  /* v5.5 (2026-12-30 사용자 지시) — 대가성·고지 문구 다중 선택(0개~여러 개) + 플랫폼 확장.
+     쿠팡 파트너스는 기본 선택 유지. 체크한 순서대로 본문 최상단에 줄바꿈으로 합쳐 표시된다. */
+  var DISCL_ITEMS = [
+    { key: 'coupang', emoji: '🛒', label: '쿠팡 파트너스', text: DISCL_DEFAULTS.coupang },
+    { key: 'naver', emoji: '🟩', label: '네이버 쇼핑 커넥트', text: DISCL_DEFAULTS.naver },
+    { key: 'oliveyoung', emoji: '🫒', label: '올리브영 큐레이터', text: '이 포스팅은 올리브영 어필리에이트/큐레이터 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' },
+    { key: 'musinsa', emoji: '👕', label: '무신사 큐레이터', text: '이 포스팅은 무신사 큐레이터/제휴 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' },
+    { key: 'toss', emoji: '💙', label: '토스 쇼핑/혜택', text: '이 포스팅은 토스 제휴 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' },
+    { key: 'etc', emoji: '🔗', label: '알리·오늘의집 등 기타 제휴', text: '이 포스팅은 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' },
+    { key: 'review', emoji: '🎁', label: '체험단·협찬', text: '이 포스팅은 업체로부터 제품(또는 서비스)을 제공받아 작성한 후기입니다.' },
+    { key: 'ai', emoji: '🤖', label: '광고·가상인물 포함 (AI)', text: '광고, 가상인물 포함 · 본 콘텐츠의 일부 이미지/영상은 AI로 생성되었습니다.' },
+    { key: 'custom', emoji: '✏️', label: '직접 입력', text: '' }
+  ];
+  var DISCL_KEYS = DISCL_ITEMS.map(function (x) { return x.key; });
+  /* 이전 버전이 본문에 넣었을 수 있는 대가성 문구 원문(본문에서 지울 때 사용) */
+  var DISCL_OLD_TEXTS = ['이 글은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.'];
   // v5.2 — 2026-06-01 gemini-2.0-flash 종료(shutdown) 이후 안정 무료 모델. 실패 시 다음 모델로 자동 재시도.
   // v5.3.1 — 2026-12-29 공식 모델 목록(aistudio.google.com/docs/models)에서 3개 모델명 모두 유효 확인.
   var GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-4-hydrogen'];
@@ -2533,17 +2559,29 @@
   var GEMINI_THINKING = { 'gemini-3.5-flash-lite': 'MINIMAL', 'gemini-3.8-flash': 'LOW', 'gemini-4-hydrogen': 'LOW' };
   var GEMINI_TIMEOUT_MS = 90000;        // v5.3.1 — 60초 → 90초
   var GEMINI_MAX_TIMEOUT_FALLBACKS = 1; // v5.3.1 — 타임아웃 시 폴백은 최대 1회(최대 90초×2=180초)
-  /* v5.4.1 (2026-12-29 사용자 지시) — 목적 탭별 적정 본문 길이 (공백 포함 본문 기준, 대가성 문구·해시태그 제외)
-     공식 최소 기준은 없고 2026년 검색 의도별 상위노출 실무 경향을 반영한 권장 범위.
-     · shopping 쇼핑·비교·추천 : 1,600~2,200자 (공백 제외 약 1,200~1,700자) · 배지 적정 ~2,300 · 자동 보강 1,500자 미만 · 보강 목표 1,900자
-     · info     정보·하우투·기준: 1,500~2,500자 (공백 제외 약 1,200~2,000자) · 배지 적정 ~2,500 · 자동 보강 1,400자 미만 · 보강 목표 2,000자
-     · homepan  홈판·핫이슈·정리:   800~1,300자 (길면 이탈) · 배지 적정 ~1,400 · 자동 보강 700자 미만 · 보강 목표 1,050자 */
+  /* v5.5 (2026-12-30 사용자 지시 — "홈판이어도 2천자 내외가 되어야" · 서론 없이 본론만 나오지 말 것) — 목적 탭별 적정 본문 길이
+     (공백 포함 본문 기준, 대가성 문구·해시태그 제외). 세 탭 모두 2,000자 내외가 기본.
+     · shopping 쇼핑·비교·추천 : 1,800~2,400자 · 배지 적정 ~2,500 · 자동 보강 1,600자 미만 · 기본 목표 2,100자 · 늘리기 2,600~3,200자
+     · info     정보·하우투·기준: 1,800~2,600자 · 배지 적정 ~2,700 · 자동 보강 1,600자 미만 · 기본 목표 2,200자 · 늘리기 2,600~3,200자
+     · homepan  홈판·핫이슈·정리: 1,800~2,300자 · 배지 적정 ~2,400 · 자동 보강 1,600자 미만 · 기본 목표 2,050자 · 늘리기 2,600~3,200자
+     v5.4.1까지는 홈판이 800~1,300자(자동 보강 700자 미만)라 초안이 700자대에서 끝났다 — 그 원인을 상향해 해결.
+     늘리기([➕ 분량 더 늘리기])는 현재 글자 수와 무관하게 최소 +800~1,200자를 더해 2,600~3,200자대로 만든다. */
   var DRAFT_LENGTH = {
-    shopping: { min: 1600, max: 2200, badgeMax: 2300, autoMin: 1500, target: 1900 },
-    info: { min: 1500, max: 2500, badgeMax: 2500, autoMin: 1400, target: 2000 },
-    homepan: { min: 800, max: 1300, badgeMax: 1400, autoMin: 700, target: 1050 }
+    shopping: { min: 1800, max: 2400, badgeMax: 2500, autoMin: 1600, target: 2100, expandMin: 2600, expandMax: 3200, expandAddMin: 800, expandAddMax: 1200 },
+    info:     { min: 1800, max: 2600, badgeMax: 2700, autoMin: 1600, target: 2200, expandMin: 2600, expandMax: 3200, expandAddMin: 800, expandAddMax: 1200 },
+    homepan:  { min: 1800, max: 2300, badgeMax: 2400, autoMin: 1600, target: 2050, expandMin: 2600, expandMax: 3200, expandAddMin: 800, expandAddMax: 1200 }
   };
+  var INTRO_MIN = 250, INTRO_MAX = 400;      // 도입부(서론) 권장 글자 수
+  var OUTRO_MIN = 250, OUTRO_MAX = 350;      // 마무리(결론) 권장 글자 수
+  var INTRO_VALID_MIN = 150;                 // 자동 보강 판정: 도입부가 이보다 짧거나 없으면 보강 발동
   function lengthCfg(p) { return DRAFT_LENGTH[p] || DRAFT_LENGTH.info; }
+  /* 늘리기 목표 범위: 현재 N자 → max(2,600, N+800) ~ max(3,200, N+1,200) (최소 +800~1,200자 보장) */
+  function expandRange(purpose, cur) {
+    var L = lengthCfg(purpose);
+    var lo = Math.max(L.expandMin, (cur || 0) + L.expandAddMin);
+    var hi = Math.max(L.expandMax, lo + (L.expandAddMax - L.expandAddMin));
+    return { min: lo, max: hi };
+  }
   function draftPurpose() { return (draftUI && draftUI.item && draftUI.item.purpose) || 'info'; }
   var DRAFT_STYLES = {
     info: {
@@ -2573,6 +2611,19 @@
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 
   function validDisclPlatform(v) { return DISCL_PLATFORMS.indexOf(v) >= 0 ? v : DEFAULT_DISCL_PLATFORM; }
+  /* v5.5 — 저장된 다중 선택 복원(옛 단일 선택 키도 마이그레이션) */
+  function loadDisclSelected() {
+    var raw = lsGet(LS_DISCL_PLATFORMS);
+    var arr = null;
+    if (raw) { try { arr = JSON.parse(raw); } catch (e) { arr = null; } }
+    if (!Array.isArray(arr)) {
+      var old = lsGet(LS_DISCL_PLATFORM);
+      arr = old ? [validDisclPlatform(old)] : [DEFAULT_DISCL_PLATFORM];
+    }
+    var out = [];
+    arr.forEach(function (k) { if (DISCL_KEYS.indexOf(k) >= 0 && out.indexOf(k) < 0) out.push(k); });
+    return out;
+  }
   var draftUI = {
     idx: -1, item: null,
     style: DRAFT_STYLES[lsGet(LS_DRAFT_STYLE)] ? lsGet(LS_DRAFT_STYLE) : 'info',
@@ -2580,7 +2631,7 @@
     images: [], imgReq: 0, genReq: 0, genTimer: null,
     aiPrompts: [], draft: null, draftText: '', draftHtml: '',
     disclOn: false,
-    disclPlatform: validDisclPlatform(lsGet(LS_DISCL_PLATFORM)),
+    disclSelected: loadDisclSelected(),
     disclCustom: lsGet(LS_DISCL_CUSTOM) || '',
     products: [{ name: '', price: '', url: '' }],
     shopByKw: null, shopFilled: 0,
@@ -2620,12 +2671,23 @@
   function purposeText(p) { return (PURPOSE_META[p] || PURPOSE_META.info).label; }
 
   /* v5.3 — 대가성 문구 · 제휴 상품 상태 */
+  /* v5.5 — 선택된 대가성/고지 문구 줄 목록(0개~여러 개, 중복 없음, 선택 순서대로) */
+  function currentDisclLines() {
+    var out = [];
+    var sel = Array.isArray(draftUI.disclSelected) ? draftUI.disclSelected : [];
+    DISCL_ITEMS.forEach(function (it) {
+      if (sel.indexOf(it.key) < 0) return;
+      var t = it.key === 'custom' ? String(draftUI.disclCustom || '').trim() : it.text;
+      if (t && out.indexOf(t) < 0) out.push(t);
+    });
+    return out;
+  }
+  /* 여러 문구를 줄바꿈으로 합쳐 본문 최상단에 표시 */
   function currentDisclText() {
-    if (draftUI.disclPlatform === 'custom') {
-      var c = String(draftUI.disclCustom || '').trim();
-      return c || DISCL_DEFAULTS[DEFAULT_DISCL_PLATFORM];
-    }
-    return DISCL_DEFAULTS[draftUI.disclPlatform] || DISCL_DEFAULTS[DEFAULT_DISCL_PLATFORM];
+    return currentDisclLines().join('\n');
+  }
+  function saveDisclSelected() {
+    lsSet(LS_DISCL_PLATFORMS, JSON.stringify(draftUI.disclSelected || []));
   }
   function activeProducts() {
     return (draftUI.products || []).filter(function (p) {
@@ -2692,40 +2754,101 @@
     }
     return lines;
   }
-  /* v5.4.1 — 목적 탭별 적정 본문 길이(공식 기준 없음 · 2026 실무 권장 범위)를 프롬프트에 그대로 반영 */
+  /* v5.5 — 3단 구조(도입(서론)·본론·마무리(결론)) 필수 지침 — 모든 탭 공통 */
+  function promptStructureBlock(it, grounded) {
+    var lines = [];
+    var introWhere = grounded ? '===BODY=== 바로 아래, 첫 소제목(■)보다 먼저' : 'JSON의 intro 필드에';
+    var outroWhere = grounded ? 'BODY 맨 끝에 "■ 마무리 — 핵심 요약과 한마디" 소제목으로 한 섹션을 만들어 그 안에' : 'JSON의 outro 필드에';
+    lines.push('[3단 구조 — 도입부(서론) · 본론 · 마무리(결론) 필수]');
+    lines.push('- 글은 반드시 "도입부 → 본론(소제목) → 마무리" 순서로 써 줘. 소제목(■)부터 바로 시작하지 마. 도입부와 마무리는 생략 금지야.');
+    lines.push('- ① 도입부(서론, ' + INTRO_MIN + '~' + INTRO_MAX + '자, 3~5문장): ' + introWhere + ' 독자 공감 훅(일상 고민·궁금증) + 왜 지금 이 주제를 봐야 하는지 + 이 글에서 얻어 갈 핵심 미리보기를 자연스럽게 써 줘.');
+    if (it.purpose === 'homepan') {
+      lines.push('- ② 본론(소제목 5~7개, 합계 1,200~1,600자): 핵심 포인트 2~3개 → 배경·핵심 쟁점·영향 → 실전 사례·대응·주의점(반대 시각 포함) → 확인할 것(체크포인트) → 자주 묻는 질문(Q&A 2개) 순으로, 날짜·수치·기관·일정 같은 근거를 붙여 구체적으로 전개해 줘.');
+    } else if (it.purpose === 'shopping') {
+      lines.push('- ② 본론(소제목 6~8개, 합계 1,200~1,700자): 대표 모델 3~4종 개별 소개 → 핵심 비교 요약·용도별 추천 → 실전 사용 사례·주의사항 → 구매 전 체크리스트 → 자주 묻는 질문(Q&A 2개) 순으로 구체 근거·수치와 함께 전개해 줘.');
+    } else {
+      lines.push('- ② 본론(소제목 5~8개, 합계 1,200~1,800자): 핵심 내용 3~4개 → 실전 기준·비교·주의점 → 상황별 예시·체크리스트 → 자주 묻는 질문(Q&A 2개) 순으로 구체 근거·수치·사례로 전개해 줘.');
+    }
+    lines.push('- ③ 마무리(결론, ' + OUTRO_MIN + '~' + OUTRO_MAX + '자): ' + outroWhere + ' 핵심 요약 2~3줄 + 독자에게 건네는 한마디·질문(댓글·공감 유도)을 써 줘.');
+    return lines;
+  }
+  /* v5.5 — 목적 탭별 적정 본문 길이(공백 포함) + 3단 구조 예산을 프롬프트에 그대로 반영 */
   function promptCharBudgetBlock(it, opts) {
     var lines = [];
     var L = lengthCfg(it.purpose);
     var range = fmtNum(L.min) + '~' + fmtNum(L.max) + '자';
     lines.push('[분량 — 공백 포함 ' + range + ' (해시태그·대가성 문구 제외 본문 기준)]');
+    lines.push('- 목표 범위의 아래쪽(' + fmtNum(L.min) + '자)보다 짧게 끝내지 마. 목표의 90% 미만이면 분량 부족이야. 도입부·마무리를 빼고 본론만 쓰지 마.');
     if (it.purpose === 'shopping') {
       lines.push('- 아래 섹션별 글자 수 예산을 지켜 전체 공백 포함 ' + range + '를 채워 줘. 1,000자 안팎에서 일찍 끝내지 마.');
-      lines.push('  · 도입(공감·고민·선정 기준): 200~240자');
-      lines.push('  · 대표 모델 3~4종 개별 소개(모델 1종 = 소제목 1개, 각 260~320자): 780~1,280자');
-      lines.push('  · 핵심 비교 요약·용도별 추천 기준: 260~350자');
-      lines.push('  · 구매 전 체크리스트·관리/마무리: 220~300자');
-      lines.push('- 합계 목표: 공백 포함 ' + range + '.');
+      lines.push('  · 도입부(서론): ' + INTRO_MIN + '~' + INTRO_MAX + '자');
+      lines.push('  · 대표 모델 3~4종 개별 소개(모델 1종 = 소제목 1개, 각 300~380자): 900~1,520자');
+      lines.push('  · 핵심 비교 요약·용도별 추천 기준: 280~350자');
+      lines.push('  · 실전 사용 사례·주의사항: 220~300자');
+      lines.push('  · 구매 전 체크리스트·관리: 220~300자');
+      lines.push('  · 자주 묻는 질문(Q&A 2개): 220~300자');
+      lines.push('  · 마무리(결론): ' + OUTRO_MIN + '~' + OUTRO_MAX + '자');
+      lines.push('- 합계 목표: 공백 포함 ' + range + '. 합계가 넘치면 각 섹션을 비율대로 조금씩 줄여 범위 안에 맞춰 줘.');
       lines.push('- 분량을 채우려고 같은 말을 반복하지 말고, 스펙 수치·사용 시나리오·비교 포인트·FAQ·주의점으로 채워 줘. (반복·물타기 금지)');
-      lines.push('- 소제목은 도입 + 모델 3~4개 + 비교/추천 + 체크리스트까지 5~6개.');
+      lines.push('- 소제목은 도입 + 모델 3~4개 + 비교/추천 + 사례·주의 + 체크리스트 + FAQ + 마무리까지 7~9개.');
     } else if (it.purpose === 'homepan') {
-      lines.push('- 홈판·핫이슈 글은 길면 이탈해요. 핵심 결론을 먼저 쓰고 문단을 짧게 끊어 전체 공백 포함 ' + range + '를 맞춰 줘.');
-      lines.push('  · 도입(핵심 결론 먼저): 120~160자');
-      lines.push('  · 핵심 포인트 2~3개(각 180~250자): 360~750자');
-      lines.push('  · 요약·영향·대응: 150~220자');
-      lines.push('  · 마무리 한 줄: 100~150자');
-      lines.push('- 합계 목표: 공백 포함 ' + range + '.');
-      lines.push('- 분량을 채우려고 같은 말을 반복하지 말고, 팩트·숫자·일정·대응으로 채워 줘. (반복·물타기 금지)');
-      lines.push('- 소제목은 2~4개.');
+      lines.push('- 아래 섹션별 글자 수 예산을 지켜 전체 공백 포함 ' + range + '를 채워 줘. 홈판·핫이슈도 2,000자 내외가 기본이야. 핵심 결론은 도입부 첫 두 문장에 먼저 밝혀 줘.');
+      lines.push('  · 도입부(서론): ' + INTRO_MIN + '~' + INTRO_MAX + '자');
+      lines.push('  · 핵심 포인트 2~3개(각 300~400자): 600~1,200자');
+      lines.push('  · 배경·핵심 쟁점·영향: 300~400자');
+      lines.push('  · 실전 사례·대응·주의점(반대 시각 포함): 280~360자');
+      lines.push('  · 확인할 것 체크포인트·자주 묻는 질문(Q&A 2개): 250~350자');
+      lines.push('  · 마무리(결론): ' + OUTRO_MIN + '~' + OUTRO_MAX + '자');
+      lines.push('- 합계 목표: 공백 포함 ' + range + '. 합계가 넘치면 각 섹션을 비율대로 조금씩 줄여 범위 안에 맞춰 줘.');
+      lines.push('- 분량을 채우려고 같은 말을 반복하지 말고, 팩트·숫자·일정·배경·영향·대응으로 채워 줘. (반복·물타기 금지)');
+      lines.push('- 소제목은 도입 + 핵심 2~3개 + 배경/쟁점 + 사례/대응 + 체크포인트·FAQ + 마무리까지 6~8개.');
     } else {
       lines.push('- 아래 섹션별 글자 수 예산을 지켜 전체 공백 포함 ' + range + '를 채워 줘. 800자 안팎에서 일찍 끝내지 마.');
-      lines.push('  · 도입(공감·고민·읽는 기준): 200~260자');
-      lines.push('  · 핵심 내용 소제목 3~4개(각 280~400자): 840~1,600자');
-      lines.push('  · 실전 기준·비교·주의점: 250~350자');
-      lines.push('  · 구매/진행 전 체크리스트·FAQ·마무리: 200~300자');
-      lines.push('- 합계 목표: 공백 포함 ' + range + '.');
+      lines.push('  · 도입부(서론): ' + INTRO_MIN + '~' + INTRO_MAX + '자');
+      lines.push('  · 핵심 내용 소제목 3~4개(각 300~420자): 900~1,680자');
+      lines.push('  · 실전 기준·비교·주의점: 280~380자');
+      lines.push('  · 상황별 예시·체크리스트: 250~350자');
+      lines.push('  · 자주 묻는 질문(Q&A 2개): 220~300자');
+      lines.push('  · 마무리(결론): ' + OUTRO_MIN + '~' + OUTRO_MAX + '자');
+      lines.push('- 합계 목표: 공백 포함 ' + range + '. 합계가 넘치면 각 섹션을 비율대로 조금씩 줄여 범위 안에 맞춰 줘.');
       lines.push('- 분량을 채우려고 같은 말을 반복하지 말고, 구체적 기준·예시·주의점·체크리스트·FAQ로 채워 줘. (반복·물타기 금지)');
-      lines.push('- 소제목은 도입 + 핵심 3~4개 + 기준/비교 + 체크리스트까지 5~6개.');
+      lines.push('- 소제목은 도입 + 핵심 3~4개 + 기준/비교 + 예시/체크리스트 + FAQ + 마무리까지 7~9개.');
     }
+    return lines;
+  }
+  /* v5.5 — 늘리기 전용 분량 예산(2,600~3,200자 목표) */
+  function promptExpandBudgetBlock(it, R) {
+    var lines = [];
+    var range = fmtNum(R.min) + '~' + fmtNum(R.max) + '자';
+    lines.push('[늘리기 후 분량 — 공백 포함 ' + range + ' (해시태그·대가성 문구 제외 본문 기준)]');
+    lines.push('- 현재 글보다 최소 +800~1,200자 이상 늘어난 ' + range + '를 목표로 해 줘. ' + fmtNum(R.min) + '자 미만으로 끝내면 실패야.');
+    if (it.purpose === 'shopping') {
+      lines.push('  · 도입부(서론): ' + INTRO_MIN + '~' + INTRO_MAX + '자');
+      lines.push('  · 대표 모델 3~4종 소개(각 300~400자): 900~1,600자');
+      lines.push('  · 핵심 비교 요약·용도별 추천: 280~380자');
+      lines.push('  · 실전 사용 사례·주의사항: 250~350자');
+      lines.push('  · 구매 전 체크리스트·관리: 220~300자');
+      lines.push('  · 자주 묻는 질문(Q&A 3개): 280~400자');
+      lines.push('  · 마무리(결론): ' + OUTRO_MIN + '~' + OUTRO_MAX + '자');
+    } else if (it.purpose === 'homepan') {
+      lines.push('  · 도입부(서론): ' + INTRO_MIN + '~' + INTRO_MAX + '자');
+      lines.push('  · 핵심 포인트 2~3개(각 320~420자): 640~1,260자');
+      lines.push('  · 배경·핵심 쟁점·영향·대응: 320~420자');
+      lines.push('  · 반대 시각·주의점·과장 주의: 250~350자');
+      lines.push('  · 실전 사례·상황별 예시: 250~350자');
+      lines.push('  · 확인할 것 체크포인트·FAQ(Q&A 3개): 320~450자');
+      lines.push('  · 마무리(결론): ' + OUTRO_MIN + '~' + OUTRO_MAX + '자');
+    } else {
+      lines.push('  · 도입부(서론): ' + INTRO_MIN + '~' + INTRO_MAX + '자');
+      lines.push('  · 핵심 소제목 3~4개(각 320~440자): 960~1,760자');
+      lines.push('  · 실전 기준·비교·주의점: 300~400자');
+      lines.push('  · 실전 상황별 예시 2~3개: 280~380자');
+      lines.push('  · 체크리스트: 200~280자');
+      lines.push('  · 자주 묻는 질문(Q&A 3개): 280~400자');
+      lines.push('  · 마무리(결론): ' + OUTRO_MIN + '~' + OUTRO_MAX + '자');
+    }
+    lines.push('- 합계가 목표를 넘으면 각 섹션을 비율대로 조금씩 줄여 ' + range + ' 안에 맞춰 줘.');
+    lines.push('- 같은 말 반복·미사여구 금지. 배경·쟁점·사례·예시·주의점·Q&A·체크리스트 같은 새 정보로만 채워 줘.');
     return lines;
   }
   function promptBreakBlock(grounded) {
@@ -2741,11 +2864,13 @@
   function promptDisclosureBlock() {
     var lines = [];
     lines.push('[대가성 문구]');
-    if (draftUI.disclOn) {
-      lines.push('- 최상단 대가성 문구: 본문 맨 첫 줄에 "' + currentDisclText() + '" 문구를 그대로 쓰고, 바로 아래에 빈 줄 1줄을 넣어 줘.');
-      lines.push('- 같은 문구나 비슷한 수수료 문구를 다른 곳(중간·끝)에 또 쓰지 마. 이 문구는 제목보다 위, 글의 첫 줄이야.');
+    var dlines = currentDisclLines();
+    if (draftUI.disclOn && dlines.length) {
+      lines.push('- 최상단 대가성 문구: 본문 맨 첫 줄에 아래 문구를 그대로 쓰고(여러 줄이면 한 줄에 하나씩 줄바꿈해서 그대로), 바로 아래에 빈 줄 1줄을 넣어 줘.');
+      dlines.forEach(function (t) { lines.push('  ' + t); });
+      lines.push('- 같은 문구나 비슷한 수수료·협찬·AI 고지 문구를 다른 곳(중간·끝)에 또 쓰지 마. 이 문구는 제목보다 위, 글의 첫 줄이야.');
     } else {
-      lines.push('- 최상단 대가성 문구: 이 글에는 대가성 문구를 넣지 마. (수수료·파트너스·커넥트 문구 금지)');
+      lines.push('- 최상단 대가성 문구: 이 글에는 대가성 문구를 넣지 마. (수수료·파트너스·커넥트·제휴·협찬·AI 고지 문구 금지)');
     }
     return lines;
   }
@@ -2777,6 +2902,8 @@
     lines.push('6. ' + (grounded ? '평문 BODY 안에서 문단 사이에 빈 줄 1줄, 체크리스트 줄 사이에 줄바꿈을 넣어 모바일에서 읽기 쉽게 해 줘.' : 'intro, sections[].body, outro 안에는 문단 사이에 \\n\\n(빈 줄), 체크리스트 줄 사이에 \\n을 넣어 모바일에서 읽기 쉽게 줄바꿈해 줘. 마크다운 기호는 쓰지 마.'));
     lines.push('7. 실전 체크리스트나 FAQ는 sections 배열 안의 소제목으로 넣어 줘.');
     if (it.purpose === 'shopping') lines.push('8. 마지막에 대표 모델 3~4종의 정확한 모델명과 핵심 스펙 수치(출력 W·배터리 시간·방수 등급·무게 등)가 본문에 모두 들어갔는지 스스로 확인해 줘.');
+    lines.push('9. 도입부(서론)를 빼고 바로 소제목(■)으로 시작하지 마. 도입부와 마무리(결론)는 생략 금지야.');
+    lines.push('10. 분량을 줄여 짧게 끝내지 마. [분량] 목표의 아래쪽 글자 수 미만으로 끝냈다면 스스로 각 섹션을 더 구체적으로 채워 다시 써 줘.');
     return lines;
   }
   function promptOutputFormatBlock(grounded) {
@@ -2787,22 +2914,30 @@
       lines.push('===TITLE===');
       lines.push('(제목 한 줄)');
       lines.push('===BODY===');
-      lines.push('(도입 문단)');
+      lines.push('(도입부 — 서론 ' + INTRO_MIN + '~' + INTRO_MAX + '자, 3~5문장. 첫 소제목(■)보다 먼저 반드시 써 줘)');
       lines.push('');
       lines.push('■ (소제목 1)');
       lines.push('(본문)');
       lines.push('');
       lines.push('■ (소제목 2)');
       lines.push('(본문)');
+      lines.push('');
+      lines.push('■ (소제목 3 …) — 비교·사례·주의점·체크리스트·Q&A 등 계속');
+      lines.push('(본문)');
+      lines.push('');
+      lines.push('■ 마무리 — 핵심 요약과 한마디');
+      lines.push('(결론 ' + OUTRO_MIN + '~' + OUTRO_MAX + '자: 핵심 요약 2~3줄 + 독자에게 건네는 한마디·질문)');
       lines.push('===HASHTAGS===');
       lines.push('#태그1 #태그2 … (8~10개)');
       lines.push('===SOURCES===');
       lines.push('(글에 쓴 핵심 근거 출처를 한 줄에 하나씩 "사이트명 — https://..." 형식으로 최대 5줄. 검색 결과에 없으면 비워 둬.)');
       lines.push('- TITLE·BODY·HASHTAGS·SOURCES 구역 밖에 글을 쓰지 마. BODY 안의 소제목은 반드시 "■ "로 시작해.');
+      lines.push('- ===BODY=== 바로 다음 줄은 반드시 도입부 글이어야 해. ===BODY=== 다음에 바로 ■ 소제목이 오면 안 돼.');
     } else {
       lines.push('아래 JSON 하나만 출력해(코드블록·설명 없이):');
       lines.push('{"title":"...","intro":"...","sections":[{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"outro":"...","hashtags":["#..."]}');
-      lines.push('- sections는 5~6개까지 넣어도 돼. 각 section의 heading은 "■ " 없이 글자만 써 줘.');
+      lines.push('- sections는 5~8개까지 넣어도 돼. 각 section의 heading은 "■ " 없이 글자만 써 줘.');
+      lines.push('- intro에는 도입부(서론) ' + INTRO_MIN + '~' + INTRO_MAX + '자를, outro에는 마무리(결론) ' + OUTRO_MIN + '~' + OUTRO_MAX + '자를 반드시 채워 줘. intro를 비우거나 소제목 문구로 시작하지 마.');
     }
     return lines;
   }
@@ -2833,21 +2968,26 @@
     addPromptBlock(lines, promptDisclosureBlock());
     addPromptBlock(lines, promptProductBlock());
     addPromptBlock(lines, promptWriteRules(it, opts));
+    addPromptBlock(lines, promptStructureBlock(it, grounded));
     addPromptBlock(lines, promptOutputFormatBlock(grounded));
     return lines.join('\n').trim();
   }
 
-  /* v5.4 — 자동 1회 보강·[➕ 분량 더 늘리기]용 확장 프롬프트 (기존 초안을 바탕으로 탭별 권장 분량으로 살찌우기) */
+  /* v5.5 — 자동 1회 보강·[➕ 분량 더 늘리기]용 확장 프롬프트
+     현재 글자 수와 무관하게 최소 +800~1,200자 이상 늘려 2,600~3,200자대로 만들고,
+     도입부·본론·마무리 3단 구조 + 체크리스트·FAQ 3개·실전 사례·주의사항·대체 시각을 새로 채운다. */
   function buildExpandPrompt(it, styleKey, draft, opts) {
     opts = opts || {};
     var grounded = !!opts.grounded;
     var st = DRAFT_STYLES[styleKey] || DRAFT_STYLES.info;
-    var L = lengthCfg(it.purpose);
-    var range = fmtNum(L.min) + '~' + fmtNum(L.max) + '자';
     var cur = draftCharStats(draft).incl;
+    var R = expandRange(it.purpose, cur);
+    var range = fmtNum(R.min) + '~' + fmtNum(R.max) + '자';
+    var addLo = Math.max(R.min - cur, 0);
     var lines = [];
     lines.push('너는 네이버 블로그·티스토리 상위 노출에 강한 한국어 콘텐츠 에디터야. 오늘은 ' + todayLabelKo() + '이야.');
-    lines.push('아래 [기존 초안]은 키워드 "' + it.keyword + '"로 만든 블로그 글 초안인데 본문이 공백 포함 ' + fmtNum(cur) + '자로 짧아. 기존 내용의 좋은 부분(모델명·스펙·가격 정보·문단 구조)은 지우거나 줄이지 말고, 부족한 내용을 채워 공백 포함 ' + range + '(해시태그·대가성 문구 제외)의 완성된 글로 다시 써 줘.');
+    lines.push('아래 [기존 초안]은 키워드 "' + it.keyword + '"로 만든 블로그 글 초안인데 본문이 공백 포함 ' + fmtNum(cur) + '자로 짧아. 기존 내용의 좋은 부분(모델명·스펙·가격 정보·문단 구조)은 지우거나 줄이지 말고, 새 정보를 깊이 있게 보강해 공백 포함 ' + range + '(해시태그·대가성 문구 제외)의 완성된 글로 다시 써 줘.');
+    lines.push('- 지금 약 ' + fmtNum(cur) + '자 → 목표 ' + range + ' (최소 ' + fmtNum(R.min) + '자, 지금보다 최소 +' + fmtNum(addLo) + '자 이상 늘려야 해. 문장 몇 개 덧붙이는 수준으로는 안 돼.)');
     lines.push('');
     lines.push('[키워드 데이터]');
     lines.push('- 핵심 키워드: ' + it.keyword);
@@ -2858,30 +2998,36 @@
     lines.push(JSON.stringify({ title: draft.title || '', intro: draft.intro || '', sections: draft.sections || [], outro: draft.outro || '', hashtags: draft.hashtags || [] }));
     lines.push('');
     lines.push('[보강 지침 — ' + range + '로 늘리기]');
-    lines.push('- 현재 본문: 공백 포함 약 ' + fmtNum(cur) + '자 → 목표: 공백 포함 ' + range + ' (' + fmtNum(L.max) + '자를 넘기지 마).');
+    lines.push('- 현재 본문: 공백 포함 약 ' + fmtNum(cur) + '자 → 목표: 공백 포함 ' + range + ' (' + fmtNum(R.max) + '자를 넘기지 마).');
+    lines.push('- 도입부(서론)가 없거나 짧으면 ' + INTRO_MIN + '~' + INTRO_MAX + '자로 새로 써 줘: 독자 공감 훅(일상 고민·궁금증) + 왜 지금 이 주제를 봐야 하는지 + 이 글에서 얻어 갈 핵심 미리보기(3~5문장). 첫 소제목(■)보다 먼저 써야 해.');
     if (it.purpose === 'shopping') {
-      lines.push('- 각 대표 모델 소개에 빠진 핵심 스펙(출력 W, 배터리 재생 시간, 방수·방진 등급, 무게, 블루투스 버전, 충전 단자 등)과 실제 사용 시나리오(출퇴근·캠핑·가정용·파티 등), 모델 간 비교 포인트를 추가해 각 모델 260~320자로 채워 줘.');
-      lines.push('- 글 끝에 구매 전 체크리스트와 자주 묻는 질문(FAQ 2개)을 추가해 220~300자로 마무리해 줘.');
+      lines.push('- 각 대표 모델 소개에 빠진 핵심 스펙(출력 W, 배터리 재생 시간, 방수·방진 등급, 무게, 블루투스 버전, 충전 단자 등)과 실제 사용 시나리오(출퇴근·캠핑·가정용·파티 등), 모델 간 비교 포인트를 추가해 각 모델 300~400자로 채워 줘.');
+      lines.push('- "실전 사용 사례·주의사항" 섹션을 새로 추가해 250~350자로 써 줘 (예: 출력이 부족한 상황, 배터리 관리, 이웃 민원, 방수 등급의 의미).');
+      lines.push('- "구매 전 체크리스트"와 "자주 묻는 질문(Q&A 3개: 질문 한 줄 + 답 80~150자)"를 추가해 500~700자로 마무리 앞에 넣어 줘.');
+      lines.push('- 마무리(결론) 섹션에 핵심 요약 2~3줄 + 독자에게 건네는 한마디·질문을 ' + OUTRO_MIN + '~' + OUTRO_MAX + '자로 써 줘.');
     } else if (it.purpose === 'homepan') {
-      lines.push('- 빠진 확인된 사실(날짜·수치·기관·일정)과 독자가 바로 할 일(확인·신청·대응)을 추가해 각 포인트 180~250자로 채워 줘. 추측·과장으로 늘리지 마.');
+      lines.push('- 홈판·핫이슈여도 2,000자 내외가 기본이야. 빠진 확인된 사실(날짜·수치·기관·일정)을 붙여 핵심 포인트를 충실히 전개해 줘.');
+      lines.push('- "배경·핵심 쟁점"과 "영향·대응"을 깊이 있게 보강하고, "반대 시각·주의점"(오해하기 쉬운 점, 확인되지 않은 주장, 과장된 전망)을 250~350자로 새로 넣어 줘.');
+      lines.push('- "실전 사례·상황별 예시"와 "확인할 것 체크포인트"를 추가해 300~400자로 써 줘.');
+      lines.push('- "자주 묻는 질문(Q&A 3개: 질문 한 줄 + 답 80~150자)"를 추가해 280~400자로 넣어 줘.');
+      lines.push('- 마무리(결론) 섹션에 핵심 요약 2~3줄 + 독자에게 건네는 한마디·질문을 ' + OUTRO_MIN + '~' + OUTRO_MAX + '자로 써 줘.');
     } else {
-      lines.push('- 각 소제목에 빠진 구체적 기준·수치·사례·예외·주의점과 자주 묻는 질문(FAQ 2개)을 추가해 각 소제목 280~400자로 채워 줘.');
+      lines.push('- 각 소제목에 빠진 배경·원리, 구체적 기준·수치, 사례·예외·주의점(흔한 실수, 대체 시각)을 추가해 각 소제목 320~440자로 채워 줘.');
+      lines.push('- "실전 상황별 예시 2~3개" 섹션을 새로 추가해 280~380자로 써 줘.');
+      lines.push('- "체크리스트"와 "자주 묻는 질문(Q&A 3개: 질문 한 줄 + 답 80~150자)"를 추가해 500~700자로 마무리 앞에 넣어 줘.');
+      lines.push('- 마무리(결론) 섹션에 핵심 요약 2~3줄 + 독자에게 건네는 한마디·질문을 ' + OUTRO_MIN + '~' + OUTRO_MAX + '자로 써 줘.');
     }
-    lines.push('- 같은 문장·같은 말을 반복하거나 추상적인 미사여구로 분량을 늘리지 마. 숫자·등급·상황 예시로 채워 줘. (반복·물타기 금지)');
-    lines.push('- 섹션별 글자 수 예산: ' + (it.purpose === 'shopping'
-      ? '도입 200~240자 · 대표 모델 3~4종 개별 소개(각 260~320자, 합계 780~1,280자) · 핵심 비교 요약·용도별 추천 260~350자 · 구매 전 체크리스트·관리/마무리 220~300자'
-      : it.purpose === 'homepan'
-        ? '도입 120~160자 · 핵심 포인트 2~3개(각 180~250자) · 요약·영향·대응 150~220자 · 마무리 100~150자'
-        : '도입 200~260자 · 핵심 소제목 3~4개(각 280~400자) · 실전 기준·비교·주의점 250~350자 · 체크리스트·FAQ·마무리 200~300자'));
-    lines.push('- 기존 소제목 제목과 순서는 그대로 유지하고, 내용만 살찌워 줘.');
+    lines.push('- 단순 반복·같은 문장 되풀이·추상적 미사여구·문장 몇 줄 덧붙이기로 분량을 늘리지 마. 새 정보 단위(배경·수치·사례·비교·주의점·FAQ·체크리스트)로만 늘려 줘.');
+    lines.push('- 기존 소제목 제목과 순서는 그대로 유지하고 내용을 깊이 있게 살찌운 뒤, 새 섹션(사례·체크리스트·FAQ·마무리)을 뒤에 이어 붙여 줘.');
     addPromptBlock(lines, ['[계정 스타일] ' + st.label + ' — ' + st.guide]);
     addPromptBlock(lines, promptGroundingBlock(it, opts));
     addPromptBlock(lines, promptConcretenessBlock(it, opts));
-    addPromptBlock(lines, promptCharBudgetBlock(it, opts));
+    addPromptBlock(lines, promptExpandBudgetBlock(it, R));
     addPromptBlock(lines, promptBreakBlock(grounded));
     addPromptBlock(lines, promptDisclosureBlock());
     addPromptBlock(lines, promptProductBlock());
     addPromptBlock(lines, promptWriteRules(it, opts));
+    addPromptBlock(lines, promptStructureBlock(it, grounded));
     addPromptBlock(lines, promptOutputFormatBlock(grounded));
     return lines.join('\n').trim();
   }
@@ -2943,8 +3089,8 @@
     var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
     var genConfig = {
       temperature: 0.75,
-      // v5.3.1 — thinking 토큰까지 포함하는 상한이라 장문 초안(탭별 권장 분량)이 MAX_TOKENS로 잘리지 않게 8192 → 16384
-      maxOutputTokens: 16384
+      // v5.5 — 장문(2,600~3,200자) 초안 + thinking 토큰까지 여유 있게. 세 모델 모두 최대 출력 65,536 토큰(3.5-flash-lite·3.8-flash 65,536 · 4-hydrogen 65,536+/1,048,576)이라 32768은 안전.
+      maxOutputTokens: 32768
     };
     if (!grounded) {
       // v5.4 — google_search 도구와 responseMimeType/responseSchema는 함께 쓸 수 없다(400). JSON 스키마는 일반 모드 전용.
@@ -2995,6 +3141,8 @@
           text: extractGeminiText(j),
           sources: extractGroundingSources(j),
           queries: extractGroundingQueries(j),
+          finishReason: (j && j.candidates && j.candidates[0] && j.candidates[0].finishReason) || '',
+          partCount: (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []).length,
           raw: j
         };
       });
@@ -3011,11 +3159,20 @@
       throw e2;
     });
   }
+  /* v5.5 — 응답 텍스트 추출: parts 배열의 텍스트 조각을 '전부' 이어 붙인다(join('')).
+     · thought:true 조각(사고 요약)은 본문이 아니므로 제외한다.
+     · functionCall·inlineData 등 text가 없는 조각은 건너뛴다. */
   function extractGeminiText(j) {
     try {
       var cand = j && j.candidates && j.candidates[0];
       var parts = (cand && cand.content && cand.content.parts) || [];
-      return parts.map(function (p) { return p.text || ''; }).join('').trim();
+      var out = '';
+      parts.forEach(function (p) {
+        if (!p || typeof p.text !== 'string') return;
+        if (p.thought === true) return;
+        out += p.text;
+      });
+      return out.trim();
     } catch (e) { return ''; }
   }
 
@@ -3116,7 +3273,7 @@
     });
     var secs = sections.map(function (s) {
       return { heading: String(s.heading || '').trim(), body: s.lines.join('\n').trim() };
-    }).filter(function (s) { return s.heading || s.body; }).slice(0, 8);
+    }).filter(function (s) { return s.heading || s.body; }).slice(0, 12);
     var intro = introLines.join('\n').trim();
     var draft = { title: titleLine || fallbackTitle || '', intro: intro, sections: secs, outro: '', hashtags: parseHashtagLine(parts.hashtags) };
     if (!draft.intro && !draft.sections.length) return null;
@@ -3137,7 +3294,7 @@
     var sections = Array.isArray(obj.sections) ? obj.sections.map(function (s) {
       if (typeof s === 'string') return { heading: '', body: s };
       return { heading: String((s && s.heading) || '').trim(), body: String((s && s.body) || '').trim() };
-    }).filter(function (s) { return s.heading || s.body; }).slice(0, 8) : [];
+    }).filter(function (s) { return s.heading || s.body; }).slice(0, 12) : [];
     var tags = Array.isArray(obj.hashtags) ? obj.hashtags.map(function (t) {
       t = String(t || '').trim();
       if (!t) return '';
@@ -3164,8 +3321,11 @@
   }
   function looksLikeDisclosure(line) {
     var t = String(line || '');
-    if (/일환으로/.test(t) && /(파트너스|커넥트|제휴|활동)/.test(t)) return true;
-    if (/제공\s*받습니다/.test(t) && /(수수료|파트너스|커넥트)/.test(t)) return true;
+    if (/일환으로/.test(t) && /(파트너스|커넥트|제휴|활동|큐레이터|어필리에이트)/.test(t)) return true;
+    if (/제공\s*받습니다/.test(t) && /(수수료|파트너스|커넥트|제휴|큐레이터)/.test(t)) return true;
+    if (/제공받아\s*작성한\s*(후기|리뷰|포스팅|콘텐츠)/.test(t)) return true;
+    if (/제품\(?또는\s*서비스\)?을\s*제공받아/.test(t)) return true;
+    if (/가상인물/.test(t) || /AI로\s*생성(되었|된)/.test(t)) return true;
     return false;
   }
   function splitSentences(line) {
@@ -3255,9 +3415,17 @@
   }
   function stripExactDiscl(text) {
     var t = String(text || '');
-    var d = currentDisclText();
-    if (d) t = t.split(d).join('');
-    if (draftUI.disclPlatform === 'custom' && draftUI.disclCustom) t = t.split(String(draftUI.disclCustom).trim()).join('');
+    // v5.5 — 선택된 여러 문구 + 알려진 모든 대가성/고지 문구 원문을 본문에서 제거(중복 방지)
+    var exact = [];
+    currentDisclLines().forEach(function (x) { if (exact.indexOf(x) < 0) exact.push(x); });
+    DISCL_ITEMS.forEach(function (it) { if (it.text && exact.indexOf(it.text) < 0) exact.push(it.text); });
+    DISCL_OLD_TEXTS.forEach(function (x) { if (x && exact.indexOf(x) < 0) exact.push(x); });
+    if (draftUI.disclCustom && String(draftUI.disclCustom).trim()) {
+      var c = String(draftUI.disclCustom).trim();
+      if (exact.indexOf(c) < 0) exact.push(c);
+    }
+    exact.sort(function (a, b) { return b.length - a.length; });
+    exact.forEach(function (x) { if (x) t = t.split(x).join(''); });
     t = t.split('\n').filter(function (ln) { return !(ln.trim() && /^[※·*\-—~\s]+$/.test(ln)); }).join('\n');
     return t.replace(/\n{3,}/g, '\n\n').trim();
   }
@@ -3315,7 +3483,7 @@
     var out = [];
     if (draftUI.disclOn) {
       var discl = String(currentDisclText() || '').trim();
-      if (discl) out.push('<p style="margin:0 0 16px;font-size:13px;color:#666;line-height:1.6">' + esc(discl) + '</p>');
+      if (discl) out.push('<p style="margin:0 0 16px;font-size:13px;color:#666;line-height:1.6">' + esc(discl).replace(/\n/g, '<br>') + '</p>');
     }
     var title = formatForPaste(d.title).replace(/\n+/g, ' ').trim();
     if (title) out.push('<h2>' + esc(title) + '</h2>');
@@ -3346,7 +3514,7 @@
     bodyBlocks(d, function (kind, txt) { parts.push(kind === 'heading' ? '■ ' + txt : txt); });
     return parts.join('\n\n');
   }
-  /* v5.4.1 — 목적 탭별 권장 범위로 배지 판정 (shopping 1,600~2,300 · info 1,500~2,500 · homepan 800~1,400 적정) */
+  /* v5.5 — 목적 탭별 권장 범위로 배지 판정 (shopping 1,800~2,500 · info 1,800~2,700 · homepan 1,800~2,400 적정) */
   function draftCharStats(d) {
     var body = draftBodyText(d);
     var incl = body.length;
@@ -3356,6 +3524,26 @@
     if (incl < L.min) { cls = 'low'; label = '분량 부족 — 보강 권장'; }
     else if (incl > L.badgeMax) { cls = 'over'; label = '분량 넉넉'; }
     return { incl: incl, excl: excl, cls: cls, label: label, min: L.min, max: L.max, badgeMax: L.badgeMax, autoMin: L.autoMin, target: L.target };
+  }
+  /* v5.5 — 3단 구조(도입부·본문·마무리) 진단. 자동 보강 판정에 사용:
+     도입부가 없거나 INTRO_VALID_MIN자 미만이거나 마무리가 빠지면 보강 대상. */
+  function draftStructureInfo(d) {
+    var introRaw = (d && d.intro) ? stripExactDiscl(stripDisclosureBlocks(formatForPaste(d.intro))) : '';
+    var intro = String(introRaw || '').trim();
+    var introLen = intro ? intro.length : 0;
+    var introOk = introLen >= INTRO_VALID_MIN && !/^■/.test(intro);
+    var outroRaw = (d && d.outro) ? stripExactDiscl(stripDisclosureBlocks(formatForPaste(d.outro))) : '';
+    var outro = String(outroRaw || '').trim();
+    var secs = (d && d.sections) || [];
+    var last = secs.length ? secs[secs.length - 1] : null;
+    var lastHead = last ? String(last.heading || '') : '';
+    var lastBody = last ? stripExactDiscl(stripDisclosureBlocks(formatForPaste(last.body))) : '';
+    var outroOk = outro.length >= 80 || (/(마무리|결론|정리|한마디|당부|요약)/.test(lastHead) && lastBody.length >= 80);
+    var issues = [];
+    if (!introLen) issues.push('도입부 없음');
+    else if (introLen < INTRO_VALID_MIN) issues.push('도입부 짧음(' + fmtNum(introLen) + '자)');
+    if (!outroOk) issues.push('마무리 없음');
+    return { introLen: introLen, introOk: introOk, outroOk: outroOk, outroLen: outro.length, issues: issues };
   }
   function updateCharBadge() {
     var el = $('draftCount'), txt = $('draftCountText'), pill = $('draftCountState');
@@ -3376,7 +3564,7 @@
     var h = '';
     if (draftUI.disclOn) {
       var discl = String(currentDisclText() || '').trim();
-      if (discl) h += '<p class="ddline">' + esc(discl) + '</p>';
+      if (discl) h += '<p class="ddline">' + esc(discl).replace(/\n/g, '<br>') + '</p>';
     }
     var title = formatForPaste(d.title).replace(/\n+/g, ' ').trim();
     if (title) h += '<h4>' + esc(title) + '</h4>';
@@ -3449,20 +3637,30 @@
     renderGroundBadge();
   }
 
-  /* ---------- v5.3 — 대가성 문구 UI · 제휴 상품 입력 상태 ---------- */
+  /* ---------- v5.3 — 대가성 문구 UI · 제휴 상품 입력 상태 (v5.5 — 다중 선택 칩) ---------- */
   function renderDisclUI() {
-    var chk = $('disclChk'), sel = $('disclPlatform'), cus = $('disclCustom'), prev = $('disclPrev'), box = $('disclBox');
+    var chk = $('disclChk'), chips = $('disclChips'), cus = $('disclCustom'), prev = $('disclPrev'), box = $('disclBox');
     if (chk) chk.checked = !!draftUI.disclOn;
-    if (sel) sel.value = draftUI.disclPlatform;
-    var custom = draftUI.disclPlatform === 'custom';
+    var sel = draftUI.disclSelected || [];
+    if (chips) {
+      chips.innerHTML = DISCL_ITEMS.map(function (it) {
+        var on = sel.indexOf(it.key) >= 0;
+        return '<button type="button" class="dchip' + (on ? ' on' : '') + '" data-dkey="' + it.key + '" aria-pressed="' + (on ? 'true' : 'false') + '"'
+          + (it.text ? ' title="' + esc(it.text) + '"' : '') + '>' + it.emoji + ' ' + esc(it.label) + '</button>';
+      }).join('');
+      chips.classList.toggle('dim', !draftUI.disclOn);
+    }
+    var custom = sel.indexOf('custom') >= 0;
     if (cus) {
       cus.hidden = !custom;
       if (cus.value !== (draftUI.disclCustom || '')) cus.value = draftUI.disclCustom || '';
     }
     if (box) box.classList.toggle('on', !!draftUI.disclOn);
     if (prev) {
-      if (draftUI.disclOn) prev.innerHTML = '최상단(첫 줄)에 넣을 문구: <b>' + esc(currentDisclText()) + '</b>';
-      else prev.textContent = '대가성 문구를 넣지 않아요. (쇼핑커넥트 글은 표시를 권장해요)';
+      var dlines = currentDisclLines();
+      if (draftUI.disclOn && dlines.length) prev.innerHTML = '최상단(첫 줄)에 넣을 문구 ' + (dlines.length > 1 ? '(' + dlines.length + '줄) ' : '') + ':<br><b>' + esc(dlines.join('\n')).replace(/\n/g, '<br>') + '</b>';
+      else if (draftUI.disclOn) prev.textContent = '선택된 문구가 없어요. 위 칩을 눌러 하나 이상 골라 주세요.';
+      else prev.textContent = '대가성 문구를 넣지 않아요. (위 칩을 누르면 바로 넣을 수 있어요) · 쇼핑커넥트 글은 표시를 권장해요';
     }
   }
   function normalizeShopRows(arr) {
@@ -3523,12 +3721,13 @@
     draftUI.shopFilled = activeProducts().length;
   }
   function initDisclForItem(it) {
-    draftUI.disclPlatform = validDisclPlatform(lsGet(LS_DISCL_PLATFORM) || draftUI.disclPlatform);
+    // v5.5 — 다중 선택값은 사용자가 고른 그대로 유지(기본: 쿠팡 파트너스). 설정 탭이 바뀌어도 선택은 그대로다.
+    draftUI.disclSelected = loadDisclSelected();
     draftUI.disclOn = (it.purpose === 'shopping') || activeProducts().length > 0;
   }
 
-  /* ---------- v5.4 — 초안 생성 런: 실시간 검색 그라운딩 + 자동 폴백 + 탭별 기준 미만이면 자동 1회 보강 ----------
-     자동 보강 기준은 DRAFT_LENGTH[purpose].autoMin (쇼핑 1,500 · 정보 1,400 · 홈판 700자 미만) */
+  /* ---------- v5.5 — 초안 생성 런: 실시간 검색 그라운딩 + 자동 폴백 + (분량 1,600자 미만 또는 도입부 없음)이면 자동 1회 보강 ----------
+     자동 보강 기준은 DRAFT_LENGTH[purpose].autoMin (세 탭 공통 1,600자 미만) + draftStructureInfo().introOk */
 
   function currentBodyChars() {
     return draftUI.draft ? draftCharStats(draftUI.draft).incl : 0;
@@ -3573,7 +3772,8 @@
     var wantGround = !!draftUI.grounding && !draftUI.groundingUnsupported;
     var LEN = lengthCfg(it.purpose);
     var curChars = (kind === 'expand') ? currentBodyChars() : 0;
-    var expandTarget = curChars >= LEN.target ? LEN.max : LEN.target;
+    var expR = expandRange(it.purpose, curChars);
+    var expandTarget = expR.min;
     var prevGroundingState = draftUI.groundingState;
 
     function elapsedSec() { return Math.max(0, Math.floor((Date.now() - startedAt) / 1000)); }
@@ -3583,7 +3783,7 @@
       if (btn) btn.disabled = true;
       if (expBtn) expBtn.disabled = true;
       if (kind === 'expand') {
-        setDraftMsg('분량 보강 중… (현재 ' + fmtNum(curChars) + '자 → ' + fmtNum(expandTarget) + '자 목표)', '');
+        setDraftMsg('분량 보강 중… (현재 ' + fmtNum(curChars) + '자 → ' + fmtNum(expR.min) + '~' + fmtNum(expR.max) + '자 목표)', '');
         if (expBtn) expBtn.textContent = '⏳ 보강 중… (' + s + '초)';
       } else {
         var note = (curGrounded ? ' · 🔍 실시간 검색' : '') + ((timeoutFalls > 0 && mi > 1) ? ' · 자동 재시도' : '');
@@ -3640,23 +3840,32 @@
         refreshDraftOutput();
         var st = draftCharStats(d);
         var LEN_INIT = lengthCfg(it.purpose);
-        if (st.incl < LEN_INIT.autoMin) {
-          // v5.4.1 — 탭별 자동 보강 기준(쇼핑 1,500 · 정보 1,400 · 홈판 700자) 미만이면 자동으로 딱 1회 보강 호출
-          setDraftMsg('분량 보강 중… (현재 ' + fmtNum(st.incl) + '자 → ' + fmtNum(LEN_INIT.target) + '자 목표)', '');
-          toast('분량이 짧아 자동으로 한 번 더 보강할게요');
+        var sInfo = draftStructureInfo(d);
+        var trunc = (res && res.finishReason && res.finishReason !== 'STOP') ? (' · 응답 상태 ' + res.finishReason) : '';
+        if (st.incl < LEN_INIT.autoMin || !sInfo.introOk) {
+          // v5.5 — 분량이 1,600자 미만이거나 도입부(서론)가 없으면/짧으면 자동으로 딱 1회 보강 호출
+          var why = [];
+          if (st.incl < LEN_INIT.autoMin) why.push('현재 ' + fmtNum(st.incl) + '자');
+          if (!sInfo.introOk) why.push(sInfo.introLen ? '도입부 짧음' : '도입부 없음');
+          var R0 = expandRange(it.purpose, st.incl);
+          setDraftMsg('분량·구성 보강 중… (' + why.join(' · ') + ' → ' + fmtNum(R0.min) + '~' + fmtNum(R0.max) + '자 목표)', '');
+          toast('분량이 짧거나 도입부가 없어 자동으로 한 번 더 보강할게요');
           startDraftRun('expand');
           return;
         }
         finish();
-        setDraftMsg('초안을 만들었어요 — 아래 [전체 복사] 또는 [HTML 복사(티스토리용)]로 옮겨 붙이세요.', 'ok');
+        setDraftMsg('초안을 만들었어요 — 아래 [전체 복사] 또는 [HTML 복사(티스토리용)]로 옮겨 붙이세요.' + trunc + (sInfo.outroOk ? '' : ' ✓ 마무리(결론) 섹션을 한 번 확인해 보세요.'), 'ok');
         toast('초안을 생성했어요');
         return;
       }
 
       // kind === 'expand'
       var before = currentBodyChars();
+      var beforeInfo = draftStructureInfo(draftUI.draft);
       var after = draftCharStats(d).incl;
-      var adopted = after >= before;
+      var afterInfo = draftStructureInfo(d);
+      var adopted = after >= before
+        || (afterInfo.introOk && !beforeInfo.introOk && after >= Math.round(before * 0.9));
       var newSrcs = mergeSources(res && res.sources, parsedSources);
       if (adopted) {
         draftUI.draft = d;
@@ -3670,12 +3879,16 @@
       if (lab2) lab2.textContent = '보강된 초안 · ' + model + (grounded ? ' · 🔍 실시간 검색' : '');
       refreshDraftOutput();
       finish();
-      var fin = draftCharStats(draftUI.draft).incl;
-      if (adopted && fin >= lengthCfg(it.purpose).min) {
-        setDraftMsg('분량을 공백 포함 ' + fmtNum(fin) + '자로 보강했어요 — 아래 [전체 복사]로 옮겨 붙이세요.', 'ok');
+      var finStats = draftCharStats(draftUI.draft);
+      var fin = finStats.incl;
+      var finInfo = draftStructureInfo(draftUI.draft);
+      var delta = adopted ? (fin - before) : 0;
+      var trunc2 = (res && res.finishReason && res.finishReason !== 'STOP') ? (' · 응답 상태 ' + res.finishReason) : '';
+      if (adopted && fin >= finStats.min && finInfo.introOk) {
+        setDraftMsg('분량을 공백 포함 ' + fmtNum(fin) + '자로 보강했어요 (+' + fmtNum(delta) + '자' + (finInfo.outroOk ? '' : ' · 마무리 섹션 확인 필요') + ') — 아래 [전체 복사]로 옮겨 붙이세요.' + trunc2, 'ok');
         toast('분량을 보강했어요');
       } else if (adopted) {
-        setDraftMsg('보강 후 공백 포함 ' + fmtNum(fin) + '자예요. [➕ 분량 더 늘리기]를 한 번 더 누르면 더 늘릴 수 있어요.', 'ok');
+        setDraftMsg('보강 후 공백 포함 ' + fmtNum(fin) + '자예요 (+' + fmtNum(delta) + '자' + (finInfo.introOk ? '' : ' · 도입부 보강 필요') + '). [➕ 분량 더 늘리기]를 한 번 더 누르면 더 늘릴 수 있어요.' + trunc2, 'ok');
       } else {
         setDraftMsg('보강 결과가 기존 초안보다 짧아 기존 초안을 그대로 유지했어요.', '');
       }
@@ -4071,7 +4284,7 @@
       + ' · 월 ' + fmtNum(it.monthly) + '회 · 문서 ' + fmtNum(it.docs) + '건 · 경쟁률 ' + fmtRatio(ratioOf(it)) + ' · ' + it.grade;
     var LC = lengthCfg(it.purpose);
     var cgn = $('charGuideNow');
-    if (cgn) cgn.textContent = '지금 이 글(' + pm.emoji + ' ' + pm.label + ') 권장: 공백 포함 ' + fmtNum(LC.min) + '~' + fmtNum(LC.max) + '자 · 자동 보강 기준 ' + fmtNum(LC.autoMin) + '자 미만';
+    if (cgn) cgn.textContent = '지금 이 글(' + pm.emoji + ' ' + pm.label + ') 권장: 공백 포함 ' + fmtNum(LC.min) + '~' + fmtNum(LC.max) + '자 · 자동 보강 기준 ' + fmtNum(LC.autoMin) + '자 미만(또는 도입부 없음) · 늘리기 목표 ' + fmtNum(LC.expandMin) + '~' + fmtNum(LC.expandMax) + '자';
     renderStyleUI();
     renderGroundUI();
     updateKeyUI();
@@ -4136,15 +4349,29 @@
     /* v5.3 — 대가성 토글 · 플랫폼 · 직접 입력 */
     $('disclChk').addEventListener('change', function () {
       draftUI.disclOn = !!this.checked;
+      if (draftUI.disclOn && !(draftUI.disclSelected || []).length) { draftUI.disclSelected = [DEFAULT_DISCL_PLATFORM]; saveDisclSelected(); }
       renderDisclUI();
       refreshDraftOutput();
     });
-    $('disclPlatform').addEventListener('change', function () {
-      draftUI.disclPlatform = validDisclPlatform(this.value);
-      lsSet(LS_DISCL_PLATFORM, draftUI.disclPlatform);
-      renderDisclUI();
-      refreshDraftOutput();
-    });
+    /* v5.5 — 다중 선택 칩(한 번 탭으로 켜기/끄기) */
+    if ($('disclChips')) {
+      $('disclChips').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-dkey]');
+        if (!b) return;
+        var k = b.getAttribute('data-dkey');
+        if (DISCL_KEYS.indexOf(k) < 0) return;
+        var sel = (draftUI.disclSelected || []).slice();
+        var i = sel.indexOf(k);
+        if (i >= 0) sel.splice(i, 1); else sel.push(k);
+        draftUI.disclSelected = sel;
+        // 꺼져 있는데 문구를 고르면 자동으로 켜고, 선택이 비면 끈다.
+        if (sel.length && !draftUI.disclOn) draftUI.disclOn = true;
+        if (!sel.length) draftUI.disclOn = false;
+        saveDisclSelected();
+        renderDisclUI();
+        refreshDraftOutput();
+      });
+    }
     $('disclCustom').addEventListener('input', function () {
       draftUI.disclCustom = this.value;
       lsSet(LS_DISCL_CUSTOM, draftUI.disclCustom);
@@ -4165,6 +4392,7 @@
       var n = activeProducts().length;
       if (n > 0 && draftUI.shopFilled === 0) {
         draftUI.disclOn = true;
+        if (!(draftUI.disclSelected || []).length) { draftUI.disclSelected = [DEFAULT_DISCL_PLATFORM]; saveDisclSelected(); }
         renderDisclUI();
       }
       draftUI.shopFilled = n;
