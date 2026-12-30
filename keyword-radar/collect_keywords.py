@@ -670,6 +670,162 @@ def compound_info(keyword: str) -> dict:
     }
 
 
+# ============================================================================
+# v5.7 — 세부 품목명 정규화·확장 규칙 (브랜드 + 포괄 대분류 1단어 → 브랜드 + 세부 품목)
+# ============================================================================
+# 사용자 피드백(2026-12-30): "키워드가 좀 모호해 샤크청소기 보다는 샤크 무선청소기가 낫고 거기에
+# 에보파워 플러스 등이 붙으면 더 나을거 같아 … jbl스피커는 jbl블루투스스피커 고, 플립, 펄스, 차지
+# 등의 하부 키워드가 붙으면 더 나을거 같아".
+#  1) 포괄 상위어(genericHead) 판별 → 스캔 후보에서 감점(-1)·정제(세부 품목이 풀에 있으면 제외)
+#  2) 세부 품목·모델명 조합(specificProduct) 가점(+3 — 일반 복합어 2 · 롱테일 1 · 단일어 0 보다 높게)
+#  3) 최종 카드에 refinedKeyword(표기 추천) · subKeywords(실제 국내 유통 라인업, 검색량 미측정) 부착
+GENERIC_CATEGORY_WORDS = (
+    "청소기", "스피커", "이어폰", "헤드폰", "가습기", "제습기", "공기청정기", "청정기", "체중계",
+    "드라이어", "드라이기", "다리미", "마사지기", "에어프라이어", "정수기", "선풍기", "밥솥",
+    "면도기", "칫솔", "키보드", "마우스", "모니터", "태블릿", "스마트워치", "보조배터리",
+)
+# 포괄 대분류 앞에 붙는 수식어(브랜드가 아님) — '바디드라이어'·'차량용청소기' 같은 상품 분류어를 브랜드로 오인하지 않게.
+GENERIC_MODIFIER_PREFIXES = (
+    "차량용", "업소용", "무선", "로봇", "스팀", "핸디", "미니", "대용량", "유아", "캠핑", "휴대용",
+    "가정용", "사무용", "음식물", "미생물", "스마트", "전기", "자동", "초경량", "저소음", "바디",
+    "헤어", "의류", "공기", "물걸레", "침구", "핸드", "보조", "무선청소", "유선",
+    # 상품 분류·부위·장소 수식어 (브랜드가 아님) — '다리마사지기'·'블루투스스피커'·'화장실제습기' 오탐 방지
+    "다리", "블루투스", "화장실", "주방", "욕실", "침실", "거실", "현관", "사무실", "전신", "목", "허리",
+    "무릎", "어깨", "손목", "발", "손", "아기", "어린이", "키즈", "반려동물", "강아지", "고양이",
+    "캠핑용", "야외", "실외", "실내", "차량", "집", "가정", "업소",
+)
+SPECIFIC_PRODUCT_SCORE = 3   # v5.7 — 세부 품목·모델명 조합 가점(일반 복합어 2 · 롱테일 1 · 단일어 0 · 포괄 상위어 -1)
+BS_RULES_CFG: dict = {"enabled": False, "rules": [], "generic_words": list(GENERIC_CATEGORY_WORDS)}
+
+
+def load_brand_specific_rules(seeds_doc: dict | None) -> dict:
+    """seed_keywords.json의 brand_specific_rules 를 읽는다(없으면 빈 규칙)."""
+    cfg = (seeds_doc or {}).get("brand_specific_rules") or {}
+    rules = []
+    for r in (cfg.get("rules") or []):
+        if not isinstance(r, dict):
+            continue
+        brand = str(r.get("brand") or "").strip()
+        generic = str(r.get("generic") or "").strip()
+        if not brand or not generic:
+            continue
+        rules.append({
+            "brand": brand,
+            "generic": generic,
+            "category": str(r.get("category") or SHOPPING_CATEGORY),
+            "specific": [str(s).strip() for s in (r.get("specific") or []) if str(s).strip()],
+            "subKeywords": [dict(s) for s in (r.get("subKeywords") or [])
+                            if isinstance(s, dict) and str(s.get("keyword") or "").strip()],
+            "source": str(r.get("source") or ""),
+        })
+    words = [str(w).strip() for w in (cfg.get("generic_category_words") or []) if str(w).strip()]
+    return {"enabled": bool(cfg.get("enabled", bool(rules))), "rules": rules,
+            "generic_words": words or list(GENERIC_CATEGORY_WORDS)}
+
+
+def brand_generic_info(keyword: str, bs_cfg: dict | None = None) -> dict:
+    """브랜드 + 포괄 대분류 1단어(예: 샤크청소기 · JBL스피커 · 인바디체중계) 판별.
+
+    반환: {"generic": bool, "brand": str, "genericWord": str, "rule": dict|None, "specific": [str]}
+    - 규칙(brand_specific_rules.rules)에 정확히 일치하면 generic=True + 그 규칙의 specific/subKeywords 를 돌려준다.
+    - 규칙에 없어도 '공백 없이 포괄 대분류 단어로 끝나는 1어절 + 수식어가 아닌 접두(브랜드)'면 generic=True.
+    """
+    kw = str(keyword or "").strip()
+    out = {"generic": False, "brand": "", "genericWord": "", "rule": None, "specific": []}
+    if not kw:
+        return out
+    nk = norm_kw(kw)
+    cfg = bs_cfg or {}
+    for r in (cfg.get("rules") or []):
+        bn, gn = norm_kw(r.get("brand", "")), norm_kw(r.get("generic", ""))
+        if bn and gn and nk == bn + gn:
+            out.update({"generic": True, "brand": r.get("brand", ""), "genericWord": r.get("generic", ""),
+                        "rule": r, "specific": list(r.get("specific") or [])})
+            return out
+    words = cfg.get("generic_words") or GENERIC_CATEGORY_WORDS
+    if " " in kw:
+        return out
+    # 규칙 브랜드로 시작하며 브랜드+대분류보다 긴 말(예: 샤크무선청소기 · JBL플립)은 세부 품목 쪽으로 본다
+    for r in (cfg.get("rules") or []):
+        bn = norm_kw(r.get("brand", ""))
+        if bn and nk != bn and nk.startswith(bn):
+            return out
+    for g in sorted(words, key=lambda x: -len(norm_kw(x))):
+        gn = norm_kw(g)
+        if len(nk) <= len(gn) + 1 or not nk.endswith(gn):
+            continue
+        prefix = nk[: -len(gn)]
+        if any(prefix == m or prefix.startswith(m) for m in GENERIC_MODIFIER_PREFIXES):
+            continue
+        compact = "".join(kw.split())
+        brand = compact[: len(compact) - len(g)]
+        out.update({"generic": True, "brand": brand, "genericWord": g, "rule": None, "specific": []})
+        return out
+    return out
+
+
+def specific_product_info(keyword: str, bs_cfg: dict | None = None) -> dict:
+    """세부 품목·모델명 조합 판별 — 규칙의 specific(예: 샤크 무선청소기) · subKeywords(에보파워 플러스·플립) ·
+    브랜드로 시작하는 2어절 이상 키워드(예: 샤크 에보파워 · JBL 플립).
+
+    반환: {"specific": bool, "rule": dict|None, "kind": "specific"|"subKeyword"|"brand_phrase"|""}
+    """
+    kw = str(keyword or "").strip()
+    out = {"specific": False, "rule": None, "kind": ""}
+    if not kw:
+        return out
+    nk = norm_kw(kw)
+    for r in (bs_cfg or {}).get("rules") or []:
+        bn, gn = norm_kw(r.get("brand", "")), norm_kw(r.get("generic", ""))
+        if bn and gn and nk == bn + gn:
+            continue      # 브랜드+포괄 대분류 그 자체(예: '샤크 청소기')는 세부 품목이 아니다
+        for s in r.get("specific") or []:
+            if nk == norm_kw(s):
+                return {"specific": True, "rule": r, "kind": "specific"}
+        for sub in r.get("subKeywords") or []:
+            sk = norm_kw(sub.get("keyword", ""))
+            lb = norm_kw(sub.get("label", ""))
+            if sk and (nk == sk or nk.startswith(sk)):
+                return {"specific": True, "rule": r, "kind": "subKeyword"}
+            if lb and len(lb) >= 2 and lb in nk and (len(lb) >= 3 or nk.startswith(bn)):
+                return {"specific": True, "rule": r, "kind": "subKeyword"}
+        if bn and " " in kw and nk.startswith(bn) and len(nk) >= len(bn) + 2:
+            return {"specific": True, "rule": r, "kind": "brand_phrase"}
+    return out
+
+
+def attach_subkeywords(it: dict, bs_cfg: dict | None = None) -> None:
+    """v5.7 — 최종 카드에 refinedKeyword·subKeywords 메타를 붙인다(실측값은 절대 건드리지 않는다).
+
+    브랜드+포괄 대분류 1단어(예: 샤크청소기)면 refinedKeyword(예: 샤크 무선청소기)와
+    실제 국내 유통이 확인된 하위 키워드 목록(subKeywords)을, 이미 세부 품목이면 subKeywords 만 붙인다.
+    measuredFor 에는 실측 수치의 기준이 된 원본 키워드를 남긴다.
+    """
+    kw = str(it.get("keyword") or "")
+    gi = brand_generic_info(kw, bs_cfg)
+    rule = gi.get("rule")
+    if gi.get("generic") and rule and rule.get("specific"):
+        it["refinedKeyword"] = rule["specific"][0]
+    if rule is None:
+        si = specific_product_info(kw, bs_cfg)
+        rule = si.get("rule") if si.get("specific") else None
+    if not rule:
+        return
+    subs = rule.get("subKeywords") or []
+    if not subs:
+        return
+    out = []
+    for s in subs:
+        row = {"label": str(s.get("label") or s.get("keyword")).strip(), "keyword": str(s.get("keyword")).strip()}
+        if s.get("note"):
+            row["note"] = str(s.get("note")).strip()
+        out.append(row)
+    it["subKeywords"] = out
+    it["measuredFor"] = kw
+    if rule.get("source"):
+        it["subKeywordSource"] = rule["source"]
+
+
 # v4 — 키워드 유형별 '실전 블로그 제목' 1줄 (index.html의 titleFor()와 같은 규칙)
 TITLE_FALLBACK_BY_CATEGORY = {
     "건강/의학": "{kw} — 증상부터 대처법까지 짚어 보기",
@@ -1673,6 +1829,20 @@ def select_compound_longtail(cands: list[dict], max_keywords: int, min_volume: i
         c["compoundKind"] = ci["kind"]
         c["compoundScore"] = ci["score"]
         c["hangul"] = ci["hangul"]
+        # v5.7 — 세부 품목·모델명 조합(2어절 이상) 가점(3) · 브랜드+포괄 대분류 1단어 감점(-1)
+        if BS_RULES_CFG.get("enabled"):
+            si = specific_product_info(c["kw"], BS_RULES_CFG)
+            if si.get("specific"):
+                c["specificProduct"] = True
+                c["compound"] = True
+                if not c["compoundKind"]:
+                    c["compoundKind"] = "세부 품목·모델"
+                c["compoundScore"] = max(int(c["compoundScore"]), SPECIFIC_PRODUCT_SCORE)
+            elif brand_generic_info(c["kw"], BS_RULES_CFG).get("generic"):
+                c["genericHead"] = True
+                c["compound"] = True
+                c["compoundKind"] = "포괄 상위어"
+                c["compoundScore"] = -1
 
     in_range = [c for c in cands if min_volume <= int(c["volume"]) <= max_volume]
     over_cap = [c for c in cands if int(c["volume"]) > max_volume]
@@ -2127,6 +2297,10 @@ def main(argv=None) -> int:
         _pats = [str(p).strip() for p in rep_cfg.get("patterns") if str(p).strip()]
         if _pats:
             REPEAT_EXCLUDE_PATTERNS[:] = _pats
+    # v5.7 — 브랜드+포괄 대분류 1단어(샤크청소기·JBL스피커) → 세부 품목(샤크 무선청소기·JBL 블루투스스피커) 확장 규칙
+    bs_cfg = load_brand_specific_rules(seeds_doc)
+    BS_RULES_CFG.clear()
+    BS_RULES_CFG.update(bs_cfg)
     min_volume = args.min_volume if args.min_volume is not None else int(seeds_doc.get("min_monthly_volume", DEFAULT_MIN_VOLUME))
     max_volume = args.max_volume if args.max_volume is not None else int(seeds_doc.get("max_monthly_volume", DEFAULT_MAX_VOLUME))
     max_keywords = args.final_keywords if args.final_keywords is not None else int(seeds_doc.get("max_keywords", DEFAULT_MAX_KEYWORDS))
@@ -2201,6 +2375,38 @@ def main(argv=None) -> int:
                     volume_by_norm[n] = monthly
             time.sleep(0.15)
 
+    # ---- 1) v5.7 — 규칙의 세부 품목 씨앗이 아직 없으면 검색광고 API에 한 번 더 조회해 후보에 더한다 ----
+    bs_seed_added = 0
+    if bs_cfg["enabled"] and bs_cfg["rules"]:
+        for r in bs_cfg["rules"]:
+            extra = [s for s in r["specific"] if norm_kw(s) not in display_by_norm]
+            for i in range(0, len(extra), 5):
+                batch = extra[i:i + 5]
+                try:
+                    rows = fetch_keywordstool(batch, ad_key, ad_secret, customer_id)
+                except Exception as e:  # 세부 품목 씨앗 조회 실패가 전체를 막지 않게
+                    ad_errors += 1
+                    print(f"  ! 세부 품목 씨앗 조회 실패({', '.join(batch)}): {e}", file=sys.stderr)
+                    continue
+                ad_calls += 1
+                cname = r.get("category") or SHOPPING_CATEGORY
+                for row in rows:
+                    rk = str(row.get("relKeyword") or "").strip()
+                    if not rk:
+                        continue
+                    n = norm_kw(rk)
+                    monthly = parse_count(row.get("monthlyPcQcCnt")) + parse_count(row.get("monthlyMobileQcCnt"))
+                    if n not in display_by_norm:
+                        display_by_norm[n] = rk
+                    votes = cat_votes.setdefault(n, {})
+                    votes[cname] = votes.get(cname, 0) + 1
+                    if monthly > volume_by_norm.get(n, -1):
+                        volume_by_norm[n] = monthly
+                time.sleep(0.15)
+            bs_seed_added += len(extra)
+        if bs_seed_added:
+            print(f"v5.7 세부 품목 씨앗 추가 조회: {bs_seed_added}개 (규칙 {len(bs_cfg['rules'])}개)")
+
     cat_rank = {c: i for i, c in enumerate(category_order)}
 
     def category_of(n: str) -> str:
@@ -2267,6 +2473,47 @@ def main(argv=None) -> int:
         print(f"지난 시즌 자동 제외: {season_excluded}개 {season_hits} (기준일 {today} · 예: 크리스마스·산타·루돌프 12/26~10/31 제외)")
 
     pool_by_norm = {c["n"]: c for c in pool}
+
+    # ---- 1a-2) v5.7 세부 품목명 정제: 브랜드+포괄 대분류 1단어 → 세부 품목 확장·우대 ----
+    refined_out: list[dict] = []
+    generic_marked = 0
+    if bs_cfg["enabled"]:
+        for c in pool:
+            si = specific_product_info(c["kw"], bs_cfg)
+            if si.get("specific"):
+                c["specificProduct"] = True
+                c["specificKind"] = si.get("kind") or ""
+                continue
+            gi = brand_generic_info(c["kw"], bs_cfg)
+            if not gi["generic"]:
+                continue
+            c["genericHead"] = True
+            generic_marked += 1
+            c["genericBrand"] = gi["brand"]
+            c["genericWord"] = gi["genericWord"]
+            hints = [s for s in (gi.get("specific") or []) if norm_kw(s) in pool_by_norm]
+            if not hints and gi.get("brand"):
+                # 규칙 밖 브랜드: 같은 브랜드로 시작하는 2어절 이상 세부 품목 후보를 풀에서 찾는다
+                bn = norm_kw(gi["brand"])
+                hints = [x["kw"] for x in pool
+                         if x["n"].startswith(bn) and " " in x["kw"] and x["n"] != c["n"]][:3]
+            c["specificHints"] = hints
+        # 세부 품목 후보가 풀에 있고 스캔 가능한 검색량이면 포괄 상위어는 스캔 후보에서 뺀다(정제)
+        dropped: set[str] = set()
+        for c in pool:
+            if not c.get("genericHead") or not c.get("specificHints"):
+                continue
+            scannable = [h for h in c["specificHints"]
+                         if min_volume <= int(pool_by_norm[h].get("volume") or 0) <= max_volume]
+            if scannable:
+                dropped.add(c["n"])
+                refined_out.append({"generic": c["kw"], "replacedBy": scannable[:3], "volume": int(c.get("volume") or 0)})
+        if dropped:
+            pool = [c for c in pool if c["n"] not in dropped]
+            pool_by_norm = {c["n"]: c for c in pool}
+        if generic_marked:
+            print(f"v5.7 세부 품목명 정제: 브랜드+포괄 대분류 {generic_marked}개 중 스캔 제외 {len(refined_out)}개 "
+                  f"{[(r['generic'], r['replacedBy']) for r in refined_out]}")
 
     # ---- 1b) 복합검색어 확장: 머리 키워드 + 접미어(일반 / 쇼핑 실물 접미어)를 실측 조회 ----
     expansions_out: dict[str, list[dict]] = {}
@@ -2523,6 +2770,7 @@ def main(argv=None) -> int:
         it["wordCount"] = len(str(it["keyword"]).split())
         it["subheads"] = subheads_for(it["keyword"], it.get("category", ""), it.get("purpose", "info"))
         it["evidence"] = evidence_for(it)
+        attach_subkeywords(it, bs_cfg)   # v5.7 — refinedKeyword · subKeywords(실측은 원본 기준, measuredFor)
     purpose_audit = [{"keyword": it["keyword"], "category": it["category"], "purpose": it["purpose"]}
                      for it in items if it.get("category") == SHOPPING_CATEGORY and it.get("purpose") != "shopping"]
 
@@ -2550,7 +2798,18 @@ def main(argv=None) -> int:
                   + " · 주제별 노출 상한 = 로또·복권 1 · 보험사·고객센터(보험사별) 2 · 연말정산·해돋이·넷플릭스·스키장 2 · 청소기 3"
                   + " · 쇼핑커넥트 엄격 분류 = 실물 상품 구매의도가 분명한 가전/쇼핑(실물 소비재)만, 보험·금융·고객센터·콜센터·전화번호·인강·창업·매장·로또·조리법·효능은 제외(info 또는 제외)"
                   + " · 쇼핑인사이트 = NAVER API HUB 쇼핑인사이트(키워드별 /shopping/v1/category/keywords → 없으면 분야별 /shopping/v1/categories) 상대 클릭 추이 7일 vs 직전 7일 · 30일 vs 직전 30일, 7일 표본이 얇으면 '30일 기준' 대체 표기"
-                  + " · 검색어트렌드 = 데이터랩 60일 일간 7일/30일 기울기, 7일 표본이 얇으면 '30일 기준' 대체 표기(값 있는 날 5일 미만 또는 직전 7일 평균 0)",
+                  + " · 검색어트렌드 = 데이터랩 60일 일간 7일/30일 기울기, 7일 표본이 얇으면 '30일 기준' 대체 표기(값 있는 날 5일 미만 또는 직전 7일 평균 0)"
+                  + " · v5.7 세부 품목명 규칙 = 브랜드+포괄 대분류 1단어(샤크청소기·JBL스피커 등)는 세부 품목 씨앗(샤크 무선청소기·JBL 블루투스스피커 등)으로 확장하고, 2어절 이상 세부 품목·모델명 조합에 가점(일반 복합어보다 우선) · 세부 품목이 후보풀에 있으면 포괄 상위어는 스캔 후보에서 정제 제외 · 카드의 subKeywords(실제 국내 유통 라인업)는 검색량 미측정이며 실측 수치는 measuredFor(원본 키워드) 기준",
+        "subkeyword_rules": {
+            "enabled": bool(bs_cfg["enabled"]),
+            "rule_count": len(bs_cfg["rules"]),
+            "rules": [{"brand": r["brand"], "generic": r["generic"], "specific": r["specific"],
+                       "subKeywordCount": len(r["subKeywords"])} for r in bs_cfg["rules"]],
+            "seeds_added_for_query": bs_seed_added,
+            "generic_heads_skipped": refined_out,
+            "cards_with_subkeywords": [it["keyword"] for it in items if it.get("subKeywords")],
+            "note": "subKeywords·refinedKeyword 는 실제 국내 유통이 확인된 라인업만 넣은 안내용 키워드이고 검색량·문서수는 미측정이다. 카드의 실측 수치(monthlySearches·docCount·ratio·grade·titleMatchCount)는 measuredFor 의 원본 키워드 기준이다.",
+        }, 
         "grade_method": "percentile",
         "grade_basis": {
             "method": "percentile",

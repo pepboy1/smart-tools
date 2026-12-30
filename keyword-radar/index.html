@@ -478,6 +478,36 @@
   }
   .xchip .xv { font-size: 10.5px; font-weight: 700; opacity: .8; }
   .xchip:hover { border-style: solid; }
+  /* v5.7 — 세부 품목·모델 하위 키워드 (실제 국내 유통 라인업 · 검색량 미측정 · 실측은 원본 키워드 기준) */
+  .ksubbox {
+    display: flex; flex-direction: column; gap: 7px;
+    padding: 11px 12px; border-radius: 12px;
+    background: var(--violet-bg); border: 1px solid rgba(91, 61, 190, 0.26);
+  }
+  @media (prefers-color-scheme: dark) { .ksubbox { border-color: rgba(185, 164, 255, 0.34); } }
+  .ksubhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; }
+  .ksublab { font-size: 11px; font-weight: 800; color: var(--violet); letter-spacing: 0.01em; }
+  .ksubnote { font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+  .ksubnote b { color: var(--text); font-weight: 800; }
+  .ksubrow { display: flex; flex-wrap: wrap; gap: 5px; }
+  .smwrap { display: inline-flex; align-items: stretch; max-width: 100%; }
+  .smchip {
+    display: inline-flex; align-items: center; gap: 3px;
+    border: 1px solid rgba(91, 61, 190, 0.30); border-right-width: 0; background: var(--card); color: var(--text);
+    border-radius: 999px 0 0 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; line-height: 1.2;
+    cursor: pointer; white-space: nowrap;
+  }
+  .smchip.refined { background: var(--violet); border-color: var(--violet); color: #fff; }
+  @media (prefers-color-scheme: dark) { .smchip.refined { color: #12081f; } }
+  .smlink {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 8px; border: 1px solid rgba(91, 61, 190, 0.30); border-radius: 0 999px 999px 0;
+    background: var(--card); color: var(--violet); font-size: 11px; font-weight: 800;
+    text-decoration: none; white-space: nowrap;
+  }
+  .smwrap:hover .smchip:not(.refined), .smwrap:hover .smlink { border-color: var(--violet); }
+  .ksubhint { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+  .ksubhint b { color: var(--text); font-weight: 800; }
   .kdiscl {
     margin: 0; padding: 8px 10px; border-radius: 10px;
     background: var(--amber-bg); border: 1px solid var(--amber-line); color: var(--amber);
@@ -741,6 +771,27 @@
     padding: 14px 16px calc(26px + env(safe-area-inset-bottom));
     display: flex; flex-direction: column; gap: 14px;
   }
+  /* ---- v5.7 — 세부 품목·모델 하위 키워드 전환 바 (모달 상단) ---- */
+  .dsubbar {
+    display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; border-radius: 12px;
+    background: var(--violet-bg); border: 1px solid rgba(91, 61, 190, 0.26);
+  }
+  .dsubbar[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) { .dsubbar { border-color: rgba(185, 164, 255, 0.34); } }
+  .dsubbar-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; }
+  .dsubbar-lab { font-size: 11.5px; font-weight: 800; color: var(--violet); }
+  .dsubbar-note { font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+  .dsubbar-note b { color: var(--text); font-weight: 800; }
+  .dsubchips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dsubchip {
+    border: 1px solid rgba(91, 61, 190, 0.30); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; line-height: 1.2;
+    cursor: pointer; white-space: nowrap;
+  }
+  .dsubchip:hover { border-color: var(--violet); }
+  .dsubchip.on { background: var(--violet); border-color: var(--violet); color: #fff; }
+  @media (prefers-color-scheme: dark) { .dsubchip.on { color: #12081f; } }
+  .dsubtag { font-size: 10px; font-weight: 700; opacity: .75; margin-right: 3px; }
   .dsec {
     background: var(--card); border: 1px solid var(--line); border-radius: 16px;
     padding: 14px; display: flex; flex-direction: column; gap: 10px;
@@ -1124,6 +1175,7 @@
     </section>
 
     <footer>
+      <p><b>키워드 심마니 v5.7</b> — 카드의 🧩 세부 품목·모델 하위 키워드 칩을 누르면 그 키워드로 초안·썸네일·CC 이미지 검색이 열려요. 실측 수치는 원본 키워드 기준 그대로이고, 하위 키워드는 검색량 미측정이에요.</p>
       <p>모든 계산과 분석은 이 브라우저(기기) 안에서만 이루어지며, 붙여넣은 키워드·수치는 서버로 전송되지 않습니다.</p>
       <p>경쟁률 = 발행 문서수 ÷ 월 검색량(소수 처리). 등급·수치는 네이버 API 실측값을 조작하지 않고 그대로 보여 주며, 등급과 제목 아이디어는 참고 기준입니다. 지금 보이는 예시 데이터는 화면 이해를 위한 가상의 예시로 실제 측정값이 아닙니다.</p>
       <p>실측 자동 갱신은 네이버 검색광고 키워드도구와 네이버 검색 OpenAPI(블로그) 무료 키로 동작하며, 키는 이 페이지에 포함되지 않고 GitHub Actions Secrets에만 보관됩니다. 설정 방법은 저장소의 <b>keyword-radar/README_API_SETUP.md</b>를 보세요.</p>
@@ -1145,6 +1197,12 @@
         <button type="button" class="dclose" id="draftClose" aria-label="닫기">✕</button>
       </header>
       <div class="dbody" id="draftBody">
+
+        <!-- v5.7 세부 품목·모델 하위 키워드 전환 바 — 상위 기준 실측 라벨 유지 -->
+        <div class="dsubbar" id="draftSubBar" hidden>
+          <div class="dsubbar-head"><span class="dsubbar-lab">🧩 세부 품목·모델 하위 키워드</span><span class="dsubbar-note" id="draftSubNote"></span></div>
+          <div class="dsubchips" id="draftSubChips" role="group" aria-label="세부 키워드 전환"></div>
+        </div>
 
         <!-- ① 블로그 초안 -->
         <section class="dsec" id="secDraft" aria-labelledby="dSecDraftH">
@@ -1873,7 +1931,9 @@
       if (state.compoundOnly && !it.compound) return false;
       if (state.tmGapOnly) { var tmv = tmOf(it); if (tmv === null || tmv > TITLE_GAP_MAX) return false; }
       if (state.ratioCap != null) { var rv = ratioOf(it); if (rv === null || rv > state.ratioCap + 1e-9) return false; }
-      if (q && String(it.keyword).toLowerCase().indexOf(q) === -1 && String(it.title || '').toLowerCase().indexOf(q) === -1) return false;
+      if (q && String(it.keyword).toLowerCase().indexOf(q) === -1 && String(it.title || '').toLowerCase().indexOf(q) === -1
+        && String(it.refinedKeyword || '').toLowerCase().indexOf(q) === -1
+        && !(Array.isArray(it.subKeywords) && it.subKeywords.some(function (s) { return String(s.keyword).toLowerCase().indexOf(q) >= 0 || String(s.label).toLowerCase().indexOf(q) >= 0; }))) return false;
       return true;
     });
     var arr = list.slice();
@@ -2016,6 +2076,32 @@
     }
     h += '<div class="kratio"><span class="l">경쟁률</span><span class="v">' + fmtRatio(r) + '</span><span class="u">= 문서 ' + fmtNum(it.docs) + ' ÷ 검색 ' + fmtNum(it.monthly) + '</span></div>';
     h += '<h3 class="kword">' + esc(it.keyword) + '</h3>';
+    // v5.7 — 세부 품목·모델 하위 키워드 (실측 수치는 원본 키워드 기준임을 명시 · 탭 = 그 모델로 초안+이미지 팩 모달 · ↗ = 복사+네이버 검색)
+    var subList = (Array.isArray(it.subKeywords) ? it.subKeywords : []).filter(function (s) { return s && s.keyword && s.keyword !== it.keyword; });
+    var refinedKw = (it.refinedKeyword && it.refinedKeyword !== it.keyword) ? it.refinedKeyword : '';
+    if (subList.length || refinedKw) {
+      var measuredFor = it.measuredFor || it.keyword;
+      h += '<div class="ksubbox">';
+      h += '<div class="ksubhead"><span class="ksublab">🧩 세부 품목·모델 하위 키워드</span>'
+        + '<span class="ksubnote">실측 수치(월 검색량·발행 문서·경쟁률)는 원본 <b>' + esc(measuredFor) + '</b> 기준 · 하위 키워드는 검색량 미측정</span></div>';
+      if (refinedKw) {
+        h += '<div class="ksubrow"><span class="smwrap">'
+          + '<button type="button" class="smchip refined" data-act="sub-draft" data-idx="' + idx + '" data-sub="' + esc(refinedKw) + '" title="표기 추천 · ' + esc(refinedKw) + ' — 이 키워드로 초안·제목·썸네일·CC 이미지 검색을 열어요">🪄 표기 추천 · ' + esc(refinedKw) + '</button>'
+          + '<a class="smlink" href="' + esc(naverUrl(refinedKw)) + '" target="_blank" rel="noopener noreferrer" data-act="expand" data-copy="' + esc(refinedKw) + '" title="복사 + 네이버 검색">↗</a></span></div>';
+      }
+      if (subList.length) {
+        h += '<div class="ksubrow">';
+        subList.forEach(function (s) {
+          var tip = s.keyword + (s.note ? ' — ' + s.note : '') + ' · 검색량 미측정(실측 수치는 원본 ' + measuredFor + ' 기준) · 탭하면 이 모델로 초안·이미지 팩을 열어요' + (it.subKeywordSource ? ' · 확인: ' + it.subKeywordSource : '');
+          h += '<span class="smwrap">'
+            + '<button type="button" class="smchip" data-act="sub-draft" data-idx="' + idx + '" data-sub="' + esc(s.keyword) + '" title="' + esc(tip) + '">' + esc(s.label || s.keyword) + '</button>'
+            + '<a class="smlink" href="' + esc(naverUrl(s.keyword)) + '" target="_blank" rel="noopener noreferrer" data-act="expand" data-copy="' + esc(s.keyword) + '" title="복사 + 네이버 검색">↗</a></span>';
+        });
+        h += '</div>';
+      }
+      h += '<p class="ksubhint">칩을 누르면 그 키워드로 <b>초안·제목·썸네일·CC 이미지 검색</b> 모달이 열려요 · ↗는 복사+네이버 검색</p>';
+      h += '</div>';
+    }
     // v5 발행 큐 — 📌 쓸 제목 1개 + 📑 소제목 3개 + 🧾 근거 한 줄
     if (title) {
       h += '<div class="queue">';
@@ -2538,6 +2624,10 @@
     '어린이집 입소 대기,1100,64,육아/반려동물,';
 
   /* ============================================================
+   * 9.5) v5.7 — 세부 품목·모델 하위 키워드 — 카드의 🧩 세부 품목·모델 하위 키워드 칩(표기 추천 refinedKeyword + 실제 국내 유통 라인업 subKeywords)
+   *   · 실측 수치(월 검색량·문서·경쟁률·등급)는 원본 키워드(measuredFor) 기준 그대로 — 세부 키워드 검색량 미측정을 카드·모달·프롬프트에 명시
+   *   · 칩 탭 = 해당 세부 키워드로 초안·제목·썸네일·CC 이미지 검색 모달 열기 · ↗ = 복사 + 네이버 검색
+   *   · 모달 상단 세부 키워드 칩으로 원본↔표기 추천↔세부 모델 바로 전환 · 프롬프트에 "실측은 원본 기준" 정직성 지침 추가
    * 9.5) v5.6 — 📝 초안 + 이미지 팩 모달 — ② 무료 CC 이미지 검색(한글→영문 핵심 명사 1~2개 자동 변환 · Wikimedia Commons 3중 폴백 API · 사진 비율/크기 필터 · 결과 0건이면 핵심어→넓은 상위어→한글 원문 자동 재시도 · Gemini 키 있으면 영문 검색어 1~2단어 추가 · 구글 CC &tbm=isch&tbs=il:cl 원클릭) · ③ 대표 썸네일 1080×1080 PNG(블로그 대표 이미지 — 제목+키워드 부제 1줄+그라디언트/CC 사진 배경만, 검색량·경쟁률·등급·브랜드·사이트 주소 완전 제거 · CC 사진 원탭 배경 적용)
    * 9.5) v5.5 — 📝 초안 + 이미지 팩 모달 (+ 실시간 Google Search 그라운딩 · 대표 모델 3~4종·스펙·최저가 · 세 탭 모두 2,000자 내외(쇼핑 1,800~2,400 · 정보 1,800~2,600 · 홈판 1,800~2,300) · 도입·본론·마무리 3단 구조 · 자동 1회 보강(1,600자 미만/도입부 없음) · 늘리기 2,600~3,200자 · 최상단 대가성·고지 문구 다중 선택 칩 · 제휴 상품 박스)
    *   ① 블로그 초안(Gemini BYOK + 무료 복붙 프롬프트) · ② 무료 CC 이미지
@@ -2656,6 +2746,7 @@
   }
   var draftUI = {
     idx: -1, item: null,
+    baseItem: null, subKeyword: '',                             // v5.7 — 상위 카드(baseItem)와 현재 세부 키워드(subKeyword)
     style: DRAFT_STYLES[lsGet(LS_DRAFT_STYLE)] ? lsGet(LS_DRAFT_STYLE) : 'info',
     theme: THUMB_THEMES[lsGet(LS_THUMB_THEME)] ? lsGet(LS_THUMB_THEME) : 'navy',
     thumbSubPref: lsGet(LS_THUMB_SUB),                          // v5.6 — '' 자동(제목에 키워드 없을 때만 표시) · '1' 켜기 · '0' 끄기
@@ -2986,6 +3077,11 @@
     lines.push('');
     lines.push('[키워드 데이터]');
     lines.push('- 핵심 키워드: ' + it.keyword);
+    if (it.isSubKeyword) {
+      lines.push('- 세부 품목·하위 키워드: 이 글은 상위 키워드 \'' + (it.baseKeyword || it.measuredFor) + '\'의 세부 모델·라인업 키워드 \'' + it.keyword + '\' 기준으로 써 줘.');
+      lines.push('- 주의(정직성): 아래 월 검색량·발행 문서수·경쟁률·등급은 원본 \'' + it.measuredFor + '\' 기준 실측이야. \'' + it.keyword + '\' 자체의 검색량·문서수는 미측정이니 숫자를 지어내지 말고, 글에서는 이 세부 모델 기준임을 자연스럽게 밝혀 줘.');
+      if (it.subSiblings && it.subSiblings.length) lines.push('- 함께 비교하기 좋은 같은 라인 세부 키워드(검색량 미측정): ' + it.subSiblings.slice(0, 6).join(', '));
+    }
     lines.push('- 카테고리: ' + (it.category || '기타') + ' / 글 목적: ' + purposeText(it.purpose));
     lines.push('- 월 검색량: ' + fmtNum(it.monthly) + '회 · 발행 문서수: ' + fmtNum(it.docs) + '건 · 경쟁률(문서수÷검색량): ' + fmtRatio(ratioOf(it)) + ' · 등급: ' + it.grade);
     if (tmOf(it) !== null) lines.push('- 제목 일치: ' + tmOf(it) + '/10 (상위 10개 글 제목 중 키워드가 그대로 들어간 글 수)');
@@ -3024,6 +3120,9 @@
     lines.push('');
     lines.push('[키워드 데이터]');
     lines.push('- 핵심 키워드: ' + it.keyword);
+    if (it.isSubKeyword) {
+      lines.push('- 세부 품목·하위 키워드: 상위 키워드 \'' + (it.baseKeyword || it.measuredFor) + '\'의 세부 모델·라인업 키워드 \'' + it.keyword + '\' 기준으로 보강해 줘. 실측 수치는 원본 \'' + it.measuredFor + '\' 기준이며 \'' + it.keyword + '\' 자체 검색량은 미측정이야(숫자 지어내기 금지).');
+    }
     lines.push('- 카테고리: ' + (it.category || '기타') + ' / 글 목적: ' + purposeText(it.purpose));
     if (it.title) lines.push('- 추천 제목: ' + it.title);
     lines.push('');
@@ -3713,7 +3812,7 @@
   function saveShopProducts() {
     if (!draftUI.item) return;
     var store = loadShopStore();
-    store[draftUI.item.keyword] = draftUI.products.map(function (p) { return { name: p.name || '', price: p.price || '', url: p.url || '' }; });
+    store[shopKey()] = draftUI.products.map(function (p) { return { name: p.name || '', price: p.price || '', url: p.url || '' }; });
     try { sessionStorage.setItem(SS_SHOP_PRODUCTS, JSON.stringify(store)); } catch (e) {}
   }
   function renderShopRows() {
@@ -4963,14 +5062,60 @@
     }).join('');
   }
 
+  /* ---------- v5.7 — 세부 품목·모델 하위 키워드 아이템 만들기 ----------
+     상위 카드(base)의 실측 수치(월 검색량·문서·경쟁률·등급)는 그대로 상속하되, measuredFor 로
+     "실측은 원본 ○○ 기준" 표시를 남긴다(세부 키워드 자체 검색량은 미측정 — 새 수치를 지어내지 않는다). */
+  function subItemFor(base, subKeyword) {
+    var sub = String(subKeyword || '').trim();
+    if (!base || !sub || sub === base.keyword) return base;
+    var copy = {};
+    Object.keys(base).forEach(function (k) { copy[k] = base[k]; });
+    copy.keyword = sub;
+    copy.title = titleFor(sub, base.category, base.purpose);
+    copy.subheads = subheadsFor(sub, base.category, base.purpose);
+    copy.measuredFor = base.measuredFor || base.keyword;
+    copy.evidence = '세부 키워드(검색량·문서수 미측정) · 실측은 원본 \'' + copy.measuredFor + '\' 기준 — ' + (base.evidence || '');
+    copy.isSubKeyword = true;
+    copy.baseKeyword = base.keyword;
+    copy.subSiblings = (Array.isArray(base.subKeywords) ? base.subKeywords : [])
+      .map(function (s) { return s.keyword; }).filter(function (k) { return k && k !== sub && k !== base.keyword; });
+    return copy;
+  }
+  function renderDraftSubBar(base, current) {
+    var bar = $('draftSubBar'), chips = $('draftSubChips'), note = $('draftSubNote');
+    if (!bar || !chips) return;
+    var subs = (base && Array.isArray(base.subKeywords)) ? base.subKeywords.filter(function (s) { return s && s.keyword; }) : [];
+    var refined = (base && base.refinedKeyword && base.refinedKeyword !== base.keyword) ? base.refinedKeyword : '';
+    if (!base || (!subs.length && !refined)) { bar.hidden = true; chips.innerHTML = ''; if (note) note.textContent = ''; return; }
+    var cur = current ? current.keyword : base.keyword;
+    var measuredFor = base.measuredFor || base.keyword;
+    var html = '<button type="button" class="dsubchip' + (cur === base.keyword ? ' on' : '') + '" data-dsub="' + esc(base.keyword) + '" title="원본 키워드 — 실측 수치의 기준"><span class="dsubtag">원본</span>' + esc(base.keyword) + '</button>';
+    if (refined) {
+      html += '<button type="button" class="dsubchip' + (cur === refined ? ' on' : '') + '" data-dsub="' + esc(refined) + '" title="표기 추천 — 더 구체적인 세부 품목 키워드(검색량 미측정)"><span class="dsubtag">🪄 표기 추천</span>' + esc(refined) + '</button>';
+    }
+    subs.forEach(function (s) {
+      if (s.keyword === base.keyword || s.keyword === refined) return;
+      html += '<button type="button" class="dsubchip' + (cur === s.keyword ? ' on' : '') + '" data-dsub="' + esc(s.keyword) + '" title="' + esc(s.keyword + (s.note ? ' — ' + s.note : '') + ' · 검색량 미측정(실측은 원본 ' + measuredFor + ' 기준)') + '">' + esc(s.label || s.keyword) + '</button>';
+    });
+    chips.innerHTML = html;
+    if (note) note.innerHTML = '지금 보는 키워드: <b>' + esc(cur) + '</b> · 실측 수치(월 검색량·문서·경쟁률·등급)는 원본 <b>' + esc(measuredFor) + '</b> 기준 · 세부 키워드 검색량은 미측정';
+    bar.hidden = false;
+  }
+  function shopKey() {
+    return (draftUI.baseItem && draftUI.baseItem.keyword) || (draftUI.item && draftUI.item.keyword) || '';
+  }
+
   /* ---------- 모달 열기 · 닫기 · 이벤트 ---------- */
-  function openDraftModal(idx) {
-    var it = _shown[idx];
+  function openDraftModal(idx, subKeyword) {
+    var base = _shown[idx];
     var modal = $('draftModal');
-    if (!it || !modal) return;
+    if (!base || !modal) return;
+    var it = subItemFor(base, subKeyword);
     draftUI.idx = idx;
+    draftUI.baseItem = base;
+    draftUI.subKeyword = (it !== base) ? it.keyword : '';
     draftUI.item = it;
-    draftUI.lastFocus = document.activeElement;
+    if (modal.hidden) draftUI.lastFocus = document.activeElement;   // v5.7 — 모달 안 세부 키워드 전환 때는 원래 포커스(카드 칩) 유지
     draftUI.genReq++;
     stopDraftProgress();
     setBusy($('genDraftBtn'), false, '✨ Gemini로 초안 생성');
@@ -4991,8 +5136,8 @@
     draftUI.groundingState = null; draftUI.genModel = '';
     draftUI.grounding = (it.purpose === 'shopping');
     renderGroundBadge();
-    // v5.3 — 대가성 문구 기본값(쇼핑커넥트 탭 ON · 그 외 OFF) · 키워드별 제휴 상품 복원
-    loadShopForKeyword(it.keyword);
+    // v5.3 — 대가성 문구 기본값(쇼핑커넥트 탭 ON · 그 외 OFF) · 키워드별 제휴 상품 복원 (v5.7 — 세부 키워드 전환에도 같은 카드 기준으로 유지)
+    loadShopForKeyword(shopKey());
     initDisclForItem(it);
     renderDisclUI();
     renderShopRows();
@@ -5001,8 +5146,13 @@
     setDraftMsg('', '');
     $('draftTitle').textContent = it.keyword;
     var pm = PURPOSE_META[it.purpose] || PURPOSE_META.info;
-    $('draftMeta').textContent = (it.category || '기타') + ' · ' + pm.emoji + ' ' + pm.label
-      + ' · 월 ' + fmtNum(it.monthly) + '회 · 문서 ' + fmtNum(it.docs) + '건 · 경쟁률 ' + fmtRatio(ratioOf(it)) + ' · ' + it.grade;
+    if (it.isSubKeyword) {
+      $('draftMeta').textContent = '세부 품목·하위 키워드 · 실측은 원본 \'' + it.measuredFor + '\' 기준 — 월 ' + fmtNum(it.monthly) + '회 · 문서 ' + fmtNum(it.docs) + '건 · 경쟁률 ' + fmtRatio(ratioOf(it)) + ' · ' + it.grade;
+    } else {
+      $('draftMeta').textContent = (it.category || '기타') + ' · ' + pm.emoji + ' ' + pm.label
+        + ' · 월 ' + fmtNum(it.monthly) + '회 · 문서 ' + fmtNum(it.docs) + '건 · 경쟁률 ' + fmtRatio(ratioOf(it)) + ' · ' + it.grade;
+    }
+    renderDraftSubBar(base, it);
     var LC = lengthCfg(it.purpose);
     var cgn = $('charGuideNow');
     if (cgn) cgn.textContent = '지금 이 글(' + pm.emoji + ' ' + pm.label + ') 권장: 공백 포함 ' + fmtNum(LC.min) + '~' + fmtNum(LC.max) + '자 · 자동 보강 기준 ' + fmtNum(LC.autoMin) + '자 미만(또는 도입부 없음) · 늘리기 목표 ' + fmtNum(LC.expandMin) + '~' + fmtNum(LC.expandMax) + '자';
@@ -5066,6 +5216,17 @@
     if (!modal) return;
     $('draftClose').addEventListener('click', closeDraftModal);
     $('draftBackdrop').addEventListener('click', closeDraftModal);
+    // v5.7 — 모달 상단 세부 품목·모델 하위 키워드 칩으로 바로 전환(같은 카드 안에서 재초기화)
+    if ($('draftSubChips')) {
+      $('draftSubChips').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-dsub]');
+        if (!b || !draftUI.baseItem) return;
+        var kw = b.getAttribute('data-dsub') || '';
+        var base = draftUI.baseItem;
+        if (!kw || kw === draftUI.item.keyword) return;
+        openDraftModal(draftUI.idx, kw === base.keyword ? '' : kw);
+      });
+    }
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !modal.hidden) { e.preventDefault(); closeDraftModal(); }
     });
@@ -5327,6 +5488,7 @@
       }
       if (!it) return;
       if (act === 'open-draft') { openDraftModal(idx); return; }
+      if (act === 'sub-draft') { openDraftModal(idx, b.getAttribute('data-sub') || ''); return; }
       if (act === 'copy-title') copyText(it.title, '쓸 제목을 복사했어요');
       else if (act === 'copy-word') copyText(it.keyword, '키워드를 복사했어요');
       else if (act === 'copy-subhead') {
@@ -5453,6 +5615,10 @@
           variants: Array.isArray(x.variants) ? x.variants : [],
           variantsTruncated: Number(x.variantsTruncated || 0),
           subheads: Array.isArray(x.subheads) ? x.subheads : null,
+          refinedKeyword: x.refinedKeyword || '',
+          subKeywords: Array.isArray(x.subKeywords) ? x.subKeywords.filter(function (s) { return s && s.keyword; }).map(function (s) { return { label: String(s.label || s.keyword), keyword: String(s.keyword), note: String(s.note || '') }; }) : [],
+          subKeywordSource: x.subKeywordSource || '',
+          measuredFor: x.measuredFor || '',
           evidence: x.evidence || '',
           themeKey: x.themeKey || '',
           trendBasis: x.trendBasis || null,
