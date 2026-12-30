@@ -914,8 +914,22 @@
   .dimggrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   @media (min-width: 560px) { .dimggrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .dimg { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
-  .dimg-ph { aspect-ratio: 4 / 3; background: var(--fill); overflow: hidden; }
+  .dimg.on { border-color: var(--green); box-shadow: 0 0 0 2px var(--green-line); }
+  .dimg-ph {
+    position: relative; display: block; width: 100%; padding: 0; border: 0; margin: 0;
+    aspect-ratio: 4 / 3; background: var(--fill); overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
   .dimg-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dimg-pick {
+    position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 10px; font-weight: 800; line-height: 1.2; pointer-events: none;
+  }
+  #imgChips .dchip { white-space: normal; text-align: left; overflow-wrap: anywhere; max-width: 100%; }
+  .dsubopts { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  #lnkGoogleCC, #lnkGoogleCCEn { white-space: normal; text-align: left; overflow-wrap: anywhere; max-width: 100%; }
+  .dthumb-bginfo { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--quiet); overflow-wrap: anywhere; }
+  .dthumb-bginfo b { color: var(--text); }
+  .dthumb-bginfo[hidden] { display: none; }
   .dimg-meta { padding: 7px 8px 8px; display: flex; flex-direction: column; gap: 4px; }
   .dimg-title {
     margin: 0; font-size: 11px; font-weight: 800; line-height: 1.35; color: var(--text);
@@ -1212,39 +1226,50 @@
           </div>
         </section>
 
-        <!-- ② CC·무료 이미지 수집 -->
+        <!-- ② 무료 CC 이미지 검색 (v5.6 — 한글→영문 자동 변환 · Wikimedia Commons · 구글 CC 원클릭) -->
         <section class="dsec" id="secImages" aria-labelledby="dSecImagesH">
           <div class="dsec-head">
-            <h3 id="dSecImagesH"><span class="dnum">2</span> CC·무료 이미지 수집</h3>
+            <h3 id="dSecImagesH"><span class="dnum">2</span> 무료 CC 이미지 검색 (Wikimedia · 구글 CC)</h3>
           </div>
           <p class="dnotice">저작권 보호를 위해 CC·무료 재사용 허용 이미지만 수집합니다. 일반 쇼핑몰 상세페이지·남의 블로그 썸네일은 무단 사용 시 경고/저품질 위험이 있습니다.</p>
           <div class="dsearchrow">
-            <input type="search" id="imgQuery" placeholder="검색어 (한글 또는 English)" autocomplete="off" aria-label="CC 이미지 검색어">
+            <input type="search" id="imgQuery" placeholder="검색어 (한글 → 영문 자동 변환)" autocomplete="off" aria-label="CC 이미지 검색어">
             <button type="button" class="btn small primary" id="imgSearchBtn">🔍 이미지 검색</button>
           </div>
-          <p class="dnote" id="imgHint">Wikimedia Commons에서 CC·퍼블릭도메인 이미지를 최대 6장 찾아요. 한글 키워드는 결과가 적을 수 있으니 영문 검색어(예: magnesium)로도 검색해 보세요.</p>
+          <div class="dchips" id="imgChips" role="group" aria-label="추천 영문 검색어"></div>
+          <p class="dnote" id="imgHint">한글 키워드는 <b>영문 핵심 명사 1~2개로 자동 변환</b>해 Wikimedia Commons의 CC·퍼블릭도메인 사진을 최대 6장 찾아요. 결과가 없으면 <b>핵심어 → 넓은 상위어</b> 순으로 자동 재시도하고, 그래도 없으면 아래 <b>구글 CC 이미지 검색</b>을 눌러 보세요.</p>
           <div class="dimggrid" id="imgGrid" aria-live="polite"></div>
           <p class="dmsg" id="imgMsg" aria-live="polite" hidden></p>
+          <div class="dactions">
+            <a class="dlink" id="lnkGoogleCC" target="_blank" rel="noopener noreferrer">🔎 구글 CC 이미지 검색 열기 ↗</a>
+            <a class="dlink" id="lnkGoogleCCEn" target="_blank" rel="noopener noreferrer" hidden>구글 CC · 영문 검색어 ↗</a>
+          </div>
           <div class="dlinks">
             <span class="dlinks-lab">결과가 적거나 한국 특화 소재면 바로 검색 →</span>
             <a class="dlink" id="lnkOpenverse" target="_blank" rel="noopener noreferrer">Openverse CC ↗</a>
             <a class="dlink" id="lnkPexels" target="_blank" rel="noopener noreferrer">Pexels ↗</a>
             <a class="dlink" id="lnkUnsplash" target="_blank" rel="noopener noreferrer">Unsplash ↗</a>
-            <a class="dlink" id="lnkGoogleCC" target="_blank" rel="noopener noreferrer">구글 CC 필터 ↗</a>
           </div>
         </section>
 
-        <!-- ③ 대표 썸네일 즉시 PNG 저장 -->
+        <!-- ③ 대표 썸네일 PNG 저장 (v5.6 — 블로그 대표 이미지 · 제목 + 배경만, 메타·워터마크 없음) -->
         <section class="dsec" id="secThumb" aria-labelledby="dSecThumbH">
           <div class="dsec-head">
-            <h3 id="dSecThumbH"><span class="dnum">3</span> 대표 썸네일 즉시 PNG 저장</h3>
-            <p class="dnote">추천 제목 + 키워드 배지로 <b>1080×1080 PNG</b>를 브라우저에서 바로 그려요 (API 키 0개).</p>
+            <h3 id="dSecThumbH"><span class="dnum">3</span> 대표 썸네일 PNG 저장 (블로그 대표 이미지)</h3>
+            <p class="dnote"><b>1080×1080 PNG</b>를 브라우저에서 바로 그려요 (API 키 0개). <b>제목(＋키워드 부제 1줄)</b>과 <b>그라디언트·CC 사진 배경</b>만 깔끔하게 — 검색량·경쟁률·등급·사이트 주소·브랜드 표시는 넣지 않아요.</p>
           </div>
-          <div class="dthemes" id="thumbThemes" role="group" aria-label="썸네일 테마">
+          <div class="dthemes" id="thumbThemes" role="group" aria-label="썸네일 배경 테마">
             <button type="button" class="dtheme on" data-theme="navy">다크 네이비</button>
             <button type="button" class="dtheme" data-theme="cream">웜 크림</button>
             <button type="button" class="dtheme" data-theme="forest">포레스트 그린</button>
+            <button type="button" class="dtheme" data-theme="sunset">선셋 코랄</button>
+            <button type="button" class="dtheme" data-theme="violet">딥 바이올렛</button>
           </div>
+          <div class="dsubopts">
+            <label class="dcheck" for="thumbSubChk"><input type="checkbox" id="thumbSubChk"><span>키워드 부제 한 줄 표시 <em>(# 키워드 — 제목에 이미 키워드가 있으면 기본 OFF, 필요할 때만 켜면 돼요)</em></span></label>
+            <button type="button" class="btn small soft" id="thumbBgClear" hidden>배경 사진 해제</button>
+          </div>
+          <p class="dthumb-bginfo" id="thumbBgInfo" hidden></p>
           <div class="dthumbwrap"><canvas id="thumbCanvas" width="1080" height="1080" aria-label="대표 썸네일 미리보기"></canvas></div>
           <div class="dactions">
             <button type="button" class="btn small primary" id="thumbSaveBtn">⬇️ 썸네일 PNG 저장 (1080×1080)</button>
@@ -1804,7 +1829,7 @@
     html += '<b>복합검색어</b>는 2어절 이상이거나 기능성 접미어(방법·후기·비교·추천·가격·주의사항…)가 붙은 검색어예요. ';
     html += '<b>2층 구조</b> — 1층은 2~3단어 실측 코어(월 검색량·문서수·제목 일치율·경쟁률 실측), 2층은 3~5단어 확장 롱테일 소제목 3개(검색광고 API가 4~5단어를 10 미만으로 뭉개므로 검색량을 붙이지 않은 템플릿)예요. ';
     html += '<b>발행 큐 카드</b> — 📌 쓸 제목 1개 · 📑 소제목 3개 · 🧾 근거 한 줄(월 검색량·문서수·경쟁률·제목 일치·트렌드)을 카드마다 담았어요. ';
-    html += '<b>📝 초안·이미지</b> — 카드의 버튼을 누르면 블로그 초안(Gemini BYOK·무료 복붙 프롬프트)·Wikimedia CC/무료 이미지·1080×1080 대표 썸네일 PNG·AI 그림 프롬프트 3개를 한 번에 준비해요. ';
+    html += '<b>📝 초안·이미지</b> — 카드의 버튼을 누르면 블로그 초안(Gemini BYOK·무료 복붙 프롬프트)·무료 CC 이미지 검색(한글→영문 자동 변환·Wikimedia·구글 CC 원클릭)·1080×1080 대표 썸네일 PNG(제목·배경만)·AI 그림 프롬프트 3개를 한 번에 준비해요. ';
     html += '<b>중복 정규화</b> — 띄어쓰기·조사·어순·유의어·연도·일반 꼬리(추천·후기…)만 다른 키워드는 경쟁률·제목 빈틈이 좋은 대표 1개만 노출하고 나머지는 <b>유사어 N개</b>로 접었어요. 같은 주제(로또·복권 1 · 보험사·고객센터 2 · 연말정산·해돋이·넷플릭스·스키장 2 · 청소기 3)는 탭 도배를 막기 위해 노출 상한을 두었어요. ';
     html += '<b>지난 시즌 키워드</b>(크리스마스·산타·할로윈·블랙프라이데이 등)는 날짜가 지나면 수집 단계에서 자동으로 빠져요. ';
     html += '<b>목적</b>은 카테고리와 키워드 패턴으로 자동 분류해요 — 📣 홈판·핫이슈(최근 뉴스·트렌드 기반 실시간 이슈, 단순 재난·사고·고객센터 제외) / 🛒 쇼핑커넥트(네이버 쇼핑·쿠팡에서 실제 상품 링크를 붙일 수 있는 실물 소비재만, 보험·금융·고객센터·콜센터·전화번호·인강·로또·조리법·효능 제외) / 📖 정보·검색(롱테일 정보). ';
@@ -2513,14 +2538,17 @@
     '어린이집 입소 대기,1100,64,육아/반려동물,';
 
   /* ============================================================
+   * 9.5) v5.6 — 📝 초안 + 이미지 팩 모달 — ② 무료 CC 이미지 검색(한글→영문 핵심 명사 1~2개 자동 변환 · Wikimedia Commons 3중 폴백 API · 사진 비율/크기 필터 · 결과 0건이면 핵심어→넓은 상위어→한글 원문 자동 재시도 · Gemini 키 있으면 영문 검색어 1~2단어 추가 · 구글 CC &tbm=isch&tbs=il:cl 원클릭) · ③ 대표 썸네일 1080×1080 PNG(블로그 대표 이미지 — 제목+키워드 부제 1줄+그라디언트/CC 사진 배경만, 검색량·경쟁률·등급·브랜드·사이트 주소 완전 제거 · CC 사진 원탭 배경 적용)
    * 9.5) v5.5 — 📝 초안 + 이미지 팩 모달 (+ 실시간 Google Search 그라운딩 · 대표 모델 3~4종·스펙·최저가 · 세 탭 모두 2,000자 내외(쇼핑 1,800~2,400 · 정보 1,800~2,600 · 홈판 1,800~2,300) · 도입·본론·마무리 3단 구조 · 자동 1회 보강(1,600자 미만/도입부 없음) · 늘리기 2,600~3,200자 · 최상단 대가성·고지 문구 다중 선택 칩 · 제휴 상품 박스)
-   *   ① 블로그 초안(Gemini BYOK + 무료 복붙 프롬프트) · ② Wikimedia CC·무료 이미지
+   *   ① 블로그 초안(Gemini BYOK + 무료 복붙 프롬프트) · ② 무료 CC 이미지
    *   ③ 1080×1080 대표 썸네일 PNG(Canvas) · ④ AI 그림용 프롬프트 3개
    *   ※ 네이버 원격 접속·스크래핑·상세페이지 이미지 무단 수집 없음. 공개 CC API와 검색 링크만 사용.
    * ============================================================ */
   var LS_GEMINI_KEY = 'kr_gemini_key_v1';
   var LS_DRAFT_STYLE = 'kr_draft_style_v1';
   var LS_THUMB_THEME = 'kr_thumb_theme_v1';
+  var LS_THUMB_SUB = 'kr_thumb_sub_v1';   // v5.6 — 썸네일 키워드 부제 한 줄 표시(저장값: '' 자동 · '1' 켜기 · '0' 끄기)
+  var LS_IMG_EN = 'kr_img_en_v1';         // v5.6 — Gemini 영문 검색어 변환 캐시(키워드 → 영문 1~2단어)
   /* v5.3 — 대가성 문구(최상단 고정) · 제휴 상품 박스 */
   var LS_DISCL_PLATFORM = 'kr_discl_platform_v1';      // 옛 단일 선택(마이그레이션용으로만 읽음)
   var LS_DISCL_PLATFORMS = 'kr_discl_platforms_v2';    // v5.5 — 다중 선택(키 배열 JSON)
@@ -2603,7 +2631,9 @@
   var THUMB_THEMES = {
     navy: { bg1: '#0A1B33', bg2: '#1A4474', text: '#FFFFFF', sub: 'rgba(255,255,255,0.78)', accent: '#FFD23F', badgeBg: 'rgba(255,255,255,0.16)', badgeLine: 'rgba(255,255,255,0.42)', deco: 'rgba(255,255,255,0.08)', line: 'rgba(255,255,255,0.22)' },
     cream: { bg1: '#FFF8EC', bg2: '#FFE1B8', text: '#3A2A1A', sub: 'rgba(58,42,26,0.72)', accent: '#C2410C', badgeBg: 'rgba(194,65,12,0.12)', badgeLine: 'rgba(194,65,12,0.46)', deco: 'rgba(194,65,12,0.10)', line: 'rgba(58,42,26,0.20)' },
-    forest: { bg1: '#0B3528', bg2: '#1F6B4A', text: '#FFFFFF', sub: 'rgba(255,255,255,0.78)', accent: '#FFD23F', badgeBg: 'rgba(255,255,255,0.16)', badgeLine: 'rgba(255,255,255,0.42)', deco: 'rgba(255,255,255,0.08)', line: 'rgba(255,255,255,0.22)' }
+    forest: { bg1: '#0B3528', bg2: '#1F6B4A', text: '#FFFFFF', sub: 'rgba(255,255,255,0.78)', accent: '#FFD23F', badgeBg: 'rgba(255,255,255,0.16)', badgeLine: 'rgba(255,255,255,0.42)', deco: 'rgba(255,255,255,0.08)', line: 'rgba(255,255,255,0.22)' },
+    sunset: { bg1: '#C43A2E', bg2: '#F2834F', text: '#FFFFFF', sub: 'rgba(255,255,255,0.86)', accent: '#FFE066', badgeBg: 'rgba(255,255,255,0.16)', badgeLine: 'rgba(255,255,255,0.42)', deco: 'rgba(255,255,255,0.10)', line: 'rgba(255,255,255,0.22)' },
+    violet: { bg1: '#25104D', bg2: '#6B3FCB', text: '#FFFFFF', sub: 'rgba(255,255,255,0.82)', accent: '#7CF5C8', badgeBg: 'rgba(255,255,255,0.16)', badgeLine: 'rgba(255,255,255,0.42)', deco: 'rgba(255,255,255,0.08)', line: 'rgba(255,255,255,0.22)' }
   };
   var IMG_CACHE = {};
 
@@ -2628,7 +2658,10 @@
     idx: -1, item: null,
     style: DRAFT_STYLES[lsGet(LS_DRAFT_STYLE)] ? lsGet(LS_DRAFT_STYLE) : 'info',
     theme: THUMB_THEMES[lsGet(LS_THUMB_THEME)] ? lsGet(LS_THUMB_THEME) : 'navy',
+    thumbSubPref: lsGet(LS_THUMB_SUB),                          // v5.6 — '' 자동(제목에 키워드 없을 때만 표시) · '1' 켜기 · '0' 끄기
+    bgImage: null, bgEl: null, bgIdx: -1,                       // v5.6 — 썸네일 배경 사진(CC 이미지) 상태
     images: [], imgReq: 0, genReq: 0, genTimer: null,
+    imgQuery: '', imgCands: [], gemBusy: {},
     aiPrompts: [], draft: null, draftText: '', draftHtml: '',
     disclOn: false,
     disclSelected: loadDisclSelected(),
@@ -3946,14 +3979,376 @@
     nextModel();
   }
 
-  /* ---------- ② CC·무료 이미지 수집 (Wikimedia Commons CC API + 무료 검색 링크) ---------- */
-  function buildImageLinks(q) {
-    var e = encodeURIComponent(q || '');
+  /* ============================================================
+   * v5.6 — ② 무료 CC 이미지 검색 (한글 → 영문 자동 변환 · Wikimedia Commons · 구글 CC 원클릭)
+   *   ① 앱 안 자동 썸네일: Wikimedia Commons 공개 API(키 불필요) — 한글 키워드를 영문 핵심 명사 1~2개로
+   *      자동 변환해 검색. 결과 0건이면 [핵심어 → 넓은 상위어 → 주제 넓게 → 한글 원문] 순으로 자동 재시도.
+   *      사진(jpg/png/webp)만 · 가로세로 비율 좋고 너무 작지 않은 사진만 · 로고/지도/문서 스캔 제외.
+   *      연결 경로: commons.wikimedia.org api.php 검색 → api.wikimedia.org core 검색 → commons REST 검색
+   *      (CirrusSearch가 붐빌 때 cirrussearch-too-busy-error · 429가 잦아서 3중 폴백 + 429 쿨다운)
+   *   ② 원클릭 구글 CC 이미지 검색: 현재 키워드에 &tbm=isch&tbs=il:cl 필터를 붙인 새 탭 링크
+   *      (+ 영문 변환 검색어가 있으면 영문 링크도 함께)
+   *   ③ Gemini API 키가 이 브라우저에 있으면 이미지 검색 시 가볍게 영문 검색어 1~2단어를 받아 칩으로 추가하고,
+   *      결과가 0건이면 그 검색어로 자동 재시도한다.
+   *   ※ 네이버 접속·구글 이미지 스크래핑 없음. 공개 CC API와 검색 링크만 사용.
+   * ============================================================ */
+  // 한글 키워드 → 영문 핵심 명사 자동 변환 사전. 값: [영문 검색어, 넓은 상위어(선택)]
+  var IMG_KO_EN = {
+    /* 건강·몸·병원 */
+    '발뒤꿈치각질': ['callus', 'foot skin'], '발뒤꿈치': ['heel', 'foot'], '뒤꿈치': ['heel', 'foot'],
+    '각질': ['callus', 'skin'], '무좀': ['athlete foot', 'foot'], '발톱': ['toenail', 'foot'],
+    '손톱': ['fingernail', 'hand'], '튼살': ['stretch marks', 'skin'], '여드름': ['acne', 'skin'],
+    '기미': ['melasma', 'skin'], '주름': ['wrinkle', 'skin'], '화상': ['burn injury', 'bandage'],
+    '상처': ['wound', 'bandage'], '멍': ['bruise', 'skin'], '붓기': ['swelling', 'leg'],
+    '근육통': ['muscle pain', 'massage'], '허리통증': ['lower back pain', 'back'], '허리': ['lower back', 'back pain'],
+    '어깨': ['shoulder', 'shoulder pain'], '무릎': ['knee', 'knee pain'], '발목': ['ankle', 'sprain'],
+    '손목': ['wrist', 'wrist pain'], '관절': ['joint', 'arthritis'], '근육': ['muscle', 'anatomy'],
+    '골다공증': ['osteoporosis', 'bone'], '디스크': ['herniated disc', 'spine'], '도수치료': ['physical therapy', 'rehabilitation'],
+    '물리치료': ['physical therapy', 'rehabilitation'], '두통': ['headache', 'head'], '편두통': ['migraine', 'headache'],
+    '어지럼증': ['dizziness', 'vertigo'], '빈혈': ['anemia', 'blood'], '감기': ['common cold', 'sick'],
+    '독감': ['influenza', 'flu'], '인플루엔자': ['influenza', 'flu'], '코로나': ['covid-19', 'virus'],
+    '폐렴': ['pneumonia', 'lungs'], '기침': ['cough', 'sick'], '가래': ['phlegm', 'cough'],
+    '콧물': ['runny nose', 'cold'], '인후통': ['sore throat', 'throat'], '알레르기': ['allergy', 'pollen'],
+    '비염': ['allergic rhinitis', 'nose'], '축농증': ['sinusitis', 'sinus'], '천식': ['asthma', 'inhaler'],
+    '혈압': ['blood pressure', 'sphygmomanometer'], '고혈압': ['hypertension', 'blood pressure'], '저혈압': ['hypotension', 'blood pressure'],
+    '당뇨': ['diabetes', 'blood sugar'], '혈당': ['blood sugar', 'glucometer'], '콜레스테롤': ['cholesterol', 'blood test'],
+    '중성지방': ['triglyceride', 'blood test'], '체지방': ['body fat', 'scale'], '체중': ['body weight', 'scale'],
+    '비만': ['obesity', 'scale'], '다이어트': ['diet', 'weight loss'], '운동': ['exercise', 'fitness'],
+    '근력': ['strength training', 'dumbbell'], '스쿼트': ['squat', 'exercise'], '플랭크': ['plank exercise', 'workout'],
+    '푸시업': ['push-up', 'workout'], '러닝': ['running', 'jogging'], '조깅': ['jogging', 'running'],
+    '마라톤': ['marathon', 'running'], '자전거': ['bicycle', 'cycling'], '실내자전거': ['exercise bike', 'cycling'],
+    '요가': ['yoga', 'exercise'], '필라테스': ['pilates', 'exercise'], '스트레칭': ['stretching', 'exercise'],
+    '수면': ['sleep', 'bed'], '불면증': ['insomnia', 'sleep'], '코골이': ['snoring', 'sleep'],
+    '수면무호흡': ['sleep apnea', 'cpap'], '영양제': ['dietary supplement', 'pills'], '유산균': ['probiotics', 'yogurt'],
+    '프로바이오틱스': ['probiotics', 'yogurt'], '오메가3': ['omega-3', 'fish oil'], '마그네슘': ['magnesium', 'supplement'],
+    '칼슘': ['calcium', 'milk'], '철분': ['iron supplement', 'iron'], '아연': ['zinc', 'supplement'],
+    '비타민': ['vitamin', 'supplement'], '비타민d': ['vitamin d', 'sun'], '비타민c': ['vitamin c', 'orange'],
+    '비타민b': ['vitamin b', 'supplement'], '엽산': ['folic acid', 'supplement'], '콜라겐': ['collagen', 'skincare'],
+    '글루코사민': ['glucosamine', 'supplement'], '홍삼': ['red ginseng', 'ginseng'], '인삼': ['ginseng', 'root'],
+    '탈모': ['hair loss', 'scalp'], '샴푸': ['shampoo', 'hair'], '두피': ['scalp', 'hair'],
+    '치아': ['teeth', 'tooth'], '양치': ['brushing teeth', 'toothbrush'], '충치': ['tooth decay', 'tooth'],
+    '잇몸': ['gum', 'teeth'], '임플란트': ['dental implant', 'teeth'], '틀니': ['dentures', 'teeth'],
+    '안구건조': ['dry eye', 'eye drops'], '시력': ['eyesight', 'eye chart'], '라식': ['lasik', 'eye'],
+    '노안': ['presbyopia', 'glasses'], '콘택트렌즈': ['contact lens', 'eye'], '안약': ['eye drops', 'eye'],
+    '마스크': ['face mask', 'mask'], '손소독제': ['hand sanitizer', 'hygiene'], '체온계': ['thermometer', 'fever'],
+    '혈압계': ['blood pressure monitor', 'sphygmomanometer'], '혈당계': ['glucose meter', 'blood sugar'], '체중계': ['weighing scale', 'weight'],
+    '가습기': ['humidifier', 'home appliance'], '제습기': ['dehumidifier', 'home appliance'], '공기청정기': ['air purifier', 'home appliance'],
+    '환기': ['ventilation', 'window'], '미세먼지': ['fine dust', 'air pollution'], '황사': ['yellow dust', 'air pollution'],
+    '초미세먼지': ['fine dust', 'air pollution'], '반려동물': ['pet', 'dog'], '고양이': ['cat', 'kitten'],
+    '강아지': ['puppy', 'dog'], '반려견': ['dog', 'puppy'], '반려묘': ['cat', 'kitten'],
+    '사료': ['pet food', 'dog food'], '고양이사료': ['cat food', 'cat'], '강아지사료': ['dog food', 'dog'],
+    '배변패드': ['pee pad', 'puppy'], '고양이모래': ['cat litter', 'cat'], '어항': ['aquarium', 'fish tank'],
+    '관상어': ['aquarium fish', 'goldfish'], '금붕어': ['goldfish', 'aquarium'], '앵무새': ['parrot', 'bird'],
+    '햄스터': ['hamster', 'pet'], '토끼': ['rabbit', 'pet'], '거북이': ['turtle', 'pet'], '도마뱀': ['lizard', 'pet'],
+
+    /* 가전·전자·생활용품 */
+    '청소기': ['vacuum cleaner', 'home appliance'], '무선청소기': ['cordless vacuum', 'vacuum cleaner'], '로봇청소기': ['robot vacuum', 'vacuum cleaner'],
+    '물걸레청소기': ['mop', 'floor cleaner'], '핸디청소기': ['handheld vacuum', 'vacuum cleaner'], '침구청소기': ['mattress vacuum', 'vacuum cleaner'],
+    '샤크': ['shark', 'vacuum cleaner'], '다이슨': ['dyson', 'vacuum cleaner'], '세탁기': ['washing machine', 'laundry'],
+    '건조기': ['clothes dryer', 'laundry'], '의류관리기': ['steam closet', 'clothes care'], '식기세척기': ['dishwasher', 'kitchen'],
+    '냉장고': ['refrigerator', 'kitchen'], '김치냉장고': ['kimchi refrigerator', 'refrigerator'], '에어컨': ['air conditioner', 'air conditioning'],
+    '선풍기': ['electric fan', 'fan'], '히터': ['heater', 'winter'], '전기요': ['electric blanket', 'winter'],
+    '온풍기': ['fan heater', 'heater'], '보일러': ['boiler', 'heating'], '정수기': ['water purifier', 'water dispenser'],
+    '전자레인지': ['microwave oven', 'kitchen'], '전기밥솥': ['rice cooker', 'kitchen'], '밥솥': ['rice cooker', 'kitchen'],
+    '에어프라이어': ['air fryer', 'kitchen'], '커피머신': ['coffee machine', 'coffee'], '커피메이커': ['coffee maker', 'coffee'],
+    '믹서기': ['blender', 'kitchen'], '토스터': ['toaster', 'kitchen'], '오븐': ['oven', 'kitchen'],
+    '인덕션': ['induction cooktop', 'kitchen'], '프라이팬': ['frying pan', 'cookware'], '냄비': ['pot', 'cookware'],
+    '주전자': ['kettle', 'kitchen'], '텀블러': ['tumbler', 'bottle'], '도시락통': ['lunch box', 'bento'],
+    '보온병': ['thermos', 'bottle'], '물병': ['water bottle', 'bottle'], '전구': ['light bulb', 'lamp'],
+    '스탠드': ['desk lamp', 'lamp'], '조명': ['lighting', 'lamp'], '무드등': ['night light', 'lamp'],
+    '건전지': ['batteries', 'battery'], '멀티탭': ['power strip', 'outlet'], '차단기': ['circuit breaker', 'electricity'],
+    '도어락': ['digital door lock', 'door'], 'CCTV': ['cctv', 'security camera'], '공유기': ['wifi router', 'router'],
+    '와이파이': ['wifi', 'router'], '노트북': ['laptop', 'computer'], '컴퓨터': ['computer', 'pc'],
+    '데스크탑': ['desktop computer', 'computer'], '모니터': ['computer monitor', 'screen'], '키보드': ['keyboard', 'computer'],
+    '마우스': ['computer mouse', 'mouse'], '스피커': ['loudspeaker', 'speaker'], '블루투스': ['bluetooth', 'wireless'],
+    '이어폰': ['earphones', 'headphones'], '헤드폰': ['headphones', 'audio'], '보조배터리': ['power bank', 'battery'],
+    '충전기': ['charger', 'usb'], '케이블': ['cable', 'usb'], '스마트폰': ['smartphone', 'phone'],
+    '휴대폰': ['mobile phone', 'smartphone'], '태블릿': ['tablet computer', 'tablet'], '스마트워치': ['smartwatch', 'watch'],
+    '프로젝터': ['projector', 'screen'], 'TV': ['television', 'tv'], '텔레비전': ['television', 'tv'],
+    '프린터': ['printer', 'office'], '복합기': ['multifunction printer', 'office'], '잉크': ['ink cartridge', 'printer'],
+    '마이크': ['microphone', 'mic'], '웹캠': ['webcam', 'camera'], '드론': ['drone', 'quadcopter'],
+    '카메라': ['camera', 'photography'], '삼각대': ['tripod', 'camera'], 'SD카드': ['sd card', 'memory card'],
+    'USB': ['usb flash drive', 'usb'], '외장하드': ['external hard drive', 'storage'], 'SSD': ['solid state drive', 'ssd'],
+
+    /* 집·인테리어·수납 */
+    '이불': ['blanket', 'bedding'], '침대': ['bed', 'bedroom'], '매트리스': ['mattress', 'bed'],
+    '침대프레임': ['bed frame', 'bed'], '베개': ['pillow', 'bedding'], '쿠션': ['cushion', 'pillow'],
+    '소파': ['sofa', 'living room'], '책상': ['desk', 'furniture'], '의자': ['chair', 'furniture'],
+    '옷장': ['wardrobe', 'closet'], '서랍장': ['chest of drawers', 'furniture'], '수납장': ['storage cabinet', 'furniture'],
+    '선반': ['shelf', 'furniture'], '신발장': ['shoe cabinet', 'shoes'], '화장대': ['dressing table', 'bedroom'],
+    '식탁': ['dining table', 'furniture'], '테이블': ['table', 'furniture'], '커튼': ['curtain', 'window'],
+    '블라인드': ['window blind', 'window'], '카페트': ['carpet', 'rug'], '러그': ['rug', 'carpet'],
+    '벽지': ['wallpaper', 'wall'], '도배': ['wallpaper', 'wall'], '장판': ['vinyl flooring', 'floor'],
+    '마루': ['wood floor', 'flooring'], '타일': ['tile', 'bathroom'], '페인트': ['paint', 'wall'],
+    '몰딩': ['molding', 'interior'], '욕조': ['bathtub', 'bathroom'], '샤워기': ['shower head', 'shower'],
+    '수전': ['faucet', 'sink'], '세면대': ['sink', 'bathroom'], '변기': ['toilet', 'bathroom'],
+    '배관': ['plumbing', 'pipe'], '환풍기': ['exhaust fan', 'ventilation'], '방충망': ['mosquito net', 'window'],
+    '모기': ['mosquito', 'insect'], '바퀴벌레': ['cockroach', 'pest'], '해충': ['pest', 'insect'],
+    '벌레': ['insect', 'bug'], '개미': ['ant', 'insect'], '진드기': ['mite', 'tick'],
+    '곰팡이': ['mold', 'bathroom'], '제습제': ['dehumidifier packet', 'moisture'], '방향제': ['air freshener', 'fragrance'],
+    '디퓨저': ['diffuser', 'fragrance'], '초': ['candle', 'wax'], '빨래': ['laundry', 'clothes'],
+    '다리미': ['iron', 'laundry'], '세제': ['detergent', 'laundry'], '섬유유연제': ['fabric softener', 'laundry'],
+    '표백제': ['bleach', 'cleaner'], '락스': ['bleach', 'cleaner'], '빗자루': ['broom', 'cleaning'],
+    '걸레': ['mop', 'cleaning'], '청소': ['cleaning', 'cleaner'], '쓰레기통': ['trash can', 'waste'],
+    '분리수거': ['recycling', 'waste sorting'], '재활용': ['recycling', 'recycle'],
+
+    /* 의류·잡화·뷰티 */
+    '옷': ['clothes', 'clothing'], '바지': ['trousers', 'pants'], '청바지': ['jeans', 'denim'],
+    '티셔츠': ['t-shirt', 'shirt'], '셔츠': ['shirt', 'clothing'], '원피스': ['dress', 'clothing'],
+    '자켓': ['jacket', 'clothing'], '패딩': ['padded jacket', 'winter coat'], '코트': ['coat', 'winter'],
+    '니트': ['knit sweater', 'sweater'], '스웨터': ['sweater', 'knit'], '후드': ['hoodie', 'sweatshirt'],
+    '트레이닝복': ['tracksuit', 'sportswear'], '운동화': ['sneakers', 'shoes'], '구두': ['dress shoes', 'shoes'],
+    '샌들': ['sandals', 'shoes'], '슬리퍼': ['slippers', 'shoes'], '부츠': ['boots', 'shoes'],
+    '양말': ['socks', 'clothing'], '모자': ['hat', 'cap'], '장갑': ['gloves', 'winter'],
+    '목도리': ['scarf', 'winter'], '머플러': ['scarf', 'winter'], '가죽': ['leather', 'material'],
+    '지갑': ['wallet', 'leather'], '벨트': ['belt', 'accessory'], '시계': ['watch', 'clock'],
+    '안경': ['glasses', 'eyewear'], '선글라스': ['sunglasses', 'eyewear'], '반지': ['ring', 'jewelry'],
+    '목걸이': ['necklace', 'jewelry'], '귀걸이': ['earrings', 'jewelry'], '가방': ['bag', 'backpack'],
+    '배낭': ['backpack', 'bag'], '캐리어': ['suitcase', 'luggage'], '여행가방': ['suitcase', 'luggage'],
+    '우산': ['umbrella', 'rain'], '우비': ['raincoat', 'rain'], '화장품': ['cosmetics', 'makeup'],
+    '립스틱': ['lipstick', 'makeup'], '파운데이션': ['foundation makeup', 'makeup'], '선크림': ['sunscreen', 'sun protection'],
+    '자외선차단제': ['sunscreen', 'sunblock'], '로션': ['lotion', 'skincare'], '크림': ['cream', 'skincare'],
+    '세럼': ['serum', 'skincare'], '토너': ['toner', 'skincare'], '마스크팩': ['face mask', 'skincare'],
+    '컨디셔너': ['hair conditioner', 'hair'], '트리트먼트': ['hair treatment', 'hair'], '비누': ['soap', 'bath'],
+    '바디워시': ['body wash', 'shower'], '치약': ['toothpaste', 'toothbrush'], '칫솔': ['toothbrush', 'teeth'],
+    '면도기': ['razor', 'shaving'], '드라이어': ['hair dryer', 'hair'], '고데기': ['hair straightener', 'hair'],
+    '향수': ['perfume', 'fragrance'], '생리대': ['sanitary pad', 'hygiene'], '기저귀': ['diaper', 'baby'],
+    '물티슈': ['wet wipes', 'wipes'], '화장지': ['toilet paper', 'tissue'], '휴지': ['toilet paper', 'tissue'],
+    '키친타올': ['paper towel', 'kitchen'], '호일': ['aluminum foil', 'kitchen'], '비닐봉지': ['plastic bag', 'bag'],
+    '장바구니': ['shopping basket', 'shopping'], '쇼핑카트': ['shopping cart', 'cart'],
+
+    /* 육아·교육·사무 */
+    '아기': ['baby', 'infant'], '신생아': ['newborn', 'baby'], '유아': ['toddler', 'child'],
+    '어린이': ['child', 'kids'], '어린이집': ['kindergarten', 'daycare'], '유치원': ['kindergarten', 'kids'],
+    '초등학교': ['elementary school', 'school'], '중학교': ['middle school', 'school'], '고등학교': ['high school', 'school'],
+    '대학교': ['university', 'campus'], '입학': ['entrance ceremony', 'school'], '졸업': ['graduation', 'school'],
+    '학원': ['academy', 'classroom'], '공부': ['study', 'books'], '시험': ['exam', 'test paper'],
+    '수능': ['suneung exam', 'exam'], '기출문제': ['exam paper', 'test'], '자격증': ['certificate', 'qualification'],
+    '토익': ['toeic', 'exam'], '토플': ['toefl', 'exam'], '오픽': ['opic', 'exam'],
+    '취업': ['job interview', 'office'], '이력서': ['resume', 'document'], '자소서': ['cover letter', 'document'],
+    '면접': ['job interview', 'interview'], '인턴': ['internship', 'office'], '알바': ['part time job', 'convenience store'],
+    '월급': ['salary', 'paycheck'], '연봉': ['salary', 'money'], '독서': ['reading', 'book'],
+    '책': ['book', 'reading'], '도서관': ['library', 'books'], '문구': ['stationery', 'pencil'],
+    '다이어리': ['diary', 'planner'], '노트': ['notebook', 'stationery'], '펜': ['pen', 'stationery'],
+    '유모차': ['baby stroller', 'stroller'], '카시트': ['child car seat', 'car seat'], '아기침대': ['crib', 'baby'],
+    '젖병': ['baby bottle', 'baby'], '분유': ['infant formula', 'baby'], '이유식': ['baby food', 'baby'],
+    '장난감': ['toy', 'toys'], '블록': ['building blocks', 'toy'], '퍼즐': ['puzzle', 'toy'],
+    '인형': ['doll', 'toy'], '보드게임': ['board game', 'game'], '게임': ['video game', 'game controller'],
+    '닌텐도': ['nintendo switch', 'game console'], '플레이스테이션': ['playstation', 'game console'], '축구공': ['soccer ball', 'ball'],
+    '야구공': ['baseball', 'ball'], '농구공': ['basketball', 'ball'], '자전거헬멧': ['bicycle helmet', 'helmet'],
+
+    /* 자동차·모빌리티 */
+    '자동차': ['car', 'automobile'], '타이어': ['tire', 'car'], '엔진오일': ['engine oil', 'motor oil'],
+    '오일필터': ['oil filter', 'car'], '브레이크': ['brake', 'car'], '브레이크패드': ['brake pad', 'brake'],
+    '와이퍼': ['windshield wiper', 'car'], '배터리': ['battery', 'car battery'], '자동차보험': ['car insurance', 'car'],
+    '전기차': ['electric car', 'ev charging'], '주유': ['fuel', 'gas station'], '주유소': ['gas station', 'fuel'],
+    '세차': ['car wash', 'car'], '왁스': ['car wax', 'car'], '블랙박스': ['dashcam', 'car'],
+    '내비게이션': ['car navigation', 'gps'], '하이패스': ['highway toll', 'tollgate'], '전동킥보드': ['electric scooter', 'scooter'],
+    '오토바이': ['motorcycle', 'scooter'], '트럭': ['truck', 'vehicle'], '버스': ['bus', 'transit'],
+    '기차': ['train', 'railway'], '지하철': ['subway', 'metro'], '비행기': ['airplane', 'flight'],
+    '공항': ['airport', 'terminal'],
+
+    /* 음식·요리 */
+    '케이크': ['cake', 'dessert'], '빵': ['bread', 'bakery'], '베이커리': ['bakery', 'bread'],
+    '커피': ['coffee', 'cup'], '원두': ['coffee beans', 'coffee'], '녹차': ['green tea', 'tea'],
+    '홍차': ['black tea', 'tea'], '생수': ['bottled water', 'water'], '탄산수': ['sparkling water', 'water'],
+    '주스': ['juice', 'orange'], '우유': ['milk', 'dairy'], '요구르트': ['yogurt', 'dairy'],
+    '치즈': ['cheese', 'dairy'], '계란': ['egg', 'eggs'], '달걀': ['egg', 'eggs'],
+    '김치': ['kimchi', 'korean food'], '배추': ['napa cabbage', 'vegetable'], '배추김치': ['kimchi', 'korean food'],
+    '오이': ['cucumber', 'vegetable'], '토마토': ['tomato', 'vegetable'], '감자': ['potato', 'vegetable'],
+    '고구마': ['sweet potato', 'vegetable'], '양파': ['onion', 'vegetable'], '마늘': ['garlic', 'vegetable'],
+    '대파': ['green onion', 'vegetable'], '버섯': ['mushroom', 'vegetable'], '두부': ['tofu', 'soy'],
+    '콩나물': ['soybean sprouts', 'vegetable'], '시금치': ['spinach', 'vegetable'], '브로콜리': ['broccoli', 'vegetable'],
+    '사과': ['apple', 'fruit'], '바나나': ['banana', 'fruit'], '딸기': ['strawberry', 'fruit'],
+    '수박': ['watermelon', 'fruit'], '포도': ['grape', 'fruit'], '귤': ['tangerine', 'fruit'],
+    '오렌지': ['orange', 'fruit'], '복숭아': ['peach', 'fruit'], '참외': ['oriental melon', 'fruit'],
+    '망고': ['mango', 'fruit'], '아보카도': ['avocado', 'fruit'], '아몬드': ['almond', 'nuts'],
+    '호두': ['walnut', 'nuts'], '땅콩': ['peanut', 'nuts'], '쌀': ['rice', 'grain'],
+    '쌀국수': ['pho', 'rice noodles'], '라면': ['ramen', 'noodles'], '국수': ['noodles', 'noodle soup'],
+    '파스타': ['pasta', 'noodles'], '피자': ['pizza', 'food'], '치킨': ['fried chicken', 'chicken'],
+    '삼겹살': ['pork belly', 'barbecue'], '소고기': ['beef', 'meat'], '돼지고기': ['pork', 'meat'],
+    '닭고기': ['chicken', 'meat'], '생선': ['fish', 'seafood'], '고등어': ['mackerel', 'fish'],
+    '연어': ['salmon', 'fish'], '새우': ['shrimp', 'seafood'], '오징어': ['squid', 'seafood'],
+    '조개': ['clam', 'seafood'], '참치': ['tuna', 'fish'], '멸치': ['anchovy', 'fish'],
+    '미역': ['seaweed', 'seaweed soup'], '다시마': ['kelp', 'seaweed'], '김밥': ['gimbap', 'korean food'],
+    '떡볶이': ['tteokbokki', 'korean food'], '순대': ['sundae', 'korean food'], '만두': ['dumplings', 'food'],
+    '라멘': ['ramen', 'japanese food'], '우동': ['udon', 'noodles'], '소바': ['soba', 'noodles'],
+    '카레': ['curry', 'food'], '파전': ['pajeon', 'korean pancake'], '삼계탕': ['samgyetang', 'chicken soup'],
+    '족발': ['jokbal', 'pork'], '보쌈': ['bossam', 'pork'], '샤브샤브': ['shabu shabu', 'hot pot'],
+    '스테이크': ['steak', 'beef'], '브런치': ['brunch', 'cafe'], '뷔페': ['buffet', 'restaurant'],
+    '국밥': ['soup rice', 'korean food'], '찌개': ['stew', 'korean food'], '분식': ['bunsik', 'korean food'],
+    '반찬': ['side dish', 'korean food'], '레시피': ['recipe', 'cooking'], '요리': ['cooking', 'kitchen'],
+    '김장': ['kimjang', 'kimchi'], '된장': ['doenjang', 'soybean paste'], '고추장': ['gochujang', 'chili paste'],
+    '간장': ['soy sauce', 'condiment'], '참기름': ['sesame oil', 'oil'], '들기름': ['perilla oil', 'oil'],
+    '소금': ['salt', 'seasoning'], '설탕': ['sugar', 'seasoning'], '꿀': ['honey', 'sweetener'],
+    '후추': ['pepper', 'spice'], '양념': ['seasoning', 'sauce'], '소스': ['sauce', 'condiment'],
+    '샐러드': ['salad', 'vegetable'], '샌드위치': ['sandwich', 'bread'], '베이글': ['bagel', 'bread'],
+    '도넛': ['donut', 'dessert'], '쿠키': ['cookie', 'dessert'], '마카롱': ['macaron', 'dessert'],
+    '초콜릿': ['chocolate', 'dessert'], '아이스크림': ['ice cream', 'dessert'], '와인': ['wine', 'bottle'],
+    '맥주': ['beer', 'bottle'], '소주': ['soju', 'bottle'], '막걸리': ['makgeolli', 'korean alcohol'],
+    '위스키': ['whisky', 'bottle'], '칵테일': ['cocktail', 'drink'], '음료': ['beverage', 'drink'],
+    '탄산음료': ['soft drink', 'soda'], '닭가슴살': ['chicken breast', 'protein'], '단백질': ['protein', 'food'],
+    '식단': ['meal plan', 'meal'], '간편식': ['ready meal', 'convenience food'], '즉석밥': ['instant rice', 'rice'],
+    '컵라면': ['cup noodles', 'ramen'], '통조림': ['canned food', 'can'], '냉동식품': ['frozen food', 'freezer'],
+    '식용유': ['cooking oil', 'oil'], '올리브유': ['olive oil', 'oil'], '마요네즈': ['mayonnaise', 'sauce'],
+    '케첩': ['ketchup', 'sauce'], '고추': ['chili pepper', 'spice'], '파프리카': ['paprika', 'vegetable'],
+    '피망': ['bell pepper', 'vegetable'], '당근': ['carrot', 'vegetable'], '호박': ['pumpkin', 'squash'],
+    '애호박': ['zucchini', 'squash'], '가지': ['eggplant', 'vegetable'], '상추': ['lettuce', 'vegetable'],
+    '깻잎': ['perilla leaf', 'vegetable'], '부추': ['chives', 'vegetable'], '양배추': ['cabbage', 'vegetable'],
+    '콩': ['bean', 'soybean'], '두유': ['soy milk', 'soy'], '팥': ['red bean', 'bean'],
+    '보리': ['barley', 'grain'], '현미': ['brown rice', 'rice'], '귀리': ['oats', 'grain'],
+    '오트밀': ['oatmeal', 'oats'], '시리얼': ['cereal', 'breakfast'], '잼': ['jam', 'spread'],
+    '땅콩버터': ['peanut butter', 'spread'], '버터': ['butter', 'dairy'], '식빵': ['bread', 'toast'],
+
+    /* 여행·야외·운동 */
+    '캠핑': ['camping', 'tent'], '캠핑용품': ['camping gear', 'camping'], '등산': ['hiking', 'mountain'],
+    '등산용품': ['hiking gear', 'hiking'], '등산가방': ['hiking backpack', 'hiking'], '텐트': ['tent', 'camping'],
+    '침낭': ['sleeping bag', 'camping'], '랜턴': ['lantern', 'camping'], '바베큐': ['barbecue', 'grill'],
+    '숯불': ['charcoal', 'barbecue'], '숯': ['charcoal', 'barbecue'], '코펠': ['mess kit', 'camping'],
+    '낚시': ['fishing', 'fish'], '낚싯대': ['fishing rod', 'fishing'], '골프': ['golf', 'golf club'],
+    '축구': ['soccer', 'football'], '야구': ['baseball', 'bat'], '농구': ['basketball', 'hoop'],
+    '배드민턴': ['badminton', 'racket'], '수영': ['swimming', 'pool'], '테니스': ['tennis', 'racket'],
+    '탁구': ['table tennis', 'paddle'], '헬스': ['gym', 'fitness'], '요가매트': ['yoga mat', 'exercise'],
+    '덤벨': ['dumbbell', 'exercise'], '줄넘기': ['jump rope', 'exercise'], '폼롤러': ['foam roller', 'exercise'],
+    '스케이트': ['ice skate', 'skating'], '스키': ['ski', 'snow'], '스노보드': ['snowboard', 'snow'],
+    '서핑': ['surfing', 'surfboard'], '카약': ['kayak', 'paddle'], '요트': ['yacht', 'sailboat'],
+    '여행': ['travel', 'suitcase'], '여행지': ['travel destination', 'travel'], '호텔': ['hotel', 'room'],
+    '리조트': ['resort', 'pool'], '펜션': ['pension', 'vacation home'], '캠핑장': ['campsite', 'camping'],
+    '글램핑': ['glamping', 'tent'], '해수욕장': ['beach', 'sea'], '계곡': ['valley', 'stream'],
+    '산책': ['walk', 'park'], '공원': ['park', 'bench'], '놀이터': ['playground', 'park'],
+    '바다': ['sea', 'beach'], '해변': ['beach', 'coast'], '산': ['mountain', 'hiking'],
+
+    /* 음식점·카페·명소 */
+    '카페': ['cafe', 'coffee'], '맛집': ['restaurant', 'food'], '식당': ['restaurant', 'dining'],
+    '음식점': ['restaurant', 'dining'], '빵집': ['bakery', 'bread'], '치킨집': ['fried chicken restaurant', 'chicken'],
+    '고기집': ['barbecue restaurant', 'grill'], '초밥': ['sushi', 'japanese food'], '스시': ['sushi', 'japanese food'],
+    '축제': ['festival', 'stage'], '콘서트': ['concert', 'stage'], '공연': ['performance', 'stage'],
+    '전시': ['exhibition', 'gallery'], '미술관': ['art museum', 'gallery'], '박물관': ['museum', 'exhibition'],
+    '영화': ['movie theater', 'cinema'], '영화관': ['cinema', 'popcorn'], '드라마': ['drama', 'tv'],
+    '예능': ['tv show', 'studio'], '아이돌': ['idol', 'stage'], '스타벅스': ['starbucks', 'coffee shop'],
+    '올리브영': ['olive young', 'cosmetics store'], '무신사': ['musinsa', 'clothing store'], '코스트코': ['costco', 'warehouse store'],
+    '트레이더스': ['traders', 'warehouse store'], '이마트': ['emart', 'supermarket'], '홈플러스': ['homeplus', 'supermarket'],
+    '마트': ['supermarket', 'grocery'], '편의점': ['convenience store', 'store'], '쿠팡': ['coupang', 'parcel'],
+    '택배': ['parcel', 'delivery'], '배송': ['delivery', 'parcel'], '반품': ['return parcel', 'parcel'],
+    '상자': ['box', 'cardboard'], '박스': ['box', 'cardboard'], '선물': ['gift', 'present'],
+    '선물세트': ['gift set', 'gift'], '답례품': ['return gift', 'gift'],
+
+    /* 금융·정책·부동산·계절 */
+    '부동산': ['real estate', 'house'], '아파트': ['apartment', 'building'], '전세': ['jeonse', 'house'],
+    '월세': ['rent', 'apartment'], '전입신고': ['resident registration', 'korea'], '등기': ['property registration', 'document'],
+    '재산세': ['property tax', 'document'], '종합소득세': ['income tax', 'tax'], '부가가치세': ['vat', 'tax'],
+    '연말정산': ['year-end tax settlement', 'tax'], '건강보험': ['health insurance', 'insurance'], '국민연금': ['pension', 'retirement'],
+    '실업급여': ['unemployment benefit', 'korea'], '지원금': ['subsidy', 'money'], '환급': ['refund', 'tax'],
+    '청약': ['housing subscription', 'apartment'], '대출': ['loan', 'bank'], '금리': ['interest rate', 'bank'],
+    '예금': ['savings deposit', 'bank'], '적금': ['savings', 'bank'], '주식': ['stock market', 'chart'],
+    'ETF': ['etf', 'stock'], '배당': ['dividend', 'money'], '환율': ['exchange rate', 'currency'],
+    '달러': ['dollar', 'money'], '비트코인': ['bitcoin', 'crypto'], '코인': ['crypto', 'bitcoin'],
+    '세금': ['tax', 'document'], '영수증': ['receipt', 'paper'], '신용카드': ['credit card', 'card'],
+    '체크카드': ['debit card', 'card'], '은행': ['bank', 'building'], '보험': ['insurance', 'contract'],
+    '펀드': ['fund', 'investment'], '퇴직금': ['severance pay', 'money'], '최저임금': ['minimum wage', 'money'],
+    '물가': ['prices', 'grocery'], '할인': ['discount', 'sale'], '가격': ['price', 'money'],
+    '겨울': ['winter', 'snow'], '여름': ['summer', 'beach'], '봄': ['spring', 'cherry blossom'],
+    '가을': ['autumn', 'fall leaves'], '장마': ['rainy season', 'rain'], '태풍': ['typhoon', 'storm'],
+    '한파': ['cold wave', 'snow'], '폭염': ['heat wave', 'sun'], '제설': ['snow removal', 'shovel'],
+    '눈': ['snow', 'winter'], '크리스마스': ['christmas', 'tree'], '연말': ['year end', 'christmas'],
+    '새해': ['new year', 'fireworks'], '설날': ['seollal', 'hanbok'], '추석': ['chuseok', 'songpyeon'],
+    '벚꽃': ['cherry blossom', 'spring'], '단풍': ['autumn leaves', 'fall'], '해돋이': ['sunrise', 'sea'],
+    '일출': ['sunrise', 'sun'], '불꽃놀이': ['fireworks', 'festival'], '캠프파이어': ['campfire', 'camping']
+  };
+  // 사진 검색에 도움이 안 되는 수식어(사전에 있어도 핵심어에서 제외)
+  var IMG_STOP_KO = ['겨울', '여름', '봄', '가을', '추천', '방법', '후기', '리뷰', '비교', '순위', '정리', '총정리', '관리',
+    '효과', '효능', '부작용', '증상', '원인', '치료', '예방', '사용법', '주의사항', '이유', '뜻', '최신', '가격', '가격표',
+    '할인', '특가', '세일', '무료', '가성비', '일정', '시간', '비용', '조건', '기간', '신청', '조회', '확인', '계산', '계산기',
+    '차이', '장점', '단점', '교체', '설치', '수리', '세척', '보관', '주기', '혜택', '출시', '리콜', '환불', '배송', '정보',
+    '해결', '셀프', '초보', '모음', '판매', '구매', '이벤트'];
+  // 목적/카테고리별 최후 폴백 — 사전에 없는 한글 키워드도 "주제 넓게" 사진은 찾도록
+  var IMG_CAT_BROAD = {
+    '생활/정보': 'home living', '건강/의학': 'health', '맛집/요리': 'food', '가전/쇼핑': 'home appliance',
+    '자동차/모빌리티': 'car', '금융/정책': 'money', '여행/방송': 'travel', '육아/반려동물': 'pet', '교육/취업': 'study'
+  };
+  var IMG_KO_EN_NORM = {};
+  var IMG_KO_KEYS = [];
+  (function () {
+    var ks = [];
+    Object.keys(IMG_KO_EN).forEach(function (k) {
+      var nk = String(k).toLowerCase().replace(/\s+/g, '');
+      IMG_KO_EN_NORM[nk] = IMG_KO_EN[k];
+      ks.push(nk);
+    });
+    ks.sort(function (a, b) { return b.length - a.length; });   // 긴 단어 우선(발뒤꿈치각질 > 각질)
+    IMG_KO_KEYS = ks;
+  })();
+
+  // 한글 키워드 → 후보 검색어 목록 [{q, label}] — 순서대로 시도해서 첫 결과를 쓴다.
+  function buildImgCandidates(kw, gemEn) {
+    var raw = String(kw == null ? '' : kw).trim();
+    if (!raw) return [];
+    var hasHangul = /[가-힣]/.test(raw);
+    var out = [], seen = {};
+    function add(q, label) {
+      q = String(q || '').replace(/\s+/g, ' ').trim();
+      if (!q) return;
+      var k = q.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push({ q: q, label: label });
+    }
+    if (!hasHangul) { add(raw, '입력한 검색어'); return out; }
+    var norm = raw.toLowerCase().replace(/\s+/g, '');
+    var matches = [];
+    for (var i = 0; i < norm.length;) {
+      var hit = '';
+      for (var k = 0; k < IMG_KO_KEYS.length; k++) {
+        var key = IMG_KO_KEYS[k];
+        if (key.length > norm.length - i) continue;
+        if (norm.substr(i, key.length) === key) { hit = key; break; }
+      }
+      if (hit) { matches.push(hit); i += hit.length; } else { i += 1; }
+    }
+    var content = matches.filter(function (m) { return IMG_STOP_KO.indexOf(m) < 0; });
+    var use = content.length ? content : matches;
+    function enOf(m) { return IMG_KO_EN_NORM[m] ? IMG_KO_EN_NORM[m][0] : ''; }
+    function brOf(m) { return IMG_KO_EN_NORM[m] && IMG_KO_EN_NORM[m][1] ? IMG_KO_EN_NORM[m][1] : ''; }
+    var latin = (raw.match(/[A-Za-z][A-Za-z0-9+.-]*/g) || []).join(' ').trim();
+    var primaryTerms = [];
+    use.slice(0, 2).forEach(function (m) { var e = enOf(m); if (e) primaryTerms.push(e); });
+    var primary = ((latin ? latin + ' ' : '') + primaryTerms.join(' ')).trim();
+    if (gemEn) add(gemEn, '✨ Gemini 변환');
+    if (primary) add(primary, '영문 변환');
+    if (use.length > 1) { var spec = enOf(use[use.length - 1]); if (spec) add(spec, '핵심어'); }
+    var broad = '';
+    for (var j = use.length - 1; j >= 0; j--) { var b = brOf(use[j]); if (b) { broad = b; break; } }
+    if (!broad && use.length) broad = brOf(use[0]) || '';
+    if (broad) add(broad, '넓은 검색어');
+    var cat = draftUI.item && draftUI.item.category ? draftUI.item.category : '';
+    if (IMG_CAT_BROAD[cat]) add(IMG_CAT_BROAD[cat], '주제 넓게');
+    add(raw, '한글 원문');
+    return out;
+  }
+
+  function buildImageLinks(q, enQ) {
+    var ko = String(q || '').trim();
+    var en = String(enQ || '').trim();
+    var e = encodeURIComponent(en || ko);
     var set = function (id, href) { var a = $(id); if (a) a.href = href; };
+    // 원클릭 구글 CC 이미지 검색 — 현재 키워드 + CC 라이선스 필터(tbs=il:cl)
+    var g = $('lnkGoogleCC');
+    if (g) {
+      g.href = 'https://www.google.com/search?tbm=isch&hl=ko&q=' + encodeURIComponent(ko) + '&tbs=il:cl';
+      g.textContent = '🔎 구글 CC 이미지 검색: ' + ko + ' ↗';
+    }
+    var gen = $('lnkGoogleCCEn');
+    if (gen) {
+      if (en && ko && en.toLowerCase() !== ko.toLowerCase()) {
+        gen.href = 'https://www.google.com/search?tbm=isch&hl=ko&q=' + encodeURIComponent(en) + '&tbs=il:cl';
+        gen.textContent = '구글 CC · 영문 "' + en + '" ↗';
+        gen.hidden = false;
+      } else { gen.hidden = true; gen.href = '#'; }
+    }
+    // 외부 무료 이미지 검색은 영문이 있으면 영문으로
     set('lnkOpenverse', 'https://openverse.org/search/image?q=' + e);
     set('lnkPexels', 'https://www.pexels.com/search/' + e + '/');
     set('lnkUnsplash', 'https://unsplash.com/s/photos/' + e);
-    set('lnkGoogleCC', 'https://www.google.com/search?tbm=isch&hl=ko&q=' + e + '&tbs=il:cl');
   }
   function decodeEntities(s) {
     return String(s || '')
@@ -3964,31 +4359,65 @@
     return decodeEntities(String(s || '').replace(/<[^>]*>/g, ' '))
       .replace(/\s+/g, ' ').replace(/\s*\(\s*/g, ' (').replace(/\s*\)/g, ')').trim();
   }
+  // Wikimedia 썸네일은 정해진 버킷(60·120·250·330·500·960·1280·1920px)만 서빙한다(임의 크기는 400).
+  var IMG_SIZE_BUCKETS = [60, 120, 250, 330, 500, 960, 1280, 1920];
+  function wikiThumbAt(url, wantW, origW) {
+    var u = String(url || '');
+    if (!/\/(\d+)px-/.test(u)) return u;
+    var cap = (origW && origW > 0) ? origW : 99999;
+    var limit = Math.min(wantW, cap);
+    var pick = IMG_SIZE_BUCKETS[0];
+    for (var i = 0; i < IMG_SIZE_BUCKETS.length; i++) if (IMG_SIZE_BUCKETS[i] <= limit) pick = IMG_SIZE_BUCKETS[i];
+    return u.replace(/\/(\d+)px-/, '/' + pick + 'px-');
+  }
+  // 사진 필터 — 로고·아이콘·지도·도표·문서 스캔·옛 책 삽화 제외
+  var IMG_BAD_TITLE_RX = /(logo|icon|symbol|emblem|coat[ _]of[ _]arms|\bflags?\b|\bseal\b|signature|\bstamp\b|diagram|schematic|\bcharts?\b|\bgraphs?\b|\bmap\b|floor[ _]plan|poster|screenshot|banknote|postage|\bbanner\b|\bticket\b|microform|cyclopedia|\((1[5-8]\d\d|19[0-2]\d)\))/i;
   function pageToImage(p) {
     var ii = p && p.imageinfo && p.imageinfo[0];
     if (!ii) return null;
     var mime = String(ii.mime || '');
-    if (!/^image\/(jpeg|png|webp|gif)$/i.test(mime)) return null;
+    if (!/^image\/(jpeg|png|webp)$/i.test(mime)) return null;
+    var w = Number(ii.width || 0), h = Number(ii.height || 0);
+    if (w && h) {
+      if (w < 480 || h < 360) return null;
+      var ar = w / h;
+      if (ar < 0.55 || ar > 2.05) return null;   // 너무 세로로 길거나 파노라마는 제외
+    }
     var em = ii.extmetadata || {};
     var meta = function (k) { return em[k] && em[k].value != null ? String(em[k].value) : ''; };
-    var title = String(p.title || '').replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ');
+    var title = String(p.title || '').replace(/^File:/i, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ');
+    if (IMG_BAD_TITLE_RX.test(title)) return null;
     var author = stripHtml(meta('Artist') || meta('Credit') || '');
     if (author.length > 70) author = author.slice(0, 68) + '…';
     var license = stripHtml(meta('LicenseShortName') || meta('License') || meta('UsageTerms') || '');
-    var thumb = ii.thumburl || ii.url || '';
-    var full = ii.url || thumb;
-    if (!thumb || !full) return null;
-    var pageUrl = ii.descriptionurl || ('https://commons.wikimedia.org/wiki/' + encodeURIComponent(p.title || ''));
+    var baseThumb = ii.thumburl || wikiThumbAt(ii.url || '', 960, w) || '';
+    if (!baseThumb) return null;
+    var full = ii.url || baseThumb;
+    var thumb = wikiThumbAt(baseThumb, 500, w) || baseThumb;
+    var big = (ii.responsiveUrls && ii.responsiveUrls['2']) ? ii.responsiveUrls['2'] : wikiThumbAt(baseThumb, 1280, w);
+    var pageUrl = ii.descriptionurl || ('https://commons.wikimedia.org/wiki/' + encodeURIComponent(String(p.title || '')));
     var attribution = '사진: "' + title + '"' + (author ? ' by ' + author : '') + (license ? ' — ' + license : '') + ' (Wikimedia Commons, ' + pageUrl + ')';
-    return { title: title, author: author, license: license || '라이선스 확인 필요', thumb: thumb, url: full, pageUrl: pageUrl, attribution: attribution };
+    return { title: title, author: author, license: license || '라이선스 확인 필요', thumb: thumb, thumbSm: thumb, big: big, url: full, pageUrl: pageUrl, attribution: attribution, width: w, height: h };
+  }
+  // commons.wikimedia.org 429 쿨다운 — 잠시 쉬었다가 다시 호출
+  var IMG_GATE = { until: 0 };
+  function commonsGated() { return Date.now() < IMG_GATE.until; }
+  function noteCommonsRateLimit(r) {
+    var ra = 30;
+    try {
+      var h = r && r.headers ? r.headers.get('Retry-After') : null;
+      if (h && isFinite(Number(h))) ra = Math.min(120, Math.max(5, Number(h)));
+    } catch (e) {}
+    IMG_GATE.until = Date.now() + ra * 1000;
   }
   function fetchCommonsSearch(q) {
     var api = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search'
       + '&gsrsearch=' + encodeURIComponent(q)
-      + '&gsrnamespace=6&gsrlimit=16&prop=imageinfo'
-      + '&iiprop=' + encodeURIComponent('url|extmetadata|mime')
+      + '&gsrnamespace=6&gsrlimit=20&prop=imageinfo'
+      + '&iiprop=' + encodeURIComponent('url|extmetadata|mime|size')
       + '&iiurlwidth=640&format=json&origin=*';
     return fetchWithTimeout(api, {}, 12000).then(function (r) {
+      if (r.status === 429) { noteCommonsRateLimit(r); var e = new Error('Wikimedia 요청 제한(429)'); e.rateLimited = true; throw e; }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
@@ -3998,93 +4427,274 @@
       return pages.map(pageToImage).filter(Boolean);
     });
   }
+  function fetchCommonsImageInfo(titles) {
+    var api = 'https://commons.wikimedia.org/w/api.php?action=query&titles=' + encodeURIComponent(titles.join('|'))
+      + '&prop=imageinfo&iiprop=' + encodeURIComponent('url|extmetadata|mime|size') + '&iiurlwidth=640&format=json&origin=*';
+    return fetchWithTimeout(api, {}, 12000).then(function (r) {
+      if (r.status === 429) { noteCommonsRateLimit(r); var e = new Error('Wikimedia 요청 제한(429)'); e.rateLimited = true; throw e; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (j && j.error) throw new Error(j.error.code || 'API 오류');
+      var pages = (j && j.query && j.query.pages) ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }) : [];
+      var map = {};
+      pages.forEach(function (p) {
+        if (!p || !p.title) return;
+        map[p.title] = p;
+        map[p.title.replace(/ /g, '_')] = p;
+        map[p.title.replace(/_/g, ' ')] = p;
+      });
+      return map;
+    });
+  }
+  function fallbackImgItem(r) {
+    var pageUrl = 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(String(r.title || '').replace(/ /g, '_'));
+    var thumb = wikiThumbAt(r.url, 500, 0);
+    return {
+      title: r.name, author: '', license: 'Wikimedia Commons (라이선스 확인 필요)',
+      thumb: thumb, thumbSm: r.url, big: wikiThumbAt(r.url, 1280, 0), url: wikiThumbAt(r.url, 1280, 0),
+      pageUrl: pageUrl,
+      attribution: '사진: "' + r.name + '" (Wikimedia Commons, ' + pageUrl + ') — 라이선스·작가는 파일 페이지에서 확인',
+      width: 0, height: 0
+    };
+  }
+  // api.wikimedia.org core 검색 — CirrusSearch가 붐빌 때도 응답하는 별도 경로(60px 썸네일 → 500px 버킷으로 교체)
+  function fetchCommonsCoreSearch(q) {
+    var url = 'https://api.wikimedia.org/core/v1/commons/search/page?q=' + encodeURIComponent(q + ' filetype:bitmap') + '&limit=20';
+    return fetchWithTimeout(url, {}, 12000).then(function (r) {
+      if (!r.ok) throw new Error('core HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var pages = (j && Array.isArray(j.pages)) ? j.pages : [];
+      var raw = [];
+      pages.forEach(function (p) {
+        if (!p || String(p.title || '').indexOf('File:') !== 0) return;
+        var t = p.thumbnail || {};
+        if (!/^image\/(jpeg|png|webp)$/i.test(String(t.mimetype || ''))) return;
+        if (!t.url) return;
+        var name = String(p.title).replace(/^File:/i, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ');
+        if (IMG_BAD_TITLE_RX.test(name)) return;
+        raw.push({ title: p.title, name: name, url: String(t.url) });
+      });
+      if (!raw.length) return [];
+      function fallbackAll() { return raw.map(fallbackImgItem); }
+      if (commonsGated()) return fallbackAll();
+      return fetchCommonsImageInfo(raw.map(function (r) { return r.title; }).slice(0, 20)).then(function (map) {
+        var out = [];
+        raw.forEach(function (r) {
+          var p = map[r.title] || map[r.title.replace(/ /g, '_')] || map[r.title.replace(/_/g, ' ')];
+          var im = p ? pageToImage(p) : null;
+          if (im) { im.thumbSm = r.url; out.push(im); } else if (!p) { out.push(fallbackImgItem(r)); }
+        });
+        return out;
+      }).catch(function () { return fallbackAll(); });
+    });
+  }
   // CirrusSearch가 붐빌 때(cirrussearch-too-busy-error)를 위한 보조 경로 — REST 검색 → 제목으로 imageinfo 조회
   function fetchCommonsRest(q) {
-    var searchUrl = 'https://commons.wikimedia.org/w/rest.php/v1/search/page?q=' + encodeURIComponent(q + ' filetype:bitmap') + '&limit=12';
+    var searchUrl = 'https://commons.wikimedia.org/w/rest.php/v1/search/page?q=' + encodeURIComponent(q + ' filetype:bitmap') + '&limit=16';
     return fetchWithTimeout(searchUrl, {}, 12000).then(function (r) {
+      if (r.status === 429) { noteCommonsRateLimit(r); var e = new Error('Wikimedia 요청 제한(429)'); e.rateLimited = true; throw e; }
       if (!r.ok) throw new Error('REST HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
-      var keys = (j.pages || []).map(function (p) { return p.key || ''; }).filter(function (k) { return k.indexOf('File:') === 0; }).slice(0, 12);
+      var keys = (j.pages || []).map(function (p) { return p.key || ''; }).filter(function (k) { return k.indexOf('File:') === 0; }).slice(0, 16);
       if (!keys.length) return [];
-      var api = 'https://commons.wikimedia.org/w/api.php?action=query&titles=' + encodeURIComponent(keys.join('|'))
-        + '&prop=imageinfo&iiprop=' + encodeURIComponent('url|extmetadata|mime') + '&iiurlwidth=640&format=json&origin=*';
-      return fetchWithTimeout(api, {}, 12000).then(function (r2) {
-        if (!r2.ok) throw new Error('HTTP ' + r2.status);
-        return r2.json();
-      }).then(function (j2) {
-        if (j2 && j2.error) throw new Error(j2.error.code || 'API 오류');
-        var pages = j2 && j2.query && j2.query.pages ? Object.keys(j2.query.pages).map(function (k) { return j2.query.pages[k]; }) : [];
-        var map = {};
-        pages.forEach(function (p) { map[String(p.title || '').replace(/ /g, '_')] = p; });
+      return fetchCommonsImageInfo(keys).then(function (map) {
         var ordered = [];
-        keys.forEach(function (k) { var p = map[k] || map[k.replace(/ /g, '_')]; if (p) ordered.push(p); });
-        if (!ordered.length) ordered = pages;
-        return ordered.map(pageToImage).filter(Boolean);
+        keys.forEach(function (k) {
+          var p = map[k] || map[k.replace(/ /g, '_')] || map[k.replace(/_/g, ' ')];
+          if (p) { var im = pageToImage(p); if (im) ordered.push(im); }
+        });
+        return ordered;
       });
+    });
+  }
+  // 3중 폴백: commons api 검색 → api.wikimedia.org core 검색 → commons REST 검색
+  function fetchAnyCommons(q, errors) {
+    function rec(e) { if (errors && e && e.message) errors.push(String(e.message)); }
+    var coreTried = false;
+    function tryCore() {
+      if (coreTried) return Promise.resolve([]);
+      coreTried = true;
+      return fetchCommonsCoreSearch(q).then(function (l) { return l || []; }, function (e) { rec(e); return []; });
+    }
+    var p;
+    if (!commonsGated()) {
+      p = fetchCommonsSearch(q).then(function (l) { return (l && l.length) ? l : null; }, function (e) { rec(e); return null; });
+    } else {
+      p = Promise.resolve(null);
+    }
+    return p.then(function (l) {
+      if (l) return l;
+      return tryCore().then(function (l2) {
+        if (l2.length) return l2;
+        if (commonsGated()) return [];
+        return fetchCommonsRest(q).then(function (l3) { return l3 || []; }, function (e) { rec(e); return []; });
+      });
+    });
+  }
+
+  function renderImgChips(cands) {
+    var box = $('imgChips');
+    if (!box) return;
+    if (!cands || cands.length <= 1) { box.innerHTML = ''; return; }
+    box.innerHTML = cands.map(function (c) {
+      return '<button type="button" class="dchip" data-imgq="' + esc(c.q) + '">' + esc(c.label) + ': ' + esc(c.q) + '</button>';
+    }).join('');
+  }
+  function markImgChip(q) {
+    var box = $('imgChips');
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('.dchip'), function (b) {
+      b.classList.toggle('on', !!q && String(b.getAttribute('data-imgq') || '').toLowerCase() === String(q).toLowerCase());
     });
   }
   function renderImages(imgs) {
     var grid = $('imgGrid');
     if (!grid) return;
-    draftUI.images = imgs.slice(0, 6);
-    if (!imgs.length) {
-      grid.innerHTML = '';
-      showImgMsg('Wikimedia Commons에서 CC·퍼블릭도메인 이미지를 찾지 못했어요. 영문 검색어로 다시 검색하거나 아래 무료 검색 링크를 눌러 보세요.', '');
-      return;
-    }
-    showImgMsg('', '');
+    draftUI.images = (imgs || []).slice(0, 6);
+    if (!draftUI.images.length) { grid.innerHTML = ''; return; }
     grid.innerHTML = draftUI.images.map(function (im, i) {
-      return '<article class="dimg">'
-        + '<div class="dimg-ph"><img src="' + esc(im.thumb) + '" alt="' + esc(im.title) + '" loading="lazy"></div>'
+      return '<article class="dimg' + (draftUI.bgImage && draftUI.bgIdx === i ? ' on' : '') + '">'
+        + '<button type="button" class="dimg-ph" data-imgbg="' + i + '" aria-label="' + esc(im.title) + ' — 썸네일 배경으로 적용">'
+        + '<img src="' + esc(im.thumb) + '" alt="' + esc(im.title) + '" loading="lazy" data-sm="' + esc(im.thumbSm || im.thumb) + '" onerror="this.onerror=null;this.src=this.getAttribute(\'data-sm\')">'
+        + '<span class="dimg-pick">🖼️ 배경으로</span>'
+        + '</button>'
         + '<div class="dimg-meta">'
         + '<p class="dimg-title">' + esc(im.title) + '</p>'
         + '<p class="dimg-lic">' + esc(im.license) + (im.author ? ' · ' + esc(im.author) : '') + '</p>'
         + '<div class="dimg-acts">'
-        + '<button type="button" class="btn small" data-imgattr="' + i + '">📋 출처 복사</button>'
-        + '<a class="btn small" href="' + esc(im.url) + '" target="_blank" rel="noopener noreferrer">⬇️ 다운로드/열기 ↗</a>'
+        + '<button type="button" class="btn small primary" data-imgbg="' + i + '">🖼️ 배경</button>'
+        + '<button type="button" class="btn small" data-imgattr="' + i + '">📋 출처</button>'
+        + '<a class="btn small" href="' + esc(im.url) + '" target="_blank" rel="noopener noreferrer">⬇️ 원본↗</a>'
         + '</div></div></article>';
     }).join('');
+  }
+  /* ---------- v5.6 — Gemini로 영문 이미지 검색어 1~2단어 받아오기(키 있을 때만 · localStorage 캐시) ---------- */
+  function imgEnCacheGet(kw) {
+    try {
+      var o = JSON.parse(lsGet(LS_IMG_EN) || '{}');
+      var v = o ? o[String(kw).trim().toLowerCase()] : '';
+      return typeof v === 'string' ? v : '';
+    } catch (e) { return ''; }
+  }
+  function imgEnCacheSet(kw, en) {
+    try {
+      var o = JSON.parse(lsGet(LS_IMG_EN) || '{}');
+      if (!o || typeof o !== 'object') o = {};
+      o[String(kw).trim().toLowerCase()] = en;
+      var ks = Object.keys(o);
+      if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(function (k) { delete o[k]; });
+      lsSet(LS_IMG_EN, JSON.stringify(o));
+    } catch (e) {}
+  }
+  function geminiImageQuery(keyword) {
+    var key = lsGet(LS_GEMINI_KEY).trim();
+    if (!key) return Promise.resolve('');
+    var model = GEMINI_MODELS[0];
+    var prompt = '한국어 검색 키워드를 위키미디어 이미지 검색에 쓸 영어 검색어 1~2단어로만 바꿔 줘. 설명·따옴표·마침표·한국어 없이 소문자 영어 단어만 출력해.\n키워드: "' + keyword + '"';
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    var gc = { temperature: 0, maxOutputTokens: 128 };
+    if (GEMINI_THINKING[model]) gc.thinkingConfig = { thinkingLevel: GEMINI_THINKING[model] };
+    return fetchWithTimeout(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: gc })
+    }, 12000).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (j) {
+      var t = extractGeminiText(j) || '';
+      var line = (String(t).split(/\n/)[0] || '').trim().toLowerCase();
+      line = line.replace(/["'`.,:;!?()\[\]]+/g, ' ').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+      var words = line.split(' ').filter(Boolean).slice(0, 3);
+      return words.length ? words.join(' ') : '';
+    }).catch(function () { return ''; });
+  }
+
+  function runImgSearch(origQ, cands, reqId, force) {
+    var grid = $('imgGrid');
+    var btn = $('imgSearchBtn');
+    var errors = [];
+    var idx = 0;
+    showImgMsg('', '');
+    setBusy(btn, true, '🔍 검색 중…');
+    function done(res) {
+      if (reqId !== draftUI.imgReq) return;
+      setBusy(btn, false, '🔍 이미지 검색');
+      markImgChip(res && res.c ? res.c.q : null);
+      if (res && res.items && res.items.length) {
+        renderImages(res.items);
+        showImgMsg('✅ "' + res.c.q + '"' + (res.c.label ? ' (' + res.c.label + ')' : '') + '로 Wikimedia Commons CC 사진 ' + res.items.length + '장을 찾았어요. 사진을 누르면 썸네일 배경으로 들어가요.', 'ok');
+        toast('CC·무료 이미지 ' + res.items.length + '장을 찾았어요');
+        return;
+      }
+      renderImages([]);
+      if (errors.length) {
+        showImgMsg('Wikimedia 이미지 검색이 지금 잠시 붐비거나 제한돼 있어요. 잠시 후 [🔍 이미지 검색]을 다시 누르거나, 아래 추천 영문 검색어·구글 CC 이미지 검색을 눌러 보세요.', 'err');
+      } else {
+        showImgMsg("CC 사진을 찾지 못했어요. 아래 추천 영문 검색어를 누르거나 직접 영문 검색어를 입력해 보세요 — 구글 CC 이미지 검색도 바로 열 수 있어요.", 'err');
+      }
+    }
+    function next() {
+      if (reqId !== draftUI.imgReq) return;
+      if (idx >= cands.length) { done(null); return; }
+      var c = cands[idx++];
+      var ck = c.q.toLowerCase();
+      if (!force && IMG_CACHE[ck] && IMG_CACHE[ck].length) { done({ items: IMG_CACHE[ck].slice(0, 6), c: c }); return; }
+      if (grid) grid.innerHTML = '<p class="dloading">🔎 "' + esc(c.q) + '"' + (c.label ? ' (' + esc(c.label) + ')' : '') + ' 찾는 중…</p>';
+      fetchAnyCommons(c.q, errors).then(function (items) {
+        if (reqId !== draftUI.imgReq) return;
+        var uniq = [], seen = {};
+        (items || []).forEach(function (im) { if (im && im.url && !seen[im.url]) { seen[im.url] = 1; uniq.push(im); } });
+        uniq = uniq.slice(0, 6);
+        if (uniq.length) { IMG_CACHE[ck] = uniq; done({ items: uniq, c: c }); return; }
+        next();
+      });
+    }
+    next();
   }
   function searchImages(q, force) {
     q = String(q == null ? '' : q).trim();
     if (!q) { toast('이미지 검색어를 입력해 주세요'); return; }
-    buildImageLinks(q);
-    var cacheKey = q.toLowerCase();
-    if (!force && IMG_CACHE[cacheKey] && IMG_CACHE[cacheKey].length) {
-      renderImages(IMG_CACHE[cacheKey]);
-      return;
-    }
     var reqId = ++draftUI.imgReq;
-    showImgMsg('', '');
-    var grid = $('imgGrid');
-    if (grid) grid.innerHTML = '<p class="dloading">🔎 Wikimedia Commons CC·퍼블릭도메인 이미지 검색 중…</p>';
-    var btn = $('imgSearchBtn');
-    setBusy(btn, true, '🔍 검색 중…');
-    fetchCommonsSearch(q).catch(function (e1) {
-      return fetchCommonsRest(q).catch(function (e2) { throw new Error((e1 && e1.message ? e1.message : '검색 오류') + ' / ' + (e2 && e2.message ? e2.message : '보조 검색 오류')); });
-    }).then(function (imgs) {
-      if (reqId !== draftUI.imgReq) return;
-      if (!imgs.length) return fetchCommonsRest(q);
-      return imgs;
-    }).then(function (imgs) {
-      if (reqId !== draftUI.imgReq) return;
-      var uniq = [], seen = {};
-      (imgs || []).forEach(function (im) { if (!seen[im.url]) { seen[im.url] = 1; uniq.push(im); } });
-      uniq = uniq.slice(0, 6);
-      if (uniq.length) IMG_CACHE[cacheKey] = uniq;
-      renderImages(uniq);
-      if (uniq.length) toast('CC·무료 이미지 ' + uniq.length + '장을 찾았어요');
-    }).catch(function (err) {
-      if (reqId !== draftUI.imgReq) return;
-      if (grid) grid.innerHTML = '';
-      showImgMsg('이미지 검색에 실패했어요 (' + (err && err.message ? err.message : '네트워크 오류') + '). 아래 Openverse·Pexels·Unsplash·구글 CC 필터 링크는 바로 열 수 있어요.', 'err');
-    }).then(function () {
-      if (reqId === draftUI.imgReq) setBusy(btn, false, '🔍 이미지 검색');
-    });
+    draftUI.imgQuery = q;
+    draftUI.images = [];
+    var gem = imgEnCacheGet(q);
+    var cands = buildImgCandidates(q, gem);
+    draftUI.imgCands = cands;
+    renderImgChips(cands);
+    var enTop = '';
+    for (var i = 0; i < cands.length; i++) {
+      if (cands[i].q.toLowerCase() !== q.toLowerCase() && /^[\x20-\x7E]+$/.test(cands[i].q)) { enTop = cands[i].q; break; }
+    }
+    buildImageLinks(q, enTop);
+    var iq = $('imgQuery');
+    if (iq && iq.value !== q) iq.value = q;
+    runImgSearch(q, cands, reqId, force);
+    // Gemini 키가 있으면 가볍게 영문 검색어를 하나 더 받아 온다 — 결과 0건이면 그 검색어로 자동 재시도
+    if (/[가-힣]/.test(q) && !gem && lsGet(LS_GEMINI_KEY).trim() && !draftUI.gemBusy[q]) {
+      draftUI.gemBusy[q] = 1;
+      geminiImageQuery(q).then(function (en) {
+        delete draftUI.gemBusy[q];
+        if (!en) return;
+        imgEnCacheSet(q, en);
+        if (draftUI.imgQuery !== q) return;
+        var cands2 = buildImgCandidates(q, en);
+        draftUI.imgCands = cands2;
+        renderImgChips(cands2);
+        buildImageLinks(q, en);
+        if (reqId === draftUI.imgReq && draftUI.images.length === 0) {
+          // 이전 후보 탐색은 취소하고 Gemini 검색어로 새로 시작한다(reqId 증가)
+          var reqId2 = ++draftUI.imgReq;
+          runImgSearch(q, [{ q: en, label: '✨ Gemini 변환' }], reqId2, true);
+        }
+      });
+    }
   }
 
-  /* ---------- ③ 대표 썸네일 1080×1080 PNG (Canvas, 키 0개) ---------- */
+  /* ---------- v5.6 — ③ 대표 썸네일 1080×1080 PNG (블로그 대표 이미지 · 제목+배경만, 메타·워터마크 없음) ---------- */
   function roundRectPath(ctx, x, y, w, h, r) {
     var rr = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -4118,6 +4728,22 @@
     if (cur) lines.push(cur);
     return lines;
   }
+  function drawCover(ctx, img, W, H) {
+    var iw = img.naturalWidth || img.width || 0, ih = img.naturalHeight || img.height || 0;
+    if (!iw || !ih) return;
+    var s = Math.max(W / iw, H / ih);
+    var dw = iw * s, dh = ih * s;
+    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  }
+  function thumbSubChoice(it) {
+    if (!it) return false;
+    if (draftUI.thumbSubPref === '1') return true;
+    if (draftUI.thumbSubPref === '0') return false;
+    // 자동 — 제목에 이미 키워드가 들어 있으면 중복이니 부제는 숨긴다(필요할 때 체크박스로 켜기)
+    var title = String(it.title || titleFor(it.keyword, it.category, it.purpose) || '').toLowerCase().replace(/\s+/g, '');
+    var kw = String(it.keyword || '').toLowerCase().replace(/\s+/g, '');
+    return !!kw && title.indexOf(kw) < 0;
+  }
   function drawThumb() {
     var it = draftUI.item;
     var canvas = $('thumbCanvas');
@@ -4125,73 +4751,85 @@
     var ctx = canvas.getContext('2d');
     var W = 1080, H = 1080;
     var th = THUMB_THEMES[draftUI.theme] || THUMB_THEMES.navy;
-    var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // 장식 도형 — 깔끔한 그라데이션 위에 은은한 원·링
-    ctx.fillStyle = th.deco;
-    ctx.beginPath(); ctx.arc(960, 980, 400, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(110, 1070, 230, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = th.deco; ctx.lineWidth = 26;
-    ctx.beginPath(); ctx.arc(1008, 118, 108, 0, Math.PI * 2); ctx.stroke();
-    // 구분선
-    ctx.strokeStyle = th.line; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(84, 902); ctx.lineTo(996, 902); ctx.stroke();
-    // 상단 브랜드
-    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    ctx.fillStyle = th.sub; ctx.font = canvasFont(800, 30);
-    ctx.fillText('키워드 심마니', 84, 104);
-    ctx.textAlign = 'right'; ctx.font = canvasFont(700, 27);
-    ctx.fillText('스마트 도구', 996, 104);
-    ctx.textAlign = 'left';
-    // 키워드 배지
-    var kwText = '# ' + it.keyword;
-    var bFont = 42;
-    ctx.font = canvasFont(900, bFont);
-    while (ctx.measureText(kwText).width > 820 && bFont > 26) { bFont -= 2; ctx.font = canvasFont(900, bFont); }
-    var bw = Math.min(912, Math.ceil(ctx.measureText(kwText).width) + 64);
-    var bh = Math.max(72, bFont + 32);
-    var bx = 84, by = 168;
-    roundRectPath(ctx, bx, by, bw, bh, bh / 2);
-    ctx.fillStyle = th.badgeBg; ctx.fill();
-    ctx.lineWidth = 2.5; ctx.strokeStyle = th.badgeLine; ctx.stroke();
-    ctx.fillStyle = th.text; ctx.textBaseline = 'middle';
-    ctx.fillText(kwText, bx + 32, by + bh / 2 + 2);
-    ctx.textBaseline = 'alphabetic';
-    // 포인트 바
-    var barY = by + bh + 42;
-    roundRectPath(ctx, 84, barY, 110, 12, 6);
-    ctx.fillStyle = th.accent; ctx.fill();
-    // 추천 제목
-    var titleText = it.title || titleFor(it.keyword, it.category, it.purpose);
-    var maxW = 912, topY = barY + 64, bottomLimit = 852;
-    var fontSize = 86, lines = [], lineH = 0;
+    var photo = !!(draftUI.bgImage && draftUI.bgEl);
+    ctx.clearRect(0, 0, W, H);
+
+    if (photo) {
+      drawCover(ctx, draftUI.bgEl, W, H);
+      // 사진 위에서도 글자가 잘 읽히도록 아래로 갈수록 어두워지는 스크림만 입힌다
+      var sc = ctx.createLinearGradient(0, 0, 0, H);
+      sc.addColorStop(0, 'rgba(0,0,0,0.18)');
+      sc.addColorStop(0.42, 'rgba(0,0,0,0.26)');
+      sc.addColorStop(1, 'rgba(0,0,0,0.86)');
+      ctx.fillStyle = sc; ctx.fillRect(0, 0, W, H);
+    } else {
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // 은은한 장식 원 — 배경만 살짝
+      ctx.fillStyle = th.deco;
+      ctx.beginPath(); ctx.arc(960, 1010, 380, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(110, 30, 190, 0, Math.PI * 2); ctx.fill();
+    }
+
+    var M = 88, maxW = W - M * 2;
+    var areaTop = 92, areaBottom = H - 92;
+    var titleText = String(it.title || titleFor(it.keyword, it.category, it.purpose)).trim();
+    var showSub = thumbSubChoice(it);
+    var subText = '# ' + it.keyword;
+    var accent = photo ? '#FFD23F' : th.accent;
+    var textColor = photo ? '#FFFFFF' : th.text;
+    var subColor = photo ? '#FFE07A' : th.accent;
+
+    // 1) 부제(키워드) 한 줄
+    var subFont = 42;
+    ctx.font = canvasFont(800, subFont);
+    while (ctx.measureText(subText).width > maxW && subFont > 26) { subFont -= 2; ctx.font = canvasFont(800, subFont); }
+    var subLineH = Math.round(subFont * 1.2);
+    var barH = 14, gapSubBar = 30, gapBarTitle = 40;
+    var headH = showSub ? (subLineH + gapSubBar) : 0;
+    var fixedH = headH + barH + gapBarTitle;
+    var availTitleH = (areaBottom - areaTop) - fixedH;
+
+    // 2) 제목 — 영역에 맞는 가장 큰 글씨(110 → 46px)
+    var fontSize = 110, lines = [], lineH = 0;
     for (; fontSize >= 46; fontSize -= 2) {
       ctx.font = canvasFont(900, fontSize);
       lines = wrapCanvasText(ctx, titleText, maxW);
-      lineH = Math.round(fontSize * 1.28);
-      if (lines.length * lineH <= bottomLimit - topY) break;
+      lineH = Math.round(fontSize * 1.22);
+      if (lines.length * lineH <= availTitleH) break;
     }
     if (fontSize < 46) fontSize = 46;
     ctx.font = canvasFont(900, fontSize);
-    if (lines.length * lineH > bottomLimit - topY) {
-      var maxLines = Math.max(1, Math.floor((bottomLimit - topY) / lineH));
+    if (lines.length * lineH > availTitleH) {
+      var maxLines = Math.max(1, Math.floor(availTitleH / lineH));
       lines = lines.slice(0, maxLines);
       var last = lines[lines.length - 1];
       while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
       lines[lines.length - 1] = last + '…';
     }
-    ctx.fillStyle = th.text;
-    var ty = topY + fontSize * 0.86;
-    lines.forEach(function (ln) { ctx.fillText(ln, 84, ty); ty += lineH; });
-    // 하단 메타
-    ctx.font = canvasFont(700, 27);
-    ctx.fillStyle = th.sub; ctx.textAlign = 'left';
-    ctx.fillText('월 ' + fmtNum(it.monthly) + '회 검색 · 문서 ' + fmtNum(it.docs) + '건 · 경쟁률 ' + fmtRatio(ratioOf(it)) + ' · ' + it.grade, 84, 966);
-    ctx.font = canvasFont(800, 27);
-    ctx.fillStyle = th.accent; ctx.textAlign = 'right';
-    ctx.fillText('pepboy1.github.io/smart-tools', 996, 1014);
-    ctx.textAlign = 'left';
+    var titleH = lines.length * lineH;
+    var totalH = fixedH + titleH;
+    var y = Math.max(areaTop, areaTop + Math.floor((areaBottom - areaTop - totalH) / 2));
+
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    if (showSub) {
+      ctx.fillStyle = subColor;
+      ctx.font = canvasFont(800, subFont);
+      ctx.fillText(subText, M, y);
+      y += subLineH + gapSubBar;
+    }
+    // 포인트 바
+    roundRectPath(ctx, M, y, 120, barH, barH / 2);
+    ctx.fillStyle = accent; ctx.fill();
+    y += barH + gapBarTitle;
+    // 제목
+    if (photo) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 6; }
+    ctx.fillStyle = textColor;
+    ctx.font = canvasFont(900, fontSize);
+    lines.forEach(function (ln) { ctx.fillText(ln, M, y); y += lineH; });
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.textBaseline = 'alphabetic';
   }
   function saveThumb() {
     var it = draftUI.item;
@@ -4200,22 +4838,99 @@
     drawThumb();
     var safe = String(it.keyword || 'keyword').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 40);
     var filename = '썸네일_' + safe + '.png';
-    if (canvas.toBlob) {
-      canvas.toBlob(function (blob) {
-        if (!blob) { toast('PNG 생성에 실패했어요'); return; }
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url; a.download = filename;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        toast('썸네일 PNG를 저장했어요 (1080×1080)');
-      }, 'image/png');
+    function failed() { toast('이 배경 사진은 보안 정책(CORS)으로 PNG 저장이 안 돼요 — 다른 배경 사진을 골라 주세요'); }
+    try {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { failed(); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          toast('썸네일 PNG를 저장했어요 (1080×1080 · 블로그 대표 이미지)');
+        }, 'image/png');
+      } else {
+        var a2 = document.createElement('a');
+        a2.href = canvas.toDataURL('image/png'); a2.download = filename;
+        document.body.appendChild(a2); a2.click(); a2.remove();
+        toast('썸네일 PNG를 저장했어요 (1080×1080 · 블로그 대표 이미지)');
+      }
+    } catch (e) { failed(); }
+  }
+  // CC 사진을 썸네일 배경으로 — crossOrigin='anonymous'(Wikimedia는 ACAO *)로 불러와 캔버스가 오염되지 않게
+  function loadImgCors(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('load fail')); };
+      img.src = url;
+    });
+  }
+  function thumbBgCandidates(im) {
+    var out = [], seen = {};
+    var mid = im.width ? wikiThumbAt(im.thumb, 960, im.width) : '';
+    [im.big, mid, im.thumb, im.thumbSm].forEach(function (u) {
+      if (u && !seen[u]) { seen[u] = 1; out.push(u); }
+    });
+    return out;
+  }
+  function updateThumbBgUI() {
+    var info = $('thumbBgInfo'), clr = $('thumbBgClear');
+    if (draftUI.bgImage) {
+      if (clr) clr.hidden = false;
+      if (info) {
+        info.hidden = false;
+        info.innerHTML = draftUI.bgEl
+          ? '🖼️ 배경 사진: <b>' + esc(draftUI.bgImage.title) + '</b> · ' + esc(draftUI.bgImage.license) + (draftUI.bgImage.author ? ' · ' + esc(draftUI.bgImage.author) : '')
+            + ' <span style="color:var(--faint)">— 출처 표기는 2번 사진 카드의 [📋 출처] 버튼으로 복사해 글 하단에 넣어 주세요</span>'
+          : '🖼️ 배경 사진 불러오는 중…';
+      }
     } else {
-      var a2 = document.createElement('a');
-      a2.href = canvas.toDataURL('image/png'); a2.download = filename;
-      document.body.appendChild(a2); a2.click(); a2.remove();
-      toast('썸네일 PNG를 저장했어요 (1080×1080)');
+      if (clr) clr.hidden = true;
+      if (info) { info.hidden = true; info.innerHTML = ''; }
     }
+  }
+  function highlightBgCard() {
+    var grid = $('imgGrid');
+    if (!grid) return;
+    Array.prototype.forEach.call(grid.querySelectorAll('.dimg'), function (el, i) {
+      el.classList.toggle('on', !!(draftUI.bgImage && i === draftUI.bgIdx));
+    });
+  }
+  function applyThumbBg(idx) {
+    var im = draftUI.images[idx];
+    if (!im) return;
+    draftUI.bgImage = im;
+    draftUI.bgIdx = idx;
+    draftUI.bgEl = null;
+    highlightBgCard();
+    updateThumbBgUI();
+    drawThumb();
+    var list = thumbBgCandidates(im);
+    (function tryNext(i) {
+      if (i >= list.length) {
+        if (draftUI.bgImage === im) {
+          draftUI.bgImage = null; draftUI.bgEl = null; draftUI.bgIdx = -1;
+          highlightBgCard(); updateThumbBgUI(); drawThumb();
+          toast('이 사진은 배경으로 불러오지 못했어요 — 다른 사진을 골라 주세요');
+        }
+        return;
+      }
+      loadImgCors(list[i]).then(function (img) {
+        if (draftUI.bgImage !== im) return;
+        draftUI.bgEl = img;
+        updateThumbBgUI();
+        drawThumb();
+        toast('🖼️ 썸네일 배경으로 적용했어요 — 3번 미리보기에서 확인하세요');
+      }, function () { tryNext(i + 1); });
+    })(0);
+  }
+  function clearThumbBg() {
+    draftUI.bgImage = null; draftUI.bgEl = null; draftUI.bgIdx = -1;
+    highlightBgCard(); updateThumbBgUI(); drawThumb();
+    toast('배경 사진을 해제하고 그라디언트로 되돌렸어요');
   }
 
   /* ---------- ④ AI 그림용 프롬프트 3개 (한글 텍스트 금지) ---------- */
@@ -4261,6 +4976,12 @@
     setBusy($('genDraftBtn'), false, '✨ Gemini로 초안 생성');
     draftUI.imgReq++;
     draftUI.images = [];
+    // v5.6 — 썸네일 배경 사진·부제 상태 초기화(키워드마다 새로 시작)
+    draftUI.bgImage = null; draftUI.bgEl = null; draftUI.bgIdx = -1;
+    draftUI.imgQuery = ''; draftUI.imgCands = [];
+    updateThumbBgUI();
+    var subChk = $('thumbSubChk');
+    if (subChk) subChk.checked = thumbSubChoice(it);
     draftUI.draft = null; draftUI.draftText = ''; draftUI.draftHtml = '';
     var out = $('draftOut'); if (out) out.hidden = true;
     var pv = $('draftPreview'); if (pv) pv.innerHTML = '';
@@ -4291,7 +5012,9 @@
     markThemeButtons();
     var iq = $('imgQuery');
     if (iq) iq.value = it.keyword;
-    buildImageLinks(it.keyword);
+    buildImageLinks(it.keyword, '');
+    renderImgChips([]);
+    renderImages([]);
     renderAiPrompts(it);
     modal.hidden = false;
     var de = document.documentElement, bd = document.body;
@@ -4474,12 +5197,31 @@
     $('imgQuery').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); searchImages($('imgQuery').value, true); }
     });
+    if ($('imgChips')) {
+      $('imgChips').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-imgq]');
+        if (!b) return;
+        var q = b.getAttribute('data-imgq');
+        var iq = $('imgQuery'); if (iq) iq.value = q;
+        searchImages(q, true);
+      });
+    }
     $('imgGrid').addEventListener('click', function (e) {
+      var bg = e.target.closest('[data-imgbg]');
+      if (bg) { applyThumbBg(Number(bg.getAttribute('data-imgbg'))); return; }
       var b = e.target.closest('[data-imgattr]');
       if (!b) return;
       var im = draftUI.images[Number(b.getAttribute('data-imgattr'))];
       if (im) copyText(im.attribution, '출처 표기를 복사했어요 — 글 하단에 붙여 넣으세요');
     });
+    if ($('thumbBgClear')) $('thumbBgClear').addEventListener('click', clearThumbBg);
+    if ($('thumbSubChk')) {
+      $('thumbSubChk').addEventListener('change', function () {
+        draftUI.thumbSubPref = this.checked ? '1' : '0';
+        lsSet(LS_THUMB_SUB, draftUI.thumbSubPref);
+        drawThumb();
+      });
+    }
     $('thumbThemes').addEventListener('click', function (e) {
       var b = e.target.closest('[data-theme]');
       if (!b) return;
