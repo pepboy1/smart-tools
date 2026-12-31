@@ -387,6 +387,37 @@
     }
   }
 </style>
+<!-- GA4 (로컬·?notrack=1·webdriver 제외) -->
+<script>
+(function () {
+  var GA_ID = "G-6XE414L8WL";
+  var host = location.hostname;
+  var isLocal = location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "0.0.0.0";
+  if (isLocal) return;
+  var excluded = false;
+  try {
+    var notrack = new URLSearchParams(location.search).get("notrack");
+    if (notrack === "1") {
+      try { localStorage.setItem("vc_exclude_global", "1"); } catch (e) {}
+    } else if (notrack === "0") {
+      try { localStorage.removeItem("vc_exclude_global"); } catch (e) {}
+    }
+    excluded = localStorage.getItem("vc_exclude_global") === "1";
+  } catch (e) {}
+  if (excluded || navigator.webdriver === true) {
+    window["ga-disable-" + GA_ID] = true;
+    return;
+  }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
   <div class="page">
@@ -711,6 +742,9 @@
   var BASE = "https://abacus.jasoncameron.dev";
   var host = location.hostname;
   var isLocal = location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "0.0.0.0";
+  var vcGlobalExcluded = false;
+  try { vcGlobalExcluded = localStorage.getItem("vc_exclude_global") === "1"; } catch (e) {}
+  if (navigator.webdriver === true) vcGlobalExcluded = true;
   var today;
   try {
     today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -741,7 +775,7 @@
     });
   }
   function countOnce(part, key) {
-    var method = (!isLocal && !hitState[part]) ? "hit" : "get";
+    var method = (!isLocal && !vcGlobalExcluded && !hitState[part]) ? "hit" : "get";
     return count(method, key).then(function (v) {
       if (v !== null) {
         if (method === "hit") {
