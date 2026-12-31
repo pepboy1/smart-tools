@@ -2887,6 +2887,21 @@
   var DAY_KEY = PAGE + "-" + today;
   var flagKey = "vc_hit_" + PAGE + "_" + today;
   var cacheKey = "vc_cache_" + PAGE;
+  /* 방문 집계 제외: ?notrack=1 로 설정(저장), ?notrack=0 으로 해제, 자동화(webdriver)는 항상 제외 */
+  var excludeKey = "vc_exclude_" + PAGE;
+  var excludeFlag = null;
+  try { excludeFlag = localStorage.getItem(excludeKey); } catch (e) {}
+  try {
+    var notrackParam = new URLSearchParams(location.search).get("notrack");
+    if (notrackParam === "1") {
+      excludeFlag = "1";
+      try { localStorage.setItem(excludeKey, "1"); } catch (e) {}
+    } else if (notrackParam === "0") {
+      excludeFlag = null;
+      try { localStorage.removeItem(excludeKey); } catch (e) {}
+    }
+  } catch (e) {}
+  var isExcluded = (excludeFlag === "1") || (navigator.webdriver === true);
   var hitState = {};
   try { hitState = JSON.parse(sessionStorage.getItem(flagKey) || "{}") || {}; } catch (e) {}
   var cache = {};
@@ -2907,7 +2922,7 @@
     });
   }
   function countOnce(part, key) {
-    var method = (!isLocal && !hitState[part]) ? "hit" : "get";
+    var method = (!isLocal && !isExcluded && !hitState[part]) ? "hit" : "get";
     return count(method, key).then(function (v) {
       if (v !== null) {
         if (method === "hit") {
