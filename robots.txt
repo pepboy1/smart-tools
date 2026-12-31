@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pepboy1.github.io/smart-tools/sitemap.xml
