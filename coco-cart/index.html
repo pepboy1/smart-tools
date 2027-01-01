@@ -349,6 +349,8 @@
   .aff { margin: 0; padding: 7px 10px; border-radius: 10px; background: var(--fill); font-size: 12px; line-height: 1.5; color: var(--quiet); font-weight: 700; }
   .aff b { color: var(--text); font-weight: 800; }
   .aff-foot { margin: 2px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--quiet); font-weight: 700; }
+  .dealaff { margin: 0 0 10px; }
+  .ddaff { margin-top: 10px; }
 
   footer { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; color: var(--faint); letter-spacing: -0.005em; }
   footer p { margin: 0; }
@@ -684,6 +686,7 @@
           </div>
         </div>
         <div class="dealgrid" id="dealGrid"><p class="dataload">이번 주 할인 상품을 불러오는 중…</p></div>
+        <p class="aff dealaff" id="dealAff"><b>광고</b> · 상품별 <b>쿠팡가 보기 →</b> 버튼은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         <p class="dealfoot" id="dealFoot"></p>
       </section>
 
@@ -791,7 +794,7 @@
 
         <section class="card partner" aria-label="쿠팡 파트너스">
           <div class="chd"><h2>쿠팡 최저가 둘러보기</h2></div>
-          <p class="hint2">쿠팡 검색 위젯에서 바로 찾아보세요. 상품별 <b>쿠팡가 보기 →</b> 버튼은 쿠팡 일반 검색으로 연결되며, 가격은 직접 확인해 주세요.</p>
+          <p class="hint2">쿠팡 검색 위젯에서 바로 찾아보세요. 상품별 <b>쿠팡가 보기 →</b> 버튼은 쿠팡 파트너스 딥링크로 연결되며, 가격은 직접 확인해 주세요.</p>
           <p class="aff" id="affWidget"><b>광고</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="cpw"><iframe src="https://coupa.ng/cr2WVy" width="100%" height="36" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 파트너스 검색 위젯" loading="lazy"></iframe></div>
         </section>
@@ -853,6 +856,7 @@
         <a class="btn" id="ddCoupang" href="#" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a>
         <a class="ddlink" id="ddSrc" href="#" target="_blank" rel="noopener noreferrer">출처</a>
       </div>
+      <p class="aff ddaff" id="ddAff"><b>광고</b> · 이 상품의 <b>쿠팡가 보기 →</b> 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
   </div>
 
@@ -1110,6 +1114,7 @@
       sq: [0, 1, 2].map(function (i) { return numOr0(it.sq && it.sq[i]); }),
       sd: /^\d{4}-\d{2}-\d{2}$/.test(String(it.sd || '')) ? String(it.sd) : '',
       sn: String(it.sn || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+      cl: cpPartnerLink(it.cl),
       st: Array.isArray(it.st) ? it.st.slice(0, 20).map(normStockEntry).filter(Boolean) : []
     };
   }
@@ -1121,7 +1126,7 @@
     } catch (e) {}
   }
   function cleanItem(it) {
-    return { id: it.id, n: it.n, c: it.c, k: it.k, h: it.h, q: it.q, d: it.d, cu: it.cu, sp: it.sp, sq: it.sq, sd: it.sd, sn: it.sn, st: it.st };
+    return { id: it.id, n: it.n, c: it.c, k: it.k, h: it.h, q: it.q, d: it.d, cu: it.cu, sp: it.sp, sq: it.sq, sd: it.sd, sn: it.sn, cl: it.cl, st: it.st };
   }
   function loadState() {
     state.items = readLS(LS_ITEMS).map(norm).filter(function (x) { return x.n; });
@@ -1249,6 +1254,9 @@
     return CATNAME[it.c] + ' · ' + KIND[it.k].per + ' 기준' + (it.cu ? ' · 직접 추가' : '');
   }
   function cpSearchUrl(name) { return 'https://www.coupang.com/np/search?q=' + encodeURIComponent(name); }
+  function cpPartnerLink(v) { return (typeof v === 'string' && v.indexOf('https://link.coupang.com/') === 0) ? v : ''; }
+  function cpDealUrl(d) { return cpPartnerLink(d && d.cp_link) || cpSearchUrl(d && d.name); }
+  function cpItemUrl(it) { return cpPartnerLink(it && it.cl) || cpSearchUrl(it && it.n); }
 
   function metaHTML(it) {
     return '<div class="meta2">' +
@@ -1322,7 +1330,7 @@
       fieldsHTML(it) +
       '<div class="res" data-res>' + resultHTML(it) + '</div>' +
       metaHTML(it) +
-      '<div class="iacts"><a class="cpbtn" href="' + cpSearchUrl(it.n) + '" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a>' +
+      '<div class="iacts"><a class="cpbtn" href="' + cpItemUrl(it) + '" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a>' +
         '<button type="button" class="btn sm" data-act="report">제보하기</button></div>' +
       stockHTML(it) +
       itemReportsHTML(it) +
@@ -1340,7 +1348,7 @@
       metaHTML(it) +
       '<div class="iacts">' +
         '<button type="button" class="btn key sm" data-act="toList">장보기에 담기</button>' +
-        '<a class="cpbtn" href="' + cpSearchUrl(it.n) + '" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a>' +
+        '<a class="cpbtn" href="' + cpItemUrl(it) + '" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a>' +
         '<button type="button" class="btn sm" data-act="report">제보하기</button>' +
       '</div>' +
       stockHTML(it) +
@@ -1843,7 +1851,7 @@
       } else {
         out.push('    → ' + winnerText(info) + ' (' + K.per + '당 ' + fmtUnit(info.per[info.best]) + '원)');
       }
-      out.push('    https://www.coupang.com/np/search?q=' + encodeURIComponent(it.n));
+      out.push('    ' + cpItemUrl(it));
       return out;
     }
 
@@ -2302,7 +2310,7 @@
     h += '<p class="dsrc"><a href="' + esc(d.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.source_name) + ' · ' + esc(fmtMd(d.checked_date)) + ' 확인 ↗</a></p>';
     h += '<div class="dacts">';
     h += '<button type="button" class="dbtn add" data-dact="add" data-did="' + esc(d.id) + '">+ 장바구니</button>';
-    h += '<a class="dbtn cp" href="https://www.coupang.com/np/search?q=' + encodeURIComponent(d.name) + '" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a>';
+    h += '<a class="dbtn cp" href="' + esc(cpDealUrl(d)) + '" target="_blank" rel="noopener noreferrer">쿠팡가 보기 →</a>';
     h += '</div></div></article>';
     return h;
   }
@@ -2376,13 +2384,14 @@
     if (ex) {
       ex.q = Math.min(99, ex.q + 1);
       if (!ex.sp[idx] && d.sale != null) ex.sp[idx] = d.sale;
+      if (!ex.cl && cpPartnerLink(d.cp_link)) ex.cl = cpPartnerLink(d.cp_link);
       save(); renderAll();
       toast(nm + ' ' + (d.sale != null ? fmtWon(d.sale) + '원' : '할인') + ' 장바구니 수량 +1 (' + d.name + ')');
       return;
     }
     var sp = [0, 0, 0];
     if (d.sale != null) sp[idx] = d.sale;
-    state.items.push(norm({ id: uid(), n: d.name, c: d.cat, k: 'e', h: '', q: 1, d: 0, sp: sp, sq: [0, 0, 0], cu: 0, sd: (DEALS_META && DEALS_META.as_of) || '', sn: sn }));
+    state.items.push(norm({ id: uid(), n: d.name, c: d.cat, k: 'e', h: '', q: 1, d: 0, sp: sp, sq: [0, 0, 0], cu: 0, sd: (DEALS_META && DEALS_META.as_of) || '', sn: sn, cl: cpPartnerLink(d.cp_link) }));
     save(); renderAll();
     toast(d.sale != null
       ? nm + ' ' + fmtWon(d.sale) + '원으로 장바구니에 담았어요'
@@ -2570,7 +2579,7 @@
     document.getElementById('ddBody').innerHTML = body;
     updateDetailAdd(d);
     var cpa = document.getElementById('ddCoupang');
-    if (cpa) cpa.setAttribute('href', 'https://www.coupang.com/np/search?q=' + encodeURIComponent(d.name));
+    if (cpa) cpa.setAttribute('href', cpDealUrl(d));
     var src = document.getElementById('ddSrc');
     if (src) {
       src.setAttribute('href', d.source_url || '#');
